@@ -1,0 +1,11 @@
+# Target checks in progress
+
+The existing first-pass label files contain an inversion-safe minimum but do not flag conflicting ties or supply the previous execution price. They must not be used as final study labels. The second pass scans each source month and its adjacent month for the last trade strictly before, and the first trade strictly after, each decision. Different prices at the same candidate microsecond are marked ambiguous. Month-adjacent source presence alone is not a proof of complete coverage; coverage must be checked before using the labels. Cache files are not yet bound to source hashes.
+
+An independent scan of June 2025 found a source-order inversion from 2025-06-05 02:59:54.072664 UTC back to 02:00:01.164640 UTC. For the 02:00 decision, sorting the tape by timestamp gives next trade ID 14766598896 at 104776.6 USDT, matching the first-pass label. A second check at 02:59:30 gives ID 100889153 at 105024.7 USDT, also matching. The unusual ID discontinuity around the inversion requires independent source-quality investigation before those records are accepted as eligible.
+
+At 2024-11-01 00:00 UTC, the prior October archive ends with trade ID 11702457276 at 23:59:57.983135 and 70302.8 USDT; the November archive begins with ID 11702457552 at 00:00:00.383158 and 70302.9 USDT. The second-pass row agrees. Synthetic tests exercise a next-month target and a conflicting-price tie. Scans of the sampled October 2024, April and July 2025, and July 2026 files did not locate an equal-microsecond tie; a real tied-target example has not yet been verified.
+
+For the 2026-07-01 00:01 UTC decision, the reconstructed input book was timestamped and available at 00:00:59.900; its midpoint was 58702.85. The book row at the exact 00:02 UTC horizon was timestamped and available at 00:01:59.900 and has midpoint 58681.05. Original Gate book log payloads were absent from the inspected local source directory; the monthly reconstruction and per-hour verification metadata are present. This is a reconstruction check, not independent raw-book replay.
+
+Alignment helpers enforce exact UTC timestamps and a gap-safe lookback and provide target-time purging. These are unit-tested scaffolding; a full dataset builder, walk-forward training, sensitivity analysis, and untouched final-test evaluation are not implemented yet.
