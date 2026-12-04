@@ -1,0 +1,7 @@
+# BTC regime MoE — research in progress
+
+This isolated checkout is an early research scaffold, not a completed forecasting study. Raw market data and forecast records remain local. The current pilot trains a mixture of persistence and two learned experts on a single Gate month, using a 60-second midpoint target. It is an engineering smoke test only: the cross-exchange expert, actual next-trade target, walk-forward study, comparison suite, release checkpoints, and full quality audit are not yet implemented. Do not interpret pilot validation as final performance.
+
+Python dependencies: numpy, pandas, pyarrow, torch. Run from this directory with `python src/pilot.py --gate-month ../data/gate/spot/BTC-USDT/monthly/2026-07.parquet --epochs 5`. Outputs and checkpoints are stored under `runs/` and ignored by git. Resume with `python src/pilot.py --gate-month ../data/gate/spot/BTC-USDT/monthly/2026-07.parquet --epochs 10 --resume runs/pilot/latest.pt`.
+
+The pilot assumes historical exchange timestamp and recorded availability represent immediate receipt. Inputs use the prior completed 30-second bar, only when its book availability and exchange timestamps strictly precede the decision. A real feed-delay study is still required. The 60-second target is the book midpoint at the 60-second boundary, sampled from the preceding 30-second bar. Empty trade bars are not treated as missing trades. The model currently does not predict actual execution prices.
