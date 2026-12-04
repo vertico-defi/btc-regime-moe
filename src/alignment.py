@@ -15,7 +15,7 @@ are integer UTC microseconds. The calling code must separately validate inputs.
  if not frame.decision_us.is_monotonic_increasing:raise ValueError('unsorted decision times')
  a=frame.copy(); future=a[['decision_us','midpoint','gate_valid']].copy();future.decision_us-=horizon_steps*STEP_US; future=future.rename(columns={'midpoint':'midpoint_target','gate_valid':'target_book_valid'}); a=a.merge(future,on='decision_us',how='left',validate='one_to_one',sort=False)
  a['execution_valid']=a.previous_price.notna()&a.next_price.notna()&a.next_us.notna()&(~a.previous_ambiguous)&(~a.next_ambiguous)&(a.next_us>a.decision_us)
- a['midpoint_valid']=a.gate_valid&a.target_book_valid.fillna(False)&a.midpoint.notna()&a.midpoint_target.notna()
+ a['midpoint_valid']=a.gate_valid&a.target_book_valid.eq(True)&a.midpoint.notna()&a.midpoint_target.notna()
  return a
 
 def valid_windows(times,valid,lookback):
