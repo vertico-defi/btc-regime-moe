@@ -1,0 +1,1133 @@
+{
+  "gate_books": [
+    {
+      "name": "2021-07.parquet",
+      "bytes": 10937585,
+      "rows": 37200
+    },
+    {
+      "name": "2021-08.parquet",
+      "bytes": 25523492,
+      "rows": 89280
+    },
+    {
+      "name": "2021-09.parquet",
+      "bytes": 23049627,
+      "rows": 86400
+    },
+    {
+      "name": "2021-10.parquet",
+      "bytes": 24175458,
+      "rows": 89280
+    },
+    {
+      "name": "2021-11.parquet",
+      "bytes": 23132616,
+      "rows": 86400
+    },
+    {
+      "name": "2021-12.parquet",
+      "bytes": 24950719,
+      "rows": 89280
+    },
+    {
+      "name": "2022-01.parquet",
+      "bytes": 25306925,
+      "rows": 89280
+    },
+    {
+      "name": "2022-02.parquet",
+      "bytes": 22992142,
+      "rows": 80640
+    },
+    {
+      "name": "2022-03.parquet",
+      "bytes": 25169377,
+      "rows": 89280
+    },
+    {
+      "name": "2022-04.parquet",
+      "bytes": 25876219,
+      "rows": 86400
+    },
+    {
+      "name": "2022-05.parquet",
+      "bytes": 27132408,
+      "rows": 89280
+    },
+    {
+      "name": "2022-06.parquet",
+      "bytes": 25934556,
+      "rows": 86400
+    },
+    {
+      "name": "2022-07.parquet",
+      "bytes": 24418235,
+      "rows": 89280
+    },
+    {
+      "name": "2022-08.parquet",
+      "bytes": 23652437,
+      "rows": 89280
+    },
+    {
+      "name": "2022-09.parquet",
+      "bytes": 23556393,
+      "rows": 86400
+    },
+    {
+      "name": "2022-10.parquet",
+      "bytes": 20532013,
+      "rows": 89280
+    },
+    {
+      "name": "2022-11.parquet",
+      "bytes": 15051574,
+      "rows": 86400
+    },
+    {
+      "name": "2022-12.parquet",
+      "bytes": 12915158,
+      "rows": 89280
+    },
+    {
+      "name": "2023-01.parquet",
+      "bytes": 14601917,
+      "rows": 89280
+    },
+    {
+      "name": "2023-02.parquet",
+      "bytes": 14673743,
+      "rows": 80640
+    },
+    {
+      "name": "2023-03.parquet",
+      "bytes": 17606554,
+      "rows": 89280
+    },
+    {
+      "name": "2023-04.parquet",
+      "bytes": 16437528,
+      "rows": 86400
+    },
+    {
+      "name": "2023-05.parquet",
+      "bytes": 17190743,
+      "rows": 89280
+    },
+    {
+      "name": "2023-06.parquet",
+      "bytes": 18049684,
+      "rows": 86400
+    },
+    {
+      "name": "2023-07.parquet",
+      "bytes": 19214971,
+      "rows": 89280
+    },
+    {
+      "name": "2023-08.parquet",
+      "bytes": 19311355,
+      "rows": 89280
+    },
+    {
+      "name": "2023-09.parquet",
+      "bytes": 18798276,
+      "rows": 86400
+    },
+    {
+      "name": "2023-10.parquet",
+      "bytes": 20926310,
+      "rows": 89280
+    },
+    {
+      "name": "2023-11.parquet",
+      "bytes": 21442813,
+      "rows": 86400
+    },
+    {
+      "name": "2023-12.parquet",
+      "bytes": 23022914,
+      "rows": 89280
+    },
+    {
+      "name": "2024-01.parquet",
+      "bytes": 22670768,
+      "rows": 89280
+    },
+    {
+      "name": "2024-02.parquet",
+      "bytes": 19761702,
+      "rows": 83520
+    },
+    {
+      "name": "2024-03.parquet",
+      "bytes": 24114911,
+      "rows": 89280
+    },
+    {
+      "name": "2024-04.parquet",
+      "bytes": 23329284,
+      "rows": 86400
+    },
+    {
+      "name": "2024-05.parquet",
+      "bytes": 23651588,
+      "rows": 89280
+    },
+    {
+      "name": "2024-06.parquet",
+      "bytes": 22563940,
+      "rows": 86400
+    },
+    {
+      "name": "2024-07.parquet",
+      "bytes": 25536998,
+      "rows": 89280
+    },
+    {
+      "name": "2024-08.parquet",
+      "bytes": 25788089,
+      "rows": 89280
+    },
+    {
+      "name": "2024-09.parquet",
+      "bytes": 21986347,
+      "rows": 86400
+    },
+    {
+      "name": "2024-10.parquet",
+      "bytes": 22815200,
+      "rows": 89280
+    },
+    {
+      "name": "2024-11.parquet",
+      "bytes": 23946189,
+      "rows": 86400
+    },
+    {
+      "name": "2024-12.parquet",
+      "bytes": 25333147,
+      "rows": 89280
+    },
+    {
+      "name": "2025-01.parquet",
+      "bytes": 27031473,
+      "rows": 89280
+    },
+    {
+      "name": "2025-02.parquet",
+      "bytes": 24220227,
+      "rows": 80640
+    },
+    {
+      "name": "2025-03.parquet",
+      "bytes": 27073856,
+      "rows": 89280
+    },
+    {
+      "name": "2025-04.parquet",
+      "bytes": 25474847,
+      "rows": 86400
+    },
+    {
+      "name": "2025-05.parquet",
+      "bytes": 25074988,
+      "rows": 89280
+    },
+    {
+      "name": "2025-06.parquet",
+      "bytes": 22202301,
+      "rows": 86400
+    },
+    {
+      "name": "2025-07.parquet",
+      "bytes": 25603945,
+      "rows": 89280
+    },
+    {
+      "name": "2025-08.parquet",
+      "bytes": 28145019,
+      "rows": 89280
+    },
+    {
+      "name": "2025-09.parquet",
+      "bytes": 26317492,
+      "rows": 86400
+    },
+    {
+      "name": "2025-10.parquet",
+      "bytes": 29397712,
+      "rows": 89280
+    },
+    {
+      "name": "2025-11.parquet",
+      "bytes": 29365582,
+      "rows": 86400
+    },
+    {
+      "name": "2025-12.parquet",
+      "bytes": 28361787,
+      "rows": 89280
+    },
+    {
+      "name": "2026-01.parquet",
+      "bytes": 27102575,
+      "rows": 89280
+    },
+    {
+      "name": "2026-02.parquet",
+      "bytes": 27085225,
+      "rows": 80640
+    },
+    {
+      "name": "2026-03.parquet",
+      "bytes": 27704406,
+      "rows": 89280
+    },
+    {
+      "name": "2026-04.parquet",
+      "bytes": 26066887,
+      "rows": 86400
+    },
+    {
+      "name": "2026-05.parquet",
+      "bytes": 28517351,
+      "rows": 89280
+    },
+    {
+      "name": "2026-06.parquet",
+      "bytes": 30423535,
+      "rows": 86400
+    },
+    {
+      "name": "2026-07.parquet",
+      "bytes": 29668563,
+      "rows": 89280
+    },
+    {
+      "name": "2026-08.parquet",
+      "bytes": 28699066,
+      "rows": 89280
+    },
+    {
+      "name": "2026-09.parquet",
+      "bytes": 28441750,
+      "rows": 86400
+    },
+    {
+      "name": "2026-10.parquet",
+      "bytes": 28565849,
+      "rows": 89280
+    }
+  ],
+  "gate_trade_bars": [
+    {
+      "name": "202107.parquet",
+      "bytes": 1621336,
+      "rows": 37200
+    },
+    {
+      "name": "202108.parquet",
+      "bytes": 3920753,
+      "rows": 89280
+    },
+    {
+      "name": "202109.parquet",
+      "bytes": 3818479,
+      "rows": 86400
+    },
+    {
+      "name": "202110.parquet",
+      "bytes": 4007077,
+      "rows": 89280
+    },
+    {
+      "name": "202111.parquet",
+      "bytes": 3660434,
+      "rows": 86400
+    },
+    {
+      "name": "202112.parquet",
+      "bytes": 3596321,
+      "rows": 89280
+    },
+    {
+      "name": "202201.parquet",
+      "bytes": 3713438,
+      "rows": 89280
+    },
+    {
+      "name": "202202.parquet",
+      "bytes": 3318550,
+      "rows": 80640
+    },
+    {
+      "name": "202203.parquet",
+      "bytes": 3714182,
+      "rows": 89280
+    },
+    {
+      "name": "202204.parquet",
+      "bytes": 3542890,
+      "rows": 86400
+    },
+    {
+      "name": "202205.parquet",
+      "bytes": 3833206,
+      "rows": 89280
+    },
+    {
+      "name": "202206.parquet",
+      "bytes": 3686244,
+      "rows": 86400
+    },
+    {
+      "name": "202207.parquet",
+      "bytes": 3585860,
+      "rows": 89280
+    },
+    {
+      "name": "202208.parquet",
+      "bytes": 3500199,
+      "rows": 89280
+    },
+    {
+      "name": "202209.parquet",
+      "bytes": 3544994,
+      "rows": 86400
+    },
+    {
+      "name": "202210.parquet",
+      "bytes": 3290744,
+      "rows": 89280
+    },
+    {
+      "name": "202211.parquet",
+      "bytes": 2772796,
+      "rows": 86400
+    },
+    {
+      "name": "202212.parquet",
+      "bytes": 2628841,
+      "rows": 89280
+    },
+    {
+      "name": "202301.parquet",
+      "bytes": 2907951,
+      "rows": 89280
+    },
+    {
+      "name": "202302.parquet",
+      "bytes": 2523730,
+      "rows": 80640
+    },
+    {
+      "name": "202303.parquet",
+      "bytes": 3037069,
+      "rows": 89280
+    },
+    {
+      "name": "202304.parquet",
+      "bytes": 2648731,
+      "rows": 86400
+    },
+    {
+      "name": "202305.parquet",
+      "bytes": 2699674,
+      "rows": 89280
+    },
+    {
+      "name": "202306.parquet",
+      "bytes": 2802585,
+      "rows": 86400
+    },
+    {
+      "name": "202307.parquet",
+      "bytes": 2706402,
+      "rows": 89280
+    },
+    {
+      "name": "202308.parquet",
+      "bytes": 2704817,
+      "rows": 89280
+    },
+    {
+      "name": "202309.parquet",
+      "bytes": 2627154,
+      "rows": 86400
+    },
+    {
+      "name": "202310.parquet",
+      "bytes": 2980488,
+      "rows": 89280
+    },
+    {
+      "name": "202311.parquet",
+      "bytes": 2905101,
+      "rows": 86400
+    },
+    {
+      "name": "202312.parquet",
+      "bytes": 3083655,
+      "rows": 89280
+    },
+    {
+      "name": "202401.parquet",
+      "bytes": 3172127,
+      "rows": 89280
+    },
+    {
+      "name": "202402.parquet",
+      "bytes": 2922151,
+      "rows": 83520
+    },
+    {
+      "name": "202403.parquet",
+      "bytes": 3276906,
+      "rows": 89280
+    },
+    {
+      "name": "202404.parquet",
+      "bytes": 3205382,
+      "rows": 86400
+    },
+    {
+      "name": "202405.parquet",
+      "bytes": 3196733,
+      "rows": 89280
+    },
+    {
+      "name": "202406.parquet",
+      "bytes": 2898356,
+      "rows": 86400
+    },
+    {
+      "name": "202407.parquet",
+      "bytes": 3234819,
+      "rows": 89280
+    },
+    {
+      "name": "202408.parquet",
+      "bytes": 3121804,
+      "rows": 89280
+    },
+    {
+      "name": "202409.parquet",
+      "bytes": 2957731,
+      "rows": 86400
+    },
+    {
+      "name": "202410.parquet",
+      "bytes": 3017905,
+      "rows": 89280
+    },
+    {
+      "name": "202411.parquet",
+      "bytes": 3261233,
+      "rows": 86400
+    },
+    {
+      "name": "202412.parquet",
+      "bytes": 3139124,
+      "rows": 89280
+    },
+    {
+      "name": "202501.parquet",
+      "bytes": 3170681,
+      "rows": 89280
+    },
+    {
+      "name": "202502.parquet",
+      "bytes": 2822193,
+      "rows": 80640
+    },
+    {
+      "name": "202503.parquet",
+      "bytes": 3125383,
+      "rows": 89280
+    },
+    {
+      "name": "202504.parquet",
+      "bytes": 3057039,
+      "rows": 86400
+    },
+    {
+      "name": "202505.parquet",
+      "bytes": 3144968,
+      "rows": 89280
+    },
+    {
+      "name": "202506.parquet",
+      "bytes": 2887020,
+      "rows": 86400
+    },
+    {
+      "name": "202507.parquet",
+      "bytes": 3111725,
+      "rows": 89280
+    },
+    {
+      "name": "202508.parquet",
+      "bytes": 3400251,
+      "rows": 89280
+    },
+    {
+      "name": "202509.parquet",
+      "bytes": 3159265,
+      "rows": 86400
+    },
+    {
+      "name": "202510.parquet",
+      "bytes": 3481283,
+      "rows": 89280
+    },
+    {
+      "name": "202511.parquet",
+      "bytes": 3450659,
+      "rows": 86400
+    },
+    {
+      "name": "202512.parquet",
+      "bytes": 3316932,
+      "rows": 89280
+    },
+    {
+      "name": "202601.parquet",
+      "bytes": 3319507,
+      "rows": 89280
+    },
+    {
+      "name": "202602.parquet",
+      "bytes": 3150719,
+      "rows": 80640
+    },
+    {
+      "name": "202603.parquet",
+      "bytes": 3365092,
+      "rows": 89280
+    },
+    {
+      "name": "202604.parquet",
+      "bytes": 3264963,
+      "rows": 86400
+    },
+    {
+      "name": "202605.parquet",
+      "bytes": 3215777,
+      "rows": 89280
+    },
+    {
+      "name": "202606.parquet",
+      "bytes": 3308832,
+      "rows": 86400
+    },
+    {
+      "name": "202607.parquet",
+      "bytes": 3229144,
+      "rows": 89280
+    },
+    {
+      "name": "202608.parquet",
+      "bytes": 3221753,
+      "rows": 89280
+    },
+    {
+      "name": "202609.parquet",
+      "bytes": 3229130,
+      "rows": 86400
+    },
+    {
+      "name": "202610.parquet",
+      "bytes": 3292491,
+      "rows": 89280
+    }
+  ],
+  "okx_books": [
+    {
+      "name": "2023-01.partial-1-day.parquet",
+      "bytes": 7560013,
+      "rows": 2880
+    },
+    {
+      "name": "2024-10.parquet",
+      "bytes": 708550379,
+      "rows": 89280
+    },
+    {
+      "name": "2024-11.parquet",
+      "bytes": 729687627,
+      "rows": 86400
+    },
+    {
+      "name": "2024-12.parquet",
+      "bytes": 738889096,
+      "rows": 89280
+    },
+    {
+      "name": "2025-01.parquet",
+      "bytes": 723567651,
+      "rows": 89280
+    },
+    {
+      "name": "2025-02.parquet",
+      "bytes": 623929614,
+      "rows": 80640
+    },
+    {
+      "name": "2025-03.parquet",
+      "bytes": 745965270,
+      "rows": 89280
+    },
+    {
+      "name": "2025-04.parquet",
+      "bytes": 727390283,
+      "rows": 86400
+    },
+    {
+      "name": "2025-05.parquet",
+      "bytes": 731647225,
+      "rows": 89280
+    },
+    {
+      "name": "2025-06.parquet",
+      "bytes": 694370321,
+      "rows": 86400
+    },
+    {
+      "name": "2025-07.parquet",
+      "bytes": 689059395,
+      "rows": 89280
+    },
+    {
+      "name": "2025-08.parquet",
+      "bytes": 685349762,
+      "rows": 89280
+    },
+    {
+      "name": "2025-09.parquet",
+      "bytes": 641172966,
+      "rows": 86400
+    },
+    {
+      "name": "2025-10.parquet",
+      "bytes": 725421719,
+      "rows": 89280
+    },
+    {
+      "name": "2025-11.parquet",
+      "bytes": 638431205,
+      "rows": 86400
+    },
+    {
+      "name": "2025-12.parquet",
+      "bytes": 538080561,
+      "rows": 89280
+    },
+    {
+      "name": "2026-01.parquet",
+      "bytes": 567570694,
+      "rows": 89280
+    },
+    {
+      "name": "2026-02.parquet",
+      "bytes": 657820503,
+      "rows": 80640
+    },
+    {
+      "name": "2026-03.parquet",
+      "bytes": 725444469,
+      "rows": 89280
+    },
+    {
+      "name": "2026-04.parquet",
+      "bytes": 679582699,
+      "rows": 86400
+    },
+    {
+      "name": "2026-05.parquet",
+      "bytes": 678570521,
+      "rows": 89280
+    },
+    {
+      "name": "2026-06.parquet",
+      "bytes": 672584337,
+      "rows": 86400
+    },
+    {
+      "name": "2026-07.parquet",
+      "bytes": 660607889,
+      "rows": 89280
+    }
+  ],
+  "okx_trade_archives": [
+    {
+      "name": "2021-08.parquet",
+      "bytes": 832462,
+      "rows": 117481
+    },
+    {
+      "name": "2021-09.parquet",
+      "bytes": 104468808,
+      "rows": 16169245
+    },
+    {
+      "name": "2021-10.parquet",
+      "bytes": 96872874,
+      "rows": 13015497
+    },
+    {
+      "name": "2021-11.parquet",
+      "bytes": 90650748,
+      "rows": 12349188
+    },
+    {
+      "name": "2021-12.parquet",
+      "bytes": 100930724,
+      "rows": 13897996
+    },
+    {
+      "name": "2022-01.parquet",
+      "bytes": 91288006,
+      "rows": 12691929
+    },
+    {
+      "name": "2022-02.parquet",
+      "bytes": 77131978,
+      "rows": 11992152
+    },
+    {
+      "name": "2022-03.parquet",
+      "bytes": 79231203,
+      "rows": 12044485
+    },
+    {
+      "name": "2022-04.parquet",
+      "bytes": 51890261,
+      "rows": 6922247
+    },
+    {
+      "name": "2022-05.parquet",
+      "bytes": 87220325,
+      "rows": 10751239
+    },
+    {
+      "name": "2022-06.parquet",
+      "bytes": 87274800,
+      "rows": 10564912
+    },
+    {
+      "name": "2022-07.parquet",
+      "bytes": 69735976,
+      "rows": 8880183
+    },
+    {
+      "name": "2022-08.parquet",
+      "bytes": 54052339,
+      "rows": 7165613
+    },
+    {
+      "name": "2022-09.parquet",
+      "bytes": 54477009,
+      "rows": 7245042
+    },
+    {
+      "name": "2022-10.parquet",
+      "bytes": 38473699,
+      "rows": 5135849
+    },
+    {
+      "name": "2022-11.parquet",
+      "bytes": 57673254,
+      "rows": 7003841
+    },
+    {
+      "name": "2022-12.parquet",
+      "bytes": 24934800,
+      "rows": 3096690
+    },
+    {
+      "name": "2023-01.parquet",
+      "bytes": 37112227,
+      "rows": 4371768
+    },
+    {
+      "name": "2023-02.parquet",
+      "bytes": 35803980,
+      "rows": 4176845
+    },
+    {
+      "name": "2023-03.parquet",
+      "bytes": 73418454,
+      "rows": 9110327
+    },
+    {
+      "name": "2023-04.parquet",
+      "bytes": 47156945,
+      "rows": 6272841
+    },
+    {
+      "name": "2023-05.parquet",
+      "bytes": 42941801,
+      "rows": 5370130
+    },
+    {
+      "name": "2023-06.parquet",
+      "bytes": 49734090,
+      "rows": 6251447
+    },
+    {
+      "name": "2023-07.parquet",
+      "bytes": 29165741,
+      "rows": 3793639
+    },
+    {
+      "name": "2023-08.parquet",
+      "bytes": 31819489,
+      "rows": 3885525
+    },
+    {
+      "name": "2023-09.parquet",
+      "bytes": 26102403,
+      "rows": 3174537
+    },
+    {
+      "name": "2023-10.parquet",
+      "bytes": 53075982,
+      "rows": 6639801
+    },
+    {
+      "name": "2023-11.parquet",
+      "bytes": 81206211,
+      "rows": 10524054
+    },
+    {
+      "name": "2023-12.parquet",
+      "bytes": 84958108,
+      "rows": 10780516
+    },
+    {
+      "name": "2024-01.parquet",
+      "bytes": 112504161,
+      "rows": 13911840
+    },
+    {
+      "name": "2024-02.parquet",
+      "bytes": 82415252,
+      "rows": 9988106
+    },
+    {
+      "name": "2024-03.parquet",
+      "bytes": 155278366,
+      "rows": 18288698
+    },
+    {
+      "name": "2024-04.parquet",
+      "bytes": 113649655,
+      "rows": 13568975
+    },
+    {
+      "name": "2024-05.parquet",
+      "bytes": 88446292,
+      "rows": 11306546
+    },
+    {
+      "name": "2024-06.parquet",
+      "bytes": 66089323,
+      "rows": 8588878
+    },
+    {
+      "name": "2024-07.parquet",
+      "bytes": 87178442,
+      "rows": 10752006
+    },
+    {
+      "name": "2024-08.parquet",
+      "bytes": 118699970,
+      "rows": 15018874
+    },
+    {
+      "name": "2024-09.parquet",
+      "bytes": 87351130,
+      "rows": 11563580
+    },
+    {
+      "name": "2024-10.parquet",
+      "bytes": 105211503,
+      "rows": 14710927
+    },
+    {
+      "name": "2024-11.parquet",
+      "bytes": 177116164,
+      "rows": 22953571
+    },
+    {
+      "name": "2024-12.parquet",
+      "bytes": 164799221,
+      "rows": 21606580
+    },
+    {
+      "name": "2025-01.parquet",
+      "bytes": 170650925,
+      "rows": 22369136
+    },
+    {
+      "name": "2025-02.parquet",
+      "bytes": 149051223,
+      "rows": 20029700
+    },
+    {
+      "name": "2025-03.parquet",
+      "bytes": 174718182,
+      "rows": 23984610
+    },
+    {
+      "name": "2025-04.parquet",
+      "bytes": 152909350,
+      "rows": 22428633
+    },
+    {
+      "name": "2025-05.parquet",
+      "bytes": 134368734,
+      "rows": 20810618
+    },
+    {
+      "name": "2025-06.parquet",
+      "bytes": 105670972,
+      "rows": 16374218
+    },
+    {
+      "name": "2025-07.parquet",
+      "bytes": 116725999,
+      "rows": 17326568
+    },
+    {
+      "name": "2025-08.parquet",
+      "bytes": 114760677,
+      "rows": 17435353
+    },
+    {
+      "name": "2025-09.parquet",
+      "bytes": 89684607,
+      "rows": 13731457
+    },
+    {
+      "name": "2025-10.parquet",
+      "bytes": 170076514,
+      "rows": 25588884
+    },
+    {
+      "name": "2025-11.parquet",
+      "bytes": 240569001,
+      "rows": 44505322
+    },
+    {
+      "name": "2025-12.parquet",
+      "bytes": 167531714,
+      "rows": 32263102
+    },
+    {
+      "name": "2026-01.parquet",
+      "bytes": 162480895,
+      "rows": 30618323
+    },
+    {
+      "name": "2026-02.parquet",
+      "bytes": 155020537,
+      "rows": 21370059
+    },
+    {
+      "name": "2026-03.parquet",
+      "bytes": 130460789,
+      "rows": 18763379
+    },
+    {
+      "name": "2026-04.parquet",
+      "bytes": 92930752,
+      "rows": 13593905
+    },
+    {
+      "name": "2026-05.parquet",
+      "bytes": 80901462,
+      "rows": 11786191
+    },
+    {
+      "name": "2026-06.parquet",
+      "bytes": 119721577,
+      "rows": 16390027
+    },
+    {
+      "name": "2026-07.parquet",
+      "bytes": 79667940,
+      "rows": 10619142
+    },
+    {
+      "name": "2026-08.parquet",
+      "bytes": 94103357,
+      "rows": 13394150
+    },
+    {
+      "name": "2026-09.parquet",
+      "bytes": 92701707,
+      "rows": 13365799
+    },
+    {
+      "name": "2026-10.parquet",
+      "bytes": 81031029,
+      "rows": 12049773
+    },
+    {
+      "name": "2026-11.parquet",
+      "bytes": 96483263,
+      "rows": 13954854
+    }
+  ],
+  "common_months": [
+    "2024-10.parquet",
+    "2024-11.parquet",
+    "2024-12.parquet",
+    "2025-01.parquet",
+    "2025-02.parquet",
+    "2025-03.parquet",
+    "2025-04.parquet",
+    "2025-05.parquet",
+    "2025-06.parquet",
+    "2025-07.parquet",
+    "2025-08.parquet",
+    "2025-09.parquet",
+    "2025-10.parquet",
+    "2025-11.parquet",
+    "2025-12.parquet",
+    "2026-01.parquet",
+    "2026-02.parquet",
+    "2026-03.parquet",
+    "2026-04.parquet",
+    "2026-05.parquet",
+    "2026-06.parquet",
+    "2026-07.parquet"
+  ],
+  "common_2024_10_through_2026_07": [
+    "2024-10.parquet",
+    "2024-11.parquet",
+    "2024-12.parquet",
+    "2025-01.parquet",
+    "2025-02.parquet",
+    "2025-03.parquet",
+    "2025-04.parquet",
+    "2025-05.parquet",
+    "2025-06.parquet",
+    "2025-07.parquet",
+    "2025-08.parquet",
+    "2025-09.parquet",
+    "2025-10.parquet",
+    "2025-11.parquet",
+    "2025-12.parquet",
+    "2026-01.parquet",
+    "2026-02.parquet",
+    "2026-03.parquet",
+    "2026-04.parquet",
+    "2026-05.parquet",
+    "2026-06.parquet",
+    "2026-07.parquet"
+  ]
+}
