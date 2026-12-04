@@ -1,0 +1,25 @@
+{
+  "scope": "22 monthly book partitions and four staged August daily partitions; decision timestamps run from 2024-10-01 00:00:30 through 2026-08-05 00:00:00 UTC inclusive",
+  "partitions": 26,
+  "rows": 1938240,
+  "gate_invalid": 6038,
+  "okx_invalid": 2942,
+  "both_valid_rows": 1929260,
+  "utc_dates_with_at_least_one_both_valid_row": 674,
+  "gate_invalid_depth": 3859,
+  "gate_invalid_time": 0,
+  "gate_invalid_age": 2466,
+  "okx_invalid_depth": 2886,
+  "okx_invalid_time": 2886,
+  "okx_invalid_age": 2942,
+  "grid_mismatches": 0,
+  "july_1": {
+    "rows": 2880,
+    "gate_valid": 2880,
+    "okx_valid": 2880,
+    "both_valid": 2880,
+    "gate_trades": 189020,
+    "okx_trades": 617795.0
+  },
+  "limitations": "Book row counts only, not eligible forecast-origin counts. Exclusion reasons overlap. Sequence quality uses pre-existing reconstruction status flags; no independent raw-book replay. Input availability for OKX assumes immediate receipt of exchange timestamp. Daily and monthly outputs are locally cached without content hash validation."
+}
