@@ -77,6 +77,8 @@ def main():
  for target in ['execution','midpoint']:
   base=d.previous_price.to_numpy(float) if target=='execution' else d.mid.to_numpy(float); actual=d.next_price.to_numpy(float) if target=='execution' else d.ymid.to_numpy(float);endtime=d.next_us.to_numpy(dtype='float64',na_value=np.nan) if target=='execution' else t+2*STEP
   eligibility=(~anomalous)&np.isfinite(base)&np.isfinite(actual)&np.isfinite(endtime)&(endtime>t)
+  # Every available Gate grid state through target time must be valid and contiguous.
+  safe_end=np.where(np.isfinite(endtime),endtime,t).astype('int64');end_ix=np.searchsorted(t,safe_end,side='right')-1;end_ix=np.clip(end_ix,0,len(t)-1);idx=np.arange(len(t));bad=np.r_[0,np.cumsum((~d.gvalid.fillna(False).to_numpy(bool)) | np.r_[False,np.diff(t)!=STEP])];path_ok=(end_ix>=idx)&((t[end_ix]-t)==(end_ix-idx)*STEP)&((bad[end_ix+1]-bad[idx+1])==0)&(safe_end<=t[-1]);eligibility &= path_ok
   if target=='execution':eligibility &= (~d.previous_ambiguous.fillna(True).to_numpy(bool))&(~d.next_ambiguous.fillna(True).to_numpy(bool))
   else:eligibility &= d.fvalid.eq(True).to_numpy()
   # identical origins for all models and both contexts, with prior valid OKX row for delay.
