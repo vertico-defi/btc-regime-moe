@@ -13,14 +13,16 @@ def levels(series):
             out[i,:]=np.asarray(arr[:20],dtype=float)
     return out
 
-def inspect_month(gfile,ofile,out):
+def inspect_month(gfile,ofile,out,day=None):
     gc=['bar_open','bar_close','book_timestamp','book_available_at','book_age_ns','book_quality','trade_quality','trade_count','bid_price','ask_price','bid_qty','ask_qty']
     oc=['bar_open_utc','bar_close_utc','book_exchange_ts_ms','book_age_ms','book_status','trade_archive_status','trade_count']+[f'{side}_{kind}_{i:02d}' for side in ('bid','ask') for kind in ('px','qty_btc') for i in range(1,21)]
     g=pd.read_parquet(gfile,columns=gc); o=pd.read_parquet(ofile,columns=oc)
+    if day is not None:
+        start_day=pd.Timestamp(day,tz='UTC'); g=g[(g.bar_close>start_day)&(g.bar_close<=start_day+pd.Timedelta(days=1))].reset_index(drop=True)
     gt=pd.to_datetime(g.bar_close,utc=True); ot=pd.to_datetime(o.bar_close_utc,utc=True)
     if gt.duplicated().any() or ot.duplicated().any(): raise ValueError('duplicate decision timestamps')
     # Full grid also captures missing/duplicate timestamps before the join.
-    start=pd.Timestamp(gfile.stem+'-01',tz='UTC'); stop=start+pd.offsets.MonthBegin()
+    start=pd.Timestamp(day,tz='UTC') if day else pd.Timestamp(gfile.stem+'-01',tz='UTC'); stop=start+pd.Timedelta(days=1) if day else start+pd.offsets.MonthBegin()
     expected=pd.date_range(start+pd.Timedelta(seconds=30),stop,freq='30s')
     bp,ap,bq,aq=(levels(g[c]) for c in ('bid_price','ask_price','bid_qty','ask_qty'))
     gdepth=np.isfinite(bp).all(1)&np.isfinite(ap).all(1)&np.isfinite(bq).all(1)&np.isfinite(aq).all(1)&(bp>0).all(1)&(ap>0).all(1)&(bq>0).all(1)&(aq>0).all(1)&(np.diff(bp,axis=1)<0).all(1)&(np.diff(ap,axis=1)>0).all(1)&(bp[:,0]<ap[:,0])
@@ -36,7 +38,7 @@ def inspect_month(gfile,ofile,out):
     z=gs.merge(os,on='time',how='outer',validate='one_to_one').sort_values('time'); z['date']=z.time.dt.strftime('%Y-%m-%d')
     z['both_valid']=z.gate_valid.fillna(False)&z.okx_valid.fillna(False)
     daily=z.groupby('date').agg(rows=('time','size'),gate_valid=('gate_valid','sum'),okx_valid=('okx_valid','sum'),both_valid=('both_valid','sum'),gate_trades=('gate_trades','sum'),okx_trades=('okx_trades','sum'))
-    report={'month':gfile.stem,'gate_rows':len(g),'okx_rows':len(o),'expected_rows':len(expected),'gate_grid_exact':bool(pd.DatetimeIndex(gt).equals(expected)),'okx_grid_exact':bool(pd.DatetimeIndex(ot).equals(expected)), 'gate_invalid':int((~ggood).sum()),'gate_invalid_depth':int((~gdepth).sum()),'gate_invalid_time':int((~gtime).sum()),'gate_invalid_age':int(((ga<=0)|(ga>PERIOD_NS)).sum()),'okx_invalid':int((~ogood).sum()),'okx_invalid_depth':int((~odepth).sum()),'okx_invalid_time':int((~otsgood).sum()),'okx_invalid_age':int(((age<=0)|(age>30000)|~np.isfinite(age)).sum()), 'gate_quality_counts':g.book_quality.value_counts(dropna=False).to_dict(),'gate_trade_quality_counts':g.trade_quality.value_counts(dropna=False).to_dict(),'okx_book_status_counts':o.book_status.value_counts(dropna=False).to_dict(),'okx_trade_status_counts':o.trade_archive_status.value_counts(dropna=False).to_dict(),'daily':json.loads(daily.to_json(orient='index'))}
+    report={'period':day or gfile.stem,'gate_rows':len(g),'okx_rows':len(o),'expected_rows':len(expected),'gate_grid_exact':bool(pd.DatetimeIndex(gt).equals(expected)),'okx_grid_exact':bool(pd.DatetimeIndex(ot).equals(expected)), 'gate_invalid':int((~ggood).sum()),'gate_invalid_depth':int((~gdepth).sum()),'gate_invalid_time':int((~gtime).sum()),'gate_invalid_age':int(((ga<=0)|(ga>PERIOD_NS)).sum()),'okx_invalid':int((~ogood).sum()),'okx_invalid_depth':int((~odepth).sum()),'okx_invalid_time':int((~otsgood).sum()),'okx_invalid_age':int(((age<=0)|(age>30000)|~np.isfinite(age)).sum()), 'gate_quality_counts':g.book_quality.value_counts(dropna=False).to_dict(),'gate_trade_quality_counts':g.trade_quality.value_counts(dropna=False).to_dict(),'okx_book_status_counts':o.book_status.value_counts(dropna=False).to_dict(),'okx_trade_status_counts':o.trade_archive_status.value_counts(dropna=False).to_dict(),'daily':json.loads(daily.to_json(orient='index'))}
     tmp=out.with_suffix('.tmp'); tmp.write_text(json.dumps(report,indent=2)); tmp.replace(out)
 
 def main():
@@ -47,5 +49,10 @@ def main():
         dest=out/(f.stem+'.json')
         if dest.exists(): print('reuse '+f.stem,flush=True); continue
         print('audit '+f.stem,flush=True); inspect_month(f,okx/f.name,dest); print('completed '+f.stem,flush=True)
+    for f in sorted((okx/'.staging').glob('20??-??-??.parquet')):
+        if f.stem<='2026-07-31': continue
+        gf=gate/(f.stem[:7]+'.parquet'); dest=out/(f.stem+'.json')
+        if not gf.exists() or dest.exists(): continue
+        print('audit staged day '+f.stem,flush=True); inspect_month(gf,f,dest,day=f.stem); print('completed '+f.stem,flush=True)
     print('data_validation finished; full-history training has NOT started',flush=True)
 if __name__=='__main__': main()
