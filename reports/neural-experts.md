@@ -26,7 +26,7 @@ Negative values favor the first model. Intervals use seven-day paired calendar b
 
 ## Router weights and expert removal
 
-Spread is the Gate quoted spread in USDT; volatility is the trailing standard deviation of 336 consecutive 30-second Gate midpoint changes in USDT. Their tercile boundaries are fitted only to each fold’s training data. Left-sided ties can create empty spread ranges. A positive removal difference means MAE increased when that expert was removed and the remaining router weights were renormalized. This is a frozen-mixture intervention, not an independently retrained expert. The table shows marginal spread and volatility ranges; the companion JSON contains joint spread/volatility cells, per-quarter statistics, training cutoffs and seven-day intervals.
+Spread is the Gate quoted spread in USDT; volatility is the trailing standard deviation of 336 consecutive 30-second Gate midpoint changes in USDT. Their tercile boundaries are fitted only to each fold’s training data. Left-sided ties can create empty spread ranges. A positive removal difference means MAE increased when that expert was removed and the remaining router weights were renormalized. This is a frozen-mixture intervention, not an independently retrained expert. In the four-expert model, same-venue expert indices can permute across seeds and folds; index-level averages are descriptive and do not establish a stable expert identity. The table shows marginal spread and volatility ranges; the companion JSON contains joint spread/volatility cells, per-quarter statistics, training cutoffs and seven-day intervals.
 
 | Model | Feed | Range | Expert removed | Origins / seed | Mean weight | Removal MAE change USDT |
 |---|---|---|---|---:|---:|---:|
