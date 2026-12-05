@@ -6,8 +6,8 @@ from historical_targets import conservative_net_long
 from study import STEP
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--root',default='runs/historical_extensions');p.add_argument('--depth-dir',default='runs/historical_depth');p.add_argument('--out',default='runs/historical_report/signal_sampled.json');a=p.parse_args();root=Path(a.root);files=sorted(root.glob('h*_*_selection.json'))
- if len(files)!=216:raise ValueError(f'full run incomplete: {len(files)}/216')
+ p=argparse.ArgumentParser();p.add_argument('--root',default='runs/historical_extensions');p.add_argument('--depth-dir',default='runs/historical_depth');p.add_argument('--out',default='runs/historical_report/signal_sampled.json');p.add_argument('--allow-incomplete',action='store_true');a=p.parse_args();root=Path(a.root);files=sorted(root.glob('h*_*_selection.json'))
+ if not files or (len(files)!=216 and not a.allow_incomplete):raise ValueError(f'full run incomplete: {len(files)}/216')
  q=pd.concat([pd.read_parquet(x,columns=['t','gate_bid','gate_ask','gate_bid_qty','gate_ask_qty']) for x in sorted(Path(a.depth_dir).glob('*.parquet'))],ignore_index=True).sort_values('t').drop_duplicates('t').reset_index(drop=True);t=q.t.to_numpy('int64');bid=q.gate_bid.to_numpy(float);ask=q.gate_ask.to_numpy(float);bq=q.gate_bid_qty.to_numpy(float);aq=q.gate_ask_qty.to_numpy(float);results=[]
  for pth in files:
   s=json.loads(pth.read_text());f=pd.read_parquet(root/pth.name.replace('_selection.json','_forecasts.parquet'));idx=np.searchsorted(t,f.t.to_numpy('int64'));assert np.array_equal(t[idx],f.t.to_numpy('int64'));h=s['horizon_seconds']//30;maxret=np.full(len(idx),-np.inf);hit=np.zeros(len(idx),bool);usable=np.zeros(len(idx),bool)
