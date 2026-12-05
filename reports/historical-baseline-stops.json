@@ -1,0 +1,326 @@
+[
+  {
+    "fold": "2025-07-01",
+    "seed": 11,
+    "model": "linear",
+    "learning_rate": 0.005,
+    "selected_epoch": 20,
+    "training_stopped_epoch": 20,
+    "stop_reason": "epoch_limit"
+  },
+  {
+    "fold": "2025-07-01",
+    "seed": 11,
+    "model": "nonlinear",
+    "learning_rate": 0.005,
+    "selected_epoch": 18,
+    "training_stopped_epoch": 20,
+    "stop_reason": "epoch_limit"
+  },
+  {
+    "fold": "2025-07-01",
+    "seed": 11,
+    "model": "moe",
+    "learning_rate": 0.005,
+    "selected_epoch": 19,
+    "training_stopped_epoch": 20,
+    "stop_reason": "epoch_limit"
+  },
+  {
+    "fold": "2025-07-01",
+    "seed": 23,
+    "model": "linear",
+    "learning_rate": 0.005,
+    "selected_epoch": 19,
+    "training_stopped_epoch": 20,
+    "stop_reason": "epoch_limit"
+  },
+  {
+    "fold": "2025-07-01",
+    "seed": 23,
+    "model": "nonlinear",
+    "learning_rate": 0.005,
+    "selected_epoch": 15,
+    "training_stopped_epoch": 19,
+    "stop_reason": "patience"
+  },
+  {
+    "fold": "2025-07-01",
+    "seed": 23,
+    "model": "moe",
+    "learning_rate": 0.005,
+    "selected_epoch": 20,
+    "training_stopped_epoch": 20,
+    "stop_reason": "epoch_limit"
+  },
+  {
+    "fold": "2025-07-01",
+    "seed": 37,
+    "model": "linear",
+    "learning_rate": 0.005,
+    "selected_epoch": 20,
+    "training_stopped_epoch": 20,
+    "stop_reason": "epoch_limit"
+  },
+  {
+    "fold": "2025-07-01",
+    "seed": 37,
+    "model": "nonlinear",
+    "learning_rate": 0.005,
+    "selected_epoch": 10,
+    "training_stopped_epoch": 14,
+    "stop_reason": "patience"
+  },
+  {
+    "fold": "2025-07-01",
+    "seed": 37,
+    "model": "moe",
+    "learning_rate": 0.005,
+    "selected_epoch": 18,
+    "training_stopped_epoch": 20,
+    "stop_reason": "epoch_limit"
+  },
+  {
+    "fold": "2025-10-01",
+    "seed": 11,
+    "model": "linear",
+    "learning_rate": 0.005,
+    "selected_epoch": 20,
+    "training_stopped_epoch": 20,
+    "stop_reason": "epoch_limit"
+  },
+  {
+    "fold": "2025-10-01",
+    "seed": 11,
+    "model": "nonlinear",
+    "learning_rate": 0.005,
+    "selected_epoch": 7,
+    "training_stopped_epoch": 11,
+    "stop_reason": "patience"
+  },
+  {
+    "fold": "2025-10-01",
+    "seed": 11,
+    "model": "moe",
+    "learning_rate": 0.005,
+    "selected_epoch": 20,
+    "training_stopped_epoch": 20,
+    "stop_reason": "epoch_limit"
+  },
+  {
+    "fold": "2025-10-01",
+    "seed": 23,
+    "model": "linear",
+    "learning_rate": 0.005,
+    "selected_epoch": 19,
+    "training_stopped_epoch": 20,
+    "stop_reason": "epoch_limit"
+  },
+  {
+    "fold": "2025-10-01",
+    "seed": 23,
+    "model": "nonlinear",
+    "learning_rate": 0.005,
+    "selected_epoch": 17,
+    "training_stopped_epoch": 20,
+    "stop_reason": "epoch_limit"
+  },
+  {
+    "fold": "2025-10-01",
+    "seed": 23,
+    "model": "moe",
+    "learning_rate": 0.005,
+    "selected_epoch": 18,
+    "training_stopped_epoch": 20,
+    "stop_reason": "epoch_limit"
+  },
+  {
+    "fold": "2025-10-01",
+    "seed": 37,
+    "model": "linear",
+    "learning_rate": 0.005,
+    "selected_epoch": 20,
+    "training_stopped_epoch": 20,
+    "stop_reason": "epoch_limit"
+  },
+  {
+    "fold": "2025-10-01",
+    "seed": 37,
+    "model": "nonlinear",
+    "learning_rate": 0.005,
+    "selected_epoch": 11,
+    "training_stopped_epoch": 15,
+    "stop_reason": "patience"
+  },
+  {
+    "fold": "2025-10-01",
+    "seed": 37,
+    "model": "moe",
+    "learning_rate": 0.005,
+    "selected_epoch": 19,
+    "training_stopped_epoch": 20,
+    "stop_reason": "epoch_limit"
+  },
+  {
+    "fold": "2026-01-01",
+    "seed": 11,
+    "model": "linear",
+    "learning_rate": 0.001,
+    "selected_epoch": 18,
+    "training_stopped_epoch": 20,
+    "stop_reason": "epoch_limit"
+  },
+  {
+    "fold": "2026-01-01",
+    "seed": 11,
+    "model": "nonlinear",
+    "learning_rate": 0.005,
+    "selected_epoch": 7,
+    "training_stopped_epoch": 11,
+    "stop_reason": "patience"
+  },
+  {
+    "fold": "2026-01-01",
+    "seed": 11,
+    "model": "moe",
+    "learning_rate": 0.005,
+    "selected_epoch": 7,
+    "training_stopped_epoch": 11,
+    "stop_reason": "patience"
+  },
+  {
+    "fold": "2026-01-01",
+    "seed": 23,
+    "model": "linear",
+    "learning_rate": 0.005,
+    "selected_epoch": 3,
+    "training_stopped_epoch": 7,
+    "stop_reason": "patience"
+  },
+  {
+    "fold": "2026-01-01",
+    "seed": 23,
+    "model": "nonlinear",
+    "learning_rate": 0.005,
+    "selected_epoch": 8,
+    "training_stopped_epoch": 12,
+    "stop_reason": "patience"
+  },
+  {
+    "fold": "2026-01-01",
+    "seed": 23,
+    "model": "moe",
+    "learning_rate": 0.005,
+    "selected_epoch": 9,
+    "training_stopped_epoch": 13,
+    "stop_reason": "patience"
+  },
+  {
+    "fold": "2026-01-01",
+    "seed": 37,
+    "model": "linear",
+    "learning_rate": 0.005,
+    "selected_epoch": 4,
+    "training_stopped_epoch": 8,
+    "stop_reason": "patience"
+  },
+  {
+    "fold": "2026-01-01",
+    "seed": 37,
+    "model": "nonlinear",
+    "learning_rate": 0.005,
+    "selected_epoch": 3,
+    "training_stopped_epoch": 7,
+    "stop_reason": "patience"
+  },
+  {
+    "fold": "2026-01-01",
+    "seed": 37,
+    "model": "moe",
+    "learning_rate": 0.001,
+    "selected_epoch": 20,
+    "training_stopped_epoch": 20,
+    "stop_reason": "epoch_limit"
+  },
+  {
+    "fold": "2026-04-01",
+    "seed": 11,
+    "model": "linear",
+    "learning_rate": 0.005,
+    "selected_epoch": 20,
+    "training_stopped_epoch": 20,
+    "stop_reason": "epoch_limit"
+  },
+  {
+    "fold": "2026-04-01",
+    "seed": 11,
+    "model": "nonlinear",
+    "learning_rate": 0.001,
+    "selected_epoch": 14,
+    "training_stopped_epoch": 18,
+    "stop_reason": "patience"
+  },
+  {
+    "fold": "2026-04-01",
+    "seed": 11,
+    "model": "moe",
+    "learning_rate": 0.005,
+    "selected_epoch": 10,
+    "training_stopped_epoch": 14,
+    "stop_reason": "patience"
+  },
+  {
+    "fold": "2026-04-01",
+    "seed": 23,
+    "model": "linear",
+    "learning_rate": 0.005,
+    "selected_epoch": 20,
+    "training_stopped_epoch": 20,
+    "stop_reason": "epoch_limit"
+  },
+  {
+    "fold": "2026-04-01",
+    "seed": 23,
+    "model": "nonlinear",
+    "learning_rate": 0.005,
+    "selected_epoch": 5,
+    "training_stopped_epoch": 9,
+    "stop_reason": "patience"
+  },
+  {
+    "fold": "2026-04-01",
+    "seed": 23,
+    "model": "moe",
+    "learning_rate": 0.005,
+    "selected_epoch": 14,
+    "training_stopped_epoch": 18,
+    "stop_reason": "patience"
+  },
+  {
+    "fold": "2026-04-01",
+    "seed": 37,
+    "model": "linear",
+    "learning_rate": 0.005,
+    "selected_epoch": 20,
+    "training_stopped_epoch": 20,
+    "stop_reason": "epoch_limit"
+  },
+  {
+    "fold": "2026-04-01",
+    "seed": 37,
+    "model": "nonlinear",
+    "learning_rate": 0.005,
+    "selected_epoch": 8,
+    "training_stopped_epoch": 12,
+    "stop_reason": "patience"
+  },
+  {
+    "fold": "2026-04-01",
+    "seed": 37,
+    "model": "moe",
+    "learning_rate": 0.005,
+    "selected_epoch": 10,
+    "training_stopped_epoch": 14,
+    "stop_reason": "patience"
+  }
+]
