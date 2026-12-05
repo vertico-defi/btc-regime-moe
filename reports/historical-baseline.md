@@ -24,3 +24,5 @@ Intervals use circular blocks of seven evaluation dates, pooling same-day seed l
 Several selections reached the 20-epoch boundary, so convergence is not established. The deeper-liquidity, longer-horizon, delayed-OKX, and quote-opportunity experiments are running separately and are not represented by these results.
 
 Per-origin forecasts and resumable training checkpoints are local. Raw archives and July–August 2026 are excluded.
+
+The selected candidate's actual training stop epoch and reason for every fold, seed, and model are in `historical-baseline-stops.json`; 19 of 36 selected candidates reached the epoch limit and 17 stopped by patience.
