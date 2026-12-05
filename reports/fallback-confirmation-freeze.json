@@ -1,0 +1,115 @@
+{
+  "registration_utc": "2026-12-05",
+  "status": "registered before checking fresh-period outcomes",
+  "candidate": "frozen two-neural-expert 18-input forecast when current, exact Gate midpoint persistence when one-bar stale",
+  "models": [
+    {
+      "model": "candidate",
+      "seed": 11,
+      "checkpoint": "runs/neural_experts/2026-04-01_11_two_0.005_best.pt",
+      "checkpoint_sha256": "f6e4ff4ec9ad69994931d603b57d68296ed400552588110ed304ab599f8b6758",
+      "scaler_sha256_float64_le": "5e898cd7a37ef2502f20a7a08e53b721855ba844b5f1f36e709cdf007b7fb891",
+      "learning_rate": 0.005,
+      "selected_epoch": 6,
+      "validation_mae": 32.58625793457031,
+      "source_commit": "13a1d8d3bab7b1fa013053572a8af9f0ed47238f",
+      "training_data_manifest": "ce31b0ae56bc9653f6922ec4d4d3f095e703362ad4bcf18118777dc393d4aa39"
+    },
+    {
+      "model": "incumbent",
+      "seed": 11,
+      "checkpoint": "runs/historical_extensions/h2_2026-04-01_11_basic_nonlinear_0.001_best.pt",
+      "checkpoint_sha256": "466b6708ea1195752fbac6985aae4a45d3be5bfd04dfb64f78b96e9ed0a40bf4",
+      "scaler_sha256_float64_le": "ab4f915cfc66861fcbf14e354c12181a138a61870c904e6f02790af04dd67cb2",
+      "learning_rate": 0.001,
+      "selected_epoch": 14,
+      "validation_mae": 32.5931282043457,
+      "source_commit": "517d928d469ecc4744938832b694e36d4d9e743d",
+      "training_data_manifest": "8b269bdf39022b601758721c5eb56e9ed5e5f86e4993b712140c83a4d2be7c62"
+    },
+    {
+      "model": "single",
+      "seed": 11,
+      "checkpoint": "runs/neural_experts/2026-04-01_11_single_0.001_best.pt",
+      "checkpoint_sha256": "99c74c2e463486938866f1f41ee36625ad816f1d4c3947af28e211696730394d",
+      "scaler_sha256_float64_le": "5e898cd7a37ef2502f20a7a08e53b721855ba844b5f1f36e709cdf007b7fb891",
+      "learning_rate": 0.001,
+      "selected_epoch": 14,
+      "validation_mae": 32.58145523071289,
+      "source_commit": "13a1d8d3bab7b1fa013053572a8af9f0ed47238f",
+      "training_data_manifest": "ce31b0ae56bc9653f6922ec4d4d3f095e703362ad4bcf18118777dc393d4aa39"
+    },
+    {
+      "model": "candidate",
+      "seed": 23,
+      "checkpoint": "runs/neural_experts/2026-04-01_23_two_0.005_best.pt",
+      "checkpoint_sha256": "16f5511dfeebaa3f4dbdeef7a4a818fe1e3861f90385fe44c5a21f9a512b757b",
+      "scaler_sha256_float64_le": "5e898cd7a37ef2502f20a7a08e53b721855ba844b5f1f36e709cdf007b7fb891",
+      "learning_rate": 0.005,
+      "selected_epoch": 5,
+      "validation_mae": 32.588993072509766,
+      "source_commit": "13a1d8d3bab7b1fa013053572a8af9f0ed47238f",
+      "training_data_manifest": "ce31b0ae56bc9653f6922ec4d4d3f095e703362ad4bcf18118777dc393d4aa39"
+    },
+    {
+      "model": "incumbent",
+      "seed": 23,
+      "checkpoint": "runs/historical_extensions/h2_2026-04-01_23_basic_nonlinear_0.005_best.pt",
+      "checkpoint_sha256": "33d4040a03d41b3a9b446a6582fa8a50e602ad208ff8697c8c09f93ac5e5b2a0",
+      "scaler_sha256_float64_le": "ab4f915cfc66861fcbf14e354c12181a138a61870c904e6f02790af04dd67cb2",
+      "learning_rate": 0.005,
+      "selected_epoch": 5,
+      "validation_mae": 32.59032440185547,
+      "source_commit": "517d928d469ecc4744938832b694e36d4d9e743d",
+      "training_data_manifest": "8b269bdf39022b601758721c5eb56e9ed5e5f86e4993b712140c83a4d2be7c62"
+    },
+    {
+      "model": "single",
+      "seed": 23,
+      "checkpoint": "runs/neural_experts/2026-04-01_23_single_0.005_best.pt",
+      "checkpoint_sha256": "6899073bdc88dde5a52697749143639d5faf1b57419fe53919be4885b4939fd1",
+      "scaler_sha256_float64_le": "5e898cd7a37ef2502f20a7a08e53b721855ba844b5f1f36e709cdf007b7fb891",
+      "learning_rate": 0.005,
+      "selected_epoch": 5,
+      "validation_mae": 32.58095932006836,
+      "source_commit": "13a1d8d3bab7b1fa013053572a8af9f0ed47238f",
+      "training_data_manifest": "ce31b0ae56bc9653f6922ec4d4d3f095e703362ad4bcf18118777dc393d4aa39"
+    },
+    {
+      "model": "candidate",
+      "seed": 37,
+      "checkpoint": "runs/neural_experts/2026-04-01_37_two_0.005_best.pt",
+      "checkpoint_sha256": "accc07a51202c3fa622b1d6478eb9cf4b7e6e46c77cec97ffacb9a66bacba13c",
+      "scaler_sha256_float64_le": "5e898cd7a37ef2502f20a7a08e53b721855ba844b5f1f36e709cdf007b7fb891",
+      "learning_rate": 0.005,
+      "selected_epoch": 8,
+      "validation_mae": 32.58438491821289,
+      "source_commit": "13a1d8d3bab7b1fa013053572a8af9f0ed47238f",
+      "training_data_manifest": "ce31b0ae56bc9653f6922ec4d4d3f095e703362ad4bcf18118777dc393d4aa39"
+    },
+    {
+      "model": "incumbent",
+      "seed": 37,
+      "checkpoint": "runs/historical_extensions/h2_2026-04-01_37_basic_nonlinear_0.005_best.pt",
+      "checkpoint_sha256": "b730b79ed774607d0a72ae2cdf545b56e0c2a26086a6c1676e578121e0395fe9",
+      "scaler_sha256_float64_le": "ab4f915cfc66861fcbf14e354c12181a138a61870c904e6f02790af04dd67cb2",
+      "learning_rate": 0.005,
+      "selected_epoch": 8,
+      "validation_mae": 32.587398529052734,
+      "source_commit": "517d928d469ecc4744938832b694e36d4d9e743d",
+      "training_data_manifest": "8b269bdf39022b601758721c5eb56e9ed5e5f86e4993b712140c83a4d2be7c62"
+    },
+    {
+      "model": "single",
+      "seed": 37,
+      "checkpoint": "runs/neural_experts/2026-04-01_37_single_0.001_best.pt",
+      "checkpoint_sha256": "d3f57d7afb2b9e61d1722d079130e23085c35c996cdc2dd0322fcf22b451b552",
+      "scaler_sha256_float64_le": "5e898cd7a37ef2502f20a7a08e53b721855ba844b5f1f36e709cdf007b7fb891",
+      "learning_rate": 0.001,
+      "selected_epoch": 19,
+      "validation_mae": 32.580753326416016,
+      "source_commit": "13a1d8d3bab7b1fa013053572a8af9f0ed47238f",
+      "training_data_manifest": "ce31b0ae56bc9653f6922ec4d4d3f095e703362ad4bcf18118777dc393d4aa39"
+    }
+  ]
+}

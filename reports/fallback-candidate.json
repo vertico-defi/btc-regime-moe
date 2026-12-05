@@ -1,0 +1,191 @@
+{
+  "origins_per_seed": 1038173,
+  "scores": {
+    "candidate_current": 32.06323319431862,
+    "incumbent_current": 32.072460091970925,
+    "single_current": 32.068527376691776,
+    "candidate_stale": 32.32111476878303,
+    "incumbent_stale": 32.32111476878303,
+    "single_stale": 32.32111476878303
+  },
+  "paired": [
+    {
+      "comparison": "candidate_minus_incumbent_current",
+      "difference_usdt": -0.00922792346707469,
+      "ci_7day": [
+        -0.015200012158734368,
+        -0.0037519137603480982
+      ],
+      "quarter_differences": {
+        "2025-07-01": -0.015969750294347884,
+        "2025-10-01": -0.01237536901393118,
+        "2026-01-01": -0.011393685671125822,
+        "2026-04-01": 0.0029031938892283755
+      }
+    },
+    {
+      "comparison": "candidate_minus_single_current",
+      "difference_usdt": -0.005296204922614053,
+      "ci_7day": [
+        -0.01155612884734969,
+        0.0006399348796550465
+      ],
+      "quarter_differences": {
+        "2025-07-01": -0.017284933736778967,
+        "2025-10-01": -0.007261078546741592,
+        "2026-01-01": -0.003608391041617701,
+        "2026-04-01": 0.007156679278448069
+      }
+    },
+    {
+      "comparison": "candidate_minus_incumbent_stale",
+      "difference_usdt": 0.0,
+      "ci_7day": [
+        0.0,
+        0.0
+      ],
+      "quarter_differences": {
+        "2025-07-01": 0.0,
+        "2025-10-01": 0.0,
+        "2026-01-01": 0.0,
+        "2026-04-01": 0.0
+      }
+    },
+    {
+      "comparison": "candidate_minus_single_stale",
+      "difference_usdt": 0.0,
+      "ci_7day": [
+        0.0,
+        0.0
+      ],
+      "quarter_differences": {
+        "2025-07-01": 0.0,
+        "2025-10-01": 0.0,
+        "2026-01-01": 0.0,
+        "2026-04-01": 0.0
+      }
+    }
+  ],
+  "cross_removal": [
+    {
+      "timing": "current",
+      "volatility_bin": 0,
+      "n_per_seed": 438589.0,
+      "full_mae": 17.831983930285528,
+      "removed_mae": 18.01814217486835,
+      "difference_usdt": 0.1861582445828205,
+      "difference_percent_of_full": 1.0439570005817054,
+      "mean_cross_weight": 0.4052824329661426
+    },
+    {
+      "timing": "current",
+      "volatility_bin": 1,
+      "n_per_seed": 332368.0,
+      "full_mae": 32.58225521109132,
+      "removed_mae": 32.893853850751775,
+      "difference_usdt": 0.31159863966045265,
+      "difference_percent_of_full": 0.956344604269079,
+      "mean_cross_weight": 0.7494843778520094
+    },
+    {
+      "timing": "current",
+      "volatility_bin": 2,
+      "n_per_seed": 267216.0,
+      "full_mae": 54.77580761755783,
+      "removed_mae": 55.194274637995726,
+      "difference_usdt": 0.41846702043789463,
+      "difference_percent_of_full": 0.7639632141247685,
+      "mean_cross_weight": 0.883959621792389
+    },
+    {
+      "timing": "delayed",
+      "volatility_bin": 0,
+      "n_per_seed": 438589.0,
+      "full_mae": 18.335465359748344,
+      "removed_mae": 18.31977840681519,
+      "difference_usdt": -0.01568695293315514,
+      "difference_percent_of_full": -0.08555524839632675,
+      "mean_cross_weight": 0.14488138608774626
+    },
+    {
+      "timing": "delayed",
+      "volatility_bin": 1,
+      "n_per_seed": 332368.0,
+      "full_mae": 33.220359661579934,
+      "removed_mae": 33.208272657616455,
+      "difference_usdt": -0.012087003963479503,
+      "difference_percent_of_full": -0.03638432601757285,
+      "mean_cross_weight": 0.29925273063447994
+    },
+    {
+      "timing": "delayed",
+      "volatility_bin": 2,
+      "n_per_seed": 267216.0,
+      "full_mae": 55.30030574516496,
+      "removed_mae": 55.28111371824043,
+      "difference_usdt": -0.01919202692453581,
+      "difference_percent_of_full": -0.034705100931948854,
+      "mean_cross_weight": 0.5269104269472464
+    }
+  ],
+  "volatility_cuts": [
+    {
+      "fold": "2025-07-01",
+      "training_only_tercile_cuts": {
+        "spread": [
+          0.10000000149011612,
+          0.10000000149011612
+        ],
+        "volatility": [
+          25.543083826700844,
+          40.67258199055989
+        ]
+      },
+      "ties": "searchsorted left; duplicate cuts may yield empty bins"
+    },
+    {
+      "fold": "2025-10-01",
+      "training_only_tercile_cuts": {
+        "spread": [
+          0.10000000149011612,
+          0.10000000149011612
+        ],
+        "volatility": [
+          24.18810717264811,
+          38.466210683186844
+        ]
+      },
+      "ties": "searchsorted left; duplicate cuts may yield empty bins"
+    },
+    {
+      "fold": "2026-01-01",
+      "training_only_tercile_cuts": {
+        "spread": [
+          0.10000000149011612,
+          0.10000000149011612
+        ],
+        "volatility": [
+          24.689592361450195,
+          38.89507293701172
+        ]
+      },
+      "ties": "searchsorted left; duplicate cuts may yield empty bins"
+    },
+    {
+      "fold": "2026-04-01",
+      "training_only_tercile_cuts": {
+        "spread": [
+          0.10000000149011612,
+          0.10000000149011612
+        ],
+        "volatility": [
+          24.256906509399414,
+          38.593231201171875
+        ]
+      },
+      "ties": "searchsorted left; duplicate cuts may yield empty bins"
+    }
+  ],
+  "fallback_validation": "All candidate, incumbent and single stale forecast changes are exactly zero on every saved decision; comparisons use identical origins and targets.",
+  "qualification": "Exchange timestamps are proxies for historical receipt; current and stale conditions are separately simulated, not measured network latency."
+}
