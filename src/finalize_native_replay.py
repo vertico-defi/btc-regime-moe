@@ -14,5 +14,7 @@ def main():
  if a.publish:
   head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip();status=subprocess.check_output(['git','status','--porcelain'],text=True).splitlines();allowed={'?? reports/native-replay-comparison.json','?? reports/native-replay-comparison.md'}
   if (a.expected_head and head!=a.expected_head) or any(x not in allowed for x in status):raise SystemExit('publish skipped: unexpected changes in checkout')
-  run(['git','add','reports/native-replay-comparison.json','reports/native-replay-comparison.md']);run(['git','commit','-m','Report native versus sampled opportunity replay']);run(['git','-c','credential.helper=','-c','credential.helper=!gh auth git-credential','push','origin','main']);print('phase=published',subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),flush=True)
+  run(['git','add','reports/native-replay-comparison.json','reports/native-replay-comparison.md']);run(['git','commit','-m','Report native versus sampled opportunity replay']);run(['git','-c','credential.helper=','-c','credential.helper=!gh auth git-credential','push','origin','main']);head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip();remote=subprocess.check_output(['git','-c','credential.helper=','-c','credential.helper=!gh auth git-credential','ls-remote','origin','refs/heads/main'],text=True).split()[0]
+  if head!=remote:raise RuntimeError('remote main does not match published commit')
+  print('phase=published_and_remote_verified',head,flush=True)
 if __name__=='__main__':main()
