@@ -1,0 +1,47 @@
+{
+  "method": "5000 circular seven-calendar-day block bootstrap replicates; sums seeds on identical days; development data only, no uncertainty adjustment for prior research selection",
+  "results": [
+    {
+      "model": "linear",
+      "days": 365,
+      "days_with_resolved_signals": 67,
+      "ci_mean_pnl_per_selected_7day": [
+        -0.8469908398066168,
+        3.0603945134431823
+      ],
+      "ci_mean_pnl_per_eligible_7day": [
+        -4.251672666452532e-05,
+        0.0007558911479725118
+      ],
+      "bootstrap_draws_without_signal": 0
+    },
+    {
+      "model": "moe",
+      "days": 365,
+      "days_with_resolved_signals": 83,
+      "ci_mean_pnl_per_selected_7day": [
+        -1.722122364124031,
+        0.5180542916300109
+      ],
+      "ci_mean_pnl_per_eligible_7day": [
+        -0.002020542747367094,
+        0.0004260217785974786
+      ],
+      "bootstrap_draws_without_signal": 0
+    },
+    {
+      "model": "nonlinear",
+      "days": 365,
+      "days_with_resolved_signals": 65,
+      "ci_mean_pnl_per_selected_7day": [
+        -0.15305536559886002,
+        1.981212177119966
+      ],
+      "ci_mean_pnl_per_eligible_7day": [
+        -7.801943033724778e-06,
+        0.0003830819686592867
+      ],
+      "bootstrap_draws_without_signal": 0
+    }
+  ]
+}

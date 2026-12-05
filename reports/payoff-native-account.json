@@ -1,0 +1,275 @@
+{
+  "rule": "one hypothetical 1000 USDT account, first signal strictly after prior exit; unknown reserves 1805 seconds; resets only between separated periods",
+  "results": [
+    {
+      "period": "2026-06-27",
+      "model": "linear",
+      "seed": 11,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2026-06-27",
+      "model": "linear",
+      "seed": 23,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2026-06-27",
+      "model": "linear",
+      "seed": 37,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2026-06-27",
+      "model": "nonlinear",
+      "seed": 11,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2026-06-27",
+      "model": "nonlinear",
+      "seed": 23,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2026-06-27",
+      "model": "nonlinear",
+      "seed": 37,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2026-06-27",
+      "model": "moe",
+      "seed": 11,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2026-06-27",
+      "model": "moe",
+      "seed": 23,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2026-06-27",
+      "model": "moe",
+      "seed": 37,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2025-09-26",
+      "model": "linear",
+      "seed": 11,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2025-09-26",
+      "model": "linear",
+      "seed": 23,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2025-09-26",
+      "model": "linear",
+      "seed": 37,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2025-09-26",
+      "model": "nonlinear",
+      "seed": 11,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2025-09-26",
+      "model": "nonlinear",
+      "seed": 23,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2025-09-26",
+      "model": "nonlinear",
+      "seed": 37,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2025-09-26",
+      "model": "moe",
+      "seed": 11,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2025-09-26",
+      "model": "moe",
+      "seed": 23,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2025-09-26",
+      "model": "moe",
+      "seed": 37,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2026-06-02",
+      "model": "linear",
+      "seed": 11,
+      "signals": 1,
+      "entries": 1,
+      "unknown": 0,
+      "known_pnl_usdt": 1.9483959784414537,
+      "mean_pnl_per_entry": 1.9483959784414537
+    },
+    {
+      "period": "2026-06-02",
+      "model": "linear",
+      "seed": 23,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2026-06-02",
+      "model": "linear",
+      "seed": 37,
+      "signals": 0,
+      "entries": 0,
+      "unknown": 0,
+      "known_pnl_usdt": 0.0,
+      "mean_pnl_per_entry": null
+    },
+    {
+      "period": "2026-06-02",
+      "model": "nonlinear",
+      "seed": 11,
+      "signals": 1,
+      "entries": 1,
+      "unknown": 0,
+      "known_pnl_usdt": 2.384652302714926,
+      "mean_pnl_per_entry": 2.384652302714926
+    },
+    {
+      "period": "2026-06-02",
+      "model": "nonlinear",
+      "seed": 23,
+      "signals": 2,
+      "entries": 2,
+      "unknown": 0,
+      "known_pnl_usdt": 4.482591656902287,
+      "mean_pnl_per_entry": 2.2412958284511433
+    },
+    {
+      "period": "2026-06-02",
+      "model": "nonlinear",
+      "seed": 37,
+      "signals": 2,
+      "entries": 2,
+      "unknown": 0,
+      "known_pnl_usdt": 4.482591656902287,
+      "mean_pnl_per_entry": 2.2412958284511433
+    },
+    {
+      "period": "2026-06-02",
+      "model": "moe",
+      "seed": 11,
+      "signals": 14,
+      "entries": 3,
+      "unknown": 0,
+      "known_pnl_usdt": 2.222438913901101,
+      "mean_pnl_per_entry": 0.7408129713003669
+    },
+    {
+      "period": "2026-06-02",
+      "model": "moe",
+      "seed": 23,
+      "signals": 1,
+      "entries": 1,
+      "unknown": 0,
+      "known_pnl_usdt": 2.384652302714926,
+      "mean_pnl_per_entry": 2.384652302714926
+    },
+    {
+      "period": "2026-06-02",
+      "model": "moe",
+      "seed": 37,
+      "signals": 1,
+      "entries": 1,
+      "unknown": 0,
+      "known_pnl_usdt": 2.384652302714926,
+      "mean_pnl_per_entry": 2.384652302714926
+    }
+  ]
+}

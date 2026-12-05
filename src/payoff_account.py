@@ -2,8 +2,8 @@
 import json,tempfile
 from pathlib import Path
 import numpy as np,pandas as pd
-from native_signal_compare import OUT,FORE,Engine,STATUS,compile_tools,prepare,ns
 from payoff_train import FOLDS
+from native_signal_compare import OUT,FORE,Engine,STATUS,compile_tools,prepare,ns
 
 def main():
  root=Path('runs/payoff');periods=json.loads((OUT/'periods.json').read_text())['periods'];compile_tools();results=[]
