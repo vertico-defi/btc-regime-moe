@@ -48,7 +48,11 @@ def replay():
   dest=OUT/f'{day}.parquet'
   f=fold(day);starts=ns(day);end=starts+DAY
   missing=[pd.Timestamp(h,unit='ns',tz='UTC').isoformat() for h in range(starts-3600*NS,end+3600*NS,3600*NS) if (archive_inventory().get(pd.Timestamp(h,unit='ns',tz='UTC').strftime('%Y%m%d%H')) is None or not archive_inventory()[pd.Timestamp(h,unit='ns',tz='UTC').strftime('%Y%m%d%H')].is_file())]
-  if dest.exists():print('reuse',day,flush=True);continue
+  metadata=OUT/f'{day}.json'
+  if dest.exists() and metadata.exists():
+   old=json.loads(metadata.read_text());prior=set(old.get('missing_hours',[]))
+   if prior==set(missing):print('reuse',day,flush=True);continue
+   print('replay changed coverage',day,'previous_missing',len(prior),'current_missing',len(missing),flush=True)
   if missing:print('MISSING',day,len(missing),missing,flush=True)
   forecasts={};thresholds={}
   for m in MODELS:
