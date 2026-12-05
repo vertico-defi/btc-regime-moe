@@ -15,7 +15,7 @@ def main():
    old=pd.read_parquet(f'runs/historical_extensions/h2_{fold}_{seed}_basic_nonlinear_forecasts.parquet',columns=['t','prediction_change']);ii=np.searchsorted(old.t.to_numpy(),t);assert np.array_equal(old.t.to_numpy()[ii],t);df['fixed_current']=abs(y-old.prediction_change.to_numpy()[ii]);df['fixed_delayed']=abs(y)
    for timing in ['current','delayed']:df['linear_experts_'+timing]=abs(y-ref[timing+'_prediction'].to_numpy())
    for name,f in data.items():
-    assert np.array_equal(f.t.to_numpy(),t) and np.array_equal(f.actual_change.to_numpy(),y)
+    assert np.array_equal(f.t.to_numpy(),t) and np.array_equal(f.actual_change.to_numpy(),y) and np.array_equal(f.spread_bin.to_numpy(),data['two'].spread_bin.to_numpy()) and np.array_equal(f.volatility_bin.to_numpy(),data['two'].volatility_bin.to_numpy())
     for timing in ['current','delayed']:
      e=abs(y-f[timing+'_prediction'].to_numpy());df[name+'_'+timing]=e
      if name in NAMES:
