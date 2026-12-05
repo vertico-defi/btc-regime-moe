@@ -25,8 +25,11 @@ def main():
    g=df.groupby('date').sum().reset_index();g['fold']=fold;g['seed']=seed
    for name in ('nonlinear','moe'):
     for timing in ('current','delayed'):
-     g[f'{name}_{timing}_stress_minus_original']=g[f'stress_{name}_{timing}']-g[f'original_{name}_{timing}'];g[f'{name}_{timing}_stress_minus_gate']=g[f'stress_{name}_{timing}']-g[f'stress_gate_only_{timing}']
-   for timing in ('current','delayed'):g[f'{timing}_stress_moe_minus_nonlinear']=g[f'stress_moe_{timing}']-g[f'stress_nonlinear_{timing}']
+     g[f'{name}_{timing}_stress_minus_original']=g[f'stress_{name}_{timing}']-g[f'original_{name}_{timing}'];g[f'{name}_{timing}_stress_minus_gate']=g[f'stress_{name}_{timing}']-g[f'stress_gate_only_{timing}'];g[f'{name}_{timing}_original_minus_gate']=g[f'original_{name}_{timing}']-g[f'stress_gate_only_{timing}']
+   for name in ('nonlinear','moe'):
+    for training in ('stress','original'):g[f'{name}_{training}_delayed_minus_current']=g[f'{training}_{name}_delayed']-g[f'{training}_{name}_current']
+   for timing in ('current','delayed'):
+    g[f'{timing}_stress_moe_minus_nonlinear']=g[f'stress_moe_{timing}']-g[f'stress_nonlinear_{timing}'];g[f'{timing}_original_moe_minus_nonlinear']=g[f'original_moe_{timing}']-g[f'original_nonlinear_{timing}']
    daily.append(g);rows.append({'fold':fold,'seed':seed,'n':len(t),**{c:float(df[c].mean()) for c in df.columns if c not in ('date','n')}});print('verified',fold,seed,flush=True)
  if not daily:raise ValueError('no completed fold/seed groups')
  dd=pd.concat(daily,ignore_index=True);dd.to_csv(out/'daily.csv',index=False);results=[]
