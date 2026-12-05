@@ -1,0 +1,834 @@
+{
+  "groups": [
+    {
+      "model": "moe",
+      "population_per_seed": 1014273.0,
+      "selected_per_seed": 103006.0,
+      "signal_rate": 0.10155648429959192,
+      "multiclass_brier": 0.45505539593687855,
+      "target_brier": 0.07751403477870926,
+      "target_first_selected": 0.23071471564763218,
+      "downside_selected": -0.0022719389930303383
+    },
+    {
+      "model": "nonlinear",
+      "population_per_seed": 1014273.0,
+      "selected_per_seed": 107531.66666666667,
+      "signal_rate": 0.10601846511409321,
+      "multiclass_brier": 0.4574906448574947,
+      "target_brier": 0.07835099040872481,
+      "target_first_selected": 0.23132410607727957,
+      "downside_selected": -0.002271786354333653
+    },
+    {
+      "model": "volatility",
+      "population_per_seed": 1014273.0,
+      "selected_per_seed": 108019.0,
+      "signal_rate": 0.10649894062052327,
+      "multiclass_brier": 0.46038638575209545,
+      "target_brier": 0.07782579921533092,
+      "target_first_selected": 0.22770068228737536,
+      "downside_selected": -0.0022568876225239204
+    }
+  ],
+  "paired_selection": [
+    {
+      "a": "moe",
+      "b": "volatility",
+      "metric": "target_first_selected",
+      "difference": 0.0030140333602568237,
+      "ci_7day": [
+        -0.0030687637196668777,
+        0.009172323983716079
+      ]
+    },
+    {
+      "a": "moe",
+      "b": "volatility",
+      "metric": "downside_selected",
+      "difference": -1.5051370506417947e-05,
+      "ci_7day": [
+        -2.750436015893147e-05,
+        -2.0212166634519075e-06
+      ]
+    },
+    {
+      "a": "nonlinear",
+      "b": "volatility",
+      "metric": "target_first_selected",
+      "difference": 0.003623423789904212,
+      "ci_7day": [
+        -0.0025179688375611712,
+        0.009564086805071223
+      ]
+    },
+    {
+      "a": "nonlinear",
+      "b": "volatility",
+      "metric": "downside_selected",
+      "difference": -1.4898731809732772e-05,
+      "ci_7day": [
+        -2.7486661670006516e-05,
+        -2.7346246277153135e-06
+      ]
+    },
+    {
+      "a": "moe",
+      "b": "nonlinear",
+      "metric": "target_first_selected",
+      "difference": -0.0006093904296473884,
+      "ci_7day": [
+        -0.0023566834031139962,
+        0.0013121544251021007
+      ]
+    },
+    {
+      "a": "moe",
+      "b": "nonlinear",
+      "metric": "downside_selected",
+      "difference": -1.526386966851749e-07,
+      "ci_7day": [
+        -4.1196045171866315e-06,
+        4.080509301796577e-06
+      ]
+    }
+  ],
+  "paired_brier": [
+    {
+      "comparison": "moe_minus_nonlinear_brier",
+      "difference": -0.0024352489206161385,
+      "ci_7day": [
+        -0.0046581574090281755,
+        -0.00033779275104072354
+      ]
+    },
+    {
+      "comparison": "moe_minus_volatility_brier",
+      "difference": -0.00533098981521695,
+      "ci_7day": [
+        -0.007517197853286848,
+        -0.0029072680422971395
+      ]
+    },
+    {
+      "comparison": "moe_minus_nonlinear_target_brier",
+      "difference": -0.0008369556300155748,
+      "ci_7day": [
+        -0.0014519838963919151,
+        -0.0002875427497160153
+      ]
+    },
+    {
+      "comparison": "moe_minus_volatility_target_brier",
+      "difference": -0.0003117644366216779,
+      "ci_7day": [
+        -0.0006788730108235114,
+        7.593674791915556e-05
+      ]
+    }
+  ],
+  "fold_seed": [
+    {
+      "fold": "2025-07-01",
+      "seed": 11,
+      "model": "volatility",
+      "population": 256093,
+      "selected": 14355,
+      "signal_rate": 0.05605385543533013,
+      "target_first_selected": 0.14928596307906652,
+      "downside_selected": -0.002152683960537423,
+      "multiclass_brier": 0.36506023213342687,
+      "target_brier": 0.04275875261870389,
+      "threshold": 0.19924891814589504
+    },
+    {
+      "fold": "2025-07-01",
+      "seed": 11,
+      "model": "nonlinear",
+      "population": 256093,
+      "selected": 15762,
+      "signal_rate": 0.06154795328259656,
+      "target_first_selected": 0.16596878568709555,
+      "downside_selected": -0.0021657892908016393,
+      "multiclass_brier": 0.3719419817636024,
+      "target_brier": 0.04364654798332599,
+      "threshold": 0.23141317069530487
+    },
+    {
+      "fold": "2025-07-01",
+      "seed": 11,
+      "model": "moe",
+      "population": 256093,
+      "selected": 15458,
+      "signal_rate": 0.06036088452241959,
+      "target_first_selected": 0.17104411954974771,
+      "downside_selected": -0.002163239606472082,
+      "multiclass_brier": 0.3687049795256172,
+      "target_brier": 0.04357078169968048,
+      "threshold": 0.23725748509168634
+    },
+    {
+      "fold": "2025-07-01",
+      "seed": 23,
+      "model": "volatility",
+      "population": 256093,
+      "selected": 14355,
+      "signal_rate": 0.05605385543533013,
+      "target_first_selected": 0.14928596307906652,
+      "downside_selected": -0.002152683960537423,
+      "multiclass_brier": 0.3655786328849395,
+      "target_brier": 0.04276690861595033,
+      "threshold": 0.19916653856635097
+    },
+    {
+      "fold": "2025-07-01",
+      "seed": 23,
+      "model": "nonlinear",
+      "population": 256093,
+      "selected": 16726,
+      "signal_rate": 0.06531221079842088,
+      "target_first_selected": 0.16656702140380247,
+      "downside_selected": -0.0021620645325324357,
+      "multiclass_brier": 0.3681466685251629,
+      "target_brier": 0.04373997574473043,
+      "threshold": 0.2455362744629383
+    },
+    {
+      "fold": "2025-07-01",
+      "seed": 23,
+      "model": "moe",
+      "population": 256093,
+      "selected": 16106,
+      "signal_rate": 0.06289121530069154,
+      "target_first_selected": 0.16788774369800075,
+      "downside_selected": -0.0021496564687822997,
+      "multiclass_brier": 0.3696813200111652,
+      "target_brier": 0.044695133929606105,
+      "threshold": 0.24212533533573152
+    },
+    {
+      "fold": "2025-07-01",
+      "seed": 37,
+      "model": "volatility",
+      "population": 256093,
+      "selected": 14355,
+      "signal_rate": 0.05605385543533013,
+      "target_first_selected": 0.14928596307906652,
+      "downside_selected": -0.002152683960537423,
+      "multiclass_brier": 0.3650836176266186,
+      "target_brier": 0.042733940337232754,
+      "threshold": 0.19854147806763653
+    },
+    {
+      "fold": "2025-07-01",
+      "seed": 37,
+      "model": "nonlinear",
+      "population": 256093,
+      "selected": 16385,
+      "signal_rate": 0.06398066327466975,
+      "target_first_selected": 0.170155630149527,
+      "downside_selected": -0.0021586504285008206,
+      "multiclass_brier": 0.3705087434840483,
+      "target_brier": 0.043458302668910556,
+      "threshold": 0.2368937008082867
+    },
+    {
+      "fold": "2025-07-01",
+      "seed": 37,
+      "model": "moe",
+      "population": 256093,
+      "selected": 16983,
+      "signal_rate": 0.06631575248054418,
+      "target_first_selected": 0.16940469881646353,
+      "downside_selected": -0.0021508468406837744,
+      "multiclass_brier": 0.3671496734228905,
+      "target_brier": 0.043397022190931535,
+      "threshold": 0.23410044685006143
+    },
+    {
+      "fold": "2025-10-01",
+      "seed": 11,
+      "model": "volatility",
+      "population": 257256,
+      "selected": 74029,
+      "signal_rate": 0.2877639394222098,
+      "target_first_selected": 0.21779302705696416,
+      "downside_selected": -0.0022374446555055803,
+      "multiclass_brier": 0.4872259545265722,
+      "target_brier": 0.09062277438283889,
+      "threshold": 0.13773450851440425
+    },
+    {
+      "fold": "2025-10-01",
+      "seed": 11,
+      "model": "nonlinear",
+      "population": 257256,
+      "selected": 70482,
+      "signal_rate": 0.2739761171751096,
+      "target_first_selected": 0.22272353224936864,
+      "downside_selected": -0.002255730220532026,
+      "multiclass_brier": 0.48135520327405446,
+      "target_brier": 0.08971119611692968,
+      "threshold": 0.1606977418065071
+    },
+    {
+      "fold": "2025-10-01",
+      "seed": 11,
+      "model": "moe",
+      "population": 257256,
+      "selected": 66825,
+      "signal_rate": 0.25976070528967254,
+      "target_first_selected": 0.22514029180695846,
+      "downside_selected": -0.0022632675842586144,
+      "multiclass_brier": 0.48079076181068936,
+      "target_brier": 0.09009517489026231,
+      "threshold": 0.1755033686757085
+    },
+    {
+      "fold": "2025-10-01",
+      "seed": 23,
+      "model": "volatility",
+      "population": 257256,
+      "selected": 74029,
+      "signal_rate": 0.2877639394222098,
+      "target_first_selected": 0.21779302705696416,
+      "downside_selected": -0.0022374446555055803,
+      "multiclass_brier": 0.4873314826179626,
+      "target_brier": 0.09063653788776688,
+      "threshold": 0.13787190020084378
+    },
+    {
+      "fold": "2025-10-01",
+      "seed": 23,
+      "model": "nonlinear",
+      "population": 257256,
+      "selected": 69552,
+      "signal_rate": 0.2703610411418976,
+      "target_first_selected": 0.22248102139406487,
+      "downside_selected": -0.0022569344231214614,
+      "multiclass_brier": 0.4783417179674018,
+      "target_brier": 0.08959893493042158,
+      "threshold": 0.1612489372491835
+    },
+    {
+      "fold": "2025-10-01",
+      "seed": 23,
+      "model": "moe",
+      "population": 257256,
+      "selected": 69936,
+      "signal_rate": 0.2718537176975464,
+      "target_first_selected": 0.22002974147792267,
+      "downside_selected": -0.002256996833091211,
+      "multiclass_brier": 0.4798292057483663,
+      "target_brier": 0.08975021786978024,
+      "threshold": 0.16249585300683947
+    },
+    {
+      "fold": "2025-10-01",
+      "seed": 37,
+      "model": "volatility",
+      "population": 257256,
+      "selected": 74029,
+      "signal_rate": 0.2877639394222098,
+      "target_first_selected": 0.21779302705696416,
+      "downside_selected": -0.0022374446555055803,
+      "multiclass_brier": 0.4872945254290632,
+      "target_brier": 0.09066047953786584,
+      "threshold": 0.13886531889438625
+    },
+    {
+      "fold": "2025-10-01",
+      "seed": 37,
+      "model": "nonlinear",
+      "population": 257256,
+      "selected": 68173,
+      "signal_rate": 0.26500062194856483,
+      "target_first_selected": 0.2220673873821014,
+      "downside_selected": -0.002257609829232543,
+      "multiclass_brier": 0.4793043555602218,
+      "target_brier": 0.08960830283084678,
+      "threshold": 0.1613392174243926
+    },
+    {
+      "fold": "2025-10-01",
+      "seed": 37,
+      "model": "moe",
+      "population": 257256,
+      "selected": 68628,
+      "signal_rate": 0.2667692881798675,
+      "target_first_selected": 0.2192545316780323,
+      "downside_selected": -0.0022585379835626447,
+      "multiclass_brier": 0.4822302970737124,
+      "target_brier": 0.09043848776347399,
+      "threshold": 0.16719365119934068
+    },
+    {
+      "fold": "2026-01-01",
+      "seed": 11,
+      "model": "volatility",
+      "population": 250529,
+      "selected": 15273,
+      "signal_rate": 0.06096300228716037,
+      "target_first_selected": 0.3232501800563085,
+      "downside_selected": -0.002426053452803632,
+      "multiclass_brier": 0.5274087261589827,
+      "target_brier": 0.10531023036812559,
+      "threshold": 0.22124427258968354
+    },
+    {
+      "fold": "2026-01-01",
+      "seed": 11,
+      "model": "nonlinear",
+      "population": 250529,
+      "selected": 14780,
+      "signal_rate": 0.058995166228261,
+      "target_first_selected": 0.3279431664411367,
+      "downside_selected": -0.0024612502107132696,
+      "multiclass_brier": 0.5190500284974088,
+      "target_brier": 0.10395347060301627,
+      "threshold": 0.25487608313560484
+    },
+    {
+      "fold": "2026-01-01",
+      "seed": 11,
+      "model": "moe",
+      "population": 250529,
+      "selected": 13406,
+      "signal_rate": 0.05351077120812361,
+      "target_first_selected": 0.33082201999104877,
+      "downside_selected": -0.002445617925589624,
+      "multiclass_brier": 0.5185312987381017,
+      "target_brier": 0.10412559219080234,
+      "threshold": 0.24785005152225495
+    },
+    {
+      "fold": "2026-01-01",
+      "seed": 23,
+      "model": "volatility",
+      "population": 250529,
+      "selected": 15273,
+      "signal_rate": 0.06096300228716037,
+      "target_first_selected": 0.3232501800563085,
+      "downside_selected": -0.002426053452803632,
+      "multiclass_brier": 0.5238083347631095,
+      "target_brier": 0.1050578860578963,
+      "threshold": 0.22437354624271394
+    },
+    {
+      "fold": "2026-01-01",
+      "seed": 23,
+      "model": "nonlinear",
+      "population": 250529,
+      "selected": 15346,
+      "signal_rate": 0.06125438571981687,
+      "target_first_selected": 0.3239932229897042,
+      "downside_selected": -0.0024611854694249744,
+      "multiclass_brier": 0.5167809078172035,
+      "target_brier": 0.10426724881483278,
+      "threshold": 0.2594095110893248
+    },
+    {
+      "fold": "2026-01-01",
+      "seed": 23,
+      "model": "moe",
+      "population": 250529,
+      "selected": 13069,
+      "signal_rate": 0.052165617553257305,
+      "target_first_selected": 0.3229780396357793,
+      "downside_selected": -0.002466867025665778,
+      "multiclass_brier": 0.5173947324593696,
+      "target_brier": 0.1041714523006041,
+      "threshold": 0.2535257220268249
+    },
+    {
+      "fold": "2026-01-01",
+      "seed": 37,
+      "model": "volatility",
+      "population": 250529,
+      "selected": 15273,
+      "signal_rate": 0.06096300228716037,
+      "target_first_selected": 0.3232501800563085,
+      "downside_selected": -0.002426053452803632,
+      "multiclass_brier": 0.5282150536504238,
+      "target_brier": 0.10532102684313395,
+      "threshold": 0.22141590416431428
+    },
+    {
+      "fold": "2026-01-01",
+      "seed": 37,
+      "model": "nonlinear",
+      "population": 250529,
+      "selected": 15226,
+      "signal_rate": 0.06077539925517605,
+      "target_first_selected": 0.324773413897281,
+      "downside_selected": -0.0024588551161172866,
+      "multiclass_brier": 0.5191991622027591,
+      "target_brier": 0.10420338624046044,
+      "threshold": 0.2533058166503906
+    },
+    {
+      "fold": "2026-01-01",
+      "seed": 37,
+      "model": "moe",
+      "population": 250529,
+      "selected": 13130,
+      "signal_rate": 0.052409102339449724,
+      "target_first_selected": 0.3286367098248286,
+      "downside_selected": -0.0024569882408317155,
+      "multiclass_brier": 0.5183313610619716,
+      "target_brier": 0.10426067462858823,
+      "threshold": 0.2574642241001129
+    },
+    {
+      "fold": "2026-04-01",
+      "seed": 11,
+      "model": "volatility",
+      "population": 250395,
+      "selected": 4362,
+      "signal_rate": 0.01742047564847541,
+      "target_first_selected": 0.3193489225126089,
+      "downside_selected": -0.0023374738782219635,
+      "multiclass_brier": 0.46800735054447135,
+      "target_brier": 0.07332353738093392,
+      "threshold": 0.18455864265561103
+    },
+    {
+      "fold": "2026-04-01",
+      "seed": 11,
+      "model": "nonlinear",
+      "population": 250395,
+      "selected": 7074,
+      "signal_rate": 0.02825136284670221,
+      "target_first_selected": 0.28498727735368956,
+      "downside_selected": -0.0023027742890621193,
+      "multiclass_brier": 0.4686414940165955,
+      "target_brier": 0.07728774048530399,
+      "threshold": 0.3086231127381325
+    },
+    {
+      "fold": "2026-04-01",
+      "seed": 11,
+      "model": "moe",
+      "population": 250395,
+      "selected": 4371,
+      "signal_rate": 0.017456418858204037,
+      "target_first_selected": 0.3271562571493937,
+      "downside_selected": -0.002390539743594064,
+      "multiclass_brier": 0.4571061602475986,
+      "target_brier": 0.07186286751757935,
+      "threshold": 0.25839374512434005
+    },
+    {
+      "fold": "2026-04-01",
+      "seed": 23,
+      "model": "volatility",
+      "population": 250395,
+      "selected": 4362,
+      "signal_rate": 0.01742047564847541,
+      "target_first_selected": 0.3193489225126089,
+      "downside_selected": -0.0023374738782219635,
+      "multiclass_brier": 0.45614864798107496,
+      "target_brier": 0.0726329313993704,
+      "threshold": 0.21907634511590002
+    },
+    {
+      "fold": "2026-04-01",
+      "seed": 23,
+      "model": "nonlinear",
+      "population": 250395,
+      "selected": 8982,
+      "signal_rate": 0.03587132330917151,
+      "target_first_selected": 0.22133155199287463,
+      "downside_selected": -0.0021917258631703666,
+      "multiclass_brier": 0.46310514856567553,
+      "target_brier": 0.08006250179901371,
+      "threshold": 0.3142449364066124
+    },
+    {
+      "fold": "2026-04-01",
+      "seed": 23,
+      "model": "moe",
+      "population": 250395,
+      "selected": 6423,
+      "signal_rate": 0.025651470676331396,
+      "target_first_selected": 0.267476257200685,
+      "downside_selected": -0.002305349114953133,
+      "multiclass_brier": 0.4515691988403132,
+      "target_brier": 0.0731226363753635,
+      "threshold": 0.2796989277005196
+    },
+    {
+      "fold": "2026-04-01",
+      "seed": 37,
+      "model": "volatility",
+      "population": 250395,
+      "selected": 4362,
+      "signal_rate": 0.01742047564847541,
+      "target_first_selected": 0.3193489225126089,
+      "downside_selected": -0.0023374738782219635,
+      "multiclass_brier": 0.46765233408585494,
+      "target_brier": 0.0733815813472392,
+      "threshold": 0.18474652990698812
+    },
+    {
+      "fold": "2026-04-01",
+      "seed": 37,
+      "model": "nonlinear",
+      "population": 250395,
+      "selected": 4107,
+      "signal_rate": 0.01640208470616426,
+      "target_first_selected": 0.3299245191137083,
+      "downside_selected": -0.0023778400033631158,
+      "multiclass_brier": 0.45755090774750756,
+      "target_brier": 0.07207629884376732,
+      "threshold": 0.24370578899979586
+    },
+    {
+      "fold": "2026-04-01",
+      "seed": 37,
+      "model": "moe",
+      "population": 250395,
+      "selected": 4683,
+      "signal_rate": 0.0187024501287965,
+      "target_first_selected": 0.31411488362161005,
+      "downside_selected": -0.0023171800344186895,
+      "multiclass_brier": 0.45302412765248606,
+      "target_brier": 0.07189701482649354,
+      "threshold": 0.23948181122541426
+    }
+  ],
+  "calibration": [
+    {
+      "model": "moe",
+      "bin": 0,
+      "n": 1135841,
+      "sum_probability": 29143.835345768137,
+      "target_count": 32201,
+      "mean_probability": 0.02565837590452197,
+      "observed_frequency": 0.028349918694606024
+    },
+    {
+      "model": "moe",
+      "bin": 1,
+      "n": 765220,
+      "sum_probability": 55837.09258381277,
+      "target_count": 51573,
+      "mean_probability": 0.07296867905153129,
+      "observed_frequency": 0.06739630433078068
+    },
+    {
+      "model": "moe",
+      "bin": 2,
+      "n": 757347,
+      "sum_probability": 107958.54971910268,
+      "target_count": 101978,
+      "mean_probability": 0.14254832952279825,
+      "observed_frequency": 0.13465161940299492
+    },
+    {
+      "model": "moe",
+      "bin": 3,
+      "n": 294626,
+      "sum_probability": 71146.36057956517,
+      "target_count": 64780,
+      "mean_probability": 0.24148025150382235,
+      "observed_frequency": 0.21987197328138047
+    },
+    {
+      "model": "moe",
+      "bin": 4,
+      "n": 89028,
+      "sum_probability": 30668.878240048885,
+      "target_count": 24405,
+      "mean_probability": 0.3444857599861716,
+      "observed_frequency": 0.2741272408680415
+    },
+    {
+      "model": "moe",
+      "bin": 5,
+      "n": 735,
+      "sum_probability": 444.0653104186058,
+      "target_count": 282,
+      "mean_probability": 0.6041704903654501,
+      "observed_frequency": 0.3836734693877551
+    },
+    {
+      "model": "moe",
+      "bin": 6,
+      "n": 22,
+      "sum_probability": 17.04693239927292,
+      "target_count": 7,
+      "mean_probability": 0.7748605636033145,
+      "observed_frequency": 0.3181818181818182
+    },
+    {
+      "model": "nonlinear",
+      "bin": 0,
+      "n": 1010340,
+      "sum_probability": 28404.37044063816,
+      "target_count": 30119,
+      "mean_probability": 0.028113675040717143,
+      "observed_frequency": 0.029810756774947048
+    },
+    {
+      "model": "nonlinear",
+      "bin": 1,
+      "n": 741395,
+      "sum_probability": 54767.12245819345,
+      "target_count": 47934,
+      "mean_probability": 0.0738703693148638,
+      "observed_frequency": 0.0646537945359761
+    },
+    {
+      "model": "nonlinear",
+      "bin": 2,
+      "n": 836563,
+      "sum_probability": 118919.86460458487,
+      "target_count": 97159,
+      "mean_probability": 0.14215290970863506,
+      "observed_frequency": 0.11614068516059162
+    },
+    {
+      "model": "nonlinear",
+      "bin": 3,
+      "n": 355220,
+      "sum_probability": 86372.10018704832,
+      "target_count": 73293,
+      "mean_probability": 0.24315100553754945,
+      "observed_frequency": 0.20633128765272227
+    },
+    {
+      "model": "nonlinear",
+      "bin": 4,
+      "n": 98388,
+      "sum_probability": 33123.13483154774,
+      "target_count": 26524,
+      "mean_probability": 0.3366582797856216,
+      "observed_frequency": 0.2695857218359963
+    },
+    {
+      "model": "nonlinear",
+      "bin": 5,
+      "n": 900,
+      "sum_probability": 487.6104901432991,
+      "target_count": 192,
+      "mean_probability": 0.5417894334925546,
+      "observed_frequency": 0.21333333333333335
+    },
+    {
+      "model": "nonlinear",
+      "bin": 6,
+      "n": 13,
+      "sum_probability": 10.360254287719727,
+      "target_count": 5,
+      "mean_probability": 0.7969426375169021,
+      "observed_frequency": 0.38461538461538464
+    },
+    {
+      "model": "volatility",
+      "bin": 0,
+      "n": 951583,
+      "sum_probability": 34947.659136059694,
+      "target_count": 24267,
+      "mean_probability": 0.036725812815129835,
+      "observed_frequency": 0.025501716613264423
+    },
+    {
+      "model": "volatility",
+      "bin": 1,
+      "n": 1165753,
+      "sum_probability": 83134.33810416609,
+      "target_count": 82573,
+      "mean_probability": 0.07131385302389621,
+      "observed_frequency": 0.07083232897534898
+    },
+    {
+      "model": "volatility",
+      "bin": 2,
+      "n": 690275,
+      "sum_probability": 95141.5500941053,
+      "target_count": 110435,
+      "mean_probability": 0.13783137169114526,
+      "observed_frequency": 0.1599869617181558
+    },
+    {
+      "model": "volatility",
+      "bin": 3,
+      "n": 191896,
+      "sum_probability": 46364.37442986667,
+      "target_count": 45718,
+      "mean_probability": 0.24161198998346328,
+      "observed_frequency": 0.23824363196731563
+    },
+    {
+      "model": "volatility",
+      "bin": 4,
+      "n": 41694,
+      "sum_probability": 14319.448681682348,
+      "target_count": 11824,
+      "mean_probability": 0.3434414707555607,
+      "observed_frequency": 0.2835899649829712
+    },
+    {
+      "model": "volatility",
+      "bin": 5,
+      "n": 878,
+      "sum_probability": 460.7786931991577,
+      "target_count": 142,
+      "mean_probability": 0.5248048897484712,
+      "observed_frequency": 0.16173120728929385
+    },
+    {
+      "model": "volatility",
+      "bin": 6,
+      "n": 740,
+      "sum_probability": 698.9117343425751,
+      "target_count": 267,
+      "mean_probability": 0.9444753166791555,
+      "observed_frequency": 0.3608108108108108
+    }
+  ],
+  "label_reason_counts_all_prejuly_grid": {
+    "barrier_timeout_tie": 14996,
+    "entry_missing": 14910,
+    "loss_limit": 508069,
+    "path_missing_or_depth": 124356,
+    "profit_target": 166515,
+    "timeout": 1008594
+  },
+  "evaluation_grid_reason_counts_before_feature_filters": {
+    "2025-07-01": {
+      "timeout": 195140,
+      "loss_limit": 51388,
+      "profit_target": 11511,
+      "path_missing_or_depth": 4075,
+      "barrier_timeout_tie": 2018,
+      "entry_missing": 797
+    },
+    "2025-10-01": {
+      "timeout": 146138,
+      "loss_limit": 85570,
+      "profit_target": 28204,
+      "barrier_timeout_tie": 2473,
+      "path_missing_or_depth": 1616,
+      "entry_missing": 928
+    },
+    "2026-01-01": {
+      "timeout": 130655,
+      "loss_limit": 89915,
+      "profit_target": 32492,
+      "barrier_timeout_tie": 2369,
+      "path_missing_or_depth": 2269,
+      "entry_missing": 1469
+    },
+    "2026-04-01": {
+      "timeout": 160189,
+      "loss_limit": 71123,
+      "profit_target": 21028,
+      "path_missing_or_depth": 6327,
+      "barrier_timeout_tie": 2238,
+      "entry_missing": 1144
+    }
+  },
+  "note": "Three-way sampled triggers, not actual fills; 0.001 BTC, 5 bps each side, entry first next grid snapshot, +20bp target, -25bp stop sensitivity, 15m timeout from sampled entry; absent depth/gaps and deadline ties unresolved; full labels use conservative 31-bar split purge"
+}
