@@ -17,7 +17,7 @@ def main():
  for hour in hours:
   row=rows.get(hour)
   if row is None:manifest.append(dict(hour=hour,error='missing inventory entry'));continue
-  key=row['key'];expected=hashes.get('source/'+key);manifest.append(dict(hour=hour,key=key,url=BUCKET+key,size=int(row['size']),etag=row['etag'],sha256=expected))
+  key=row['key'];expected=hashes.get('source/'+key);manifest.append(dict(hour=hour,key=key,url=BUCKET+key,fallback_url=HOST+key,size=int(row['size']),etag=row['etag'],sha256=expected))
  (OUT/'download-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
  def fetch(r):
   if r.get('error') or not r.get('sha256'):return r['hour']+' missing inventory or historical SHA256'
@@ -29,7 +29,7 @@ def main():
      offset=part.stat().st_size if part.exists() else 0
      if offset>r['size']:part.unlink();offset=0
      if offset<r['size']:
-      with requests.get(r['url'],headers={'Range':f'bytes={offset}-'} if offset else {},stream=True,timeout=(15,90)) as res:
+      with requests.get(r['url'] if attempt%2==0 else r['fallback_url'],headers={'Range':f'bytes={offset}-'} if offset else {},stream=True,timeout=(15,90)) as res:
        res.raise_for_status()
        if res.headers.get('ETag','').strip('"')!=r['etag']:raise ValueError('ETag differs from original inventory')
        if offset and res.status_code!=206:offset=0
