@@ -31,7 +31,7 @@ def main():
  for start,stop in folds:
   if a.folds and start not in a.folds.split(','):continue
   inner=(pd.Timestamp(start,tz='UTC')-pd.Timedelta(days=30)).strftime('%Y-%m-%d');tr,va,ev=split_masks(t,t+2*STEP,eligible,inner,start,stop);ii=np.flatnonzero(tr);vv=np.flatnonzero(va);ee=np.flatnonzero(ev);print(json.dumps({'fold':start,'train':len(ii),'validation':len(vv),'evaluation':len(ee)}),flush=True);mean=z[ii].mean(0);std=z[ii].std(0);std[std<1e-6]=1;xt=torch.tensor(np.clip((z-mean)/std,-20,20));td=torch.tensor(np.clip((zd-mean)/std,-20,20));yt=torch.tensor(y)
-  cuts={'spread':np.quantile(z[ii,0],[1/3,2/3]).tolist(),'volatility':np.quantile(z[ii,7],[1/3,2/3]).tolist()};spread_bin=np.searchsorted(cuts['spread'],z[ee,0],side='right');vol_bin=np.searchsorted(cuts['volatility'],z[ee,7],side='right');(out/f'{start}_regimes.json').write_text(json.dumps({'fold':start,'training_only_tercile_cuts':cuts,'ties':'searchsorted right; duplicate cuts may yield empty bins'},indent=2))
+  cuts={'spread':np.quantile(z[ii,0],[1/3,2/3]).tolist(),'volatility':np.quantile(z[ii,7],[1/3,2/3]).tolist()};spread_bin=np.searchsorted(cuts['spread'],z[ee,0],side='left');vol_bin=np.searchsorted(cuts['volatility'],z[ee,7],side='left');(out/f'{start}_regimes.json').write_text(json.dumps({'fold':start,'training_only_tercile_cuts':cuts,'ties':'searchsorted left; duplicate cuts may yield empty bins'},indent=2))
   for seed in map(int,a.seeds.split(',')):
    ref=pd.read_parquet(f'runs/trade_direction/{start}_{seed}_direction_moe_forecasts.parquet');assert np.array_equal(ref.t.to_numpy(),t[ee]) and np.array_equal(ref.actual_change.to_numpy(),y[ee])
    for name in ['two','four','single']:
