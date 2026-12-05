@@ -41,7 +41,17 @@ def extensions(root,out):
  dd=pd.concat(daily,ignore_index=True);pd.DataFrame(rows).to_csv(out/'extension_metrics.csv',index=False);pd.DataFrame(signals).to_csv(out/'signal_bins.csv',index=False);dd.to_csv(out/'extension_daily.csv',index=False);summary=[]
  for keys,g in dd.groupby(['horizon_seconds','features','model']):
   n=g.n.sum();summary.append({'horizon_seconds':keys[0],'features':keys[1],'model':keys[2],'n_seed_origins':int(n),'persistence_mae':float(g.persistence.sum()/n),'model_mae':float(g.model.sum()/n),'delay_mae':float(g.delay.sum()/n),'skill_vs_persistence':float(1-g.model.sum()/g.persistence.sum()),'model_minus_persistence_7day_ci_usdt':interval(g,'delta'),'delay_minus_model_7day_ci_usdt':interval(g,'delay_delta')})
- (out/'extension_summary.json').write_text(json.dumps(summary,indent=2));print('extension aggregate complete')
+ (out/'extension_summary.json').write_text(json.dumps(summary,indent=2))
+ # Depth versus basic is paired at each origin and seed, before daily block resampling.
+ pairs=[]
+ for h in (2,10,30):
+  for fold in FOLDS:
+   for seed in SEEDS:
+    for name in MODELS:
+     stem=f'h{h}_{fold}_{seed}_';basic=pd.read_parquet(root/(stem+'basic_'+name+'_forecasts.parquet'));deep=pd.read_parquet(root/(stem+'depth_'+name+'_forecasts.parquet'));assert np.array_equal(basic.t.to_numpy(),deep.t.to_numpy()) and np.array_equal(basic.actual_change.to_numpy(),deep.actual_change.to_numpy());delta=abs(deep.actual_change-deep.prediction_change)-abs(basic.actual_change-basic.prediction_change);z=pd.DataFrame({'date':pd.to_datetime(basic.t,unit='us',utc=True).dt.strftime('%Y-%m-%d'),'delta':delta});g=z.groupby('date').agg(n=('delta','size'),delta=('delta','sum')).reset_index();g['horizon_seconds']=h*30;g['fold']=fold;g['seed']=seed;g['model']=name;pairs.append(g)
+ pair=pd.concat(pairs,ignore_index=True);pair.to_csv(out/'depth_paired_daily.csv',index=False);depth_summary=[]
+ for keys,g in pair.groupby(['horizon_seconds','model']):depth_summary.append({'horizon_seconds':keys[0],'model':keys[1],'depth_minus_basic_mae_usdt':float(g.delta.sum()/g.n.sum()),'depth_minus_basic_7day_ci_usdt':interval(g,'delta')})
+ (out/'depth_paired_summary.json').write_text(json.dumps(depth_summary,indent=2));print('extension aggregate complete')
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('stage',choices=['baseline','extensions']);p.add_argument('--root');p.add_argument('--out',default='runs/historical_report');a=p.parse_args();out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
