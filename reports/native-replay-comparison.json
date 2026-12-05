@@ -1,0 +1,817 @@
+{
+  "scope": "Overlapping hypothetical entries; these are not sequential-account returns. Differences and decompositions use identical decisions resolved by both methods. Selector statistics pool the three seed-specific signal sets; seeds repeat origins.",
+  "periods": [
+    {
+      "start": "2026-06-27",
+      "end": "2026-06-29",
+      "days": [
+        "2026-06-27",
+        "2026-06-28",
+        "2026-06-29"
+      ],
+      "eligible_decisions": 8638,
+      "native_status_counts": {
+        "expiry": 6694,
+        "target_fill": 1657,
+        "target_slipped": 287
+      },
+      "sampled_status_counts": {
+        "expiry": 6999,
+        "target_fill": 1236,
+        "target_slipped": 381,
+        "unknown_deadline_tie": 22
+      },
+      "missing_source_hours": [],
+      "quality_by_day": [
+        {
+          "day": "2026-06-27",
+          "quality": {
+            "0": 897054
+          },
+          "gaps": 0
+        },
+        {
+          "day": "2026-06-28",
+          "quality": {
+            "0": 897818
+          },
+          "gaps": 0
+        },
+        {
+          "day": "2026-06-29",
+          "quality": {
+            "0": 899104
+          },
+          "gaps": 0
+        }
+      ],
+      "selectors": [
+        {
+          "name": "all",
+          "seed_repetitions": 1,
+          "signals_pooled": 8638,
+          "paired_resolved": 8616,
+          "native_unresolved": 0,
+          "sampled_unresolved": 22,
+          "outcome_changed": 850,
+          "outcome_changed_fraction": 0.09865366759517177,
+          "native_minus_sampled_pnl": 0.04107959568398385,
+          "native_minus_sampled_entry_vwap": -0.08708349699922525,
+          "native_minus_sampled_exit_vwap": 2.4016335357378127,
+          "transitions": {
+            "expiry": {
+              "expiry": 6631,
+              "target_fill": 276,
+              "target_slipped": 92
+            },
+            "target_fill": {
+              "expiry": 16,
+              "target_fill": 1080,
+              "target_slipped": 140
+            },
+            "target_slipped": {
+              "expiry": 33,
+              "target_fill": 293,
+              "target_slipped": 55
+            }
+          },
+          "outcomes": {
+            "native": {
+              "mean_pnl": -1.0267116167909716,
+              "counts": {
+                "expiry": 6680,
+                "target_fill": 1649,
+                "target_slipped": 287
+              },
+              "contribution_per_entry": {
+                "expiry": -1.5019159252408028,
+                "target_fill": 0.4127760763498562,
+                "target_slipped": 0.062428232099974994
+              }
+            },
+            "sampled": {
+              "mean_pnl": -1.0677912124749556,
+              "counts": {
+                "expiry": 6999,
+                "target_fill": 1236,
+                "target_slipped": 381
+              },
+              "contribution_per_entry": {
+                "expiry": -1.5256584316291169,
+                "target_fill": 0.39645495660150665,
+                "target_slipped": 0.06141226255265479
+              }
+            }
+          }
+        },
+        {
+          "name": "volatility",
+          "seed_repetitions": 3,
+          "signals_pooled": 93,
+          "paired_resolved": 93,
+          "native_unresolved": 0,
+          "sampled_unresolved": 0,
+          "outcome_changed": 3,
+          "outcome_changed_fraction": 0.03225806451612903,
+          "native_minus_sampled_pnl": -0.4963547559699831,
+          "native_minus_sampled_entry_vwap": 5.815852256444604,
+          "native_minus_sampled_exit_vwap": -23.642725371606854,
+          "transitions": {
+            "expiry": {
+              "expiry": 60,
+              "target_fill": 0
+            },
+            "target_fill": {
+              "expiry": 0,
+              "target_fill": 30
+            },
+            "target_slipped": {
+              "expiry": 3,
+              "target_fill": 0
+            }
+          },
+          "outcomes": {
+            "native": {
+              "mean_pnl": -4.02629191929494,
+              "counts": {
+                "expiry": 63,
+                "target_fill": 30,
+                "target_slipped": 0
+              },
+              "contribution_per_entry": {
+                "expiry": -4.691551299228243,
+                "target_fill": 0.6652593799333024,
+                "target_slipped": 0.0
+              }
+            },
+            "sampled": {
+              "mean_pnl": -3.529937163324957,
+              "counts": {
+                "expiry": 60,
+                "target_fill": 30,
+                "target_slipped": 3
+              },
+              "contribution_per_entry": {
+                "expiry": -4.5936038453625345,
+                "target_fill": 0.9999150777952889,
+                "target_slipped": 0.06375160424228866
+              }
+            }
+          }
+        },
+        {
+          "name": "nonlinear",
+          "seed_repetitions": 3,
+          "signals_pooled": 225,
+          "paired_resolved": 225,
+          "native_unresolved": 0,
+          "sampled_unresolved": 0,
+          "outcome_changed": 45,
+          "outcome_changed_fraction": 0.2,
+          "native_minus_sampled_pnl": 0.05337824087179544,
+          "native_minus_sampled_entry_vwap": 0.1616712666246652,
+          "native_minus_sampled_exit_vwap": 3.614616062719886,
+          "transitions": {
+            "expiry": {
+              "expiry": 95,
+              "target_fill": 15,
+              "target_slipped": 2
+            },
+            "target_fill": {
+              "expiry": 1,
+              "target_fill": 85,
+              "target_slipped": 9
+            },
+            "target_slipped": {
+              "expiry": 5,
+              "target_fill": 13,
+              "target_slipped": 0
+            }
+          },
+          "outcomes": {
+            "native": {
+              "mean_pnl": -1.6655547905168562,
+              "counts": {
+                "expiry": 101,
+                "target_fill": 113,
+                "target_slipped": 11
+              },
+              "contribution_per_entry": {
+                "expiry": -2.8223855587404474,
+                "target_fill": 1.0609814349706008,
+                "target_slipped": 0.09584933325299011
+              }
+            },
+            "sampled": {
+              "mean_pnl": -1.7189330313886517,
+              "counts": {
+                "expiry": 112,
+                "target_fill": 95,
+                "target_slipped": 18
+              },
+              "contribution_per_entry": {
+                "expiry": -3.0993767965263994,
+                "target_fill": 1.2638223615448072,
+                "target_slipped": 0.11662140359294022
+              }
+            }
+          }
+        },
+        {
+          "name": "moe",
+          "seed_repetitions": 3,
+          "signals_pooled": 217,
+          "paired_resolved": 216,
+          "native_unresolved": 0,
+          "sampled_unresolved": 1,
+          "outcome_changed": 43,
+          "outcome_changed_fraction": 0.19907407407407407,
+          "native_minus_sampled_pnl": -0.14578940000240298,
+          "native_minus_sampled_entry_vwap": -2.7028536709471895,
+          "native_minus_sampled_exit_vwap": -11.265987419821242,
+          "transitions": {
+            "expiry": {
+              "expiry": 75,
+              "target_fill": 12,
+              "target_slipped": 0
+            },
+            "target_fill": {
+              "expiry": 1,
+              "target_fill": 95,
+              "target_slipped": 13
+            },
+            "target_slipped": {
+              "expiry": 2,
+              "target_fill": 15,
+              "target_slipped": 3
+            }
+          },
+          "outcomes": {
+            "native": {
+              "mean_pnl": -0.8073757216002109,
+              "counts": {
+                "expiry": 78,
+                "target_fill": 122,
+                "target_slipped": 16
+              },
+              "contribution_per_entry": {
+                "expiry": -2.1498956211186315,
+                "target_fill": 1.200799523035341,
+                "target_slipped": 0.14172037648307984
+              }
+            },
+            "sampled": {
+              "mean_pnl": -0.661586321597808,
+              "counts": {
+                "expiry": 87,
+                "target_fill": 109,
+                "target_slipped": 20
+              },
+              "contribution_per_entry": {
+                "expiry": -2.3322318042979133,
+                "target_fill": 1.523699787412653,
+                "target_slipped": 0.14694569528745238
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "start": "2025-09-26",
+      "end": "2025-09-28",
+      "days": [
+        "2025-09-26",
+        "2025-09-27",
+        "2025-09-28"
+      ],
+      "eligible_decisions": 8640,
+      "native_status_counts": {
+        "expiry": 7892,
+        "target_fill": 747,
+        "target_slipped": 1
+      },
+      "sampled_status_counts": {
+        "expiry": 7937,
+        "target_fill": 502,
+        "target_slipped": 195,
+        "unknown_deadline_tie": 6
+      },
+      "missing_source_hours": [],
+      "quality_by_day": [
+        {
+          "day": "2025-09-26",
+          "quality": {
+            "0": 898100
+          },
+          "gaps": 0
+        },
+        {
+          "day": "2025-09-27",
+          "quality": {
+            "0": 896704
+          },
+          "gaps": 0
+        },
+        {
+          "day": "2025-09-28",
+          "quality": {
+            "0": 897589
+          },
+          "gaps": 0
+        }
+      ],
+      "selectors": [
+        {
+          "name": "all",
+          "seed_repetitions": 1,
+          "signals_pooled": 8640,
+          "paired_resolved": 8634,
+          "native_unresolved": 0,
+          "sampled_unresolved": 6,
+          "outcome_changed": 274,
+          "outcome_changed_fraction": 0.03173500115821172,
+          "native_minus_sampled_pnl": -0.02368943158553471,
+          "native_minus_sampled_entry_vwap": -0.34945846805133357,
+          "native_minus_sampled_exit_vwap": -2.9605050817919114,
+          "transitions": {
+            "expiry": {
+              "expiry": 7871,
+              "target_fill": 66,
+              "target_slipped": 0
+            },
+            "target_fill": {
+              "expiry": 12,
+              "target_fill": 489,
+              "target_slipped": 1
+            },
+            "target_slipped": {
+              "expiry": 4,
+              "target_fill": 191,
+              "target_slipped": 0
+            }
+          },
+          "outcomes": {
+            "native": {
+              "mean_pnl": -0.8591067956464453,
+              "counts": {
+                "expiry": 7887,
+                "target_fill": 746,
+                "target_slipped": 1
+              },
+              "contribution_per_entry": {
+                "expiry": -1.0399482600458638,
+                "target_fill": 0.18061039041607574,
+                "target_slipped": 0.00023107398334282138
+              }
+            },
+            "sampled": {
+              "mean_pnl": -0.8354173640609106,
+              "counts": {
+                "expiry": 7937,
+                "target_fill": 502,
+                "target_slipped": 195
+              },
+              "contribution_per_entry": {
+                "expiry": -1.0345987468122844,
+                "target_fill": 0.16083772099839036,
+                "target_slipped": 0.038343661752983295
+              }
+            }
+          }
+        },
+        {
+          "name": "volatility",
+          "seed_repetitions": 3,
+          "signals_pooled": 0,
+          "paired_resolved": 0,
+          "native_unresolved": 0,
+          "sampled_unresolved": 0,
+          "outcome_changed": 0,
+          "outcome_changed_fraction": null,
+          "native_minus_sampled_pnl": null,
+          "native_minus_sampled_entry_vwap": null,
+          "native_minus_sampled_exit_vwap": null,
+          "transitions": {},
+          "outcomes": {
+            "native": {
+              "mean_pnl": null,
+              "counts": {
+                "expiry": 0,
+                "target_fill": 0,
+                "target_slipped": 0
+              },
+              "contribution_per_entry": {
+                "expiry": null,
+                "target_fill": null,
+                "target_slipped": null
+              }
+            },
+            "sampled": {
+              "mean_pnl": null,
+              "counts": {
+                "expiry": 0,
+                "target_fill": 0,
+                "target_slipped": 0
+              },
+              "contribution_per_entry": {
+                "expiry": null,
+                "target_fill": null,
+                "target_slipped": null
+              }
+            }
+          }
+        },
+        {
+          "name": "nonlinear",
+          "seed_repetitions": 3,
+          "signals_pooled": 319,
+          "paired_resolved": 319,
+          "native_unresolved": 0,
+          "sampled_unresolved": 0,
+          "outcome_changed": 62,
+          "outcome_changed_fraction": 0.19435736677115986,
+          "native_minus_sampled_pnl": 0.03534151734804438,
+          "native_minus_sampled_entry_vwap": -3.208164020457028,
+          "native_minus_sampled_exit_vwap": 0.6394984326022914,
+          "transitions": {
+            "expiry": {
+              "expiry": 213,
+              "target_fill": 11
+            },
+            "target_fill": {
+              "expiry": 1,
+              "target_fill": 44
+            },
+            "target_slipped": {
+              "expiry": 1,
+              "target_fill": 49
+            }
+          },
+          "outcomes": {
+            "native": {
+              "mean_pnl": -0.4944755632981245,
+              "counts": {
+                "expiry": 215,
+                "target_fill": 104,
+                "target_slipped": 0
+              },
+              "contribution_per_entry": {
+                "expiry": -1.1673178608063393,
+                "target_fill": 0.6728422975082148,
+                "target_slipped": 0.0
+              }
+            },
+            "sampled": {
+              "mean_pnl": -0.5298170806461688,
+              "counts": {
+                "expiry": 224,
+                "target_fill": 45,
+                "target_slipped": 50
+              },
+              "contribution_per_entry": {
+                "expiry": -1.1479653724650805,
+                "target_fill": 0.34648529174573367,
+                "target_slipped": 0.27166300007317784
+              }
+            }
+          }
+        },
+        {
+          "name": "moe",
+          "seed_repetitions": 3,
+          "signals_pooled": 441,
+          "paired_resolved": 441,
+          "native_unresolved": 0,
+          "sampled_unresolved": 0,
+          "outcome_changed": 78,
+          "outcome_changed_fraction": 0.17687074829931973,
+          "native_minus_sampled_pnl": 0.005404143948524716,
+          "native_minus_sampled_entry_vwap": -2.047262260735175,
+          "native_minus_sampled_exit_vwap": -1.4721088435372103,
+          "transitions": {
+            "expiry": {
+              "expiry": 310,
+              "target_fill": 14
+            },
+            "target_fill": {
+              "expiry": 1,
+              "target_fill": 53
+            },
+            "target_slipped": {
+              "expiry": 2,
+              "target_fill": 61
+            }
+          },
+          "outcomes": {
+            "native": {
+              "mean_pnl": -0.8205299185652206,
+              "counts": {
+                "expiry": 313,
+                "target_fill": 128,
+                "target_slipped": 0
+              },
+              "contribution_per_entry": {
+                "expiry": -1.4209960674894317,
+                "target_fill": 0.6004661489242111,
+                "target_slipped": 0.0
+              }
+            },
+            "sampled": {
+              "mean_pnl": -0.8259340625137453,
+              "counts": {
+                "expiry": 324,
+                "target_fill": 54,
+                "target_slipped": 63
+              },
+              "contribution_per_entry": {
+                "expiry": -1.3829162333288618,
+                "target_fill": 0.30903631928618414,
+                "target_slipped": 0.24794585152893245
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "start": "2026-06-02",
+      "end": "2026-06-04",
+      "days": [
+        "2026-06-02",
+        "2026-06-03",
+        "2026-06-04"
+      ],
+      "eligible_decisions": 8640,
+      "native_status_counts": {
+        "expiry": 5185,
+        "target_fill": 3111,
+        "target_slipped": 344
+      },
+      "sampled_status_counts": {
+        "expiry": 5461,
+        "target_fill": 2340,
+        "target_slipped": 814,
+        "unknown_deadline_tie": 25
+      },
+      "missing_source_hours": [],
+      "quality_by_day": [
+        {
+          "day": "2026-06-02",
+          "quality": {
+            "0": 899138
+          },
+          "gaps": 0
+        },
+        {
+          "day": "2026-06-03",
+          "quality": {
+            "0": 899434
+          },
+          "gaps": 0
+        },
+        {
+          "day": "2026-06-04",
+          "quality": {
+            "0": 899654
+          },
+          "gaps": 0
+        }
+      ],
+      "selectors": [
+        {
+          "name": "all",
+          "seed_repetitions": 1,
+          "signals_pooled": 8640,
+          "paired_resolved": 8615,
+          "native_unresolved": 0,
+          "sampled_unresolved": 25,
+          "outcome_changed": 1407,
+          "outcome_changed_fraction": 0.16331979106210098,
+          "native_minus_sampled_pnl": -0.050695200047367675,
+          "native_minus_sampled_entry_vwap": 0.7404581316343254,
+          "native_minus_sampled_exit_vwap": -2.5429219348684233,
+          "transitions": {
+            "expiry": {
+              "expiry": 5043,
+              "target_fill": 375,
+              "target_slipped": 43
+            },
+            "target_fill": {
+              "expiry": 42,
+              "target_fill": 2082,
+              "target_slipped": 216
+            },
+            "target_slipped": {
+              "expiry": 83,
+              "target_fill": 648,
+              "target_slipped": 83
+            }
+          },
+          "outcomes": {
+            "native": {
+              "mean_pnl": -1.7536435406682134,
+              "counts": {
+                "expiry": 5168,
+                "target_fill": 3105,
+                "target_slipped": 342
+              },
+              "contribution_per_entry": {
+                "expiry": -2.611095239478943,
+                "target_fill": 0.7825418392140819,
+                "target_slipped": 0.07490985959664788
+              }
+            },
+            "sampled": {
+              "mean_pnl": -1.7029483406208454,
+              "counts": {
+                "expiry": 5461,
+                "target_fill": 2340,
+                "target_slipped": 814
+              },
+              "contribution_per_entry": {
+                "expiry": -2.6902758833723945,
+                "target_fill": 0.8427337024585427,
+                "target_slipped": 0.14459384029300645
+              }
+            }
+          }
+        },
+        {
+          "name": "volatility",
+          "seed_repetitions": 3,
+          "signals_pooled": 1944,
+          "paired_resolved": 1941,
+          "native_unresolved": 0,
+          "sampled_unresolved": 3,
+          "outcome_changed": 450,
+          "outcome_changed_fraction": 0.23183925811437403,
+          "native_minus_sampled_pnl": -0.1103121015836169,
+          "native_minus_sampled_entry_vwap": -1.6615521370907973,
+          "native_minus_sampled_exit_vwap": -8.59155921641209,
+          "transitions": {
+            "expiry": {
+              "expiry": 729,
+              "target_fill": 66,
+              "target_slipped": 21
+            },
+            "target_fill": {
+              "expiry": 3,
+              "target_fill": 711,
+              "target_slipped": 171
+            },
+            "target_slipped": {
+              "expiry": 9,
+              "target_fill": 180,
+              "target_slipped": 51
+            }
+          },
+          "outcomes": {
+            "native": {
+              "mean_pnl": -1.2471256059800002,
+              "counts": {
+                "expiry": 741,
+                "target_fill": 957,
+                "target_slipped": 243
+              },
+              "contribution_per_entry": {
+                "expiry": -2.5741220457221554,
+                "target_fill": 1.0925434853301195,
+                "target_slipped": 0.23445295441203567
+              }
+            },
+            "sampled": {
+              "mean_pnl": -1.1368135043963834,
+              "counts": {
+                "expiry": 816,
+                "target_fill": 885,
+                "target_slipped": 240
+              },
+              "contribution_per_entry": {
+                "expiry": -2.7736967860421666,
+                "target_fill": 1.4752419087069601,
+                "target_slipped": 0.1616413729388229
+              }
+            }
+          }
+        },
+        {
+          "name": "nonlinear",
+          "seed_repetitions": 3,
+          "signals_pooled": 2919,
+          "paired_resolved": 2912,
+          "native_unresolved": 0,
+          "sampled_unresolved": 7,
+          "outcome_changed": 807,
+          "outcome_changed_fraction": 0.2771291208791209,
+          "native_minus_sampled_pnl": -0.14897180981729122,
+          "native_minus_sampled_entry_vwap": -1.8786839073404735,
+          "native_minus_sampled_exit_vwap": -11.229303173799776,
+          "transitions": {
+            "expiry": {
+              "expiry": 927,
+              "target_fill": 164,
+              "target_slipped": 22
+            },
+            "target_fill": {
+              "expiry": 26,
+              "target_fill": 1124,
+              "target_slipped": 222
+            },
+            "target_slipped": {
+              "expiry": 40,
+              "target_fill": 333,
+              "target_slipped": 54
+            }
+          },
+          "outcomes": {
+            "native": {
+              "mean_pnl": -0.5489018889354649,
+              "counts": {
+                "expiry": 993,
+                "target_fill": 1621,
+                "target_slipped": 298
+              },
+              "contribution_per_entry": {
+                "expiry": -1.9604161592320666,
+                "target_fill": 1.2189379038544337,
+                "target_slipped": 0.1925763664421681
+              }
+            },
+            "sampled": {
+              "mean_pnl": -0.3999300791181736,
+              "counts": {
+                "expiry": 1113,
+                "target_fill": 1372,
+                "target_slipped": 427
+              },
+              "contribution_per_entry": {
+                "expiry": -2.1196697878445883,
+                "target_fill": 1.5248927403212857,
+                "target_slipped": 0.19484696840512886
+              }
+            }
+          }
+        },
+        {
+          "name": "moe",
+          "seed_repetitions": 3,
+          "signals_pooled": 2279,
+          "paired_resolved": 2272,
+          "native_unresolved": 0,
+          "sampled_unresolved": 7,
+          "outcome_changed": 608,
+          "outcome_changed_fraction": 0.2676056338028169,
+          "native_minus_sampled_pnl": -0.07822599473582945,
+          "native_minus_sampled_entry_vwap": -1.3812211153011522,
+          "native_minus_sampled_exit_vwap": -6.17358981133002,
+          "transitions": {
+            "expiry": {
+              "expiry": 812,
+              "target_fill": 136,
+              "target_slipped": 14
+            },
+            "target_fill": {
+              "expiry": 11,
+              "target_fill": 806,
+              "target_slipped": 158
+            },
+            "target_slipped": {
+              "expiry": 36,
+              "target_fill": 253,
+              "target_slipped": 46
+            }
+          },
+          "outcomes": {
+            "native": {
+              "mean_pnl": -0.8040667634360622,
+              "counts": {
+                "expiry": 859,
+                "target_fill": 1195,
+                "target_slipped": 218
+              },
+              "contribution_per_entry": {
+                "expiry": -2.1379905632918756,
+                "target_fill": 1.1535935875356966,
+                "target_slipped": 0.18033021232011653
+              }
+            },
+            "sampled": {
+              "mean_pnl": -0.7258407687002328,
+              "counts": {
+                "expiry": 962,
+                "target_fill": 975,
+                "target_slipped": 335
+              },
+              "contribution_per_entry": {
+                "expiry": -2.304296274953151,
+                "target_fill": 1.3857512951732747,
+                "target_slipped": 0.19270421107964297
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
