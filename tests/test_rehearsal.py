@@ -41,3 +41,13 @@ def test_delayed_commit():
     t=r.next;clock.wall=t+100_000_000;clock.mono=t+100_000_000;r.gate={'bids':snap['bids'],'asks':snap['asks'],'exchange_ms':t//1_000_000-100,'received_ns':t-100_000_000};r.ok.timestamp_ms=t//1_000_000-100;r.ok.received_ns=t-100_000_000;r.advance(clock.wall)
    t=r.next;clock.wall=t+100_000_000;clock.mono=t+100_000_000;r.gate={'bids':snap['bids'],'asks':snap['asks'],'exchange_ms':t//1_000_000-100,'received_ns':t-100_000_000};r.ok.timestamp_ms=t//1_000_000-100;r.ok.received_ns=t-100_000_000;r.db=DelayDB(r.db,t);r.advance(clock.wall);assert r.db.db.execute('select confirmed_ns from predictions where decision_ns=?',(t,)).fetchone()[0] is None;assert r.db.db.execute('select status from decisions where decision_ns=?',(t,)).fetchone()[0]=='skipped';r.db.db.close();r.engine.ledger.close()
  finally:rehearsal.time.time_ns=oldtime;rehearsal.time.monotonic_ns=oldmono
+
+def test_expired_pending_marked_unobservable():
+ oldtime,oldmono=rehearsal.time.time_ns,rehearsal.time.monotonic_ns;step=rehearsal.STEP;clock=Clock(1_800_000_000_000_000_000//step*step);rehearsal.time.time_ns=clock.time_ns;rehearsal.time.monotonic_ns=clock.monotonic_ns
+ try:
+  with tempfile.TemporaryDirectory() as td:
+   path=Path(td)/'rehearsal.sqlite';r=rehearsal.Runner(path);decision=clock.wall;r.db.execute('insert into predictions values (?,?,?,?)',(decision,decision+1,decision+2,'{}'));r.db.commit();r.db.close();r.engine.ledger.close();r.lock.close();clock.wall+=3*step;clock.mono+=3*step;r=rehearsal.Runner(path)
+   assert r.db.execute('select count(*) from predictions where decision_ns=?',(decision,)).fetchone()[0]==1
+   reason=r.db.execute('select reason from unobservable where decision_ns=?',(decision,)).fetchone()[0];assert 'horizon passed' in reason
+   assert r.db.execute('select count(*) from outcomes where decision_ns=?',(decision,)).fetchone()[0]==0;r.db.close();r.engine.ledger.close();r.lock.close()
+ finally:rehearsal.time.time_ns=oldtime;rehearsal.time.monotonic_ns=oldmono
