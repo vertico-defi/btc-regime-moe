@@ -1,0 +1,316 @@
+{
+  "warning": "Sequential one-account admissions, not all decision origins or independent overlapping entries; selected after previous account exit, sample too small and selective for ranking inference. Results are descriptive, seed rows repeat the same decisions.",
+  "matched_out_of_fold": 62,
+  "known_both": 62,
+  "native_status": {
+    "expiry": 44,
+    "target_fill": 14,
+    "target_slipped": 4
+  },
+  "sampled_status": {
+    "expiry": 45,
+    "target_fill": 12,
+    "target_slipped": 5
+  },
+  "status_cross_tab": {
+    "expiry": {
+      "expiry": 43,
+      "target_fill": 0,
+      "target_slipped": 1
+    },
+    "target_fill": {
+      "expiry": 1,
+      "target_fill": 9,
+      "target_slipped": 4
+    },
+    "target_slipped": {
+      "expiry": 1,
+      "target_fill": 3,
+      "target_slipped": 0
+    }
+  },
+  "entry_native_minus_sampled_usdt": -15.550560909081879,
+  "exit_native_minus_sampled_usdt": -31.92768571283828,
+  "pnl_native_minus_sampled_usdt": -0.2025726096188948,
+  "selectors": [
+    {
+      "model": "volatility",
+      "seed": 11,
+      "selected": 8,
+      "native": {
+        "mean_pnl": -1.6991065599673476,
+        "counts": {
+          "expiry": 5,
+          "target_fill": 2,
+          "target_slipped": 1
+        },
+        "contribution_usdt_per_selected": {
+          "expiry": -2.467715980264799,
+          "target_fill": 0.5305429374513295,
+          "target_slipped": 0.23806648284612208
+        }
+      },
+      "sampled": {
+        "mean_pnl": -1.6157248784832916,
+        "counts": {
+          "expiry": 6,
+          "target_fill": 1,
+          "target_slipped": 1
+        },
+        "contribution_usdt_per_selected": {
+          "expiry": -2.327659678241517,
+          "target_fill": 0.4796994326292463,
+          "target_slipped": 0.23223536712897896
+        }
+      }
+    },
+    {
+      "model": "volatility",
+      "seed": 23,
+      "selected": 8,
+      "native": {
+        "mean_pnl": -1.6991065599673476,
+        "counts": {
+          "expiry": 5,
+          "target_fill": 2,
+          "target_slipped": 1
+        },
+        "contribution_usdt_per_selected": {
+          "expiry": -2.467715980264799,
+          "target_fill": 0.5305429374513295,
+          "target_slipped": 0.23806648284612208
+        }
+      },
+      "sampled": {
+        "mean_pnl": -1.6157248784832916,
+        "counts": {
+          "expiry": 6,
+          "target_fill": 1,
+          "target_slipped": 1
+        },
+        "contribution_usdt_per_selected": {
+          "expiry": -2.327659678241517,
+          "target_fill": 0.4796994326292463,
+          "target_slipped": 0.23223536712897896
+        }
+      }
+    },
+    {
+      "model": "volatility",
+      "seed": 37,
+      "selected": 8,
+      "native": {
+        "mean_pnl": -1.6991065599673476,
+        "counts": {
+          "expiry": 5,
+          "target_fill": 2,
+          "target_slipped": 1
+        },
+        "contribution_usdt_per_selected": {
+          "expiry": -2.467715980264799,
+          "target_fill": 0.5305429374513295,
+          "target_slipped": 0.23806648284612208
+        }
+      },
+      "sampled": {
+        "mean_pnl": -1.6157248784832916,
+        "counts": {
+          "expiry": 6,
+          "target_fill": 1,
+          "target_slipped": 1
+        },
+        "contribution_usdt_per_selected": {
+          "expiry": -2.327659678241517,
+          "target_fill": 0.4796994326292463,
+          "target_slipped": 0.23223536712897896
+        }
+      }
+    },
+    {
+      "model": "nonlinear",
+      "seed": 11,
+      "selected": 15,
+      "native": {
+        "mean_pnl": -2.0827532393907253,
+        "counts": {
+          "expiry": 10,
+          "target_fill": 3,
+          "target_slipped": 2
+        },
+        "contribution_usdt_per_selected": {
+          "expiry": -2.7538287224722806,
+          "target_fill": 0.42340411486987556,
+          "target_slipped": 0.24767136821167998
+        }
+      },
+      "sampled": {
+        "mean_pnl": -1.902771007097772,
+        "counts": {
+          "expiry": 12,
+          "target_fill": 2,
+          "target_slipped": 1
+        },
+        "contribution_usdt_per_selected": {
+          "expiry": -2.532289035902507,
+          "target_fill": 0.5056591663359465,
+          "target_slipped": 0.12385886246878879
+        }
+      }
+    },
+    {
+      "model": "nonlinear",
+      "seed": 23,
+      "selected": 16,
+      "native": {
+        "mean_pnl": -1.9742397218054535,
+        "counts": {
+          "expiry": 11,
+          "target_fill": 4,
+          "target_slipped": 1
+        },
+        "contribution_usdt_per_selected": {
+          "expiry": -2.6157327030089945,
+          "target_fill": 0.52245973978048,
+          "target_slipped": 0.11903324142306104
+        }
+      },
+      "sampled": {
+        "mean_pnl": -1.8764667616812574,
+        "counts": {
+          "expiry": 13,
+          "target_fill": 2,
+          "target_slipped": 1
+        },
+        "contribution_usdt_per_selected": {
+          "expiry": -2.3617423422412003,
+          "target_fill": 0.3691578969954534,
+          "target_slipped": 0.11611768356448948
+        }
+      }
+    },
+    {
+      "model": "nonlinear",
+      "seed": 37,
+      "selected": 12,
+      "native": {
+        "mean_pnl": -2.1058551920888817,
+        "counts": {
+          "expiry": 9,
+          "target_fill": 2,
+          "target_slipped": 1
+        },
+        "contribution_usdt_per_selected": {
+          "expiry": -2.6182614722871826,
+          "target_fill": 0.3536952916342197,
+          "target_slipped": 0.1587109885640814
+        }
+      },
+      "sampled": {
+        "mean_pnl": -1.7553949440134033,
+        "counts": {
+          "expiry": 10,
+          "target_fill": 1,
+          "target_slipped": 1
+        },
+        "contribution_usdt_per_selected": {
+          "expiry": -2.23001814385222,
+          "target_fill": 0.3197996217528309,
+          "target_slipped": 0.15482357808598599
+        }
+      }
+    },
+    {
+      "model": "moe",
+      "seed": 11,
+      "selected": 15,
+      "native": {
+        "mean_pnl": -1.5804122205173448,
+        "counts": {
+          "expiry": 11,
+          "target_fill": 3,
+          "target_slipped": 1
+        },
+        "contribution_usdt_per_selected": {
+          "expiry": -2.1307851262384854,
+          "target_fill": 0.42340411486987556,
+          "target_slipped": 0.1269687908512651
+        }
+      },
+      "sampled": {
+        "mean_pnl": -1.703008673249345,
+        "counts": {
+          "expiry": 13,
+          "target_fill": 1,
+          "target_slipped": 1
+        },
+        "contribution_usdt_per_selected": {
+          "expiry": -2.082707233120398,
+          "target_fill": 0.2558396974022647,
+          "target_slipped": 0.12385886246878879
+        }
+      }
+    },
+    {
+      "model": "moe",
+      "seed": 23,
+      "selected": 15,
+      "native": {
+        "mean_pnl": -2.2397419774884537,
+        "counts": {
+          "expiry": 11,
+          "target_fill": 3,
+          "target_slipped": 1
+        },
+        "contribution_usdt_per_selected": {
+          "expiry": -2.7901148832095943,
+          "target_fill": 0.42340411486987556,
+          "target_slipped": 0.1269687908512651
+        }
+      },
+      "sampled": {
+        "mean_pnl": -2.1394932718528934,
+        "counts": {
+          "expiry": 13,
+          "target_fill": 1,
+          "target_slipped": 1
+        },
+        "contribution_usdt_per_selected": {
+          "expiry": -2.519191831723947,
+          "target_fill": 0.2558396974022647,
+          "target_slipped": 0.12385886246878879
+        }
+      }
+    },
+    {
+      "model": "moe",
+      "seed": 37,
+      "selected": 12,
+      "native": {
+        "mean_pnl": -1.9849493847286226,
+        "counts": {
+          "expiry": 8,
+          "target_fill": 3,
+          "target_slipped": 1
+        },
+        "contribution_usdt_per_selected": {
+          "expiry": -2.6729155168800482,
+          "target_fill": 0.5292551435873444,
+          "target_slipped": 0.1587109885640814
+        }
+      },
+      "sampled": {
+        "mean_pnl": -2.2975868658976233,
+        "counts": {
+          "expiry": 10,
+          "target_fill": 1,
+          "target_slipped": 1
+        },
+        "contribution_usdt_per_selected": {
+          "expiry": -2.77221006573644,
+          "target_fill": 0.3197996217528309,
+          "target_slipped": 0.15482357808598599
+        }
+      }
+    }
+  ]
+}
