@@ -1,0 +1,1778 @@
+[
+  {
+    "hour": "2025092523",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092523.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092523.csv.gz",
+    "size": 6623347,
+    "etag": "b82780bed87d1102c1688410ab61a16b",
+    "sha256": "f70813bf87f63484682ba3718d5b5df462767c88e2dccda597cce6a001a36d66"
+  },
+  {
+    "hour": "2025092600",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092600.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092600.csv.gz",
+    "size": 7465126,
+    "etag": "8f0cfd03a3445c12fa389134df69da19",
+    "sha256": "83b8c9166181bbc1e3604581e485ad326a95d8fc039bd14f9a89d1331114e36e"
+  },
+  {
+    "hour": "2025092601",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092601.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092601.csv.gz",
+    "size": 6477310,
+    "etag": "4ced0d341e1816c14c92352f2b35a7b9",
+    "sha256": "8e58a0bbf3ec11d13e994446e00110e8a5fc95fd907c68ce387e6d2cd2bdb0d3"
+  },
+  {
+    "hour": "2025092602",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092602.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092602.csv.gz",
+    "size": 5458740,
+    "etag": "c4db5c0cf3294dcbd18b1a5354b49629",
+    "sha256": "bc620b57d3ef4084b9e732a9b0e281ae9f266b2b6e9afda7c25b7c201f0e0ccd"
+  },
+  {
+    "hour": "2025092603",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092603.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092603.csv.gz",
+    "size": 5003806,
+    "etag": "90a9efae442c613aea57696b7d0fe8aa",
+    "sha256": "8e4a356dea61d5426f930aca70d4189b5eed013b4a5e543a6fc5c6a7373c5100"
+  },
+  {
+    "hour": "2025092604",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092604.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092604.csv.gz",
+    "size": 4604202,
+    "etag": "8ca0f28a9817111d6aa27a737e3d8055",
+    "sha256": "70951fbf63872d59d3e81675d929aad939fc0827bf4d3e25bd62ef1112dab734"
+  },
+  {
+    "hour": "2025092605",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092605.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092605.csv.gz",
+    "size": 4867298,
+    "etag": "1f1bb79c649b4c2189535fb6a99c0ed2",
+    "sha256": "e6f59141d08a2fac424a408cba613c261d9cb930dd3b5c1257c06cf12881812e"
+  },
+  {
+    "hour": "2025092606",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092606.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092606.csv.gz",
+    "size": 6002473,
+    "etag": "263332d04d21c66088e88c922e08efe0",
+    "sha256": "46dcee268c5e3e064bc1c8e502023d24143cfee8c2259ae4ae5d4282360e6600"
+  },
+  {
+    "hour": "2025092607",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092607.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092607.csv.gz",
+    "size": 6129281,
+    "etag": "f59943f88ccf25b8b5897d64dffab696",
+    "sha256": "66c6bff2b32e3692b0434b8d6c216c6e91b91b193581123f42ca929910aebb28"
+  },
+  {
+    "hour": "2025092608",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092608.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092608.csv.gz",
+    "size": 4497279,
+    "etag": "a4bcab3f276687d3f0f104dc5881860e",
+    "sha256": "5a60603cea1f53a7b42bd82c9377ef1d87e278537aa065889b3486d0c4293d1b"
+  },
+  {
+    "hour": "2025092609",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092609.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092609.csv.gz",
+    "size": 5116005,
+    "etag": "f9c1c3fb00b436ef14a0a64538463bb8",
+    "sha256": "938af3f4889a81cf079a76437e93cbbb424b719b1cf9237bb5b6f1f217982cf2"
+  },
+  {
+    "hour": "2025092610",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092610.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092610.csv.gz",
+    "size": 6653750,
+    "etag": "fcdce9a1e5de59b9a338f472c54f03ea",
+    "sha256": "0376962bf25567248941256d9c19c576f2505a790163dd9a2e072e0689aedfba"
+  },
+  {
+    "hour": "2025092611",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092611.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092611.csv.gz",
+    "size": 6325955,
+    "etag": "7349109e54b0b5d8fbf8b7dbb43d6fa4",
+    "sha256": "81d99c19fb1a56c2b8faf67cb1ab761dadcc7dbddb018b1fc176b9bab7789663"
+  },
+  {
+    "hour": "2025092612",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092612.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092612.csv.gz",
+    "size": 8270416,
+    "etag": "d8dca38924013216990299378af36abb",
+    "sha256": "c8e01a78d199e8e14aa39cf43bd43c6ec344886175b448a9c6c6d7aec800c575"
+  },
+  {
+    "hour": "2025092613",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092613.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092613.csv.gz",
+    "size": 8884363,
+    "etag": "ad2ae151a863ce2917e52bef7b852de5-2",
+    "sha256": "f6f85766d034175a9d029982bb563569535d374fb16dd61e71d7da243eaa9010"
+  },
+  {
+    "hour": "2025092614",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092614.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092614.csv.gz",
+    "size": 10096853,
+    "etag": "35e9ea6e877924c35b4dbfb644d2ce04-2",
+    "sha256": "ca24bf1d9fd0bdb99c830c275f05ee5f6ea6a64c7d9f6b9aa2495de393d082ec"
+  },
+  {
+    "hour": "2025092615",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092615.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092615.csv.gz",
+    "size": 7657931,
+    "etag": "a3266cc2835a11cb5378f6e6fc5ff6e0",
+    "sha256": "bfc538739b7a92ebe72b5dfd9e2bf127a995053bff735c05979a3636a9bbd361"
+  },
+  {
+    "hour": "2025092616",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092616.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092616.csv.gz",
+    "size": 5799527,
+    "etag": "6a55c5c12d0986d4cf967f633f31edd5",
+    "sha256": "59ccd7aad2075fe72ab0faf4bb6a4defa3f5abcc73b9af148ecf8e152f628b64"
+  },
+  {
+    "hour": "2025092617",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092617.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092617.csv.gz",
+    "size": 6428854,
+    "etag": "c4f4d065728a6ee6d71ac82115c9aa61",
+    "sha256": "d7f5aa925230c95bce9d7e35217839461b696dd3d58e812b8365cadfcace7fe2"
+  },
+  {
+    "hour": "2025092618",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092618.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092618.csv.gz",
+    "size": 7002916,
+    "etag": "482c3d21e95e98e2526ecefba2b383fc",
+    "sha256": "2b283b44847cd6f08ea7fdbbc528a384245f7e5ecebb684b1cfef27e2e649008"
+  },
+  {
+    "hour": "2025092619",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092619.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092619.csv.gz",
+    "size": 6872025,
+    "etag": "c040cd10b64b577513209fe5b3dd4d8c",
+    "sha256": "92947ae235aebdff7f403e022c206eca189cd31f2f81b1a757c87edc4009ae6f"
+  },
+  {
+    "hour": "2025092620",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092620.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092620.csv.gz",
+    "size": 4796290,
+    "etag": "5e6d13ab2460545fb5da904dcf710219",
+    "sha256": "6806b07b3113a13d5f90e6ed9b47db4403753202c55ee1d422ecf0e7c6d652b5"
+  },
+  {
+    "hour": "2025092621",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092621.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092621.csv.gz",
+    "size": 4182752,
+    "etag": "587feebc5360557b10b2cbe2fc110c07",
+    "sha256": "d538c1d17d554f1bbe0355ea1bd03b572a035caad06f76d2f03ebde97a571da5"
+  },
+  {
+    "hour": "2025092622",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092622.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092622.csv.gz",
+    "size": 3604383,
+    "etag": "2ce88bcdd5cc39aeaae72314bc514027",
+    "sha256": "aae0089822bae483ab71d3ec679c32914dbeeb4d357f91baec7fa70006cff261"
+  },
+  {
+    "hour": "2025092623",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092623.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092623.csv.gz",
+    "size": 3648637,
+    "etag": "e1514ff909b23c0493512ddeed7eb39e",
+    "sha256": "3392d16af0d805ad9b0d35bde3b4fadec0fcebf4c343979d7efe7bda3fa00a93"
+  },
+  {
+    "hour": "2025092700",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092700.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092700.csv.gz",
+    "size": 3837835,
+    "etag": "7141da8fffed4dc36a7cc3a1429b80df",
+    "sha256": "7d20a0e5516e5761ccfb2c92fb0868caddec22434eaf027a3f7d806caf18e6ad"
+  },
+  {
+    "hour": "2025092701",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092701.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092701.csv.gz",
+    "size": 4151516,
+    "etag": "1f7643c9af18305dbe2dc77f7d52180e",
+    "sha256": "6749b8b5a16854750fe5de6c1b3ca18f4f4ca63ab643be77480952098a70fd5d"
+  },
+  {
+    "hour": "2025092702",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092702.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092702.csv.gz",
+    "size": 3681912,
+    "etag": "346e22c4e4e1571fab12129ad8e7b26d",
+    "sha256": "9783af78f0ed595d4cefd6d1608dbda12230a0d00a24d29b7f390c4a5052ede4"
+  },
+  {
+    "hour": "2025092703",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092703.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092703.csv.gz",
+    "size": 4194360,
+    "etag": "bf3ada1837f45374b53f33afe358f0f2",
+    "sha256": "751feeb824c347817a477e8bb8b7319882125fead4edda2eddf26f872fbad6bb"
+  },
+  {
+    "hour": "2025092704",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092704.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092704.csv.gz",
+    "size": 3797864,
+    "etag": "a81717bb9841eae1e83e505624681c8d",
+    "sha256": "79102c6342aca3e00d5a748be17ed2d8fe3d4edb2b3b4f4d7a051720612160cc"
+  },
+  {
+    "hour": "2025092705",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092705.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092705.csv.gz",
+    "size": 3547078,
+    "etag": "8c1771920a755cd5adf0c85f14496363",
+    "sha256": "23c2ecdc6507f7269b3498976d045220b6ef363a9cdd1235e5b7da2dff258309"
+  },
+  {
+    "hour": "2025092706",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092706.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092706.csv.gz",
+    "size": 3459287,
+    "etag": "ad860ba05d68546fc04045eb4b1371f9",
+    "sha256": "642149ca624c93c1a7c6082b12ebfbbe4b3db5081b64e57bf02a2a73a5e4eca4"
+  },
+  {
+    "hour": "2025092707",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092707.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092707.csv.gz",
+    "size": 3413962,
+    "etag": "89880b803b1e6381fe7eff4c6f54771f",
+    "sha256": "d52adc251a1113308018058f1bd051f18892e303d6c5ac34950d7ec864f9dd55"
+  },
+  {
+    "hour": "2025092708",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092708.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092708.csv.gz",
+    "size": 4062347,
+    "etag": "bf26cb27e0fdaa7c59630b57f68d2b0b",
+    "sha256": "90140fe813a2cb8f8b5cc2865376df147fa48861eaeb52f2cabdf2961375067d"
+  },
+  {
+    "hour": "2025092709",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092709.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092709.csv.gz",
+    "size": 4025451,
+    "etag": "cc8e7b8d07136d8b5f6fad9b21db3d43",
+    "sha256": "9480f35a6bf862b821e2559872bf686294391dfcd72a430146f3ebc9699e3314"
+  },
+  {
+    "hour": "2025092710",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092710.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092710.csv.gz",
+    "size": 4170156,
+    "etag": "20cd04415f882b707e9fa9db2332e34f",
+    "sha256": "16365a2befaa96a83800b7871de3be49de7cbeeccd4005c1d3e8b51aa691ec06"
+  },
+  {
+    "hour": "2025092711",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092711.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092711.csv.gz",
+    "size": 3388444,
+    "etag": "19021a9e1a475326973e1bc64e6c8ade",
+    "sha256": "910061bf7fa9ba28a45e10060e7b493133f4601ffdfaa058d2e56bcde48e14a7"
+  },
+  {
+    "hour": "2025092712",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092712.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092712.csv.gz",
+    "size": 4108938,
+    "etag": "6175edc1747fcc6da6b217901ba6f152",
+    "sha256": "c26a89cba033971df9ffe83ac5d2def77479788192c16df5788744aa60fc51f6"
+  },
+  {
+    "hour": "2025092713",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092713.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092713.csv.gz",
+    "size": 3762630,
+    "etag": "c0b8f039f40a338ef184d186fbaab7e2",
+    "sha256": "9fa5953217c4bf1c4285d602375d7a24e622edd54cd26e365f3d5dc4dc5585b8"
+  },
+  {
+    "hour": "2025092714",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092714.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092714.csv.gz",
+    "size": 3518913,
+    "etag": "5609e77476761dac8bc4ea79cdba6dcf",
+    "sha256": "f33428c6d2aef194267086ab20a38fafbe4274ebf08280a385be3ffb9c8a2dc4"
+  },
+  {
+    "hour": "2025092715",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092715.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092715.csv.gz",
+    "size": 4636258,
+    "etag": "be4144b18e18e1a5dd7c867d81e7a386",
+    "sha256": "bb72c99893250b0ca47cd394f7d01bfd518b5a332f7721a686e70da0e533eb92"
+  },
+  {
+    "hour": "2025092716",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092716.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092716.csv.gz",
+    "size": 4036713,
+    "etag": "e784aac09991f71cef70e56a088897c7",
+    "sha256": "3856b08403d50e0434a1a60f11e4fbcc79de8fd34887134b71f87e2e08a3b4a9"
+  },
+  {
+    "hour": "2025092717",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092717.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092717.csv.gz",
+    "size": 4054936,
+    "etag": "fdb262aef2ad9b61c5ca0dba417eb4ab",
+    "sha256": "13440b2b06d10798cdbeb2171fe244f4925f5dbd68518fc8090b8a3ed02faa1f"
+  },
+  {
+    "hour": "2025092718",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092718.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092718.csv.gz",
+    "size": 3436687,
+    "etag": "d78df11767b4a3ed35592e0d4ca504ec",
+    "sha256": "840de4435d790c1ece38a077f674243225eaf510031a377e1972697120004f81"
+  },
+  {
+    "hour": "2025092719",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092719.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092719.csv.gz",
+    "size": 2907566,
+    "etag": "829cae993d768d818fb337546895f89b",
+    "sha256": "aae1f07e5f79a79694f9cbed4e7ac14772d1f4f7451d48cbf294dfcfe9c4f84d"
+  },
+  {
+    "hour": "2025092720",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092720.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092720.csv.gz",
+    "size": 2948086,
+    "etag": "79eeaf43db7aebfe93898e59eac221f8",
+    "sha256": "fb21cb2131ffa98a3a38aa5e666ed3df6842ade7e1622a27ec8100867aba4f2a"
+  },
+  {
+    "hour": "2025092721",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092721.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092721.csv.gz",
+    "size": 3215724,
+    "etag": "f57063600f5c8179f4b4f75092c80af1",
+    "sha256": "4e0ec70bf7739733b720e24dd680d61a20c9d00d5ef03db726336501ab15525d"
+  },
+  {
+    "hour": "2025092722",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092722.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092722.csv.gz",
+    "size": 3988365,
+    "etag": "67bc83750080e135dc3be7b0c79f09af",
+    "sha256": "9321ff2d86cd89d930ea00e4360cd7bb5fcf09e6ddeebb46108ba3e519b932f6"
+  },
+  {
+    "hour": "2025092723",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092723.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092723.csv.gz",
+    "size": 3640503,
+    "etag": "9aa8a786cf8cda7d651f63a514190a85",
+    "sha256": "20683bf83f10facc22f6fe0f29d181107d4a8c64ae0946d173cdfc2a1baef325"
+  },
+  {
+    "hour": "2025092800",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092800.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092800.csv.gz",
+    "size": 4656004,
+    "etag": "b4db9becd13453dddfcdae5b1fc89d4f",
+    "sha256": "2c615048f26bf63316f8599f337e7561b21da48d094b84419ff28e73bb49f26d"
+  },
+  {
+    "hour": "2025092801",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092801.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092801.csv.gz",
+    "size": 4911744,
+    "etag": "88c8c325d20bffe41bd78965aaf875a5",
+    "sha256": "0700ae34f2ee82c72e4b1e832256b193bcc9e74d2c75ea8fc46f38dfc6b071c1"
+  },
+  {
+    "hour": "2025092802",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092802.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092802.csv.gz",
+    "size": 3743545,
+    "etag": "b61941ab83d9888054ae14cb9dfe860f",
+    "sha256": "813d8e2e22e549c37c5dd4291d6b7043a1c6225b70e9495551f3b6f1e9c2e190"
+  },
+  {
+    "hour": "2025092803",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092803.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092803.csv.gz",
+    "size": 3200750,
+    "etag": "811b4d53c94c1c3325d0d8fb8fdae856",
+    "sha256": "dee6cc86d47c421b20a6c38a7873cf9c4da7b603a7eeb2c319c2a1c9473443e7"
+  },
+  {
+    "hour": "2025092804",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092804.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092804.csv.gz",
+    "size": 2886857,
+    "etag": "e0feded62be295a65c498d1566e52cc3",
+    "sha256": "5647b4f0698ccafe404e78ceb1237085747685d5aa5f9eae4da692f805b84908"
+  },
+  {
+    "hour": "2025092805",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092805.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092805.csv.gz",
+    "size": 2733311,
+    "etag": "c69f99a749026c9b328c938f91a19b65",
+    "sha256": "f1c91961e3d9c19a8b52aeb32aecaecc79b6495e81a5908c4b86e5861e857d14"
+  },
+  {
+    "hour": "2025092806",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092806.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092806.csv.gz",
+    "size": 3213366,
+    "etag": "dd1cd1f7342592432fdd2744cc1aacea",
+    "sha256": "f59c915a1eaac9ad03d604c1405c08225e27ab326cee64f8d31a8f14e62194b0"
+  },
+  {
+    "hour": "2025092807",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092807.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092807.csv.gz",
+    "size": 3556997,
+    "etag": "671dc19449b09494d4f41483b1bc6e98",
+    "sha256": "86fb87111919209b77ece1c1346fadbcc5af1e8e3459d578f387b08b30772478"
+  },
+  {
+    "hour": "2025092808",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092808.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092808.csv.gz",
+    "size": 4046875,
+    "etag": "ade162d385cb41dd59accb0f95d99aeb",
+    "sha256": "968227beb60dbf9d1050f3a3eec81b5e17d092f6e4fa228e775ffbb524db7185"
+  },
+  {
+    "hour": "2025092809",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092809.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092809.csv.gz",
+    "size": 4129343,
+    "etag": "01260adf29916044859d356e7ec8ce84",
+    "sha256": "d6c26fc3d2e6a2c43a479205c444ef9814b140bd46011fdec23b3a39fa239d0c"
+  },
+  {
+    "hour": "2025092810",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092810.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092810.csv.gz",
+    "size": 3651911,
+    "etag": "c9977303ce3b96d0e3e9fd439e73cba4",
+    "sha256": "95a84e8f1c02dd333d52eb7a7a479a6c2193a3bbef51f3e39975d077a52aff67"
+  },
+  {
+    "hour": "2025092811",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092811.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092811.csv.gz",
+    "size": 3978579,
+    "etag": "ee57e5ef7ed150710f2677b1ef328311",
+    "sha256": "2fef667978f4a0fc7193726843eb5d044ae0a36de3c576c0e6aeb3bdb5c5ede6"
+  },
+  {
+    "hour": "2025092812",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092812.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092812.csv.gz",
+    "size": 4939270,
+    "etag": "17a6517ddafd685c53f78ae2060c60f4",
+    "sha256": "00cae2c55956813172a6857dffbec84130e4bb720be134c296ea5093dc9ac50c"
+  },
+  {
+    "hour": "2025092813",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092813.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092813.csv.gz",
+    "size": 4939588,
+    "etag": "4a2b0526c38e9c8a385bd7af21203250",
+    "sha256": "d9af9b585eaf9cc92fd549df5735fff9adfbad484b8c44e2af45b1885792058d"
+  },
+  {
+    "hour": "2025092814",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092814.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092814.csv.gz",
+    "size": 4554458,
+    "etag": "a766cd6a722fefc99c92bf50ec869334",
+    "sha256": "f4704d8d4ed77f74b8d8b1b61e2ab6bc79b79fd419f8b542a7faaaed8bb98327"
+  },
+  {
+    "hour": "2025092815",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092815.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092815.csv.gz",
+    "size": 4686776,
+    "etag": "06434a3fa5f931fb5ee849c148a172e4",
+    "sha256": "7771a41840025ee9058153ef0dfb7852b0793746de2848d04a4b8e89c7a66caf"
+  },
+  {
+    "hour": "2025092816",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092816.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092816.csv.gz",
+    "size": 5345550,
+    "etag": "2e09287fb6020b36601b206e0880539c",
+    "sha256": "aaa52974e37b51f3f21fd725f792a3201e3c0b2936e4bbdc6578d7800f29e0a0"
+  },
+  {
+    "hour": "2025092817",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092817.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092817.csv.gz",
+    "size": 5346186,
+    "etag": "72b293102644c1a0564378ef552149e0",
+    "sha256": "9b2462abc9d8f07e308a21068553ecad8efaace6919f2e13e80fda7d9c26ea06"
+  },
+  {
+    "hour": "2025092818",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092818.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092818.csv.gz",
+    "size": 4045749,
+    "etag": "2d56b9df338412f4713b5819a61c5622",
+    "sha256": "c9348153efc748bd2f2b5f5a48f686f61b7648020be2a915b95f0ffbbf121987"
+  },
+  {
+    "hour": "2025092819",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092819.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092819.csv.gz",
+    "size": 3872840,
+    "etag": "9bfb8506e2a71342aa7212324081ba9c",
+    "sha256": "3c5e7b27b6cac831f84e7f185d612991faabac9611e9b6754c106a917939ecd3"
+  },
+  {
+    "hour": "2025092820",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092820.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092820.csv.gz",
+    "size": 5030808,
+    "etag": "97dfc99c3f8b9aca566817eef84b9667",
+    "sha256": "3a2f987710c869d8df9f3c40b064aca568a63168c9287e308d825b787f8e1d51"
+  },
+  {
+    "hour": "2025092821",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092821.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092821.csv.gz",
+    "size": 3840860,
+    "etag": "00ff32152e94cb198d395d85d39265ab",
+    "sha256": "45b7de82b515e3a8d7503c4a701cc5b6660f5a3b5675b05ce361f88a49a7d36d"
+  },
+  {
+    "hour": "2025092822",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092822.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092822.csv.gz",
+    "size": 7951331,
+    "etag": "c9730cf8b5e856681c494ae02a7f7c74",
+    "sha256": "fb9aadfaec938e0faad6cf095928ba0b19a1d46c2f1de78ac1f39de02c540813"
+  },
+  {
+    "hour": "2025092823",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092823.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092823.csv.gz",
+    "size": 6810601,
+    "etag": "5634593c9b4e2710887f88542410f1b6",
+    "sha256": "50d9b66ab6d2632281d494f30f72c919a871375fa812cd482907d8474f4d601d"
+  },
+  {
+    "hour": "2025092900",
+    "key": "spot/orderbooks/202509/BTC_USDT-2025092900.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202509/BTC_USDT-2025092900.csv.gz",
+    "size": 6218984,
+    "etag": "c8039c798d9cfd3e9fa887721481aa15",
+    "sha256": "1a80452785a535350054e9bde2f74c6eb84df0e4ffee5968699406520d99bb3f"
+  },
+  {
+    "hour": "2026060123",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060123.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060123.csv.gz",
+    "size": 6560108,
+    "etag": "0726c93915aee0c92b540307d23ddf58",
+    "sha256": "67f7647430dbffc50b676276b0ef1dacb33e474a277d02ee05d5595e416816be"
+  },
+  {
+    "hour": "2026060200",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060200.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060200.csv.gz",
+    "size": 7263352,
+    "etag": "73bbd61d694ec27d2e6008220b159145",
+    "sha256": "f950a9d657ff5b924854b86e475a1b7dc70c14d8e750f0a61bbba3ae4003f298"
+  },
+  {
+    "hour": "2026060201",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060201.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060201.csv.gz",
+    "size": 8492137,
+    "etag": "3c95c31319432cae108248555ce56ee4-2",
+    "sha256": "2d08be103fb029c97be8172f36437c2a2e8df382b4cd74cc69bdf63e6d6b88d3"
+  },
+  {
+    "hour": "2026060202",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060202.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060202.csv.gz",
+    "size": 11778828,
+    "etag": "3598304cc3bac44b3d1236cfd6590156-2",
+    "sha256": "1b09259394759c202b15f8d218fadc6d456ece4a57a878dbb4650848c02ce852"
+  },
+  {
+    "hour": "2026060203",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060203.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060203.csv.gz",
+    "size": 7385753,
+    "etag": "4f6e30c6074a6e667c2b4450b6a674ee",
+    "sha256": "eab91f1e8039d2cccf86e143642e69e935723c186e5ef8e0df012311cc055298"
+  },
+  {
+    "hour": "2026060204",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060204.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060204.csv.gz",
+    "size": 6397403,
+    "etag": "4e462d06eb9247abf4a02b0b515cbd2c",
+    "sha256": "b431d155d57e95a51b5648e73ab76f0e2c70cb551f6c5c7957e4e0f19af8fb72"
+  },
+  {
+    "hour": "2026060205",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060205.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060205.csv.gz",
+    "size": 8215696,
+    "etag": "0839a03149b09287d6975d0132d0910e",
+    "sha256": "47a4368f5c2985305906f8200a33e4b7c00b187eb7955c4074198ac50955bee6"
+  },
+  {
+    "hour": "2026060206",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060206.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060206.csv.gz",
+    "size": 8595296,
+    "etag": "31ddf3829c2cf9689cea119e746841cc-2",
+    "sha256": "f05cf7262e3d7f15a0ff4e206765eaa112bec7cd15000db9d755982651871d5f"
+  },
+  {
+    "hour": "2026060207",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060207.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060207.csv.gz",
+    "size": 9769151,
+    "etag": "b5e60fb3cf6a0b13fbcc0513ee9ce794-2",
+    "sha256": "5fd0802ceedca7d7d3fc29e98c7125138ab745fe76112cd56e927edb68a276d6"
+  },
+  {
+    "hour": "2026060208",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060208.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060208.csv.gz",
+    "size": 8163958,
+    "etag": "51642103b4bb3e2ffd448a20b33c4a0f",
+    "sha256": "9d4e478491303a9911706363b895c7b4311cc13faf01a0ecb08674f4ca7db1e9"
+  },
+  {
+    "hour": "2026060209",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060209.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060209.csv.gz",
+    "size": 9413395,
+    "etag": "25c37c7d08ed1d6dc652c24fb86f6dc6-2",
+    "sha256": "0cc02bc946d60b6a4fe7b52b696e9c0abc2a5ebc8f57797c4177485477f671e5"
+  },
+  {
+    "hour": "2026060210",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060210.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060210.csv.gz",
+    "size": 7425431,
+    "etag": "5e20998e589c46686352991ff77af4fe",
+    "sha256": "ecfa245aabbad4342dfb257b46fcf3b97c323ae8f6876770c962ba1e3a440bdf"
+  },
+  {
+    "hour": "2026060211",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060211.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060211.csv.gz",
+    "size": 6333055,
+    "etag": "ec9a4a267d8cf265cf7e1b6650eb757a",
+    "sha256": "72248588c49cfab30158164f0842d5bfb91400ffe0a5219dd23baa9695115072"
+  },
+  {
+    "hour": "2026060212",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060212.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060212.csv.gz",
+    "size": 8890431,
+    "etag": "cc87b2fdfc5d8c92ccd6a64d30e973c3-2",
+    "sha256": "f2e22bec1308fa4fa25820bb5200538fa3339b8a47621aab547f194ec7a3e06e"
+  },
+  {
+    "hour": "2026060213",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060213.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060213.csv.gz",
+    "size": 11405661,
+    "etag": "41551c1a91133684a8199184c17bafeb-2",
+    "sha256": "ed10235ffdaf42d635ddce2d3b7ff286ce32c20dd9e9ec8dac2d5457b6e003f0"
+  },
+  {
+    "hour": "2026060214",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060214.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060214.csv.gz",
+    "size": 16121544,
+    "etag": "bc9d779ceb1bcfd348603260df91f46e-2",
+    "sha256": "438f743d2e72d944f44448e157278bf4f3174c6edb2411bf2858f293b1095131"
+  },
+  {
+    "hour": "2026060215",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060215.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060215.csv.gz",
+    "size": 16291516,
+    "etag": "c7cd6b782a22bca13f841c783d4c4fe4-2",
+    "sha256": "49c460fc8eaf35e49e46e2f1406660e85b55ae8d615fdc603c335c8a457ac825"
+  },
+  {
+    "hour": "2026060216",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060216.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060216.csv.gz",
+    "size": 13586612,
+    "etag": "4bc5b92b57e48358b52b793e6b61581a-2",
+    "sha256": "af8005cb7b937c50a106e0f1ad184faccbc5ce1198d57544d15a08688ea71fc8"
+  },
+  {
+    "hour": "2026060217",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060217.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060217.csv.gz",
+    "size": 9892708,
+    "etag": "0ffe3d4cc3dc88b06c42be05b582968e-2",
+    "sha256": "499840f6782e839aad042333cf11972b3cba353269236df7463b00984451a897"
+  },
+  {
+    "hour": "2026060218",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060218.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060218.csv.gz",
+    "size": 9041760,
+    "etag": "85bad8b06fb0c37bcfb73a8d19482cd8-2",
+    "sha256": "1d8877728ee90d9736545ffbc38007fcf06d5c0d325d1b4fe6b1f8ccb7a1a5f5"
+  },
+  {
+    "hour": "2026060219",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060219.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060219.csv.gz",
+    "size": 12247513,
+    "etag": "88e0280a8a580babd85ba501c6af5494-2",
+    "sha256": "8c27e423e4df8ca5eba4a11857a65534afe4d073fe4f76b8e7be8ecbadfc679f"
+  },
+  {
+    "hour": "2026060220",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060220.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060220.csv.gz",
+    "size": 10952461,
+    "etag": "b2da469eccb9c7358d185ee07d5d6835-2",
+    "sha256": "5cef60c04e4426f88135ff87a2f70f3afdc6fdc63b09b6a117990f35c4dfa2e7"
+  },
+  {
+    "hour": "2026060221",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060221.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060221.csv.gz",
+    "size": 8143849,
+    "etag": "6ec1d70cc71ec3cf506230eb30ccda76",
+    "sha256": "9827ee14470b9e7a974283439de4c9eb6616e6d49ca9d4832d0367942c0e8e10"
+  },
+  {
+    "hour": "2026060222",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060222.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060222.csv.gz",
+    "size": 13359715,
+    "etag": "92e0e241b0fd76865ba83daf91492390-2",
+    "sha256": "e0b31ffd69602ca1e588e6978558aa8793cc03cf52c592fed035072455fd75c3"
+  },
+  {
+    "hour": "2026060223",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060223.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060223.csv.gz",
+    "size": 13745757,
+    "etag": "0498596bcba5e4b68adbc064df22aac0-2",
+    "sha256": "80962958bdb9c0494999f5972bbb3329a4629ab70a77bf42765b60e2cfaf9548"
+  },
+  {
+    "hour": "2026060300",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060300.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060300.csv.gz",
+    "size": 9977893,
+    "etag": "5d1ef9fa594a752e4f22c5ea8e8afda9-2",
+    "sha256": "10b006f4738d7c3851e7a65e88e9c304d64c0431951ce1befe569a25781154df"
+  },
+  {
+    "hour": "2026060301",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060301.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060301.csv.gz",
+    "size": 9461088,
+    "etag": "26fb4eb4ea196eacd45b64b3d41a41e7-2",
+    "sha256": "ad968ab39bffd0d06b91756cc538490af5fa52b43cf3e029585adcbe63f19219"
+  },
+  {
+    "hour": "2026060302",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060302.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060302.csv.gz",
+    "size": 8453824,
+    "etag": "36214abe67bc869d4935e9b549228841-2",
+    "sha256": "230f8033e8c662298b098235c05bc60ef91885201fdfe5d00fa9cbf85f36bf63"
+  },
+  {
+    "hour": "2026060303",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060303.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060303.csv.gz",
+    "size": 12638376,
+    "etag": "95833eb5be86ee7d20c7a7a5ebeaeb81-2",
+    "sha256": "77622b4d7052080fee3a45ea5b5154b7b028baba6833aea4d8bf731cd498c97b"
+  },
+  {
+    "hour": "2026060304",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060304.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060304.csv.gz",
+    "size": 11024395,
+    "etag": "21269da9d2f955bf83a7906bd61d01d0-2",
+    "sha256": "deb058e820a144d94b07dc814331d6d59966f539d21a86e683eb352aac214376"
+  },
+  {
+    "hour": "2026060305",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060305.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060305.csv.gz",
+    "size": 13017041,
+    "etag": "95a7a9378b267b8b5e72bcb40a86801b-2",
+    "sha256": "01fe342da0cbeb93c7094b64a35146899ee6ae3fb571218c1c1d62a027b18a46"
+  },
+  {
+    "hour": "2026060306",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060306.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060306.csv.gz",
+    "size": 10966304,
+    "etag": "9e2e53fc0a8983ffdeb8a4592affcef1-2",
+    "sha256": "0082956d0ad3fd4c3b1aabecd9e5e98885d80bcffcc2101874b5dfb0956d8b41"
+  },
+  {
+    "hour": "2026060307",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060307.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060307.csv.gz",
+    "size": 8183074,
+    "etag": "3131b18fb546b3cc38ae2d6884b04a91",
+    "sha256": "c8e9d49d11cfcb94ed96e0c7ebe92db5de9d59c9f902f4ba97885646bac86afd"
+  },
+  {
+    "hour": "2026060308",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060308.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060308.csv.gz",
+    "size": 8115967,
+    "etag": "85443d7be1f74cdd747028223cd555e7",
+    "sha256": "ccb980ca1c3892512f5aa132cff2de3cd4d339eccc36bc533fd34d72e41a8ce7"
+  },
+  {
+    "hour": "2026060309",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060309.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060309.csv.gz",
+    "size": 8508438,
+    "etag": "402183285e610cb39ebf06c54dffe424-2",
+    "sha256": "2b1c6a288b4ca73540a7e60792c94f35dd35da33d04c611377c0031a5e6a0d4e"
+  },
+  {
+    "hour": "2026060310",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060310.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060310.csv.gz",
+    "size": 8663407,
+    "etag": "b792b7265e4391e9ab177bbaf1ee7b8f-2",
+    "sha256": "0e1f7e77d8c15723f3f76f08de7eb96691b1d27f408f952e92bccbaf2f58f924"
+  },
+  {
+    "hour": "2026060311",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060311.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060311.csv.gz",
+    "size": 6400202,
+    "etag": "ae894f7a7dc254f6decb80b82178693f",
+    "sha256": "9651873f085d97823fcda996f1a89348f4e9804981b549b3bd926ca7f1ccf9f8"
+  },
+  {
+    "hour": "2026060312",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060312.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060312.csv.gz",
+    "size": 9188908,
+    "etag": "7a179e7b7becee2c564bf46029c04e2b-2",
+    "sha256": "60ed10791cd1572d2e5732fd0e158d46ab15437ab4dbef3f47d7a659f160a70f"
+  },
+  {
+    "hour": "2026060313",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060313.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060313.csv.gz",
+    "size": 13647469,
+    "etag": "54d1e9927f0068576f16ea17d3ca855d-2",
+    "sha256": "52218e3d7880df41bd050cee4df123f730086acad7584a3365aa8a1a4f8215c6"
+  },
+  {
+    "hour": "2026060314",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060314.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060314.csv.gz",
+    "size": 14382455,
+    "etag": "2f39c0f9a7fb5af4f6cb2b95f2104e43-2",
+    "sha256": "6439ce7a34b81c6948bb81ba360d884b2bf86ed55b8603b5b1ed19e0e796800a"
+  },
+  {
+    "hour": "2026060315",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060315.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060315.csv.gz",
+    "size": 13801334,
+    "etag": "a7cdd7ef78cd7282ad8594447d278c05-2",
+    "sha256": "3c076e077dd48274d2a485032bc251a916bbd3e8fbf7709c67318824d7bd2a91"
+  },
+  {
+    "hour": "2026060316",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060316.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060316.csv.gz",
+    "size": 15814065,
+    "etag": "8a5f7504ed1df37f4599be0955d716ae-2",
+    "sha256": "ec7830efd541d45a074f7c8b0a7219c354805bb420c6bc2a4fc62e5e137105b1"
+  },
+  {
+    "hour": "2026060317",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060317.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060317.csv.gz",
+    "size": 11988140,
+    "etag": "c2f0e605f50cb79c2b1781bd1f32cb0a-2",
+    "sha256": "6bac754dc90263b2d1d551280ecea77f6d7d4b717c8d87a5bb444083a47f33e9"
+  },
+  {
+    "hour": "2026060318",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060318.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060318.csv.gz",
+    "size": 9500218,
+    "etag": "e2e10bc0738f9d37be3d114435c9ac37-2",
+    "sha256": "ee88e8111efacf736c91fe4f54f333bf4fbe58160c3b7d208292652ac902e7cd"
+  },
+  {
+    "hour": "2026060319",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060319.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060319.csv.gz",
+    "size": 10038435,
+    "etag": "8190aa0af3def33f80cd83309de4f34a-2",
+    "sha256": "9900a38f8251b309e012d450b34814004fff3ba9092c32dc964fe654487e3425"
+  },
+  {
+    "hour": "2026060320",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060320.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060320.csv.gz",
+    "size": 13096653,
+    "etag": "0571f07b9018b81a6c35e02febc04a3c-2",
+    "sha256": "6c85a92a68e8f5212c76461f82436a2dd7e811fa06524e37b05fc8fbc05ec215"
+  },
+  {
+    "hour": "2026060321",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060321.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060321.csv.gz",
+    "size": 12432775,
+    "etag": "d921e270ed3b0a37e91f7a31a3b93943-2",
+    "sha256": "916f0ff7708b6f2a7207eb98d8dc2c0602157e4ec0606f4c7addfbc0be20254e"
+  },
+  {
+    "hour": "2026060322",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060322.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060322.csv.gz",
+    "size": 15923458,
+    "etag": "bf825e113df30b1c19fd704b607e19a3-2",
+    "sha256": "5ce7b83f3a62ba6c340715e402824eb56a20c327f04aa828fa02e01f8b0a5e02"
+  },
+  {
+    "hour": "2026060323",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060323.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060323.csv.gz",
+    "size": 15245561,
+    "etag": "ec668de945118701e4f7600e75ef410e-2",
+    "sha256": "ef84e62404da4c6b5566255aeef65fc06eac5121b4a1d038c10579d05b2d13fe"
+  },
+  {
+    "hour": "2026060400",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060400.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060400.csv.gz",
+    "size": 20962731,
+    "etag": "67d4b9f1540ea2d2cadd3c3e5ee25926-3",
+    "sha256": "6a7edbf107fecde3ca95369344e2a91c5b15eaf6cbfe4abdb6a06d2a6be4f39a"
+  },
+  {
+    "hour": "2026060401",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060401.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060401.csv.gz",
+    "size": 23811078,
+    "etag": "2b35f32408f78ef404c08e249b21440a-3",
+    "sha256": "1713adb0fe13bcf3ee7dc9c4c4ca16c05b4e51846d2e34e077f2864a8eb3367c"
+  },
+  {
+    "hour": "2026060402",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060402.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060402.csv.gz",
+    "size": 21648521,
+    "etag": "47efd208b6d139c1e58366078fe743e4-3",
+    "sha256": "d691382dc6b2d499618c38afb0303f66e6d7ddb8948c08c4a25a25ee3264f937"
+  },
+  {
+    "hour": "2026060403",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060403.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060403.csv.gz",
+    "size": 15891544,
+    "etag": "9012f3bfc812c0a4d7e5d462d5656677-2",
+    "sha256": "e90b07ee4e7ea052567519ce679842b43672bbe08e0070226daf73b0c876c717"
+  },
+  {
+    "hour": "2026060404",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060404.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060404.csv.gz",
+    "size": 12490297,
+    "etag": "25baa4600a4566248af7091a3b464fee-2",
+    "sha256": "f174851586eef3a41dc1f9d29c77f60fce042305d4073ecfb553c9a2a8c76bf4"
+  },
+  {
+    "hour": "2026060405",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060405.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060405.csv.gz",
+    "size": 14602729,
+    "etag": "5f9ff3beba0e2ee3c7690a036572143a-2",
+    "sha256": "53bf0421881ae3af9b3c6756f1806ae70111b8022c9f795dbddaad0cbd330ec3"
+  },
+  {
+    "hour": "2026060406",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060406.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060406.csv.gz",
+    "size": 11948019,
+    "etag": "5e38c69f80b04245497742d1d965d4b1-2",
+    "sha256": "99e8dc1555d1fa17781cc3f2dd5c5440ef0ebb5b720d1ef032e8f11f03812257"
+  },
+  {
+    "hour": "2026060407",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060407.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060407.csv.gz",
+    "size": 11961040,
+    "etag": "624ca9f4bfe15c1da2cd22e80af0e022-2",
+    "sha256": "81930e6487225d280635461317249d7aeef93e654b73f14ea0f96e1da0db0ef3"
+  },
+  {
+    "hour": "2026060408",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060408.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060408.csv.gz",
+    "size": 14021849,
+    "etag": "67ab4ca42036e6797ea9778166a15879-2",
+    "sha256": "73cbfaeac98599a71b3ccf8bb7cb657aa75afb9a305f81b440becf2ecea7d2d8"
+  },
+  {
+    "hour": "2026060409",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060409.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060409.csv.gz",
+    "size": 14651434,
+    "etag": "eb7e8ce8d3dab35633203c106b0c28a2-2",
+    "sha256": "f53ffdee4b08a55402e8e5ae7add0de3c24577bde7ea5bd326b048d71279a50c"
+  },
+  {
+    "hour": "2026060410",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060410.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060410.csv.gz",
+    "size": 14426076,
+    "etag": "2d7da1f117203fccb6fc3fe83b85ac68-2",
+    "sha256": "59ce3ec3b18a373e74fb1cb65b1e1a6a3660483c80d694cfa8955cad63e91862"
+  },
+  {
+    "hour": "2026060411",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060411.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060411.csv.gz",
+    "size": 12613336,
+    "etag": "c980db0368c2686cbfb1be129f4bc65f-2",
+    "sha256": "e54bce3e92b16102f8450360f3407048ff01d7d60d8977591d0725d538d4c032"
+  },
+  {
+    "hour": "2026060412",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060412.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060412.csv.gz",
+    "size": 17323784,
+    "etag": "c13041289fc550e644bea2a77e4fa2e9-3",
+    "sha256": "c977da9c0996e7bf51a1bd93c34100b5d850bec7439bf360165c81dd36d1d837"
+  },
+  {
+    "hour": "2026060413",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060413.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060413.csv.gz",
+    "size": 19768338,
+    "etag": "01bb7c970ff2ef31d90f6e8ef3eaf0ea-3",
+    "sha256": "67775ec3ec0bd3c7b54102a72a86a12415f160c9ea3a76dafc320ea250899b10"
+  },
+  {
+    "hour": "2026060414",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060414.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060414.csv.gz",
+    "size": 16744319,
+    "etag": "910dd8fa249d6df7b7ba3e2571810668-2",
+    "sha256": "202c561c92855d40b99fbb0fd576ffc4275f671e46546c345476cc489f8276ba"
+  },
+  {
+    "hour": "2026060415",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060415.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060415.csv.gz",
+    "size": 14955491,
+    "etag": "ce42b47ac3278d6761e45e08dd92d559-2",
+    "sha256": "1e5644e9b72dc9cdbdc9973365395c11ccecd58a82441031d936f7dbbb437d82"
+  },
+  {
+    "hour": "2026060416",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060416.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060416.csv.gz",
+    "size": 13158119,
+    "etag": "9fc0d524ee63db5a77591f5d792e2de8-2",
+    "sha256": "26d7375d21925709ff766c0515541c6a80d33979a88fb76a8d0525f7e30f03ca"
+  },
+  {
+    "hour": "2026060417",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060417.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060417.csv.gz",
+    "size": 14176373,
+    "etag": "07f5d61391ca77c4a0990017106950bc-2",
+    "sha256": "6129316063d7ca57ac5bd3c8b1d4a41f12771826d4d4758d3975d05b455d320c"
+  },
+  {
+    "hour": "2026060418",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060418.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060418.csv.gz",
+    "size": 13676963,
+    "etag": "6a7c3844cd32579cecae50d8762be0ea-2",
+    "sha256": "d01be9e1fce34fcd6b7c7db2e7fd7bfba21c4e039ad44b0dcb6da58654d38ad6"
+  },
+  {
+    "hour": "2026060419",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060419.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060419.csv.gz",
+    "size": 12022205,
+    "etag": "09036e20b7b9178d0c97c16c3140943e-2",
+    "sha256": "fc7846e84c63914eda610ef360ad5cb74b856878cefbf47a9240b8ccbc8e1ba3"
+  },
+  {
+    "hour": "2026060420",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060420.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060420.csv.gz",
+    "size": 11380958,
+    "etag": "c06b14f8cfec7c4c387b283c74933bcc-2",
+    "sha256": "82a0b8a23d797f6cd44bc6c3ef5112cf1f705ad4e4c006a8d1e5496ea60e14ce"
+  },
+  {
+    "hour": "2026060421",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060421.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060421.csv.gz",
+    "size": 10966260,
+    "etag": "e48cd166a1f2f45583c3a5010fea9266-2",
+    "sha256": "07b73fa43d58a2b8ba9b5fd0cfd3da674c6f67142b6516b095ac07f9833e9c8e"
+  },
+  {
+    "hour": "2026060422",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060422.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060422.csv.gz",
+    "size": 15832062,
+    "etag": "bc16b56c336ad6bbe1e55a0e7f123fff-2",
+    "sha256": "0fe9fbbbd06a21a5e4cb1d8d9d15463149d3903dc44d5f7a4f4b309cd6411be5"
+  },
+  {
+    "hour": "2026060423",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060423.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060423.csv.gz",
+    "size": 10993480,
+    "etag": "6ed8966f73033d3a5a0a59a01942efb1-2",
+    "sha256": "bc203060a8f0ffc7a5a9f4ba386c114831d273115d65a8a10261e49b644fe1c6"
+  },
+  {
+    "hour": "2026060500",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026060500.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026060500.csv.gz",
+    "size": 12426178,
+    "etag": "ba7f9cde10a44334ab8d7dc834cac134-2",
+    "sha256": "906c4337b6a0c7f9d9a3e695effc313555bed917cfa6a7dc795c2318998a4f08"
+  },
+  {
+    "hour": "2026062623",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062623.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062623.csv.gz",
+    "size": 4189585,
+    "etag": "030a38cf67724e247c082cb90f443327",
+    "sha256": "7fe9587f851212ebae7f509c036f4ee6b3574c104728b7596e9de8364e11dec5"
+  },
+  {
+    "hour": "2026062700",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062700.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062700.csv.gz",
+    "size": 4679067,
+    "etag": "d98b07f11af144872261bfc187daab08",
+    "sha256": "24694b0ec9ff322698c2f07631c221cbe1c1e3d648922d7451f3940118fc4115"
+  },
+  {
+    "hour": "2026062701",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062701.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062701.csv.gz",
+    "size": 3996025,
+    "etag": "3a59f0565f3333efba8c45500100b8c7",
+    "sha256": "150cdc82ffe4d8e2c1c7f40590e98f9f829458fde4ade62a06d8b5ef989d7d51"
+  },
+  {
+    "hour": "2026062702",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062702.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062702.csv.gz",
+    "size": 5634554,
+    "etag": "7980f52d27b093c060b6a36e782b2b0c",
+    "sha256": "40129440c5667432cb87ff5da190bd1de42039f402cdceb0226135eb64b43709"
+  },
+  {
+    "hour": "2026062703",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062703.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062703.csv.gz",
+    "size": 5361757,
+    "etag": "b395e28d29d45aca9bd889cbdc66b74e",
+    "sha256": "2b1c6801c44f3dfe7638a5f63e4e23a012d391227173e8f6eaef136d9b909fd7"
+  },
+  {
+    "hour": "2026062704",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062704.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062704.csv.gz",
+    "size": 4785523,
+    "etag": "9c1a2e74230a77423567a02375db4c95",
+    "sha256": "a9fd180d80c4ff5e84a1a9c23710031a7db86085ab370e68b409b8b8624eefc8"
+  },
+  {
+    "hour": "2026062705",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062705.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062705.csv.gz",
+    "size": 4644978,
+    "etag": "54bd3b2ca0cad707b4ccf30d12fc4ec5",
+    "sha256": "ed8afed6381a50f98731d3775adb90f288c525a637dd7c211f33ec56c2cddfda"
+  },
+  {
+    "hour": "2026062706",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062706.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062706.csv.gz",
+    "size": 5030737,
+    "etag": "0f94fcf8d6cec6ee8c965392f5e412d8",
+    "sha256": "ef77bce199b78625084393c916316e12c2153cee541b8bf712755d82720a7875"
+  },
+  {
+    "hour": "2026062707",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062707.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062707.csv.gz",
+    "size": 4469351,
+    "etag": "edc870dfd2b938b106e0a90375f9d1cb",
+    "sha256": "6477131efa57db1ee6148691a31a6dde9a174e732fa6856cb9ffa22b6e55b023"
+  },
+  {
+    "hour": "2026062708",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062708.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062708.csv.gz",
+    "size": 4214926,
+    "etag": "1c6f0db63f310f2fdf119163baffa219",
+    "sha256": "83547870c0d5896511f90ebbc55f0d292a38eddc98bddeebba25cd73df863870"
+  },
+  {
+    "hour": "2026062709",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062709.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062709.csv.gz",
+    "size": 4154820,
+    "etag": "3a741de9149f859871a65f5e72c0b14c",
+    "sha256": "7a56a20760041d83aff9f36a2ba1269eb698a21fa9a0b868da6f4ade7dd9ec6c"
+  },
+  {
+    "hour": "2026062710",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062710.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062710.csv.gz",
+    "size": 3654906,
+    "etag": "6f9a803161c6155a49cda6e919a8f95c",
+    "sha256": "d033344f1d64c7e482f8fef53f2d67c569b3e82dd7919d818abe9bea52135a0f"
+  },
+  {
+    "hour": "2026062711",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062711.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062711.csv.gz",
+    "size": 5158674,
+    "etag": "f35f6c1d27c776356c4cbdc22c0a936d",
+    "sha256": "61a6c05f760ed83a35a7a1e1bf12ad4c07ae28fced1cf1bfa58a0e676374aebf"
+  },
+  {
+    "hour": "2026062712",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062712.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062712.csv.gz",
+    "size": 4699467,
+    "etag": "21bb6fc50e3b9f07721d0322d79429da",
+    "sha256": "132f85a99a9c394bbeaf108ff48fe753e5aefb3c44e4eedb238bf7a1f6d51ade"
+  },
+  {
+    "hour": "2026062713",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062713.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062713.csv.gz",
+    "size": 5840858,
+    "etag": "1c430194f87fde540d408e51fe9938da",
+    "sha256": "e8a76e655a93e748882eb0e8baf88d0156e66a93e3e681c406b20d09ed5f9135"
+  },
+  {
+    "hour": "2026062714",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062714.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062714.csv.gz",
+    "size": 6110908,
+    "etag": "8637ae0bf552c06a1847aa66b7558cdc",
+    "sha256": "ad0b465b8b9b832cb9a6c54bb0deecf9671df3d409c15471530fbed120988ed7"
+  },
+  {
+    "hour": "2026062715",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062715.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062715.csv.gz",
+    "size": 6993121,
+    "etag": "df85ce788a02833a4fa2af7d2a16cb1a",
+    "sha256": "5438781224a3eeed69085dc86a3b2ee9f48f4b3ab60f5bc604509c2f177d2443"
+  },
+  {
+    "hour": "2026062716",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062716.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062716.csv.gz",
+    "size": 5186466,
+    "etag": "03927dbd54342c8a53489b0e5b87b776",
+    "sha256": "f8bb366f4db8203fa1054fccda4728ea18ecee2a174a5fc627c25fb667a78135"
+  },
+  {
+    "hour": "2026062717",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062717.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062717.csv.gz",
+    "size": 6864886,
+    "etag": "deae3ee527af846dbba5ed046d06711a",
+    "sha256": "fd906f79fe1351c4a85595f94c4464e0d4cc3686b27cb22ef934efdaa90962e7"
+  },
+  {
+    "hour": "2026062718",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062718.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062718.csv.gz",
+    "size": 4914051,
+    "etag": "352eafd0a5bc2980ef60c7af44a16ef4",
+    "sha256": "64b9f1880c8d83e5fa23b1d01db4f84916663f24e8df95a49a7a6485baf17d90"
+  },
+  {
+    "hour": "2026062719",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062719.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062719.csv.gz",
+    "size": 6629024,
+    "etag": "b24d29a1715e26a3de9e09f3f6cd8c23",
+    "sha256": "07049ba15ba6e5c515e27b11d55aeebd62d30234a712e76287c94593bf4c0d8a"
+  },
+  {
+    "hour": "2026062720",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062720.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062720.csv.gz",
+    "size": 4482760,
+    "etag": "d64ec75f0000eac29a7fcfdf26964e01",
+    "sha256": "9f3fb1d2b05615e00fe66e6a02e9d97c489497caee14601868abef9d3665cc36"
+  },
+  {
+    "hour": "2026062721",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062721.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062721.csv.gz",
+    "size": 5836334,
+    "etag": "33d7c8378ca0ca0520109c155bb17495",
+    "sha256": "81ca382908f4f2fde11c41d42df41fd1db6e037a573c11edf6969d808d913154"
+  },
+  {
+    "hour": "2026062722",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062722.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062722.csv.gz",
+    "size": 7391820,
+    "etag": "781d4ea118534df6eeaffc395b6c4ae5",
+    "sha256": "cd34a53c1da6d66c678ab22df4078a0db348d73cc429642b4fa87525edbacf13"
+  },
+  {
+    "hour": "2026062723",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062723.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062723.csv.gz",
+    "size": 6166824,
+    "etag": "5e7204909dbe8038e3b79cb275739b6e",
+    "sha256": "55bba69a795f8a4c23d93e5fc21b3f16d5fc17ad935962fb67f48185aa392f11"
+  },
+  {
+    "hour": "2026062800",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062800.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062800.csv.gz",
+    "size": 5095325,
+    "etag": "4b890631632fc152bfb3d648f8219a34",
+    "sha256": "db2f0169900cd66275f7f9961906155f997a8209462bec1996f6f092943e5708"
+  },
+  {
+    "hour": "2026062801",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062801.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062801.csv.gz",
+    "size": 5139114,
+    "etag": "888653716649de628fa289af4c4f3c5d",
+    "sha256": "10b504327497d05138769a035158158444f6ef65924fa7f452e5ed33aa541f0e"
+  },
+  {
+    "hour": "2026062802",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062802.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062802.csv.gz",
+    "size": 4917790,
+    "etag": "997f69df40f2964e495f289fd1e1114f",
+    "sha256": "7015dc4b87e88dfe7ad6d00b9d0f2281bf0ae0fef783e2e0b3297550f3a1f069"
+  },
+  {
+    "hour": "2026062803",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062803.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062803.csv.gz",
+    "size": 4287141,
+    "etag": "280b3f078d56d926064814177ce3c464",
+    "sha256": "74ac25309c10f23d687191f3c5ab26e75134d1f14bad560484f211e8a1e03df5"
+  },
+  {
+    "hour": "2026062804",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062804.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062804.csv.gz",
+    "size": 4522997,
+    "etag": "307110d97808645a58c42805841120ee",
+    "sha256": "9089d8e70b342589c0995cef5a33b3bbe1aada83d2ddc775350d954a01136524"
+  },
+  {
+    "hour": "2026062805",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062805.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062805.csv.gz",
+    "size": 6148536,
+    "etag": "187540fa83c75bf3c5d45efde8fd226e",
+    "sha256": "514be8b690c02f50c4055ce142bb6d9c8cbb7d75063232077ccf133825fb1d5c"
+  },
+  {
+    "hour": "2026062806",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062806.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062806.csv.gz",
+    "size": 5240206,
+    "etag": "34b6141d0da55e7b075c5a8aee9336df",
+    "sha256": "8d90f8e46d134e7dbf5685104bc25798e65c229516f828ebe5fa4bdd4b37a87b"
+  },
+  {
+    "hour": "2026062807",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062807.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062807.csv.gz",
+    "size": 5291824,
+    "etag": "3fa8b1b071a70652439ef75724fe5455",
+    "sha256": "4c8e2fd7ca6ecf7364928d4c017943e720895ee2c8b7f451536866c577424a69"
+  },
+  {
+    "hour": "2026062808",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062808.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062808.csv.gz",
+    "size": 6356923,
+    "etag": "c5b3ae619f73d0b1794eb35ae78c5609",
+    "sha256": "e8e99ff681279a5deb676065fa867762f525e0fc036de0288bf70853cad18bb9"
+  },
+  {
+    "hour": "2026062809",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062809.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062809.csv.gz",
+    "size": 5511499,
+    "etag": "dbc960c64c65135df7ee6ce8c706d23b",
+    "sha256": "b94fca8757f2c86388a574e8805d2ed0a3c47417f5ec63ce4910e97a80f026a2"
+  },
+  {
+    "hour": "2026062810",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062810.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062810.csv.gz",
+    "size": 5327442,
+    "etag": "d30703221297db3194fcfe0b88703c43",
+    "sha256": "ab942fc4cf2f92ba09354b9e12c4f985af2cc2da07b647829540b57ba8e7d933"
+  },
+  {
+    "hour": "2026062811",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062811.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062811.csv.gz",
+    "size": 5823636,
+    "etag": "b1b2a26c5c515ae0ff6930cb01fb59d5",
+    "sha256": "39fd43e930e091088f92c42de74344be6322bf624cf551179828cafc83a00d38"
+  },
+  {
+    "hour": "2026062812",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062812.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062812.csv.gz",
+    "size": 6188963,
+    "etag": "537ac36ad79dfbad63d7d4e49f942303",
+    "sha256": "f550850e12e958fc5be3231042faa6f48393ac8b9ca97271345bfdb7d487d7ad"
+  },
+  {
+    "hour": "2026062813",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062813.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062813.csv.gz",
+    "size": 7291921,
+    "etag": "6a108e302df79aaeaefe5d5295d9ffd1",
+    "sha256": "d21af1e5d2067dedbe172746225924c3b2e9c09f4ccbdb84fddca1691ede3800"
+  },
+  {
+    "hour": "2026062814",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062814.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062814.csv.gz",
+    "size": 6513901,
+    "etag": "a9d82aa608d27d217016ea7c5a88c1d5",
+    "sha256": "9e644c5e40c859edb232c46abefefbde67d93561235451c8c51207d07691a931"
+  },
+  {
+    "hour": "2026062815",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062815.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062815.csv.gz",
+    "size": 7083959,
+    "etag": "3e88c020c53e120f1ef178a64ab1f518",
+    "sha256": "5482a9c1a9c5ba7900264ceabc6d908d7104847db3c4e6f4148583d453272973"
+  },
+  {
+    "hour": "2026062816",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062816.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062816.csv.gz",
+    "size": 8804281,
+    "etag": "b1fa7fdb0ca007cd76800c7aa9d8221d-2",
+    "sha256": "40b03927213e3c9e4a96d99368d2f772f7e7586f48cbb4d5e0578b7b93068c01"
+  },
+  {
+    "hour": "2026062817",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062817.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062817.csv.gz",
+    "size": 7614177,
+    "etag": "c6d1866c87649169ea64858e0e65041d",
+    "sha256": "4cb8bd3f76df17159b512365b869320896918022dc4efcb1577b1678dde323ca"
+  },
+  {
+    "hour": "2026062818",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062818.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062818.csv.gz",
+    "size": 6302104,
+    "etag": "6640e1d456ae316227a9755f315775fb",
+    "sha256": "81a1fe106c6a628e0197c05bc82643711ff415b5820694b64b850b7bd82a5d61"
+  },
+  {
+    "hour": "2026062819",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062819.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062819.csv.gz",
+    "size": 7397894,
+    "etag": "8be3ff83e0510d43669b8421f0e476a4",
+    "sha256": "c0e2ceb9ebd22a97e1655b2527387c2930345970174c2818f93e27e4d14151ac"
+  },
+  {
+    "hour": "2026062820",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062820.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062820.csv.gz",
+    "size": 5890529,
+    "etag": "7c77d46a9c248fd69181268c126c82f6",
+    "sha256": "6fdb7cb9e905b142c3a35683388721c7f7639775ae70a129c94a32b5f520375d"
+  },
+  {
+    "hour": "2026062821",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062821.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062821.csv.gz",
+    "size": 6609896,
+    "etag": "f66bfaac3207d45638f2c4ad56b1e201",
+    "sha256": "bc9e1c6f4eeac9eab3605e318dce9a3fa4bd30d1026ced27189e2b2586c36d74"
+  },
+  {
+    "hour": "2026062822",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062822.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062822.csv.gz",
+    "size": 14999472,
+    "etag": "e2a1a4fdef6f61820a46e09101f7a1b9-2",
+    "sha256": "7a0c68626870048af4875aa187308199c79e37894b3e7a35243190959a689ebc"
+  },
+  {
+    "hour": "2026062823",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062823.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062823.csv.gz",
+    "size": 10880884,
+    "etag": "1fa097d9c0ccd985c1b0932cfbd4aafe-2",
+    "sha256": "692c8cf6f1273073ffdb14064987d7c0381bb45fcb6ac1b4a6f305bf567927e5"
+  },
+  {
+    "hour": "2026062900",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062900.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062900.csv.gz",
+    "size": 13753038,
+    "etag": "d4e2014ec2ffc0bd1a83b457ac71e2d4-2",
+    "sha256": "db6fba6c4e8620b3051be862fc084dc10afa5582d3b6580443cc389cf2bbccba"
+  },
+  {
+    "hour": "2026062901",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062901.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062901.csv.gz",
+    "size": 11684418,
+    "etag": "5251f6660363f7208b63ad99bb5985f1-2",
+    "sha256": "77e46a1c155a1e0cb7631a9d25908a4814dc8d258fd4220ea7599f45b5f890d0"
+  },
+  {
+    "hour": "2026062902",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062902.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062902.csv.gz",
+    "size": 11850443,
+    "etag": "f7cf03035ca2181b34f163873171b63f-2",
+    "sha256": "a5572bf3455ea56e2f01b2ce04fe577ca06b0e0f21fe58af66803458124ed3b4"
+  },
+  {
+    "hour": "2026062903",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062903.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062903.csv.gz",
+    "size": 9549132,
+    "etag": "8fcaeb15a650433fea9cb8ecf245e284-2",
+    "sha256": "fe380f0ed5add582e4b117f23205e01b1f775aec1b253a859425c9ddd521a2bd"
+  },
+  {
+    "hour": "2026062904",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062904.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062904.csv.gz",
+    "size": 7142698,
+    "etag": "538b1716e48a46ed43aa0365ff8466ba",
+    "sha256": "dc42295008d8247a4734a5bb544d47b8ae60dad745518dfec7b0d85d9e742ee1"
+  },
+  {
+    "hour": "2026062905",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062905.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062905.csv.gz",
+    "size": 9093507,
+    "etag": "96724dddf2b16b031ee9f603758b13d6-2",
+    "sha256": "798e220b7f639034ce92bf0b4d17f59ec8588c1806146c1b6189f62d0cc1450f"
+  },
+  {
+    "hour": "2026062906",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062906.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062906.csv.gz",
+    "size": 7699021,
+    "etag": "359ca58c5bac30950402af378827a0fa",
+    "sha256": "1941ceb4c41ed26ef346c2dfd765869abc89fa42f9cd7d28c490e8a090c9c358"
+  },
+  {
+    "hour": "2026062907",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062907.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062907.csv.gz",
+    "size": 6845657,
+    "etag": "03be0d49461c15798a0f9f12424391b7",
+    "sha256": "0f5e4abdc78041225581fd45526ee87a538e5988e5156c22d70cf05073dc7c9b"
+  },
+  {
+    "hour": "2026062908",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062908.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062908.csv.gz",
+    "size": 8049498,
+    "etag": "1029c1af77f7335036a0cc4616c4f1f7",
+    "sha256": "52206407a7d2c944c5a767776a4caa2475b0fc55862acd6323f7166f30586177"
+  },
+  {
+    "hour": "2026062909",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062909.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062909.csv.gz",
+    "size": 7681933,
+    "etag": "cb22d3f28db65784ad6d4618dea396e0",
+    "sha256": "580a29f6483ee879365cf110e0859ab08b82f53e4f604af4cee4772940d2e648"
+  },
+  {
+    "hour": "2026062910",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062910.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062910.csv.gz",
+    "size": 7306862,
+    "etag": "233e5f037edcb2e386f224dccdb7382a",
+    "sha256": "4cda3e8504247f0708b32c651b92d1596d9b415ffb29802a13061029f6893cb1"
+  },
+  {
+    "hour": "2026062911",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062911.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062911.csv.gz",
+    "size": 7764243,
+    "etag": "94f61f8f2dc9f9040ef510d9013cfb35",
+    "sha256": "4ab852cb96f66fc053ad580c4680b6708f68954e76dcba09fa574a1a5d174d2a"
+  },
+  {
+    "hour": "2026062912",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062912.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062912.csv.gz",
+    "size": 15520476,
+    "etag": "dac007455495d8ecf95cc8d2e446afbc-2",
+    "sha256": "113a565bf7f00c3174565b8282ce83404e19e1c9aa8e0edfe8e12b62ef86b6a1"
+  },
+  {
+    "hour": "2026062913",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062913.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062913.csv.gz",
+    "size": 16932021,
+    "etag": "9c32e0ee592ee0ede3e15e6291bd1a6e-3",
+    "sha256": "92b9e0e3136ec8c5c80ad7db69953097669c973e64d37f15677e0d1c9516f3de"
+  },
+  {
+    "hour": "2026062914",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062914.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062914.csv.gz",
+    "size": 19029238,
+    "etag": "197fcf3ef22b24894343a7af7736ca2e-3",
+    "sha256": "8d016271980299101f06921b959c1993e182c28e58719b6eb7b493666a3cbf8f"
+  },
+  {
+    "hour": "2026062915",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062915.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062915.csv.gz",
+    "size": 14419526,
+    "etag": "da57f36789cb3894cbc5ee6aa5225f95-2",
+    "sha256": "4ab59b592f76b8a14e7563ecf423980ffc53701f37cdab9a2c2b8c513b0c98e6"
+  },
+  {
+    "hour": "2026062916",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062916.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062916.csv.gz",
+    "size": 10288255,
+    "etag": "bcf762c073901d41a349f7bae58c3ad3-2",
+    "sha256": "d9520de457a84b7016400fd563abfa3a0d35e665b6d5e1ed7821b277b93e576f"
+  },
+  {
+    "hour": "2026062917",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062917.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062917.csv.gz",
+    "size": 12826440,
+    "etag": "eeab56a1e577ad4cc3d70cec67f58adc-2",
+    "sha256": "ab0fff85af8c097e1227a622ddf36e8e7062725020eb0f6a4cda41adf9297744"
+  },
+  {
+    "hour": "2026062918",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062918.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062918.csv.gz",
+    "size": 7984280,
+    "etag": "b90bbf7bf52babfb59e4911b16b76540",
+    "sha256": "3a439c83bb1fd833c101b9e24148c84d0bd609ad2bf0ab03eecc6f136542b1cb"
+  },
+  {
+    "hour": "2026062919",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062919.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062919.csv.gz",
+    "size": 7796017,
+    "etag": "fe15f1063d439d78fd1d2c2603b78db4",
+    "sha256": "512dc700f02a86daf233a0688e135953a38265aceb81d9554aca5678f2980d1a"
+  },
+  {
+    "hour": "2026062920",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062920.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062920.csv.gz",
+    "size": 6709289,
+    "etag": "556d96a3cd479430f11945845b8f8e69",
+    "sha256": "1f4a5ec5898b7b0196a7c75c7d5d05795234a7b9ce477ac3bed98159cf4b2d87"
+  },
+  {
+    "hour": "2026062921",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062921.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062921.csv.gz",
+    "size": 5584559,
+    "etag": "2e2082f9e64706f0ef0f168086ae8110",
+    "sha256": "28143b8e8e7526792f7bca017e1d560515f79aadc1e477fa354563924413e9a2"
+  },
+  {
+    "hour": "2026062922",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062922.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062922.csv.gz",
+    "size": 5885066,
+    "etag": "56de9569ef088e6931b5de8a9f9e8179",
+    "sha256": "6e5b712150a322f1a83f5693401487e8bab62052b8bca7bbeb5be8de4710ee2c"
+  },
+  {
+    "hour": "2026062923",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026062923.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026062923.csv.gz",
+    "size": 5742431,
+    "etag": "35d4f17dcc3c3ed27b29c721d1e985f0",
+    "sha256": "e7fbef1f89182ce3eb9a71de5039cf5408a74f8b2d62b19779e002dabcd16ee2"
+  },
+  {
+    "hour": "2026063000",
+    "key": "spot/orderbooks/202606/BTC_USDT-2026063000.csv.gz",
+    "url": "https://gateio-public-data.s3.ap-northeast-1.amazonaws.com/spot/orderbooks/202606/BTC_USDT-2026063000.csv.gz",
+    "size": 9176726,
+    "etag": "0c8a9d1351abcbdafdac5dbc6b549635-2",
+    "sha256": "9c520b741f6fd0f10f503ae250111d6493dd669a6751b8399388ea8c9e0cf49f"
+  }
+]

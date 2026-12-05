@@ -48,8 +48,8 @@ def replay():
   dest=OUT/f'{day}.parquet'
   f=fold(day);starts=ns(day);end=starts+DAY
   missing=[pd.Timestamp(h,unit='ns',tz='UTC').isoformat() for h in range(starts-3600*NS,end+3600*NS,3600*NS) if (archive_inventory().get(pd.Timestamp(h,unit='ns',tz='UTC').strftime('%Y%m%d%H')) is None or not archive_inventory()[pd.Timestamp(h,unit='ns',tz='UTC').strftime('%Y%m%d%H')].is_file())]
-  if missing:raise RuntimeError(f'{day}: native source hours missing ({len(missing)}); no replay can be asserted: {missing[:3]}')
   if dest.exists():print('reuse',day,flush=True);continue
+  if missing:print('MISSING',day,len(missing),missing,flush=True)
   forecasts={};thresholds={}
   for m in MODELS:
    for s in SEEDS:
@@ -67,6 +67,7 @@ def replay():
    for m in MODELS:
     for s in SEEDS:data[f'{m}_{s}']=forecasts[(m,s)].p_target_fill.to_numpy()>=thresholds[(m,s)]
    pd.DataFrame(data).to_parquet(dest,index=False)
+   (OUT/f'{day}.json').write_text(json.dumps({'day':day,'missing_hours':missing,'source_quality':meta,'forecast_origins':len(t),'native_status_counts':pd.Series(data['native_status']).value_counts().to_dict()},indent=2)+'\n')
    print('COMMIT',day,'native statuses',pd.Series(data['native_status']).value_counts().to_dict(),'quality',meta['quality_batch_counts'],flush=True)
  print('phase=native_replay_complete',flush=True)
 if __name__=='__main__':
