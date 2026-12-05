@@ -1,0 +1,14 @@
+{
+  "registered_before_inventory": "reports/fallback-confirmation-protocol.md",
+  "earliest_candidate_start": "2026-11-01",
+  "minimum_contiguous_days": 14,
+  "status": "no locally available confirmed period",
+  "latest_gate_30s_month": "2026-10",
+  "latest_okx_30s_month": "2026-07",
+  "latest_okx_trade_month": "2026-11",
+  "okx_november_trade_check_days": 25,
+  "okx_november_trade_check_first": "2026-11-01",
+  "okx_november_trade_check_last": "2026-11-25",
+  "latest_completed_100ms_month": "2022-11",
+  "note": "filename and coverage-metadata inventory only; no new-period prices, targets or forecast outcomes were loaded"
+}
