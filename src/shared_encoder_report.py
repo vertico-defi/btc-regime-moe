@@ -1,0 +1,20 @@
+"""Paired head-mixture report and per-seed head/router usage diagnostics."""
+import json
+from pathlib import Path
+import numpy as np,pandas as pd
+from historical_report import interval
+from midpoint_horizons import FOLDS
+ROOT=Path('runs/shared_encoder');daily=[];diagnostics=[]
+for fold,_ in FOLDS:
+ for seed in (11,23,37):
+  a=pd.read_parquet(ROOT/f'{fold}_{seed}_single_head_forecasts.parquet');b=pd.read_parquet(ROOT/f'{fold}_{seed}_two_heads_forecasts.parquet');assert all(np.array_equal(a[k].to_numpy(),b[k].to_numpy()) for k in ('t','actual_change','benchmark_prediction'));y=a.actual_change.to_numpy();z=pd.DataFrame({'date':pd.to_datetime(a.t,unit='us',utc=True).dt.strftime('%Y-%m-%d'),'persistence':abs(y),'single_head':abs(y-a.prediction_change.to_numpy()),'moe':abs(y-b.prediction_change.to_numpy()),'benchmark':abs(y-a.benchmark_prediction.to_numpy())});z['primary']=z.moe-z.single_head;z['vs_benchmark']=z.moe-z.benchmark;g=z.groupby('date').agg(n=('moe','size'),**{k:(k,'sum') for k in ('persistence','single_head','moe','benchmark','primary','vs_benchmark')}).reset_index();g['fold']=fold;g['seed']=seed;daily.append(g);hd=np.abs(b.head0.to_numpy()-b.head1.to_numpy());w0=b.weight0.to_numpy();w1=b.weight1.to_numpy();assert np.allclose(w0+w1,1,rtol=0,atol=2e-6);diagnostics.append({'fold':fold,'seed':seed,'n':len(b),'mean_absolute_head_difference_usdt':float(hd.mean()),'median_absolute_head_difference_usdt':float(np.median(hd)),'head0_mean_weight':float(w0.mean()),'head1_mean_weight':float(w1.mean()),'both_weights_at_least_10pct_fraction':float(((w0>=.1)&(w1>=.1)).mean()),'both_weights_at_least_25pct_fraction':float(((w0>=.25)&(w1>=.25)).mean()),'head0_over_50pct_fraction':float((w0>.5).mean())})
+d=pd.concat(daily,ignore_index=True);d.to_csv(ROOT/'daily.csv',index=False);rows=[]
+for fold,g in list(d.groupby('fold'))+[('pooled',d)]:
+ n=int(g.n.sum());mae={k:float(g[k].sum()/n) for k in ('persistence','single_head','moe','benchmark')};q=[x for x in diagnostics if fold=='pooled' or x['fold']==fold];nn=sum(x['n'] for x in q);metrics={k:sum(x[k]*x['n'] for x in q)/nn for k in ('mean_absolute_head_difference_usdt','both_weights_at_least_10pct_fraction','both_weights_at_least_25pct_fraction')};r={'fold':fold,'origins':n//3,'dates':int(g.date.nunique()),'mae_usdt':mae,'skill_pct':{k:100*(1-mae[k]/mae['persistence']) for k in ('single_head','moe','benchmark')},'head_diagnostics':metrics}
+ for k in ('primary','vs_benchmark'):r[k]={'difference_usdt':float(g[k].sum()/n),'paired_7day_ci_usdt':interval(g,k)}
+ rows.append(r)
+result={'parameters':{'single_head':851,'two_heads':850,'saved_single_temporal':793},'primary':'two-head mixture minus matched single head','rows':rows,'per_seed_diagnostics':diagnostics,'bootstrap':'daily paired loss sums, seven-day blocks, seeds grouped by dates'};Path('reports/shared-encoder-results.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({'phase':'analysis_complete','rows':rows}),flush=True)
+lines=['# Shared temporal encoder: one versus two forecasting heads','','See the [registered protocol](shared-encoder-protocol.md). Lower MAE is better; comparisons use identical origins. Paired intervals use seven-day daily blocks with seeds combined within dates.','','| Fold | Origins | Persistence | Single-head control | Two-head mixture | Saved single temporal | Mixture − control [95%] | Mixture − saved [95%] |','|---|---:|---:|---:|---:|---:|---:|---:|']
+for r in rows:
+ m=r['mae_usdt'];p=r['primary'];s=r['vs_benchmark'];pl,ph=p['paired_7day_ci_usdt'];sl,sh=s['paired_7day_ci_usdt'];lines.append(f"| {r['fold']} | {r['origins']:,} | {m['persistence']:.4f} | {m['single_head']:.4f} | {m['moe']:.4f} | {m['benchmark']:.4f} | {p['difference_usdt']:+.4f} [{pl:+.4f}, {ph:+.4f}] | {s['difference_usdt']:+.4f} [{sl:+.4f}, {sh:+.4f}] |")
+lines+=['','[Aggregate JSON](shared-encoder-results.json) includes per-seed head disagreement, router usage and skill versus persistence. Raw forecasts and checkpoints remain local.'];Path('reports/shared-encoder-results.md').write_text('\n'.join(lines)+'\n')
