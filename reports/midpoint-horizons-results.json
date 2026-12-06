@@ -1,0 +1,236 @@
+{
+  "rows": [
+    {
+      "population": "all",
+      "horizon_seconds": 30,
+      "origins": 1038203,
+      "dates": 365,
+      "persistence_mae": 21.620419128051065,
+      "moe_mae": 21.38092582407615,
+      "moe_skill_pct": 1.1077181369910982,
+      "moe_minus_persistence_7day_ci_usdt": [
+        -0.2733272536568342,
+        -0.20888481535032177
+      ],
+      "single_mae": 21.394724024749173,
+      "single_skill_pct": 1.0438979094955059,
+      "single_minus_persistence_7day_ci_usdt": [
+        -0.25926149047276337,
+        -0.19491747138222248
+      ],
+      "moe_minus_single_7day_ci_usdt": [
+        -0.019292821052766373,
+        -0.008410275370518179
+      ]
+    },
+    {
+      "population": "all",
+      "horizon_seconds": 60,
+      "origins": 1038173,
+      "dates": 365,
+      "persistence_mae": 32.32111539534676,
+      "moe_mae": 32.06323416232169,
+      "moe_skill_pct": 0.7978723192894277,
+      "moe_minus_persistence_7day_ci_usdt": [
+        -0.2973306042659407,
+        -0.2218467065712747
+      ],
+      "single_mae": 32.068530646305256,
+      "single_skill_pct": 0.7814852487357804,
+      "single_minus_persistence_7day_ci_usdt": [
+        -0.2921536061865186,
+        -0.21623735828889606
+      ],
+      "moe_minus_single_7day_ci_usdt": [
+        -0.01155612884734969,
+        0.0006399348796550465
+      ]
+    },
+    {
+      "population": "all",
+      "horizon_seconds": 120,
+      "origins": 1038113,
+      "dates": 365,
+      "persistence_mae": 47.04586880233655,
+      "moe_mae": 46.81574356548854,
+      "moe_skill_pct": 0.4891507856192079,
+      "moe_minus_persistence_7day_ci_usdt": [
+        -0.26549424678483163,
+        -0.19638496772490002
+      ],
+      "single_mae": 46.80853561542273,
+      "single_skill_pct": 0.5044718972264661,
+      "single_minus_persistence_7day_ci_usdt": [
+        -0.2724229348225991,
+        -0.20392197826225164
+      ],
+      "moe_minus_single_7day_ci_usdt": [
+        0.004395570046522766,
+        0.010247692672456269
+      ]
+    },
+    {
+      "population": "all",
+      "horizon_seconds": 300,
+      "origins": 1037933,
+      "dates": 365,
+      "persistence_mae": 75.4527109810235,
+      "moe_mae": 75.26416188071228,
+      "moe_skill_pct": 0.2498904252209555,
+      "moe_minus_persistence_7day_ci_usdt": [
+        -0.2203216199902476,
+        -0.1576261010696982
+      ],
+      "single_mae": 75.249419760235,
+      "single_skill_pct": 0.26942865027027585,
+      "single_minus_persistence_7day_ci_usdt": [
+        -0.23350658427802123,
+        -0.17387049442039812
+      ],
+      "moe_minus_single_7day_ci_usdt": [
+        0.007237530039551112,
+        0.02265250854291123
+      ]
+    },
+    {
+      "population": "all",
+      "horizon_seconds": 900,
+      "origins": 1037333,
+      "dates": 365,
+      "persistence_mae": 131.47989829045574,
+      "moe_mae": 131.28337380571136,
+      "moe_skill_pct": 0.1494711262327142,
+      "moe_minus_persistence_7day_ci_usdt": [
+        -0.2680479004497483,
+        -0.12372021857617366
+      ],
+      "single_mae": 131.25703960701787,
+      "single_skill_pct": 0.16950019458148446,
+      "single_minus_persistence_7day_ci_usdt": [
+        -0.2911252975114339,
+        -0.1563420750910333
+      ],
+      "moe_minus_single_7day_ci_usdt": [
+        0.012671715758169205,
+        0.040583799342513015
+      ]
+    },
+    {
+      "population": "common_dates",
+      "horizon_seconds": 30,
+      "origins": 1038203,
+      "dates": 365,
+      "persistence_mae": 21.620419128051065,
+      "moe_mae": 21.38092582407615,
+      "moe_skill_pct": 1.1077181369910982,
+      "moe_minus_persistence_7day_ci_usdt": [
+        -0.2733272536568342,
+        -0.20888481535032177
+      ],
+      "single_mae": 21.394724024749173,
+      "single_skill_pct": 1.0438979094955059,
+      "single_minus_persistence_7day_ci_usdt": [
+        -0.25926149047276337,
+        -0.19491747138222248
+      ],
+      "moe_minus_single_7day_ci_usdt": [
+        -0.019292821052766373,
+        -0.008410275370518179
+      ]
+    },
+    {
+      "population": "common_dates",
+      "horizon_seconds": 60,
+      "origins": 1038173,
+      "dates": 365,
+      "persistence_mae": 32.32111539534676,
+      "moe_mae": 32.06323416232169,
+      "moe_skill_pct": 0.7978723192894277,
+      "moe_minus_persistence_7day_ci_usdt": [
+        -0.2973306042659407,
+        -0.2218467065712747
+      ],
+      "single_mae": 32.068530646305256,
+      "single_skill_pct": 0.7814852487357804,
+      "single_minus_persistence_7day_ci_usdt": [
+        -0.2921536061865186,
+        -0.21623735828889606
+      ],
+      "moe_minus_single_7day_ci_usdt": [
+        -0.01155612884734969,
+        0.0006399348796550465
+      ]
+    },
+    {
+      "population": "common_dates",
+      "horizon_seconds": 120,
+      "origins": 1038113,
+      "dates": 365,
+      "persistence_mae": 47.04586880233655,
+      "moe_mae": 46.81574356548854,
+      "moe_skill_pct": 0.4891507856192079,
+      "moe_minus_persistence_7day_ci_usdt": [
+        -0.26549424678483163,
+        -0.19638496772490002
+      ],
+      "single_mae": 46.80853561542273,
+      "single_skill_pct": 0.5044718972264661,
+      "single_minus_persistence_7day_ci_usdt": [
+        -0.2724229348225991,
+        -0.20392197826225164
+      ],
+      "moe_minus_single_7day_ci_usdt": [
+        0.004395570046522766,
+        0.010247692672456269
+      ]
+    },
+    {
+      "population": "common_dates",
+      "horizon_seconds": 300,
+      "origins": 1037933,
+      "dates": 365,
+      "persistence_mae": 75.4527109810235,
+      "moe_mae": 75.26416188071228,
+      "moe_skill_pct": 0.2498904252209555,
+      "moe_minus_persistence_7day_ci_usdt": [
+        -0.2203216199902476,
+        -0.1576261010696982
+      ],
+      "single_mae": 75.249419760235,
+      "single_skill_pct": 0.26942865027027585,
+      "single_minus_persistence_7day_ci_usdt": [
+        -0.23350658427802123,
+        -0.17387049442039812
+      ],
+      "moe_minus_single_7day_ci_usdt": [
+        0.007237530039551112,
+        0.02265250854291123
+      ]
+    },
+    {
+      "population": "common_dates",
+      "horizon_seconds": 900,
+      "origins": 1037333,
+      "dates": 365,
+      "persistence_mae": 131.47989829045574,
+      "moe_mae": 131.28337380571136,
+      "moe_skill_pct": 0.1494711262327142,
+      "moe_minus_persistence_7day_ci_usdt": [
+        -0.2680479004497483,
+        -0.12372021857617366
+      ],
+      "single_mae": 131.25703960701787,
+      "single_skill_pct": 0.16950019458148446,
+      "single_minus_persistence_7day_ci_usdt": [
+        -0.2911252975114339,
+        -0.1563420750910333
+      ],
+      "moe_minus_single_7day_ci_usdt": [
+        0.012671715758169205,
+        0.040583799342513015
+      ]
+    }
+  ],
+  "common_dates": 365,
+  "bootstrap": "seven-day circular blocks of daily paired loss sums; seeds grouped within dates"
+}
