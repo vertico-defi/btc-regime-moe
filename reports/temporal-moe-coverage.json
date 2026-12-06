@@ -1,0 +1,51 @@
+{
+  "sequence_rows": 32,
+  "folds": [
+    {
+      "fold": "2025-07-01",
+      "train": 680265,
+      "validation": 84932,
+      "evaluation": 262063,
+      "reference_train": 681615,
+      "reference_validation": 85053,
+      "reference_evaluation": 262303,
+      "reuse_original_exact": false
+    },
+    {
+      "fold": "2025-10-01",
+      "train": 941402,
+      "validation": 85860,
+      "evaluation": 261176,
+      "reference_train": 943023,
+      "reference_validation": 85950,
+      "reference_evaluation": 261416,
+      "reuse_original_exact": false
+    },
+    {
+      "fold": "2026-01-01",
+      "train": 1203564,
+      "validation": 84876,
+      "evaluation": 255070,
+      "reference_train": 1205425,
+      "reference_validation": 84966,
+      "reference_evaluation": 255280,
+      "reuse_original_exact": false
+    },
+    {
+      "fold": "2026-04-01",
+      "train": 1458516,
+      "validation": 84996,
+      "evaluation": 258934,
+      "reference_train": 1460617,
+      "reference_validation": 85056,
+      "reference_evaluation": 259174,
+      "reuse_original_exact": false
+    }
+  ],
+  "parameters": {
+    "original": 517,
+    "matched_latest": 908,
+    "temporal_moe": 908,
+    "single_temporal": 793
+  }
+}
