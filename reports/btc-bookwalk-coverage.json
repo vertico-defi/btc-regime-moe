@@ -1,0 +1,141 @@
+{
+  "population": "existing 18-input eligible evaluation origins, once per date/time",
+  "folds": [
+    {
+      "fold": "2025-07-01",
+      "baseline_eligible_origins": 262303,
+      "all_four_available": 61525,
+      "all_four_available_pct": 23.455698181111156,
+      "side_counts": {
+        "gate_ask": {
+          "level_1": 158242,
+          "levels_2_20": 82772,
+          "insufficient": 21289
+        },
+        "gate_bid": {
+          "level_1": 157655,
+          "levels_2_20": 83639,
+          "insufficient": 21009
+        },
+        "okx_ask": {
+          "level_1": 46340,
+          "levels_2_20": 113259,
+          "insufficient": 102704
+        },
+        "okx_bid": {
+          "level_1": 44785,
+          "levels_2_20": 113864,
+          "insufficient": 103654
+        }
+      },
+      "complete_feature_std_bps": {
+        "gate_ask_cost_bps": 0.1220690906047821,
+        "gate_bid_cost_bps": 0.12146421521902084,
+        "okx_ask_cost_bps": 0.20408234000205994,
+        "okx_bid_cost_bps": 0.20583637058734894
+      }
+    },
+    {
+      "fold": "2025-10-01",
+      "baseline_eligible_origins": 261416,
+      "all_four_available": 21302,
+      "all_four_available_pct": 8.148697860880741,
+      "side_counts": {
+        "gate_ask": {
+          "level_1": 76190,
+          "levels_2_20": 135229,
+          "insufficient": 49997
+        },
+        "gate_bid": {
+          "level_1": 85174,
+          "levels_2_20": 130020,
+          "insufficient": 46222
+        },
+        "okx_ask": {
+          "level_1": 15293,
+          "levels_2_20": 94492,
+          "insufficient": 151631
+        },
+        "okx_bid": {
+          "level_1": 13679,
+          "levels_2_20": 90354,
+          "insufficient": 157383
+        }
+      },
+      "complete_feature_std_bps": {
+        "gate_ask_cost_bps": 0.1568196564912796,
+        "gate_bid_cost_bps": 0.15885066986083984,
+        "okx_ask_cost_bps": 0.2921222746372223,
+        "okx_bid_cost_bps": 0.30803728103637695
+      }
+    },
+    {
+      "fold": "2026-01-01",
+      "baseline_eligible_origins": 255280,
+      "all_four_available": 774,
+      "all_four_available_pct": 0.3031964901284864,
+      "side_counts": {
+        "gate_ask": {
+          "level_1": 1467,
+          "levels_2_20": 32321,
+          "insufficient": 221492
+        },
+        "gate_bid": {
+          "level_1": 1607,
+          "levels_2_20": 44592,
+          "insufficient": 209081
+        },
+        "okx_ask": {
+          "level_1": 13578,
+          "levels_2_20": 79839,
+          "insufficient": 161863
+        },
+        "okx_bid": {
+          "level_1": 13036,
+          "levels_2_20": 77333,
+          "insufficient": 164911
+        }
+      },
+      "complete_feature_std_bps": {
+        "gate_ask_cost_bps": 0.44455644488334656,
+        "gate_bid_cost_bps": 0.3854246437549591,
+        "okx_ask_cost_bps": 0.5652075409889221,
+        "okx_bid_cost_bps": 0.5545319318771362
+      }
+    },
+    {
+      "fold": "2026-04-01",
+      "baseline_eligible_origins": 259174,
+      "all_four_available": 27081,
+      "all_four_available_pct": 10.448964788134612,
+      "side_counts": {
+        "gate_ask": {
+          "level_1": 367,
+          "levels_2_20": 130231,
+          "insufficient": 128576
+        },
+        "gate_bid": {
+          "level_1": 323,
+          "levels_2_20": 125393,
+          "insufficient": 133458
+        },
+        "okx_ask": {
+          "level_1": 57533,
+          "levels_2_20": 119528,
+          "insufficient": 82113
+        },
+        "okx_bid": {
+          "level_1": 54673,
+          "levels_2_20": 112604,
+          "insufficient": 91897
+        }
+      },
+      "complete_feature_std_bps": {
+        "gate_ask_cost_bps": 0.32639238238334656,
+        "gate_bid_cost_bps": 0.30261746048927307,
+        "okx_ask_cost_bps": 0.38101306557655334,
+        "okx_bid_cost_bps": 0.3616372346878052
+      }
+    }
+  ]
+}

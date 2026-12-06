@@ -30,7 +30,8 @@ def main():
  for start,stop in FOLDS:
   if a.folds and start not in a.folds.split(','):continue
   costpaths=[Path('runs/liquidity_eth/folds_top20')/start/p[0].name for p in paths];book=pd.concat([pd.read_parquet(p,columns=['t']+COSTS) for p in costpaths],ignore_index=True);assert book.t.is_unique;pos=book.set_index('t').reindex(t);cost=pos[COSTS].to_numpy('float32');eligible=baseeligible&np.isfinite(cost).all(1);inner=(pd.Timestamp(start,tz='UTC')-pd.Timedelta(days=30)).strftime('%Y-%m-%d');tr,va,ev=split_masks(t,t+2*STEP,eligible,inner,start,stop);_,_,evbase=split_masks(t,t+2*STEP,baseeligible,inner,start,stop);ii=np.flatnonzero(tr);vv=np.flatnonzero(va);ee=np.flatnonzero(ev);print(json.dumps({'phase':'fold_eligibility','fold':start,'train':len(ii),'validation':len(vv),'evaluation':len(ee),'evaluation_before_bookwalk':int(evbase.sum()),'evaluation_complete_pct':100*len(ee)/evbase.sum()}),flush=True)
-  if min(len(ii),len(vv),len(ee))<1000:raise ValueError('insufficient matched observations')
+  if min(len(ii),len(vv),len(ee))<1000:
+   print(json.dumps({'phase':'fold_skipped_insufficient_matched_origins','fold':start,'train':len(ii),'validation':len(vv),'evaluation':len(ee)}),flush=True);continue
   manifest=sha(direction+costpaths);z22=np.column_stack([base,cost]);
   for name,z in [('base',base),('bookwalk',z22)]:
    mean=z[ii].mean(0);std=z[ii].std(0);std[std<1e-6]=1;xt=torch.tensor(np.nan_to_num(np.clip((z-mean)/std,-20,20)))
