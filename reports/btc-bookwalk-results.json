@@ -1,0 +1,33 @@
+{
+  "complete_four_fold_comparison": false,
+  "missing_folds": [
+    "2026-01-01",
+    "2026-04-01"
+  ],
+  "rows": [
+    {
+      "fold": "2025-07-01",
+      "seed_origins": 184575,
+      "persistence_mae": 27.091415413788432,
+      "base_mae": 27.007557903291346,
+      "bookwalk_mae": 26.99360693485033,
+      "bookwalk_minus_base": -0.013950264755180821,
+      "paired_7day_ci": [
+        -0.02214587740378082,
+        -0.006543644330972247
+      ]
+    },
+    {
+      "fold": "2025-10-01",
+      "seed_origins": 63906,
+      "persistence_mae": 39.29779676399712,
+      "base_mae": 39.09062920539542,
+      "bookwalk_mae": 39.077582699590025,
+      "bookwalk_minus_base": -0.013043627203064853,
+      "paired_7day_ci": [
+        -0.026705070769571092,
+        0.0018779306073836346
+      ]
+    }
+  ]
+}
