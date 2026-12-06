@@ -1,0 +1,198 @@
+{
+  "supported": [
+    {
+      "horizon_seconds": 30,
+      "fold": "2025-07-01",
+      "train": 681634,
+      "validation": 85056,
+      "evaluation": 262310,
+      "evaluation_dates": 92
+    },
+    {
+      "horizon_seconds": 30,
+      "fold": "2025-10-01",
+      "train": 943049,
+      "validation": 85952,
+      "evaluation": 261424,
+      "evaluation_dates": 92
+    },
+    {
+      "horizon_seconds": 30,
+      "fold": "2026-01-01",
+      "train": 1205456,
+      "validation": 84970,
+      "evaluation": 255288,
+      "evaluation_dates": 90
+    },
+    {
+      "horizon_seconds": 30,
+      "fold": "2026-04-01",
+      "train": 1460656,
+      "validation": 85059,
+      "evaluation": 259181,
+      "evaluation_dates": 91
+    },
+    {
+      "horizon_seconds": 60,
+      "fold": "2025-07-01",
+      "train": 681615,
+      "validation": 85053,
+      "evaluation": 262303,
+      "evaluation_dates": 92
+    },
+    {
+      "horizon_seconds": 60,
+      "fold": "2025-10-01",
+      "train": 943023,
+      "validation": 85950,
+      "evaluation": 261416,
+      "evaluation_dates": 92
+    },
+    {
+      "horizon_seconds": 60,
+      "fold": "2026-01-01",
+      "train": 1205425,
+      "validation": 84966,
+      "evaluation": 255280,
+      "evaluation_dates": 90
+    },
+    {
+      "horizon_seconds": 60,
+      "fold": "2026-04-01",
+      "train": 1460617,
+      "validation": 85056,
+      "evaluation": 259174,
+      "evaluation_dates": 91
+    },
+    {
+      "horizon_seconds": 120,
+      "fold": "2025-07-01",
+      "train": 681577,
+      "validation": 85047,
+      "evaluation": 262289,
+      "evaluation_dates": 92
+    },
+    {
+      "horizon_seconds": 120,
+      "fold": "2025-10-01",
+      "train": 942971,
+      "validation": 85946,
+      "evaluation": 261400,
+      "evaluation_dates": 92
+    },
+    {
+      "horizon_seconds": 120,
+      "fold": "2026-01-01",
+      "train": 1205363,
+      "validation": 84958,
+      "evaluation": 255264,
+      "evaluation_dates": 90
+    },
+    {
+      "horizon_seconds": 120,
+      "fold": "2026-04-01",
+      "train": 1460539,
+      "validation": 85050,
+      "evaluation": 259160,
+      "evaluation_dates": 91
+    },
+    {
+      "horizon_seconds": 300,
+      "fold": "2025-07-01",
+      "train": 681463,
+      "validation": 85029,
+      "evaluation": 262247,
+      "evaluation_dates": 92
+    },
+    {
+      "horizon_seconds": 300,
+      "fold": "2025-10-01",
+      "train": 942815,
+      "validation": 85934,
+      "evaluation": 261352,
+      "evaluation_dates": 92
+    },
+    {
+      "horizon_seconds": 300,
+      "fold": "2026-01-01",
+      "train": 1205177,
+      "validation": 84934,
+      "evaluation": 255216,
+      "evaluation_dates": 90
+    },
+    {
+      "horizon_seconds": 300,
+      "fold": "2026-04-01",
+      "train": 1460305,
+      "validation": 85032,
+      "evaluation": 259118,
+      "evaluation_dates": 91
+    },
+    {
+      "horizon_seconds": 900,
+      "fold": "2025-07-01",
+      "train": 681083,
+      "validation": 84969,
+      "evaluation": 262107,
+      "evaluation_dates": 92
+    },
+    {
+      "horizon_seconds": 900,
+      "fold": "2025-10-01",
+      "train": 942295,
+      "validation": 85894,
+      "evaluation": 261192,
+      "evaluation_dates": 92
+    },
+    {
+      "horizon_seconds": 900,
+      "fold": "2026-01-01",
+      "train": 1204557,
+      "validation": 84854,
+      "evaluation": 255056,
+      "evaluation_dates": 90
+    },
+    {
+      "horizon_seconds": 900,
+      "fold": "2026-04-01",
+      "train": 1459525,
+      "validation": 84972,
+      "evaluation": 258978,
+      "evaluation_dates": 91
+    }
+  ],
+  "pending": [
+    {
+      "horizon_seconds": 5,
+      "reason": "verified development sub-30s Gate books cover only nine restored dates; they cannot supply all four training and inner-validation splits",
+      "native_dates": [
+        "2025-09-26",
+        "2025-09-27",
+        "2025-09-28",
+        "2026-06-02",
+        "2026-06-03",
+        "2026-06-04",
+        "2026-06-27",
+        "2026-06-28",
+        "2026-06-29"
+      ]
+    },
+    {
+      "horizon_seconds": 15,
+      "reason": "verified development sub-30s Gate books cover only nine restored dates; they cannot supply all four training and inner-validation splits",
+      "native_dates": [
+        "2025-09-26",
+        "2025-09-27",
+        "2025-09-28",
+        "2026-06-02",
+        "2026-06-03",
+        "2026-06-04",
+        "2026-06-27",
+        "2026-06-28",
+        "2026-06-29"
+      ]
+    }
+  ],
+  "cutoff": "outcome strictly before split boundary; gap-safe Gate path",
+  "inputs": "18 existing causal features; no book-walk requirement"
+}
