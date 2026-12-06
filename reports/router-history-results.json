@@ -1,0 +1,171 @@
+{
+  "rows": [
+    {
+      "fold": "2025-07-01",
+      "origins": 262063,
+      "dates": 92,
+      "mae_usdt": {
+        "persistence": 29.408623117342014,
+        "history": 29.002346763946075,
+        "control": 29.009604560735397,
+        "original": 29.003926536748796,
+        "single": 28.994335967559962
+      },
+      "primary": {
+        "difference_usdt": -0.007259697274605724,
+        "paired_7day_ci_usdt": [
+          -0.012343720828354231,
+          -0.002101211237514425
+        ]
+      },
+      "vs_original": {
+        "difference_usdt": -0.0015785064336072496,
+        "paired_7day_ci_usdt": [
+          -0.007273230012773971,
+          0.005091313070637667
+        ]
+      },
+      "vs_single": {
+        "difference_usdt": 0.008010662855281936,
+        "paired_7day_ci_usdt": [
+          -0.0011010818373734317,
+          0.01694980993022589
+        ]
+      }
+    },
+    {
+      "fold": "2025-10-01",
+      "origins": 261176,
+      "dates": 92,
+      "mae_usdt": {
+        "persistence": 40.87573130762398,
+        "history": 40.59474581635883,
+        "control": 40.594419089043406,
+        "original": 40.59701248710959,
+        "single": 40.57591815480749
+      },
+      "primary": {
+        "difference_usdt": 0.0003282108023141802,
+        "paired_7day_ci_usdt": [
+          -0.0046220321704434604,
+          0.0056482866633562985
+        ]
+      },
+      "vs_original": {
+        "difference_usdt": -0.002267446457670865,
+        "paired_7day_ci_usdt": [
+          -0.007761884837221517,
+          0.0034383484917316944
+        ]
+      },
+      "vs_single": {
+        "difference_usdt": 0.018829428898041935,
+        "paired_7day_ci_usdt": [
+          0.01238051829491823,
+          0.025118552549682052
+        ]
+      }
+    },
+    {
+      "fold": "2026-01-01",
+      "origins": 255070,
+      "dates": 90,
+      "mae_usdt": {
+        "persistence": 34.040036068530206,
+        "history": 33.81166999908522,
+        "control": 33.814822074985955,
+        "original": 33.821243841559834,
+        "single": 33.808747925406095
+      },
+      "primary": {
+        "difference_usdt": -0.003154595123397499,
+        "paired_7day_ci_usdt": [
+          -0.0061946267782854655,
+          0.00016862640410930617
+        ]
+      },
+      "vs_original": {
+        "difference_usdt": -0.009574550766701297,
+        "paired_7day_ci_usdt": [
+          -0.014295360651138367,
+          -0.0054413421491162186
+        ]
+      },
+      "vs_single": {
+        "difference_usdt": 0.0029207853532445343,
+        "paired_7day_ci_usdt": [
+          -0.0035643158896457626,
+          0.009057825089926147
+        ]
+      }
+    },
+    {
+      "fold": "2026-04-01",
+      "origins": 258934,
+      "dates": 91,
+      "mae_usdt": {
+        "persistence": 24.9220084397311,
+        "history": 24.72615158045422,
+        "control": 24.727644882479705,
+        "original": 24.72843272803108,
+        "single": 24.714946665945764
+      },
+      "primary": {
+        "difference_usdt": -0.0014953016917136704,
+        "paired_7day_ci_usdt": [
+          -0.00359220769325748,
+          0.0006460366810452724
+        ]
+      },
+      "vs_original": {
+        "difference_usdt": -0.0022840666966936233,
+        "paired_7day_ci_usdt": [
+          -0.004475662344552782,
+          -0.0001967303686532035
+        ]
+      },
+      "vs_single": {
+        "difference_usdt": 0.011203139401996905,
+        "paired_7day_ci_usdt": [
+          0.006353107689546866,
+          0.015793782761757837
+        ]
+      }
+    },
+    {
+      "fold": "pooled",
+      "origins": 1037243,
+      "dates": 365,
+      "mae_usdt": {
+        "persistence": 32.31491431291092,
+        "history": 32.03646590046884,
+        "control": 32.03936332501963,
+        "original": 32.040358270273536,
+        "single": 32.02618222859381
+      },
+      "primary": {
+        "difference_usdt": -0.002900578256192136,
+        "paired_7day_ci_usdt": [
+          -0.005137304742182997,
+          -0.0007442836664099129
+        ]
+      },
+      "vs_original": {
+        "difference_usdt": -0.003894433568925829,
+        "paired_7day_ci_usdt": [
+          -0.006337768672976991,
+          -0.0014213636496582171
+        ]
+      },
+      "vs_single": {
+        "difference_usdt": 0.01028010987320072,
+        "paired_7day_ci_usdt": [
+          0.006501472799878303,
+          0.014165008298291851
+        ]
+      }
+    }
+  ],
+  "primary": "history minus control",
+  "bootstrap": "daily paired loss sums, seven-day blocks, seeds grouped by dates"
+}
