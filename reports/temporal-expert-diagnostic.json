@@ -1,0 +1,415 @@
+{
+  "description": "hindsight lower bound is distance of realized change to convex hull of persistence, Gate expert and cross-exchange expert; uses outcome and is not a forecast",
+  "rows": [
+    {
+      "fold": "2025-07-01",
+      "origins": 262063,
+      "mae": {
+        "persistence": 29.40862464904785,
+        "gate_expert": 32.17994181315104,
+        "cross_expert": 30.01031430562337,
+        "learned_mixture": 29.00392468770345,
+        "single_temporal": 28.994335174560547,
+        "hindsight_convex_bound": 22.623135248819988
+      },
+      "weights_mean": [
+        0.27990568180878955,
+        0.2464100867509842,
+        0.4736747244993846
+      ],
+      "hindsight_beats_single_fraction": 0.9632492950168471,
+      "single_beats_hindsight_fraction": 0.03675070498315291,
+      "single_beats_mixture_fraction": 0.5020281382720949,
+      "target_in_expert_range_fraction": 0.3070165062090668,
+      "max_abs_recombination_difference": 0.0,
+      "mean_mixture_minus_bound": 6.380789438883461,
+      "bound_minus_single": -6.371199925740559
+    },
+    {
+      "fold": "2025-10-01",
+      "origins": 261176,
+      "mae": {
+        "persistence": 40.875732421875,
+        "gate_expert": 42.67316563924154,
+        "cross_expert": 41.660048166910805,
+        "learned_mixture": 40.59701156616211,
+        "single_temporal": 40.575921376546226,
+        "hindsight_convex_bound": 32.90570831298828
+      },
+      "weights_mean": [
+        0.32276639342308044,
+        0.27340200543403625,
+        0.40379945437113446
+      ],
+      "hindsight_beats_single_fraction": 0.9523577970410757,
+      "single_beats_hindsight_fraction": 0.04764220295892425,
+      "single_beats_mixture_fraction": 0.5048715553241238,
+      "target_in_expert_range_fraction": 0.23855305745295638,
+      "max_abs_recombination_difference": 0.0,
+      "mean_mixture_minus_bound": 7.691303253173828,
+      "bound_minus_single": -7.670213063557945
+    },
+    {
+      "fold": "2026-01-01",
+      "origins": 255070,
+      "mae": {
+        "persistence": 34.040035247802734,
+        "gate_expert": 35.2368532816569,
+        "cross_expert": 34.24441401163737,
+        "learned_mixture": 33.821242014567055,
+        "single_temporal": 33.80874888102213,
+        "hindsight_convex_bound": 28.96127446492513
+      },
+      "weights_mean": [
+        0.19021387894948324,
+        0.3091370264689128,
+        0.5005798439184824
+      ],
+      "hindsight_beats_single_fraction": 0.8825956273441278,
+      "single_beats_hindsight_fraction": 0.11740437265587224,
+      "single_beats_mixture_fraction": 0.4999398857829877,
+      "target_in_expert_range_fraction": 0.1989689104951582,
+      "max_abs_recombination_difference": 0.0,
+      "mean_mixture_minus_bound": 4.859967549641926,
+      "bound_minus_single": -4.847474416097004
+    },
+    {
+      "fold": "2026-04-01",
+      "origins": 258934,
+      "mae": {
+        "persistence": 24.92201042175293,
+        "gate_expert": 26.462276458740234,
+        "cross_expert": 25.432596842447918,
+        "learned_mixture": 24.728434880574543,
+        "single_temporal": 24.714945475260418,
+        "hindsight_convex_bound": 19.531936009724934
+      },
+      "weights_mean": [
+        0.41537997126579285,
+        0.17704148590564728,
+        0.4075406640768051
+      ],
+      "hindsight_beats_single_fraction": 0.9570482568273511,
+      "single_beats_hindsight_fraction": 0.04295174317264889,
+      "single_beats_mixture_fraction": 0.5015447951987765,
+      "target_in_expert_range_fraction": 0.25049497812827465,
+      "max_abs_recombination_difference": 0.0,
+      "mean_mixture_minus_bound": 5.196498870849609,
+      "bound_minus_single": -5.183009465535484
+    },
+    {
+      "fold": "pooled",
+      "origins": 1037243,
+      "mae": {
+        "persistence": 32.31491591615684,
+        "gate_expert": 34.14650767418437,
+        "cross_expert": 32.842144464379544,
+        "learned_mixture": 32.04035830201784,
+        "single_temporal": 32.02618534814416,
+        "hindsight_convex_bound": 25.999213842441076
+      },
+      "weights_mean": [
+        0.30246105285251845,
+        0.2513149283132125,
+        0.44618703690617184
+      ],
+      "hindsight_beats_single_fraction": 0.9391251616062967,
+      "single_beats_hindsight_fraction": 0.06087483839370331,
+      "single_beats_mixture_fraction": 0.5021099202404836,
+      "target_in_expert_range_fraction": 0.24909752745178002,
+      "max_abs_recombination_difference": 0.0,
+      "mean_mixture_minus_bound": 6.041144459576767,
+      "bound_minus_single": -6.026971505703084
+    }
+  ],
+  "per_seed": [
+    {
+      "fold": "2025-07-01",
+      "seed": 11,
+      "n": 262063,
+      "checkpoint": "runs/temporal_moe/2025-07-01_11_temporal_moe_0.005_best.pt",
+      "max_abs_recombination_difference": 0.0,
+      "mae": {
+        "persistence": 29.40862464904785,
+        "gate_expert": 31.699657440185547,
+        "cross_expert": 29.669017791748047,
+        "learned_mixture": 29.016584396362305,
+        "single_temporal": 29.00143051147461,
+        "hindsight_convex_bound": 23.416963577270508
+      },
+      "weights_mean": [
+        0.20633216202259064,
+        0.2666856646537781,
+        0.5269599556922913
+      ],
+      "hindsight_beats_single_fraction": 0.9443950500452182,
+      "single_beats_hindsight_fraction": 0.055604949954781865,
+      "single_beats_mixture_fraction": 0.5041230543800537,
+      "target_in_expert_range_fraction": 0.2811117937289888
+    },
+    {
+      "fold": "2025-07-01",
+      "seed": 23,
+      "n": 262063,
+      "checkpoint": "runs/temporal_moe/2025-07-01_23_temporal_moe_0.005_best.pt",
+      "max_abs_recombination_difference": 0.0,
+      "mae": {
+        "persistence": 29.40862464904785,
+        "gate_expert": 32.28491973876953,
+        "cross_expert": 30.846725463867188,
+        "learned_mixture": 29.00119400024414,
+        "single_temporal": 28.99120330810547,
+        "hindsight_convex_bound": 21.646833419799805
+      },
+      "weights_mean": [
+        0.3918442130088806,
+        0.2589554190635681,
+        0.34920117259025574
+      ],
+      "hindsight_beats_single_fraction": 0.9828628993791569,
+      "single_beats_hindsight_fraction": 0.01713710062084308,
+      "single_beats_mixture_fraction": 0.5025967038460217,
+      "target_in_expert_range_fraction": 0.3372280711126714
+    },
+    {
+      "fold": "2025-07-01",
+      "seed": 37,
+      "n": 262063,
+      "checkpoint": "runs/temporal_moe/2025-07-01_37_temporal_moe_0.005_best.pt",
+      "max_abs_recombination_difference": 0.0,
+      "mae": {
+        "persistence": 29.40862464904785,
+        "gate_expert": 32.55524826049805,
+        "cross_expert": 29.515199661254883,
+        "learned_mixture": 28.993995666503906,
+        "single_temporal": 28.990371704101562,
+        "hindsight_convex_bound": 22.80560874938965
+      },
+      "weights_mean": [
+        0.24154067039489746,
+        0.21358917653560638,
+        0.5448630452156067
+      ],
+      "hindsight_beats_single_fraction": 0.9624899356261662,
+      "single_beats_hindsight_fraction": 0.03751006437383377,
+      "single_beats_mixture_fraction": 0.49936465659020923,
+      "target_in_expert_range_fraction": 0.3027096537855401
+    },
+    {
+      "fold": "2025-10-01",
+      "seed": 11,
+      "n": 261176,
+      "checkpoint": "runs/temporal_moe/2025-10-01_11_temporal_moe_0.005_best.pt",
+      "max_abs_recombination_difference": 0.0,
+      "mae": {
+        "persistence": 40.875732421875,
+        "gate_expert": 42.265506744384766,
+        "cross_expert": 41.00308609008789,
+        "learned_mixture": 40.59257507324219,
+        "single_temporal": 40.57453155517578,
+        "hindsight_convex_bound": 34.75882339477539
+      },
+      "weights_mean": [
+        0.25535401701927185,
+        0.30106326937675476,
+        0.44354191422462463
+      ],
+      "hindsight_beats_single_fraction": 0.9244570710938218,
+      "single_beats_hindsight_fraction": 0.07554292890617821,
+      "single_beats_mixture_fraction": 0.5059729837351058,
+      "target_in_expert_range_fraction": 0.1960249027475725
+    },
+    {
+      "fold": "2025-10-01",
+      "seed": 23,
+      "n": 261176,
+      "checkpoint": "runs/temporal_moe/2025-10-01_23_temporal_moe_0.005_best.pt",
+      "max_abs_recombination_difference": 0.0,
+      "mae": {
+        "persistence": 40.875732421875,
+        "gate_expert": 43.28693389892578,
+        "cross_expert": 41.325927734375,
+        "learned_mixture": 40.59108352661133,
+        "single_temporal": 40.57403564453125,
+        "hindsight_convex_bound": 32.194061279296875
+      },
+      "weights_mean": [
+        0.2332482635974884,
+        0.2662551701068878,
+        0.500494122505188
+      ],
+      "hindsight_beats_single_fraction": 0.9899416485435109,
+      "single_beats_hindsight_fraction": 0.01005835145648911,
+      "single_beats_mixture_fraction": 0.5015315342910528,
+      "target_in_expert_range_fraction": 0.25310135693938185
+    },
+    {
+      "fold": "2025-10-01",
+      "seed": 37,
+      "n": 261176,
+      "checkpoint": "runs/temporal_moe/2025-10-01_37_temporal_moe_0.005_best.pt",
+      "max_abs_recombination_difference": 0.0,
+      "mae": {
+        "persistence": 40.875732421875,
+        "gate_expert": 42.46705627441406,
+        "cross_expert": 42.65113067626953,
+        "learned_mixture": 40.60737609863281,
+        "single_temporal": 40.57919692993164,
+        "hindsight_convex_bound": 31.764240264892578
+      },
+      "weights_mean": [
+        0.4796968996524811,
+        0.2528875768184662,
+        0.2673623263835907
+      ],
+      "hindsight_beats_single_fraction": 0.9426746714858946,
+      "single_beats_hindsight_fraction": 0.057325328514105434,
+      "single_beats_mixture_fraction": 0.5071101479462126,
+      "target_in_expert_range_fraction": 0.2665329126719147
+    },
+    {
+      "fold": "2026-01-01",
+      "seed": 11,
+      "n": 255070,
+      "checkpoint": "runs/temporal_moe/2026-01-01_11_temporal_moe_0.001_best.pt",
+      "max_abs_recombination_difference": 0.0,
+      "mae": {
+        "persistence": 34.040035247802734,
+        "gate_expert": 35.45817947387695,
+        "cross_expert": 33.93421173095703,
+        "learned_mixture": 33.80764389038086,
+        "single_temporal": 33.81025695800781,
+        "hindsight_convex_bound": 28.988981246948242
+      },
+      "weights_mean": [
+        0.15049777925014496,
+        0.2765859365463257,
+        0.572853147983551
+      ],
+      "hindsight_beats_single_fraction": 0.889226486846748,
+      "single_beats_hindsight_fraction": 0.11077351315325205,
+      "single_beats_mixture_fraction": 0.49484063198337713,
+      "target_in_expert_range_fraction": 0.19463284588544322
+    },
+    {
+      "fold": "2026-01-01",
+      "seed": 23,
+      "n": 255070,
+      "checkpoint": "runs/temporal_moe/2026-01-01_23_temporal_moe_0.001_best.pt",
+      "max_abs_recombination_difference": 0.0,
+      "mae": {
+        "persistence": 34.040035247802734,
+        "gate_expert": 35.45812225341797,
+        "cross_expert": 33.95496368408203,
+        "learned_mixture": 33.812583923339844,
+        "single_temporal": 33.80835723876953,
+        "hindsight_convex_bound": 29.0299015045166
+      },
+      "weights_mean": [
+        0.20365504920482635,
+        0.25473031401634216,
+        0.5415206551551819
+      ],
+      "hindsight_beats_single_fraction": 0.9515348727800211,
+      "single_beats_hindsight_fraction": 0.04846512721997883,
+      "single_beats_mixture_fraction": 0.49699690281099307,
+      "target_in_expert_range_fraction": 0.19870623750343044
+    },
+    {
+      "fold": "2026-01-01",
+      "seed": 37,
+      "n": 255070,
+      "checkpoint": "runs/temporal_moe/2026-01-01_37_temporal_moe_0.001_best.pt",
+      "max_abs_recombination_difference": 0.0,
+      "mae": {
+        "persistence": 34.040035247802734,
+        "gate_expert": 34.79425811767578,
+        "cross_expert": 34.84406661987305,
+        "learned_mixture": 33.84349822998047,
+        "single_temporal": 33.80763244628906,
+        "hindsight_convex_bound": 28.864940643310547
+      },
+      "weights_mean": [
+        0.2164888083934784,
+        0.39609482884407043,
+        0.3873657286167145
+      ],
+      "hindsight_beats_single_fraction": 0.8070255224056141,
+      "single_beats_hindsight_fraction": 0.19297447759438585,
+      "single_beats_mixture_fraction": 0.5079821225545929,
+      "target_in_expert_range_fraction": 0.20356764809660094
+    },
+    {
+      "fold": "2026-04-01",
+      "seed": 11,
+      "n": 258934,
+      "checkpoint": "runs/temporal_moe/2026-04-01_11_temporal_moe_0.001_best.pt",
+      "max_abs_recombination_difference": 0.0,
+      "mae": {
+        "persistence": 24.92201042175293,
+        "gate_expert": 26.69552230834961,
+        "cross_expert": 24.81194305419922,
+        "learned_mixture": 24.715131759643555,
+        "single_temporal": 24.71187400817871,
+        "hindsight_convex_bound": 20.21839714050293
+      },
+      "weights_mean": [
+        0.3003424108028412,
+        0.14862264692783356,
+        0.5509920716285706
+      ],
+      "hindsight_beats_single_fraction": 0.9258112105787575,
+      "single_beats_hindsight_fraction": 0.07418878942124248,
+      "single_beats_mixture_fraction": 0.4978218387697251,
+      "target_in_expert_range_fraction": 0.21970077316999698
+    },
+    {
+      "fold": "2026-04-01",
+      "seed": 23,
+      "n": 258934,
+      "checkpoint": "runs/temporal_moe/2026-04-01_23_temporal_moe_0.001_best.pt",
+      "max_abs_recombination_difference": 0.0,
+      "mae": {
+        "persistence": 24.92201042175293,
+        "gate_expert": 26.24103355407715,
+        "cross_expert": 24.895456314086914,
+        "learned_mixture": 24.718482971191406,
+        "single_temporal": 24.7186336517334,
+        "hindsight_convex_bound": 20.496118545532227
+      },
+      "weights_mean": [
+        0.414034903049469,
+        0.1534140557050705,
+        0.43248385190963745
+      ],
+      "hindsight_beats_single_fraction": 0.9453335599032958,
+      "single_beats_hindsight_fraction": 0.054666440096704176,
+      "single_beats_mixture_fraction": 0.49713440490626953,
+      "target_in_expert_range_fraction": 0.21336711285501325
+    },
+    {
+      "fold": "2026-04-01",
+      "seed": 37,
+      "n": 258934,
+      "checkpoint": "runs/temporal_moe/2026-04-01_37_temporal_moe_0.001_best.pt",
+      "max_abs_recombination_difference": 0.0,
+      "mae": {
+        "persistence": 24.92201042175293,
+        "gate_expert": 26.450273513793945,
+        "cross_expert": 26.590391159057617,
+        "learned_mixture": 24.751689910888672,
+        "single_temporal": 24.71432876586914,
+        "hindsight_convex_bound": 17.88129234313965
+      },
+      "weights_mean": [
+        0.5317625999450684,
+        0.22908775508403778,
+        0.23914606869220734
+      ],
+      "hindsight_beats_single_fraction": 1.0,
+      "single_beats_hindsight_fraction": 0.0,
+      "single_beats_mixture_fraction": 0.5096781419203349,
+      "target_in_expert_range_fraction": 0.3184170483598137
+    }
+  ]
+}
