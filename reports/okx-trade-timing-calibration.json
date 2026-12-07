@@ -1,0 +1,415 @@
+{
+  "protocol_commit": "559f9d6",
+  "calibration_completed_before_scoring": true,
+  "feature_manifest_sha256": "6c8c8e4bba722a941042c1e680f699b122e61e94479d036703f680024fe34aee",
+  "rows": [
+    {
+      "fold": "2025-07-01",
+      "seed": 11,
+      "calibration_start": "2025-07-01",
+      "scoring_start": "2025-07-31T00:00:00+00:00",
+      "available_before_tape_filter": 85929,
+      "calibration_n": 85929,
+      "excluded_missing_or_unreconciled": 0,
+      "calibration_timestamps_sha256": "4aca1a01d2c7a4894596960cdc1a52fa1176db0a2341c39552be955b78b7d0b0",
+      "feature_mean": [
+        -0.05159984120739156,
+        0.0007407023768506702
+      ],
+      "feature_std": [
+        3.43086614793273,
+        0.2665851715335386
+      ],
+      "whole_coefficients": [
+        0.03510695103220724,
+        0.09502319288442804
+      ],
+      "timing_coefficients": [
+        0.03465955339252275,
+        0.15217656086359943,
+        0.32191820992737147
+      ],
+      "whole_calibration_mae": 30.741609234926962,
+      "timing_calibration_mae": 30.740815814957834,
+      "whole_iterations": 3,
+      "timing_iterations": 4,
+      "whole_status": "Optimization terminated successfully.",
+      "timing_status": "Optimization terminated successfully.",
+      "feature_manifest_sha256": "6c8c8e4bba722a941042c1e680f699b122e61e94479d036703f680024fe34aee"
+    },
+    {
+      "fold": "2025-07-01",
+      "seed": 23,
+      "calibration_start": "2025-07-01",
+      "scoring_start": "2025-07-31T00:00:00+00:00",
+      "available_before_tape_filter": 85929,
+      "calibration_n": 85929,
+      "excluded_missing_or_unreconciled": 0,
+      "calibration_timestamps_sha256": "4aca1a01d2c7a4894596960cdc1a52fa1176db0a2341c39552be955b78b7d0b0",
+      "feature_mean": [
+        -0.05159984120739156,
+        0.0007407023768506702
+      ],
+      "feature_std": [
+        3.43086614793273,
+        0.2665851715335386
+      ],
+      "whole_coefficients": [
+        -0.047843764640550554,
+        0.25529143456457787
+      ],
+      "timing_coefficients": [
+        -0.0471774848302673,
+        0.21920502597482983,
+        0.3355378851830136
+      ],
+      "whole_calibration_mae": 30.72206032023332,
+      "timing_calibration_mae": 30.721051887297577,
+      "whole_iterations": 3,
+      "timing_iterations": 3,
+      "whole_status": "Optimization terminated successfully.",
+      "timing_status": "Optimization terminated successfully.",
+      "feature_manifest_sha256": "6c8c8e4bba722a941042c1e680f699b122e61e94479d036703f680024fe34aee"
+    },
+    {
+      "fold": "2025-07-01",
+      "seed": 37,
+      "calibration_start": "2025-07-01",
+      "scoring_start": "2025-07-31T00:00:00+00:00",
+      "available_before_tape_filter": 85929,
+      "calibration_n": 85929,
+      "excluded_missing_or_unreconciled": 0,
+      "calibration_timestamps_sha256": "4aca1a01d2c7a4894596960cdc1a52fa1176db0a2341c39552be955b78b7d0b0",
+      "feature_mean": [
+        -0.05159984120739156,
+        0.0007407023768506702
+      ],
+      "feature_std": [
+        3.43086614793273,
+        0.2665851715335386
+      ],
+      "whole_coefficients": [
+        0.00777034255215286,
+        0.10571696098581186
+      ],
+      "timing_coefficients": [
+        0.008628817919128829,
+        0.1125510916729667,
+        0.34823522310823696
+      ],
+      "whole_calibration_mae": 30.730478033766005,
+      "timing_calibration_mae": 30.729481930907987,
+      "whole_iterations": 2,
+      "timing_iterations": 3,
+      "whole_status": "Optimization terminated successfully.",
+      "timing_status": "Optimization terminated successfully.",
+      "feature_manifest_sha256": "6c8c8e4bba722a941042c1e680f699b122e61e94479d036703f680024fe34aee"
+    },
+    {
+      "fold": "2025-10-01",
+      "seed": 11,
+      "calibration_start": "2025-10-01",
+      "scoring_start": "2025-10-31T00:00:00+00:00",
+      "available_before_tape_filter": 85454,
+      "calibration_n": 85454,
+      "excluded_missing_or_unreconciled": 0,
+      "calibration_timestamps_sha256": "19df9c56a0ac0c4d0f8ba4302c2d4a022ef555b64a0b467856cd6b65d5ab5d5b",
+      "feature_mean": [
+        -0.09382328910606957,
+        -0.0010271556783064523
+      ],
+      "feature_std": [
+        4.2446577599535,
+        0.31087360452508783
+      ],
+      "whole_coefficients": [
+        -0.10328824733356395,
+        -0.21931865837836076
+      ],
+      "timing_coefficients": [
+        -0.10446852173429481,
+        -0.17573342814364148,
+        0.4224576107613755
+      ],
+      "whole_calibration_mae": 43.12410047013834,
+      "timing_calibration_mae": 43.12302081828682,
+      "whole_iterations": 3,
+      "timing_iterations": 4,
+      "whole_status": "Optimization terminated successfully.",
+      "timing_status": "Optimization terminated successfully.",
+      "feature_manifest_sha256": "6c8c8e4bba722a941042c1e680f699b122e61e94479d036703f680024fe34aee"
+    },
+    {
+      "fold": "2025-10-01",
+      "seed": 23,
+      "calibration_start": "2025-10-01",
+      "scoring_start": "2025-10-31T00:00:00+00:00",
+      "available_before_tape_filter": 85454,
+      "calibration_n": 85454,
+      "excluded_missing_or_unreconciled": 0,
+      "calibration_timestamps_sha256": "19df9c56a0ac0c4d0f8ba4302c2d4a022ef555b64a0b467856cd6b65d5ab5d5b",
+      "feature_mean": [
+        -0.09382328910606957,
+        -0.0010271556783064523
+      ],
+      "feature_std": [
+        4.2446577599535,
+        0.31087360452508783
+      ],
+      "whole_coefficients": [
+        0.047784773775645994,
+        -0.03757663752382625
+      ],
+      "timing_coefficients": [
+        0.04615830570080704,
+        -0.02174241424582246,
+        0.3803003217632736
+      ],
+      "whole_calibration_mae": 43.11841200768018,
+      "timing_calibration_mae": 43.117426636632686,
+      "whole_iterations": 3,
+      "timing_iterations": 3,
+      "whole_status": "Optimization terminated successfully.",
+      "timing_status": "Optimization terminated successfully.",
+      "feature_manifest_sha256": "6c8c8e4bba722a941042c1e680f699b122e61e94479d036703f680024fe34aee"
+    },
+    {
+      "fold": "2025-10-01",
+      "seed": 37,
+      "calibration_start": "2025-10-01",
+      "scoring_start": "2025-10-31T00:00:00+00:00",
+      "available_before_tape_filter": 85454,
+      "calibration_n": 85454,
+      "excluded_missing_or_unreconciled": 0,
+      "calibration_timestamps_sha256": "19df9c56a0ac0c4d0f8ba4302c2d4a022ef555b64a0b467856cd6b65d5ab5d5b",
+      "feature_mean": [
+        -0.09382328910606957,
+        -0.0010271556783064523
+      ],
+      "feature_std": [
+        4.2446577599535,
+        0.31087360452508783
+      ],
+      "whole_coefficients": [
+        -0.1695903620454759,
+        -0.17468652563618678
+      ],
+      "timing_coefficients": [
+        -0.17270658192499916,
+        -0.14844200682717834,
+        0.27972801101602246
+      ],
+      "whole_calibration_mae": 43.113246131429975,
+      "timing_calibration_mae": 43.11243915214001,
+      "whole_iterations": 2,
+      "timing_iterations": 4,
+      "whole_status": "Optimization terminated successfully.",
+      "timing_status": "Optimization terminated successfully.",
+      "feature_manifest_sha256": "6c8c8e4bba722a941042c1e680f699b122e61e94479d036703f680024fe34aee"
+    },
+    {
+      "fold": "2026-01-01",
+      "seed": 11,
+      "calibration_start": "2026-01-01",
+      "scoring_start": "2026-01-31T00:00:00+00:00",
+      "available_before_tape_filter": 84733,
+      "calibration_n": 84733,
+      "excluded_missing_or_unreconciled": 0,
+      "calibration_timestamps_sha256": "1fdba78976faf0d7b3d348cb4128a363c4d2cdafa76c9770ccf5b34cc524caf6",
+      "feature_mean": [
+        -0.008544112457366027,
+        -0.001040506414091313
+      ],
+      "feature_std": [
+        3.768020261859753,
+        0.31861473751182423
+      ],
+      "whole_coefficients": [
+        0.07894500585175226,
+        -0.14140190495245855
+      ],
+      "timing_coefficients": [
+        0.07957913249172545,
+        -0.1366753014827607,
+        -0.10078362898921765
+      ],
+      "whole_calibration_mae": 26.882783240232964,
+      "timing_calibration_mae": 26.882678405485336,
+      "whole_iterations": 3,
+      "timing_iterations": 3,
+      "whole_status": "Optimization terminated successfully.",
+      "timing_status": "Optimization terminated successfully.",
+      "feature_manifest_sha256": "6c8c8e4bba722a941042c1e680f699b122e61e94479d036703f680024fe34aee"
+    },
+    {
+      "fold": "2026-01-01",
+      "seed": 23,
+      "calibration_start": "2026-01-01",
+      "scoring_start": "2026-01-31T00:00:00+00:00",
+      "available_before_tape_filter": 84733,
+      "calibration_n": 84733,
+      "excluded_missing_or_unreconciled": 0,
+      "calibration_timestamps_sha256": "1fdba78976faf0d7b3d348cb4128a363c4d2cdafa76c9770ccf5b34cc524caf6",
+      "feature_mean": [
+        -0.008544112457366027,
+        -0.001040506414091313
+      ],
+      "feature_std": [
+        3.768020261859753,
+        0.31861473751182423
+      ],
+      "whole_coefficients": [
+        0.06264871526357356,
+        -0.12699414723898583
+      ],
+      "timing_coefficients": [
+        0.06308625714269452,
+        -0.1396806144695375,
+        -0.08688762225501102
+      ],
+      "whole_calibration_mae": 26.88101098539919,
+      "timing_calibration_mae": 26.88096860905428,
+      "whole_iterations": 3,
+      "timing_iterations": 3,
+      "whole_status": "Optimization terminated successfully.",
+      "timing_status": "Optimization terminated successfully.",
+      "feature_manifest_sha256": "6c8c8e4bba722a941042c1e680f699b122e61e94479d036703f680024fe34aee"
+    },
+    {
+      "fold": "2026-01-01",
+      "seed": 37,
+      "calibration_start": "2026-01-01",
+      "scoring_start": "2026-01-31T00:00:00+00:00",
+      "available_before_tape_filter": 84733,
+      "calibration_n": 84733,
+      "excluded_missing_or_unreconciled": 0,
+      "calibration_timestamps_sha256": "1fdba78976faf0d7b3d348cb4128a363c4d2cdafa76c9770ccf5b34cc524caf6",
+      "feature_mean": [
+        -0.008544112457366027,
+        -0.001040506414091313
+      ],
+      "feature_std": [
+        3.768020261859753,
+        0.31861473751182423
+      ],
+      "whole_coefficients": [
+        0.05115071592407765,
+        -0.11177817485748018
+      ],
+      "timing_coefficients": [
+        0.051400302436670244,
+        -0.13573231400807342,
+        -0.07335092881975383
+      ],
+      "whole_calibration_mae": 26.87572084971832,
+      "timing_calibration_mae": 26.875694509967477,
+      "whole_iterations": 3,
+      "timing_iterations": 6,
+      "whole_status": "Optimization terminated successfully.",
+      "timing_status": "Optimization terminated successfully.",
+      "feature_manifest_sha256": "6c8c8e4bba722a941042c1e680f699b122e61e94479d036703f680024fe34aee"
+    },
+    {
+      "fold": "2026-04-01",
+      "seed": 11,
+      "calibration_start": "2026-04-01",
+      "scoring_start": "2026-05-01T00:00:00+00:00",
+      "available_before_tape_filter": 84161,
+      "calibration_n": 84161,
+      "excluded_missing_or_unreconciled": 0,
+      "calibration_timestamps_sha256": "7c6b56e0e7c2fb5273ba8a0636b1357cd8d330fefe1587c0ebf1828a1df91529",
+      "feature_mean": [
+        0.01630634884019912,
+        0.0004061205873029122
+      ],
+      "feature_std": [
+        3.7968961174489873,
+        0.2702762328320467
+      ],
+      "whole_coefficients": [
+        0.08940526543696413,
+        -0.27880968715807136
+      ],
+      "timing_coefficients": [
+        0.08944415341355083,
+        -0.323026108478545,
+        -0.21577503967488382
+      ],
+      "whole_calibration_mae": 24.75692463172003,
+      "timing_calibration_mae": 24.756387620344544,
+      "whole_iterations": 3,
+      "timing_iterations": 4,
+      "whole_status": "Optimization terminated successfully.",
+      "timing_status": "Optimization terminated successfully.",
+      "feature_manifest_sha256": "6c8c8e4bba722a941042c1e680f699b122e61e94479d036703f680024fe34aee"
+    },
+    {
+      "fold": "2026-04-01",
+      "seed": 23,
+      "calibration_start": "2026-04-01",
+      "scoring_start": "2026-05-01T00:00:00+00:00",
+      "available_before_tape_filter": 84161,
+      "calibration_n": 84161,
+      "excluded_missing_or_unreconciled": 0,
+      "calibration_timestamps_sha256": "7c6b56e0e7c2fb5273ba8a0636b1357cd8d330fefe1587c0ebf1828a1df91529",
+      "feature_mean": [
+        0.01630634884019912,
+        0.0004061205873029122
+      ],
+      "feature_std": [
+        3.7968961174489873,
+        0.2702762328320467
+      ],
+      "whole_coefficients": [
+        0.1461618701995551,
+        -0.26141284397494546
+      ],
+      "timing_coefficients": [
+        0.14370441518577923,
+        -0.2567465510758607,
+        -0.17078527798385423
+      ],
+      "whole_calibration_mae": 24.76674556459296,
+      "timing_calibration_mae": 24.76634169897876,
+      "whole_iterations": 3,
+      "timing_iterations": 3,
+      "whole_status": "Optimization terminated successfully.",
+      "timing_status": "Optimization terminated successfully.",
+      "feature_manifest_sha256": "6c8c8e4bba722a941042c1e680f699b122e61e94479d036703f680024fe34aee"
+    },
+    {
+      "fold": "2026-04-01",
+      "seed": 37,
+      "calibration_start": "2026-04-01",
+      "scoring_start": "2026-05-01T00:00:00+00:00",
+      "available_before_tape_filter": 84161,
+      "calibration_n": 84161,
+      "excluded_missing_or_unreconciled": 0,
+      "calibration_timestamps_sha256": "7c6b56e0e7c2fb5273ba8a0636b1357cd8d330fefe1587c0ebf1828a1df91529",
+      "feature_mean": [
+        0.01630634884019912,
+        0.0004061205873029122
+      ],
+      "feature_std": [
+        3.7968961174489873,
+        0.2702762328320467
+      ],
+      "whole_coefficients": [
+        0.012964999376014896,
+        -0.3443980698527873
+      ],
+      "timing_coefficients": [
+        0.01495488182540569,
+        -0.35045754020185493,
+        -0.1457183227872434
+      ],
+      "whole_calibration_mae": 24.764709245596237,
+      "timing_calibration_mae": 24.76440210813437,
+      "whole_iterations": 2,
+      "timing_iterations": 3,
+      "whole_status": "Optimization terminated successfully.",
+      "timing_status": "Optimization terminated successfully.",
+      "feature_manifest_sha256": "6c8c8e4bba722a941042c1e680f699b122e61e94479d036703f680024fe34aee"
+    }
+  ]
+}
