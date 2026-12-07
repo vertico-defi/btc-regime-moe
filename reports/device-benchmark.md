@@ -1,0 +1,17 @@
+# Temporal MoE device benchmark
+
+Measured on December 7, 2026 using the existing PyTorch 2.6.0+cu124 environment, GTX 970, and the selected first-fold/seed full-experts checkpoint. Each trial starts from independent copies of the same model and Adam state. Each timed training trial runs three identical 4,096-example batches; validation uses the same 4,096 examples. Timings are medians of three trials after warm-up, include host-to-device transfers, and synchronize CUDA. The frozen generalist outputs are precomputed, matching the training loop; data loading and 32-row feature construction are outside the timed interval. Raw data and benchmark checkpoints remain local.
+
+| Configuration | Three training batches | Validation | Training speedup vs CPU 1 thread |
+|---|---:|---:|---:|
+| CPU, 1 thread | 0.2482 s | 0.0285 s | 1.00× |
+| CPU, 4 threads | 0.1058 s | 0.0089 s | 2.34× |
+| GTX 970 CUDA | 0.0357 s | 0.0063 s | 6.95× |
+
+CUDA training was 2.96× faster than the four-thread CPU on these batches. Maximum GPU-versus-one-thread CPU prediction difference was 0.00000191 USDT before and after one Adam update; the training-loss difference was 0.00000382 USDT. The acceptance tolerance was `rtol=1e-5`, `atol=5e-5` for predictions and absolute loss difference at most 0.00005. Saving and reloading model and Adam state, then taking the same next update, reproduced GPU predictions within 0.00000096 USDT. These checks do not promise bitwise identical long training trajectories across devices.
+
+At the initial observation, RAM was 31 GiB total, 22 GiB available, swap 854 MiB used, and the filesystem had 412 GiB free. A one-second sample showed CPU 93% idle, 0.08% I/O wait and NVMe 1.6% busy. The GPU had 292 MiB of 4 GiB in use by desktop processes and showed 15% instantaneous utilization; peak additional PyTorch allocation in the benchmark was about 75 MiB. The capped ETH transfer was active. The 100-ms book backfill had already stopped at its Gate July 2023 continuity-validation failure; no replay/decompression worker or full-experts trainer was active at the observation, so contemporaneous competition with book replay could not be measured. Earlier contention cannot be inferred from this snapshot.
+
+The sampled workload is compute-bound on a single CPU thread; CUDA is the fastest verified configuration for this representative batch. The previous full study's 48 latest checkpoints cover 548 epochs and a roughly 4.96-hour first-to-last checkpoint span. Extrapolating the CUDA benchmark across its recorded training and validation example counts gives **about 0.49 hours of timed model work only**. This is not a validated end-to-end ETA: it excludes data preparation, generalist inference, checkpoint I/O, optimization overhead outside the sampled loop, and assumes the larger single model costs the same per example as the benchmarked MoE. A real comparable study may take substantially longer.
+
+`src/full_experts_train.py` and its wrapper accept `--device auto`, `--device cpu`, or `--device cuda`. Auto uses the fastest locally verified benchmark profile, checks host and PyTorch identity, logs its choice, and falls back to the measured CPU setting if CUDA is unavailable in the process. The machine-specific selection is stored under ignored `runs/device_benchmark/`; `src/device_runtime.py` is reusable by future trainers. Other existing trainers have not been switched automatically. Run `bash src/run_full_experts.sh --device auto` for the supported runner; it resumes rather than overwriting completed fits.
