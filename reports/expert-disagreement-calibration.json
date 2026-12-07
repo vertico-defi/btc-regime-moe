@@ -1,0 +1,317 @@
+{
+  "protocol_commit": "4c32aca",
+  "rows": [
+    {
+      "fold": "2025-07-01",
+      "seed": 11,
+      "calibration_start": "2025-07-01",
+      "scoring_start": "2025-07-31T00:00:00+00:00",
+      "calibration_n": 85929,
+      "calibration_timestamps_sha256": "4aca1a01d2c7a4894596960cdc1a52fa1176db0a2341c39552be955b78b7d0b0",
+      "feature_mean": [
+        -0.018210949694502408,
+        4.296326549852655
+      ],
+      "feature_std": [
+        5.44257197163577,
+        3.341182347935441
+      ],
+      "coefficients": [
+        -1.7232946260225885,
+        0.05153870376646832,
+        -0.08477016704054947
+      ],
+      "optimizer_iterations": 15,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "calibration_gate_mae": 30.73262268633686,
+      "constant_weight": 0.14054150012867103,
+      "calibration_constant_mae": 30.732712129950652
+    },
+    {
+      "fold": "2025-07-01",
+      "seed": 23,
+      "calibration_start": "2025-07-01",
+      "scoring_start": "2025-07-31T00:00:00+00:00",
+      "calibration_n": 85929,
+      "calibration_timestamps_sha256": "4aca1a01d2c7a4894596960cdc1a52fa1176db0a2341c39552be955b78b7d0b0",
+      "feature_mean": [
+        -1.2202098575259956,
+        3.8115176537545907
+      ],
+      "feature_std": [
+        4.441087656188863,
+        2.5854409375334266
+      ],
+      "coefficients": [
+        -7.894554142256788,
+        -6.427460525021654,
+        -3.4210415920409445
+      ],
+      "optimizer_iterations": 26,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "calibration_gate_mae": 30.722415220017236,
+      "constant_weight": 0.005791761032443367,
+      "calibration_constant_mae": 30.72266585956748
+    },
+    {
+      "fold": "2025-07-01",
+      "seed": 37,
+      "calibration_start": "2025-07-01",
+      "scoring_start": "2025-07-31T00:00:00+00:00",
+      "calibration_n": 85929,
+      "calibration_timestamps_sha256": "4aca1a01d2c7a4894596960cdc1a52fa1176db0a2341c39552be955b78b7d0b0",
+      "feature_mean": [
+        -0.42341911198852056,
+        5.641093474915932
+      ],
+      "feature_std": [
+        6.832568735651509,
+        3.8783171194553048
+      ],
+      "coefficients": [
+        -3.6594025346987573,
+        0.08403405678284505,
+        0.6632310120704117
+      ],
+      "optimizer_iterations": 23,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "calibration_gate_mae": 30.726343356970567,
+      "constant_weight": 0.029581508550163144,
+      "calibration_constant_mae": 30.7285640734814
+    },
+    {
+      "fold": "2025-10-01",
+      "seed": 11,
+      "calibration_start": "2025-10-01",
+      "scoring_start": "2025-10-31T00:00:00+00:00",
+      "calibration_n": 85454,
+      "calibration_timestamps_sha256": "19df9c56a0ac0c4d0f8ba4302c2d4a022ef555b64a0b467856cd6b65d5ab5d5b",
+      "feature_mean": [
+        -11.00964805300967,
+        13.36293648192239
+      ],
+      "feature_std": [
+        9.865413741122618,
+        6.322235926852053
+      ],
+      "coefficients": [
+        -20.0,
+        -3.1797915576177576,
+        -17.361698715363048
+      ],
+      "optimizer_iterations": 30,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "calibration_gate_mae": 43.116118351358416,
+      "constant_weight": 0.0045368115823722814,
+      "calibration_constant_mae": 43.124811579552045
+    },
+    {
+      "fold": "2025-10-01",
+      "seed": 23,
+      "calibration_start": "2025-10-01",
+      "scoring_start": "2025-10-31T00:00:00+00:00",
+      "calibration_n": 85454,
+      "calibration_timestamps_sha256": "19df9c56a0ac0c4d0f8ba4302c2d4a022ef555b64a0b467856cd6b65d5ab5d5b",
+      "feature_mean": [
+        1.3426368307994658,
+        5.202814235105172
+      ],
+      "feature_std": [
+        6.164456305576919,
+        3.5684617467157884
+      ],
+      "coefficients": [
+        -4.3901987313465,
+        0.7968190807725907,
+        -1.482091481334618
+      ],
+      "optimizer_iterations": 22,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "calibration_gate_mae": 43.118255430072296,
+      "constant_weight": 0.0,
+      "calibration_constant_mae": 43.11852265782995
+    },
+    {
+      "fold": "2025-10-01",
+      "seed": 37,
+      "calibration_start": "2025-10-01",
+      "scoring_start": "2025-10-31T00:00:00+00:00",
+      "calibration_n": 85454,
+      "calibration_timestamps_sha256": "19df9c56a0ac0c4d0f8ba4302c2d4a022ef555b64a0b467856cd6b65d5ab5d5b",
+      "feature_mean": [
+        -1.3781200790035875,
+        5.74807661985769
+      ],
+      "feature_std": [
+        6.796251467069705,
+        3.879157657023752
+      ],
+      "coefficients": [
+        -3.26875283489846,
+        -2.0624518385488284,
+        -1.370232146219313
+      ],
+      "optimizer_iterations": 25,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "calibration_gate_mae": 43.11047298030293,
+      "constant_weight": 0.05798337529310502,
+      "calibration_constant_mae": 43.11297167093025
+    },
+    {
+      "fold": "2026-01-01",
+      "seed": 11,
+      "calibration_start": "2026-01-01",
+      "scoring_start": "2026-01-31T00:00:00+00:00",
+      "calibration_n": 84733,
+      "calibration_timestamps_sha256": "1fdba78976faf0d7b3d348cb4128a363c4d2cdafa76c9770ccf5b34cc524caf6",
+      "feature_mean": [
+        0.36218875848949106,
+        3.5788988060346214
+      ],
+      "feature_std": [
+        4.990024048397888,
+        3.4961413067164915
+      ],
+      "coefficients": [
+        -2.091458358317809,
+        0.1738505562497623,
+        0.3071563820720435
+      ],
+      "optimizer_iterations": 19,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "calibration_gate_mae": 26.87411485610125,
+      "constant_weight": 0.16152290238171196,
+      "calibration_constant_mae": 26.874939508804456
+    },
+    {
+      "fold": "2026-01-01",
+      "seed": 23,
+      "calibration_start": "2026-01-01",
+      "scoring_start": "2026-01-31T00:00:00+00:00",
+      "calibration_n": 84733,
+      "calibration_timestamps_sha256": "1fdba78976faf0d7b3d348cb4128a363c4d2cdafa76c9770ccf5b34cc524caf6",
+      "feature_mean": [
+        0.0952948859031829,
+        3.6709379351960125
+      ],
+      "feature_std": [
+        4.864738031681327,
+        3.1935829264486584
+      ],
+      "coefficients": [
+        -5.084741851166929,
+        6.264315262216448,
+        -5.753886948295464
+      ],
+      "optimizer_iterations": 22,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "calibration_gate_mae": 26.871648269682108,
+      "constant_weight": 0.12177024035754229,
+      "calibration_constant_mae": 26.877236508110425
+    },
+    {
+      "fold": "2026-01-01",
+      "seed": 37,
+      "calibration_start": "2026-01-01",
+      "scoring_start": "2026-01-31T00:00:00+00:00",
+      "calibration_n": 84733,
+      "calibration_timestamps_sha256": "1fdba78976faf0d7b3d348cb4128a363c4d2cdafa76c9770ccf5b34cc524caf6",
+      "feature_mean": [
+        0.13454345571713827,
+        3.5987490412157035
+      ],
+      "feature_std": [
+        4.858667963661194,
+        3.267072337878872
+      ],
+      "coefficients": [
+        -1.5386559985136137,
+        0.35846454897154045,
+        -0.8781808897207625
+      ],
+      "optimizer_iterations": 16,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "calibration_gate_mae": 26.87234237102081,
+      "constant_weight": 0.10612868797511862,
+      "calibration_constant_mae": 26.87322155612218
+    },
+    {
+      "fold": "2026-04-01",
+      "seed": 11,
+      "calibration_start": "2026-04-01",
+      "scoring_start": "2026-05-01T00:00:00+00:00",
+      "calibration_n": 84161,
+      "calibration_timestamps_sha256": "7c6b56e0e7c2fb5273ba8a0636b1357cd8d330fefe1587c0ebf1828a1df91529",
+      "feature_mean": [
+        0.19792028978233983,
+        2.511403036691293
+      ],
+      "feature_std": [
+        3.569494733194856,
+        2.5442719742022257
+      ],
+      "coefficients": [
+        -15.276888695891804,
+        20.0,
+        -13.880559459579704
+      ],
+      "optimizer_iterations": 31,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "calibration_gate_mae": 24.756331666136447,
+      "constant_weight": 0.07251318925792057,
+      "calibration_constant_mae": 24.7575558994912
+    },
+    {
+      "fold": "2026-04-01",
+      "seed": 23,
+      "calibration_start": "2026-04-01",
+      "scoring_start": "2026-05-01T00:00:00+00:00",
+      "calibration_n": 84161,
+      "calibration_timestamps_sha256": "7c6b56e0e7c2fb5273ba8a0636b1357cd8d330fefe1587c0ebf1828a1df91529",
+      "feature_mean": [
+        2.3842896585167264,
+        4.49615550023855
+      ],
+      "feature_std": [
+        5.585429075678418,
+        4.082455248109685
+      ],
+      "coefficients": [
+        -9.998480235637546,
+        20.0,
+        -14.468848219311745
+      ],
+      "optimizer_iterations": 32,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "calibration_gate_mae": 24.76521305506673,
+      "constant_weight": 0.05902824344730602,
+      "calibration_constant_mae": 24.767063623479906
+    },
+    {
+      "fold": "2026-04-01",
+      "seed": 37,
+      "calibration_start": "2026-04-01",
+      "scoring_start": "2026-05-01T00:00:00+00:00",
+      "calibration_n": 84161,
+      "calibration_timestamps_sha256": "7c6b56e0e7c2fb5273ba8a0636b1357cd8d330fefe1587c0ebf1828a1df91529",
+      "feature_mean": [
+        -2.3477407166860997,
+        6.339306068702495
+      ],
+      "feature_std": [
+        7.037880781354959,
+        3.8544585784080208
+      ],
+      "coefficients": [
+        -3.795540511338452,
+        1.190344043288391,
+        -0.07852432081375761
+      ],
+      "optimizer_iterations": 25,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "calibration_gate_mae": 24.759919578969935,
+      "constant_weight": 0.01770646485230592,
+      "calibration_constant_mae": 24.764373979710435
+    }
+  ]
+}
