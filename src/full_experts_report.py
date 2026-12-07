@@ -1,0 +1,21 @@
+"""Paired full-expert forecasts, fixed blend and router-change diagnostics."""
+import json
+from pathlib import Path
+import numpy as np,pandas as pd
+from historical_report import interval
+from midpoint_horizons import FOLDS
+from full_experts_models import counts
+ROOT=Path('runs/full_experts');daily=[];diagnostics=[]
+for fold,_ in FOLDS:
+ for seed in (11,23,37):
+  a=pd.read_parquet(ROOT/f'{fold}_{seed}_moe_forecasts.parquet');b=pd.read_parquet(ROOT/f'{fold}_{seed}_large_single_forecasts.parquet');assert all(np.array_equal(a[k].to_numpy(),b[k].to_numpy()) for k in ('t','actual_change','generalist_prediction'));y=a.actual_change.to_numpy();g=a.generalist_prediction.to_numpy();p=a.prediction_change.to_numpy();shift=p-g;lg=abs(y-g);lm=abs(y-p);z=pd.DataFrame({'date':pd.to_datetime(a.t,unit='us',utc=True).dt.strftime('%Y-%m-%d'),'persistence':abs(y),'generalist':lg,'moe':lm,'constant':abs(y-a.constant_prediction.to_numpy()),'large_single':abs(y-b.prediction_change.to_numpy())});z['primary']=z.moe-z.generalist;z['vs_constant']=z.moe-z.constant;z['large_vs_generalist']=z.large_single-z.generalist;z['vs_large']=z.moe-z.large_single;gg=z.groupby('date').agg(n=('moe','size'),**{k:(k,'sum') for k in ('persistence','generalist','moe','constant','large_single','primary','vs_constant','large_vs_generalist','vs_large')}).reset_index();gg['fold']=fold;gg['seed']=seed;daily.append(gg);sel=json.loads((ROOT/f'{fold}_{seed}_moe_selection.json').read_text());diagnostics.append({'fold':fold,'seed':seed,'n':len(a),'mean_abs_forecast_change_usdt':float(np.mean(np.abs(shift))),'fraction_abs_change_gt_001':float(np.mean(np.abs(shift)>.01)),'fraction_abs_change_gt_010':float(np.mean(np.abs(shift)>.10)),'fraction_improved':float(np.mean(lm<lg)),'fraction_worsened':float(np.mean(lm>lg)),'mean_loss_change_usdt':float(np.mean(lm-lg)),'specialist_mean_weight':float(a.specialist_weight.mean()),'constant_specialist_weight':sel['constant_specialist_weight_training_only']})
+d=pd.concat(daily,ignore_index=True);d.to_csv(ROOT/'daily.csv',index=False);rows=[]
+for fold,g in list(d.groupby('fold'))+[('pooled',d)]:
+ n=int(g.n.sum());mae={k:float(g[k].sum()/n) for k in ('persistence','generalist','moe','constant','large_single')};ds=[x for x in diagnostics if fold=='pooled' or x['fold']==fold];nn=sum(x['n'] for x in ds);metrics={k:sum(x[k]*x['n'] for x in ds)/nn for k in ('mean_abs_forecast_change_usdt','fraction_abs_change_gt_001','fraction_abs_change_gt_010','fraction_improved','fraction_worsened','mean_loss_change_usdt','specialist_mean_weight','constant_specialist_weight')};r={'fold':fold,'origins':n//3,'dates':int(g.date.nunique()),'mae_usdt':mae,'router_change':metrics}
+ for k in ('primary','vs_constant','large_vs_generalist','vs_large'):r[k]={'difference_usdt':float(g[k].sum()/n),'paired_7day_ci_usdt':interval(g,k)}
+ rows.append(r)
+result={'parameters':counts(),'rows':rows,'per_seed':diagnostics,'primary':'moe minus frozen generalist','bootstrap':'daily paired loss sums, seven-day blocks, seeds grouped by dates'};Path('reports/full-experts-results.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({'phase':'analysis_complete','rows':rows}),flush=True)
+lines=['# Frozen generalist and full temporal specialist','','See the [registered protocol](full-experts-protocol.md). Errors are USDT; negative paired differences favor the MoE. Models use identical origins, and intervals use seven-day daily blocks with seeds combined within dates.','','| Fold | Origins | Generalist | MoE | Constant blend | Large single | MoE − generalist [95%] | MoE − constant [95%] |','|---|---:|---:|---:|---:|---:|---:|---:|']
+for r in rows:
+ m=r['mae_usdt'];p=r['primary'];s=r['vs_constant'];pl,ph=p['paired_7day_ci_usdt'];sl,sh=s['paired_7day_ci_usdt'];lines.append(f"| {r['fold']} | {r['origins']:,} | {m['generalist']:.4f} | {m['moe']:.4f} | {m['constant']:.4f} | {m['large_single']:.4f} | {p['difference_usdt']:+.4f} [{pl:+.4f}, {ph:+.4f}] | {s['difference_usdt']:+.4f} [{sl:+.4f}, {sh:+.4f}] |")
+lines+=['','[Aggregate JSON](full-experts-results.json) includes paired MoE-versus-large intervals, router-change rates, specialist weights and per-seed diagnostics. Raw forecasts and checkpoints remain local.'];Path('reports/full-experts-results.md').write_text('\n'.join(lines)+'\n')
