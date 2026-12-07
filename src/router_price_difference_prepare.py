@@ -1,0 +1,13 @@
+"""Freeze training-only cross-venue difference thresholds without loading forecasts."""
+import hashlib,json
+from argparse import Namespace
+from pathlib import Path
+import numpy as np,pandas as pd
+from study import load,features,STEP
+from historical_targets import midpoint_target,split_masks
+from midpoint_horizons import FOLDS
+OUT=Path('runs/router_price_difference');OUT.mkdir(parents=True,exist_ok=True)
+d,paths=load(Namespace(root='..',labels='runs/full/trades_v2',start='2024-10',end='2026-06'),Path('runs/study'));flow=pd.concat([pd.read_parquet(Path('runs/trade_direction')/p[0].name) for p in paths],ignore_index=True);d=d.merge(flow,on='t',how='left',validate='one_to_one');t=d.t.to_numpy('int64');x,v=features(d,336);z=np.column_stack([x[:,:8],d.gate_direction.to_numpy('float32'),x[:,8:],d.okx_direction.to_numpy('float32')]);anomaly=(t>=pd.Timestamp('2025-06-05T02:00:00Z').value//1000)&(t<pd.Timestamp('2025-06-05T03:00:00Z').value//1000);valid=v&np.isfinite(z).all(1)&~anomaly;breaks=np.r_[True,(np.diff(t)!=STEP)|~valid[1:]|~valid[:-1]];seg=np.cumsum(breaks);seq=pd.Series(valid.astype('int64')).groupby(seg).rolling(32,min_periods=32).sum().reset_index(level=0,drop=True).fillna(0).to_numpy()==32;_,ok=midpoint_target(t,d.mid.to_numpy(float),d.gvalid.fillna(False),2);eligible=seq&ok&~anomaly;gate=d.mid.to_numpy(float);okx=d.omid.to_numpy(float);difference=10000*np.abs(okx-gate)/gate;assert np.isfinite(difference[eligible]).all() and (gate[eligible]>0).all();assert (d.gbook_us.to_numpy()[eligible]<t[eligible]).all() and (d.obook_us.to_numpy()[eligible]<t[eligible]).all();rows=[]
+for start,stop in FOLDS:
+ inner=(pd.Timestamp(start,tz='UTC')-pd.Timedelta(days=30)).strftime('%Y-%m-%d');tr,va,ev=split_masks(t,t+2*STEP,eligible,inner,start,stop);q=np.quantile(difference[tr],[1/3,2/3]);rows.append({'fold':start,'training_end_exclusive':inner,'training_origins':int(tr.sum()),'validation_origins':int(va.sum()),'evaluation_origins':int(ev.sum()),'training_tercile_bps':q.tolist(),'training_timestamps_sha256':hashlib.sha256(np.ascontiguousarray(t[tr],dtype='<i8').tobytes()).hexdigest()});print('phase=thresholds_frozen',json.dumps(rows[-1]),flush=True)
+pd.DataFrame({'t':t,'difference_bps':difference,'eligible':eligible}).to_parquet(OUT/'features.parquet',index=False);result={'definition':'10000 * abs(OKX midpoint - Gate midpoint) / Gate midpoint','ties':'searchsorted side=right','information_cutoff':'both source books strictly before decision','thresholds_training_only':rows,'registered_protocol_commit':'c2f39bd','before_evaluation_subgroup_forecasts':True};Path('reports/router-price-difference-thresholds.json').write_text(json.dumps(result,indent=2)+'\n')

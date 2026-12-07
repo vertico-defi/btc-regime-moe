@@ -1,0 +1,57 @@
+{
+  "definition": "10000 * abs(OKX midpoint - Gate midpoint) / Gate midpoint",
+  "ties": "searchsorted side=right",
+  "information_cutoff": "both source books strictly before decision",
+  "thresholds_training_only": [
+    {
+      "fold": "2025-07-01",
+      "training_end_exclusive": "2025-06-01",
+      "training_origins": 680265,
+      "validation_origins": 84932,
+      "evaluation_origins": 262063,
+      "training_tercile_bps": [
+        0.4401617952856991,
+        1.0076660524325698
+      ],
+      "training_timestamps_sha256": "d76fc45ffafc7cb3f11cca64533c8d3f4fd187a050560485de1d612964eb5839"
+    },
+    {
+      "fold": "2025-10-01",
+      "training_end_exclusive": "2025-09-01",
+      "training_origins": 941402,
+      "validation_origins": 85860,
+      "evaluation_origins": 261176,
+      "training_tercile_bps": [
+        0.40406990136097065,
+        0.9239406151998555
+      ],
+      "training_timestamps_sha256": "c02cef6b47a070f0ba7e0e1b15aef8c2002bf55f6351a9b317705c0e8775c0a4"
+    },
+    {
+      "fold": "2026-01-01",
+      "training_end_exclusive": "2025-12-02",
+      "training_origins": 1203564,
+      "validation_origins": 84876,
+      "evaluation_origins": 255070,
+      "training_tercile_bps": [
+        0.3857878715720812,
+        0.8806383583101849
+      ],
+      "training_timestamps_sha256": "7bf5cf630fbf4f5112ff551c17c1eb4de3a43bec5bb26ccd0f69e7485f0d6ba7"
+    },
+    {
+      "fold": "2026-04-01",
+      "training_end_exclusive": "2026-03-02",
+      "training_origins": 1458516,
+      "validation_origins": 84996,
+      "evaluation_origins": 258934,
+      "training_tercile_bps": [
+        0.37390005755285305,
+        0.8523602422376878
+      ],
+      "training_timestamps_sha256": "1b85f7b2989ad7f56370a238780f5567c1acc0b3e6dfc8f28c618f2bf566abb9"
+    }
+  ],
+  "registered_protocol_commit": "c2f39bd",
+  "before_evaluation_subgroup_forecasts": true
+}
