@@ -1,0 +1,222 @@
+{
+  "rows": [
+    {
+      "fold": "2025-07-01",
+      "origins": 262063,
+      "dates": 92,
+      "mae_usdt": {
+        "generalist": 28.994335685280884,
+        "specialist": 29.597407894284594,
+        "constant": 28.994287378406092,
+        "router": 28.99342567573314,
+        "bound": 26.983793657259948
+      },
+      "mean_absolute_expert_disagreement_usdt": 4.624156265045581,
+      "bracket_fraction": 0.0931290058751776,
+      "available": {
+        "difference_usdt": 2.0105420280209363,
+        "paired_7day_ci_usdt": [
+          1.9289021739854775,
+          2.085551611924773
+        ]
+      },
+      "captured": {
+        "difference_usdt": 0.0009100095477428367,
+        "paired_7day_ci_usdt": [
+          -0.001001740786728985,
+          0.002719690502259032
+        ]
+      },
+      "headroom": {
+        "difference_usdt": 2.009632018473193,
+        "paired_7day_ci_usdt": [
+          1.9266939803625132,
+          2.0857217365832765
+        ]
+      },
+      "router_minus_constant": {
+        "difference_usdt": -0.0008617026729493875,
+        "paired_7day_ci_usdt": [
+          -0.0020503223659461105,
+          0.00044373117690405694
+        ]
+      },
+      "captured_fraction_of_hindsight_room": 0.0004526190127139986
+    },
+    {
+      "fold": "2025-10-01",
+      "origins": 261176,
+      "dates": 92,
+      "mae_usdt": {
+        "generalist": 40.57591654411735,
+        "specialist": 41.70198577250898,
+        "constant": 40.57448039819599,
+        "router": 40.57245815376116,
+        "bound": 37.1620039896953
+      },
+      "mean_absolute_expert_disagreement_usdt": 7.953894337235731,
+      "bracket_fraction": 0.09988794274103797,
+      "available": {
+        "difference_usdt": 3.4139125544220468,
+        "paired_7day_ci_usdt": [
+          3.2073403453913616,
+          3.6088929205993856
+        ]
+      },
+      "captured": {
+        "difference_usdt": 0.0034583903561826914,
+        "paired_7day_ci_usdt": [
+          0.002178964178254372,
+          0.004855734932571659
+        ]
+      },
+      "headroom": {
+        "difference_usdt": 3.4104541640658645,
+        "paired_7day_ci_usdt": [
+          3.2048449348756867,
+          3.604543585222542
+        ]
+      },
+      "router_minus_constant": {
+        "difference_usdt": -0.00202224443481979,
+        "paired_7day_ci_usdt": [
+          -0.0033849515616572873,
+          -0.000786711137632664
+        ]
+      },
+      "captured_fraction_of_hindsight_room": 0.0010130283951482683
+    },
+    {
+      "fold": "2026-01-01",
+      "origins": 255070,
+      "dates": 90,
+      "mae_usdt": {
+        "generalist": 33.80874767092791,
+        "specialist": 34.035730832077945,
+        "constant": 33.80874767092487,
+        "router": 33.805637401184285,
+        "bound": 31.989302297207907
+      },
+      "mean_absolute_expert_disagreement_usdt": 3.865873908590043,
+      "bracket_fraction": 0.07028136067223377,
+      "available": {
+        "difference_usdt": 1.819445373720004,
+        "paired_7day_ci_usdt": [
+          1.6891425267134337,
+          1.9735224216549507
+        ]
+      },
+      "captured": {
+        "difference_usdt": 0.0031102697436292247,
+        "paired_7day_ci_usdt": [
+          -0.004081416480953719,
+          0.010012493430509384
+        ]
+      },
+      "headroom": {
+        "difference_usdt": 1.8163351039763749,
+        "paired_7day_ci_usdt": [
+          1.6884503172808893,
+          1.9676044349995512
+        ]
+      },
+      "router_minus_constant": {
+        "difference_usdt": -0.0031102697405913904,
+        "paired_7day_ci_usdt": [
+          -0.010012493415599734,
+          0.004081416475633572
+        ]
+      },
+      "captured_fraction_of_hindsight_room": 0.001709460360038194
+    },
+    {
+      "fold": "2026-04-01",
+      "origins": 258934,
+      "dates": 91,
+      "mae_usdt": {
+        "generalist": 24.71494638449413,
+        "specialist": 25.274965863717135,
+        "constant": 24.714624630063998,
+        "router": 24.715049407299492,
+        "bound": 22.821605274965002
+      },
+      "mean_absolute_expert_disagreement_usdt": 4.346701698281266,
+      "bracket_fraction": 0.08995986107141846,
+      "available": {
+        "difference_usdt": 1.8933411095291306,
+        "paired_7day_ci_usdt": [
+          1.7937000684580555,
+          2.0105104305295467
+        ]
+      },
+      "captured": {
+        "difference_usdt": -0.00010302280536272438,
+        "paired_7day_ci_usdt": [
+          -0.0012190394291682596,
+          0.0011619639302101715
+        ]
+      },
+      "headroom": {
+        "difference_usdt": 1.8934441323344935,
+        "paired_7day_ci_usdt": [
+          1.7942224303278784,
+          2.010308898199344
+        ]
+      },
+      "router_minus_constant": {
+        "difference_usdt": 0.00042477723549318923,
+        "paired_7day_ci_usdt": [
+          -0.0007161863082522625,
+          0.0014646023274791605
+        ]
+      },
+      "captured_fraction_of_hindsight_room": -5.441323005358813e-05
+    },
+    {
+      "fold": "pooled",
+      "origins": 1037243,
+      "dates": 365,
+      "mae_usdt": {
+        "generalist": 32.02618418978421,
+        "specialist": 32.65771397388516,
+        "constant": 32.02573004407865,
+        "router": 32.0243443231491,
+        "bound": 29.7385264093677
+      },
+      "mean_absolute_expert_disagreement_usdt": 5.206845344933967,
+      "bracket_fraction": 0.08842126033468853,
+      "available": {
+        "difference_usdt": 2.2876577804165086,
+        "paired_7day_ci_usdt": [
+          2.1049392655879,
+          2.484286204303491
+        ]
+      },
+      "captured": {
+        "difference_usdt": 0.0018398666351088571,
+        "paired_7day_ci_usdt": [
+          -6.612705050827437e-05,
+          0.0037495213336586866
+        ]
+      },
+      "headroom": {
+        "difference_usdt": 2.285817913781399,
+        "paired_7day_ci_usdt": [
+          2.103238508372543,
+          2.4821226678134107
+        ]
+      },
+      "router_minus_constant": {
+        "difference_usdt": -0.0013857209295479278,
+        "paired_7day_ci_usdt": [
+          -0.0032461095364071514,
+          0.00045073799513857576
+        ]
+      },
+      "captured_fraction_of_hindsight_room": 0.0008042578093887264
+    }
+  ],
+  "max_mixture_recombination_difference_usdt": 2.320879474382309e-06,
+  "hindsight_bound": "realized change if between the two expert forecasts; otherwise the nearer expert forecast; not a realizable forecast",
+  "bootstrap": "daily paired loss sums, seven-day circular blocks, seeds grouped within dates"
+}
