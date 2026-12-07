@@ -1,0 +1,162 @@
+{
+  "question": "does routing benefit increase with absolute Gate\u2013OKX difference?",
+  "rows": [
+    {
+      "fold": "2025-07-01",
+      "groups": [
+        {
+          "group": "low",
+          "origins": 112663,
+          "mean_specialist_weight": 0.046119465634421535,
+          "moe_minus_constant_usdt": -0.001908724270959077,
+          "moe_minus_generalist_usdt": -0.002685952465007182
+        },
+        {
+          "group": "middle",
+          "origins": 99991,
+          "mean_specialist_weight": 0.04612053756713104,
+          "moe_minus_constant_usdt": -0.0006701644306027907,
+          "moe_minus_generalist_usdt": -0.00042791555707787137
+        },
+        {
+          "group": "high",
+          "origins": 49409,
+          "mean_specialist_weight": 0.0478026576214185,
+          "moe_minus_constant_usdt": 0.0011381061418097326,
+          "moe_minus_generalist_usdt": 0.0021639056113970253
+        }
+      ],
+      "high_minus_low_benefit_usdt": -0.00304683041276881,
+      "paired_7day_ci_usdt": [
+        -0.00552440857005872,
+        -0.0006060455669905053
+      ]
+    },
+    {
+      "fold": "2025-10-01",
+      "groups": [
+        {
+          "group": "low",
+          "origins": 107430,
+          "mean_specialist_weight": 0.027267910281695056,
+          "moe_minus_constant_usdt": -0.0020089810025278087,
+          "moe_minus_generalist_usdt": -0.0033398542037547706
+        },
+        {
+          "group": "middle",
+          "origins": 96994,
+          "mean_specialist_weight": 0.028722775109371025,
+          "moe_minus_constant_usdt": -0.0013363215594762948,
+          "moe_minus_generalist_usdt": -0.0026076796564628566
+        },
+        {
+          "group": "high",
+          "origins": 56752,
+          "mean_specialist_weight": 0.03606472225097794,
+          "moe_minus_constant_usdt": -0.0032196568317985124,
+          "moe_minus_generalist_usdt": -0.005136701915286759
+        }
+      ],
+      "high_minus_low_benefit_usdt": 0.0012106758292707038,
+      "paired_7day_ci_usdt": [
+        -0.0015581276692551733,
+        0.003989079333567131
+      ]
+    },
+    {
+      "fold": "2026-01-01",
+      "groups": [
+        {
+          "group": "low",
+          "origins": 91848,
+          "mean_specialist_weight": 0.20527945967794617,
+          "moe_minus_constant_usdt": -0.003362464866021284,
+          "moe_minus_generalist_usdt": -0.003362464866021284
+        },
+        {
+          "group": "middle",
+          "origins": 90967,
+          "mean_specialist_weight": 0.20587903213986025,
+          "moe_minus_constant_usdt": -0.0005316726363795845,
+          "moe_minus_generalist_usdt": -0.0005316725245530316
+        },
+        {
+          "group": "high",
+          "origins": 72255,
+          "mean_specialist_weight": 0.20941374443521787,
+          "moe_minus_constant_usdt": -0.0060360676452609965,
+          "moe_minus_generalist_usdt": -0.0060360676452609965
+        }
+      ],
+      "high_minus_low_benefit_usdt": 0.0026736027792397124,
+      "paired_7day_ci_usdt": [
+        -0.01326505682778595,
+        0.017320924956513068
+      ]
+    },
+    {
+      "fold": "2026-04-01",
+      "groups": [
+        {
+          "group": "low",
+          "origins": 85862,
+          "mean_specialist_weight": 0.050965529322003135,
+          "moe_minus_constant_usdt": -0.00011340263007541352,
+          "moe_minus_generalist_usdt": -0.0005126851473194268
+        },
+        {
+          "group": "middle",
+          "origins": 87896,
+          "mean_specialist_weight": 0.050514521867462685,
+          "moe_minus_constant_usdt": 0.00016734205198347277,
+          "moe_minus_generalist_usdt": -0.00013009062641139516
+        },
+        {
+          "group": "high",
+          "origins": 85176,
+          "mean_specialist_weight": 0.052752704082331486,
+          "moe_minus_constant_usdt": 0.0012329549184219783,
+          "moe_minus_generalist_usdt": 0.0009642540970008669
+        }
+      ],
+      "high_minus_low_benefit_usdt": -0.0013463575484973919,
+      "paired_7day_ci_usdt": [
+        -0.004247970848205046,
+        0.0016278584596313786
+      ]
+    },
+    {
+      "fold": "pooled",
+      "groups": [
+        {
+          "group": "low",
+          "origins": 397803,
+          "mean_specialist_weight": 0.0788225749198305,
+          "moe_minus_constant_usdt": -0.0018839476393754152,
+          "moe_minus_generalist_usdt": -0.002549663613988373
+        },
+        {
+          "group": "middle",
+          "origins": 375848,
+          "mean_specialist_weight": 0.08132489591315284,
+          "moe_minus_constant_usdt": -0.0006126985771661128,
+          "moe_minus_generalist_usdt": -0.0009459038563226247
+        },
+        {
+          "group": "high",
+          "origins": 263592,
+          "mean_specialist_weight": 0.09117531386890851,
+          "moe_minus_constant_usdt": -0.0017360436524040152,
+          "moe_minus_generalist_usdt": -0.0020433342718398605
+        }
+      ],
+      "high_minus_low_benefit_usdt": -0.00014790398697140002,
+      "paired_7day_ci_usdt": [
+        -0.00475406336331287,
+        0.004006592435770492
+      ]
+    }
+  ],
+  "thresholds_commit": "ef9cb7c",
+  "bootstrap": "seven-day circular blocks of daily high/low loss sums and counts jointly; seeds grouped within dates"
+}
