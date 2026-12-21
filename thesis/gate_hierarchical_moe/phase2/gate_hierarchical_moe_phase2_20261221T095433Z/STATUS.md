@@ -6,3 +6,4 @@ Phase 2 remains incomplete: full scientific configuration, Phase 2 real pilot, a
 
 The continuation independently reconciled the existing training records and added a strict Phase 2 result reader. Fifty-four synthetic tests pass, including flat and nonempty accounts and corruption rejection. No real Phase 2 pilot or production path has run. See `review/TRAINING_REVIEW.md` for the interim training audit.
 The frozen E forecast streams also pass exact N=N0 and A=A0 identities for all nine fold-and-seed keys; no E outcomes or returns were accessed.
+The continuation has added and synthetically tested atomic account recovery, trade matching, forecast scoring and purged evaluation-label access. Sixty-four synthetic tests pass. None of these component tests constitutes the real Phase 2 pilot.
