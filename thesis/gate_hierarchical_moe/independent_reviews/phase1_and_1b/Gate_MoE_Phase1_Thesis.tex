@@ -1,0 +1,1782 @@
+% Gate BTC/USDT | self-contained, no shell escape or external data needed.
+% Standalone: run pdflatex twice. All charts use native TikZ or PGFPlots.
+% In a thesis: load amsmath,amssymb,booktabs,pgfplots,float in the preamble,
+% set \pgfplotsset{compat=1.18}, add the four entries in Gate_Phase1.bib,
+% and put these two lines where the section should appear:
+% \def\GatePhaseEmbedded{1}
+% \input{Gate_MoE_Phase1_Thesis.tex}
+% The standalone page breaks, document styling and bibliography are then omitted.
+\ifdefined\GatePhaseEmbedded
+  \newcommand{\GatePhasePage}{\par}
+\else
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,pgfplots,float}
+\usepackage{microtype,fancyhdr}
+\usepackage[labelfont=bf,labelsep=period,font=small]{caption}
+\usepackage[a4paper,top=26mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt]{geometry}
+\pgfplotsset{compat=1.18}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{GOneInk}Gate BTC/USDT\enspace/\enspace Phase 1}
+\fancyhead[R]{\small\sffamily\color{GOneInk}Walk-forward evaluation\enspace 2023--2025}
+\fancyfoot[L]{\footnotesize\sffamily\color{GOneInk}Regime-aware mixture of experts for cryptocurrency trading}
+\fancyfoot[R]{\small\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\GatePhasePage}{\clearpage}
+\raggedbottom
+\pdfinfo{/Title (Strategy aggregation on Gate BTC/USDT - Phase 1) /Subject (Chronological evaluation of a mixture of experts)}
+\begin{document}
+\fi
+% === Begin thesis section ===
+\definecolor{GOneInk}{HTML}{20354D}
+\definecolor{GOneTeal}{HTML}{006F71}
+\definecolor{GOneRust}{HTML}{B14824}
+\definecolor{GOneLight}{HTML}{DCE5EB}
+\begingroup
+\newcommand{\GOneNote}[1]{\par\smallskip\begin{minipage}{\linewidth}\footnotesize #1\end{minipage}}
+\section{Strategy aggregation on Gate BTC/USDT}
+\label{sec:gatep1}
+The first experiment examined whether a nonlinear gate improved risk-adjusted trading performance when the underlying forecasts were held fixed. The most informative comparison was with an affine-logit gate. Both gates could adapt to market conditions, but only the neural gate could learn nonlinear interactions in the logit of the allocation weight. A fixed blend and a fitted constant weight provided additional controls.
+
+This experiment used a single group of structured experts. It preceded the introduction of hidden Markov states, regime-specific training, order-book size features and joint optimisation. Each evaluation window followed model selection in time. The dates had already been examined during development, so the results provide exploratory out-of-sample evidence.
+
+\subsection{Market observations and prediction target}
+Let \(m_s\) denote the midpoint of the best bid and ask on the Gate BTC/USDT
+100\,ms grid. Decisions were scheduled once per UTC minute at time \(t\).
+A valid decision required an uninterrupted history over the preceding 30 minutes, including the current observation. The source procedure screened quotes for validity and imposed a two-second age limit. Timing refers to the recorded market clock. Local receipt latency was unavailable.
+
+The reference price was \(m_e\) at the scheduled fill time \(e=t+0.1\,\mathrm{s}\). It was excluded from the input at \(t\). Over the next 6,000 grid points, define
+\begin{equation}
+ \tau_{\pm}=\inf\{s\in(e,e+600\,\mathrm{s}]\;|\;
+       \pm(m_s/m_e-1)\geq 0.005\},\qquad \inf\varnothing=\infty .
+ \label{eq:gp1hit}
+\end{equation}
+The earlier finite crossing determined the class, upper or lower. A complete window with no crossing received the third class, neither. A missing reference price or a gap before resolution censored the label. A gap after a known first hit did not erase that outcome. The label mask was used for supervised fitting and scoring. At decision time the strategy could use only information available by \(t\).
+
+\begin{table}[H]
+\centering\small
+\caption{Expanding expert windows and subsequent estimation periods in UTC.}
+\label{tab:gp1folds}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l l l l r r@{}}
+\toprule
+Experts \(A\) & Gate \(B\) & Calibration \(C\) & Year \(E\) & Forecasts & Scored \\
+\midrule
+Jan 2022--Jul 2022 & Aug--Oct 2022 & Nov--Dec 2022 & 2023 & 516,535 & 515,155\\
+Jan 2022--Jul 2023 & Aug--Oct 2023 & Nov--Dec 2023 & 2024 & 506,530 & 504,001\\
+Jan 2022--Jul 2024 & Aug--Oct 2024 & Nov--Dec 2024 & 2025 & 522,725 & 522,379\\
+\bottomrule
+\end{tabular*}
+\GOneNote{Months are inclusive. Each evaluation year \(E\) spans January through December. Counts refer to distinct decision times before replication across seeds. Scored counts follow the archived forecast summaries.}
+\end{table}
+The fixed prefix \(P\) (July--December 2021) supplied the scaling statistics. Within both \(A\) and \(B\), the final 15\% of elapsed time served as chronological validation. A supervised observation was retained only if \(t+600.2\,\mathrm{s}\) strictly preceded the end of its fitting, validation or calibration interval. This buffer included both execution delays. All 1,545,790 eligible origins received forecasts, of which 1,541,535 had observed outcomes.
+
+\GatePhasePage
+\subsection{Structured experts and learned weights}
+Write \(\ell_t=\log m_t\), with integer lags expressed in minutes. The 31 endpoints yield 30 one-minute log returns. Let \(s_t\) be their population standard deviation, floored at \(10^{-8}\). Let \(\mu_t^-\) and \(s_t^-\) be the mean and similarly floored population standard deviation of \(\ell_{t-30},\ldots,\ell_{t-1}\). The signed inputs are
+\begin{equation}
+ T_t=\frac{\ell_t-\ell_{t-5}}{\sqrt{5}\,s_t},\qquad
+ Z_t=\frac{\ell_t-\mu_t^-}{s_t^-},\qquad
+ c_t=\operatorname{standardise}_{P}\bigl(\log s_t,|T_t|,|Z_t|\bigr)^\top .
+ \label{eq:gp1features}
+\end{equation}
+The three context variables were centred and scaled separately. The signed inputs retained their economic zero. With \(g(\theta)=\log(1+\exp\theta)\) and logistic function \(\sigma\), the three heads were
+\begin{equation}
+ b_t=\sigma(\beta_0+\beta^\top c_t),\quad
+ d_{T,t}=\sigma\bigl(g(\theta_T)T_t\bigr),\quad
+ d_{M,t}=\sigma\bigl(-g(\theta_M)Z_t\bigr).
+ \label{eq:gp1heads}
+\end{equation}
+The breakout head estimates the probability of either hit. Conditional on a hit, positive recent momentum raises the trend head's upward probability. A price above its trailing mean lowers the reversion head's upward probability. The gains are trainable and positive, so neither head can learn the opposite economic interpretation.
+
+Following the mixture-of-experts principle \cite{gp1jacobs1991}, the gate produces a context-dependent weight \(a_t\) on trend. The conditional forecast and ordered outcome probabilities are
+\begin{equation}
+ d_t=a_t d_{T,t}+(1-a_t)d_{M,t},\qquad
+ \boldsymbol p_t=\bigl(b_t d_t,\ b_t(1-d_t),\ 1-b_t\bigr).
+ \label{eq:gp1joint}
+\end{equation}
+The three entries represent upper first, lower first and neither. They sum to one. When the hit probability is zero, all mass belongs to neither.
+
+\begin{table}[H]
+\centering\small
+\caption{Directional alternatives using the same fitted breakout head.}
+\label{tab:gp1arms}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l l r@{}}
+\toprule
+Specification & Trend weight or direct forecast & Added parameters\\
+\midrule
+Trend only & \(a_t=1\) & 0\\
+Mean reversion only & \(a_t=0\) & 0\\
+Equal weights & \(a_t=1/2\) & 0\\
+Learned constant & \(a_t=\sigma(v)\) & 1\\
+Affine-logit gate & \(a_t=\sigma(w^\top c_t+v)\) & 4\\
+Neural gate & \(a_t=\sigma(W_2\tanh(W_1c_t+v_1)+v_2)\) & 41\\
+\midrule
+Single logistic model & \(d_t=\sigma(\gamma_0+\gamma^\top [T_t,Z_t,c_t^\top]^\top)\) & 6\\
+\bottomrule
+\end{tabular*}
+\GOneNote{The first six rows reuse identical raw expert forecasts within each fold and seed. Parameter counts exclude the shared experts and calibration. The last row replaces the two directional experts with one unrestricted logistic model fitted in \(A\).}
+\end{table}
+For a batch of \(n\) origins, the context has shape \(n\times3\). The neural gate has \(W_1\in\mathbb R^{8\times3}\) and \(W_2\in\mathbb R^{1\times8}\). Each head and weight returns one scalar per row. The final probability matrix has shape \(n\times3\). The gate reads context directly. During fitting, the experts enter its loss through the mixture.
+\begin{figure}[H]
+\centering
+\resizebox{.98\linewidth}{!}{%
+\begin{tikzpicture}[font=\small,
+gpblk/.style={draw=GOneInk!60,fill=GOneLight!42,minimum height=5.6mm,minimum width=34mm,inner sep=2pt},
+gpmix/.style={gpblk,fill=GOneTeal!6,draw=GOneTeal},
+gparr/.style={->,>=stealth,draw=GOneInk,semithick}]
+\node[gpblk] (br) at (0,2.1) {\(c_t\) \enspace Breakout \(b_t\)};
+\node[gpblk] (tr) at (0,1.4) {\(T_t\) \enspace Trend \(d_{T,t}\)};
+\node[gpblk] (mr) at (0,.7) {\(Z_t\) \enspace Reversion \(d_{M,t}\)};
+\node[gpblk] (gt) at (0,0) {\(c_t\) \enspace Gate \(a_t\)};
+\node[gpmix,minimum height=11mm,align=center] (mx) at (4,.7) {Conditional\\direction \(d_t\)};
+\node[gpmix,minimum height=11mm,align=center] (pr) at (8,1.4) {Calibrate \(b_t,d_t\)\\and form \(\widetilde{\boldsymbol p}_t\)};
+\node[gpblk,minimum height=11mm,align=center] (po) at (12,1.4) {Thresholds and\\portfolio state};
+\draw[gparr] (tr.east)--([yshift=3.7mm]mx.west);
+\draw[gparr] (mr.east)--(mx.west);
+\draw[gparr] (gt.east)--([yshift=-3.7mm]mx.west);
+\draw[gparr] (br.east)--(5.95,2.1)--([yshift=2.7mm]pr.west);
+\draw[gparr] (mx.east)--([yshift=-2.7mm]pr.west);
+\draw[gparr] (pr.east)--(po.west);
+\end{tikzpicture}}
+\caption{Parallel forecasts for the calibrated strategy. The raw comparison bypasses calibration.}
+\label{fig:gp1system}
+\end{figure}
+
+\GatePhasePage
+\subsection{Estimation, calibration and execution}
+Let \(h_t\) indicate a barrier hit and \(u_t\) indicate an upper first hit when \(h_t=1\). For observed labels in a fitting set \(S\), write \(S^+=\{t\in S:h_t=1\}\) and
+\begin{equation}
+ L(p,y;S)=-\frac{1}{|S|}\sum_{t\in S}
+      \bigl[y_t\log p_t+(1-y_t)\log(1-p_t)\bigr].
+ \label{eq:gp1bce}
+\end{equation}
+The breakout head minimised \(L(b,h;A_{\rm fit})\). Each directional head, including the unrestricted control, separately minimised \(L(d_j,u;A_{\rm fit}^+)\). A no-hit outcome contributed only to the breakout loss. After checkpoint selection, all heads were frozen. Each learned gate minimised \(L(d,u;B_{\rm fit}^+)\) on subsequent forecasts using Equation~\eqref{eq:gp1joint}. No gate fitted the in-sample predictions of its experts.
+
+Optimisation used Adam \cite{gp1kingma2015} on CPU in single precision with learning rate \(10^{-3}\), batch size 512 and seeds 42, 43 and 44. Minibatch order was shuffled within the fitting interval. Chronological validation loss selected the checkpoint. Training stopped after six epochs without an improvement greater than \(10^{-7}\), or at epoch 50. Four heads and three gates per fold and seed yielded 63 fits.
+
+\subsubsection{Probability calibration}
+A separate interval \(C\) supplied the calibration labels. For each fold and seed, the breakout transform was common to all arms. The directional transform was fitted to each arm's combined forecast on hits only. The calibrated probabilities were
+\begin{equation}
+ \widetilde b_t=\sigma\bigl(s_b\operatorname{logit}(b_t)+i_b\bigr),\qquad
+ \widetilde d_t=\sigma\bigl(s_d\operatorname{logit}(d_t)\bigr).
+ \label{eq:gp1calibration}
+\end{equation}
+Each fit used BFGS to minimise the corresponding mean binary log loss plus
+\(10^{-4}[(s-1)^2+i^2]\), with \(s=\exp(v)>0\) and \(i=0\) for direction. Thus directional calibration preserves the side of 0.5 but changes confidence. Substituting these forecasts in Equation~\eqref{eq:gp1joint} preserves total probability. Raw replays separate the behaviour of the fitted gate from that of the gate with its own calibration.
+
+\subsubsection{Portfolio state and fills}
+When flat with no pending order, the strategy required \(\widetilde b_t\geq\pi_A\), the observed hit fraction in \(A_{\rm fit}\). It bought when \(\widetilde d_t\geq0.55\), sold short when \(\widetilde d_t\leq0.45\), and otherwise abstained. The raw comparison used the same thresholds. Requiring \(t+600.2\,\mathrm{s}<E_{\rm end}\) excluded the last ten decision minutes of each year. This left 1,545,760 potential entry times before accounting for open positions.
+
+At a valid fill, quantity was fixed at \(q=zV_e/m_e\) with entry equity \(V_e\) and side \(z\in\{-1,+1\}\). The strategy held until a barrier hit or ten-minute expiry, then closed at the next 100\,ms midpoint. A hit at expiry took priority. A missing entry quote cancelled the order. A gap during a position forced closure at the first valid recovery quote. Reversals and re-entry on the closing tick were prohibited.
+
+\GatePhasePage
+\subsection{Performance measurement and verification}
+A completed trade from \(e\) to \(x\) earned the simple gross return
+\(r=z(m_x/m_e-1)\). The exit used the observed fill price, including any overshoot. Midpoint fills and synthetic short positions were idealisations. Fees, spread costs, slippage, funding and borrowing costs were excluded. The experiment therefore evaluates gross performance under a common execution convention.
+
+For each seed and arm, the three annual equity paths were linked chronologically by carrying forward ending capital. Let \(V_j\) be linked UTC midnight equity, \(R_j=V_j/V_{j-1}-1\), \(N=1{,}096\) and \(z_i\in\{-1,0,1\}\) the position after event \(i\), starting flat. The four primary statistics were
+\begin{align}
+ G &=\prod_{j=1}^{N}(1+R_j)-1, &
+ S &= \sqrt{365}\,\frac{\overline R}{s_R},\label{eq:gp1return}\\
+ D_{\max} &=\max_{0\leq j\leq N}\left(1-\frac{V_j}{\max_{0\leq k\leq j}V_k}\right), &
+ U &= \sum_i |z_i-z_{i-1}|. \label{eq:gp1risk}
+\end{align}
+Here \(s_R\) is the sample standard deviation. The Sharpe ratio uses zero interest and includes idle days. It is undefined when \(s_R=0\). The factor \(\sqrt{365}\) is a reporting convention for daily returns. Serial dependence can affect its interpretation \cite{gp1lo2002}. Daily maximum drawdown is reported as a positive loss and can miss intraday declines. Turnover counts two units per round trip. Metrics were calculated separately for each seed and then averaged.
+
+\subsubsection{Recovery of daily account values}
+The original reporting procedure excluded a daily return if either boundary quote was missing. Eight distinct UTC midnights were affected. Across 42 linked paths, all 336 affected account boundaries were flat. At those times equity equalled realised cash, which agreed with recorded account values to within \(5\times10^{-13}\). This recovered 14 daily returns per path, or 588 in total, without interpolating prices or using later quotes. The same correction would require additional valuation evidence for an open position.
+
+The archive audit verified 368 manifest entries and reconciled 973,143 recorded round trips across 126 annual simulations. It checked the consistency of entry timing and side given recorded exits, signed trade returns and terminal equity. The simulations comprise seven arms, three years, three seeds and two calibration modes. The repeated dates do not constitute independent market histories.
+
+\subsubsection{Paired uncertainty estimates}
+The contrast for comparator \(k\) was the mean of \(S_{\mathrm{neural},s}-S_{k,s}\) across seeds \(s\). A moving-block bootstrap \cite{gp1kunsch1989} sampled contiguous seven-day blocks with replacement within each year, truncating to the original year length. Each draw used the same calendar indices for every arm and seed. Both Sharpe ratios were recomputed before averaging their paired differences. The 2.5th and 97.5th percentiles of 5,000 draws (seed 20261218) give the intervals below. They condition on the fitted models and observed years and exclude uncertainty from refitting.
+
+\GatePhasePage
+\subsection{Trading results and predictive performance}
+The calibrated neural gate earned a mean compounded gross return of \(6.44\%\)
+over three years, compared with \(10.04\%\) for the affine gate. The neural gate also had a larger daily drawdown and higher turnover. The estimated difference in annualised Sharpe ratio was \(-0.021\), with a paired 95\% interval of \([-0.408,+0.333]\). The data leave room for an advantage in either direction.
+
+\begin{table}[H]
+\centering\small
+\caption{Calibrated development results on the linked 2023--2025 paths.}
+\label{tab:gp1results}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Model & Gross (\%) & Sharpe & Daily MDD (\%) & Turnover & Log loss\\
+\midrule
+Trend only         & \(-10.43\) & \(0.019\)  & 43.14 & 51,741 & 0.192627\\
+Mean reversion only& \(0.00\)   & ---        & 0.00  & 0      & 0.193046\\
+Equal weights      & \(-36.26\) & \(-0.462\) & 49.59 & 40,799 & 0.193024\\
+Learned constant   & \(-5.81\)  & \(0.063\)  & 47.82 & 47,995 & 0.192879\\
+Affine-logit gate  & \(+10.04\) & \(0.201\)  & 32.98 & 45,301 & 0.192727\\
+Neural gate        & \(+6.44\)  & \(0.180\)  & 38.98 & 49,925 & 0.192459\\
+Single logistic    & \(-14.10\) & \(-0.067\) & 37.66 & 53,288 & 0.192290\\
+\bottomrule
+\end{tabular*}
+\GOneNote{Each trading statistic is a mean over seeds 42--44. Turnover is rounded to a whole unit. Standalone calibrated reversion stayed flat, leaving Sharpe undefined. The final column gives the reported three-outcome log loss, weighted by observed forecast counts. Lower loss is better.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.99\linewidth}{!}{%
+\begin{tikzpicture}[x=3.56cm,y=0.66cm,font=\small]
+\draw[GOneLight] (-.7,.5) rectangle (1.36,5.5);
+\foreach \x in {-.5,.5,1.0}{
+ \draw[GOneLight] (\x,.5)--(\x,5.5);}
+\draw[GOneInk,dashed] (0,.5)--(0,5.5);
+\foreach \x/\lab in {-.5/-0.5,0/0,.5/0.5,1.0/1.0}{
+ \node[anchor=north] at (\x,.5) {\(\lab\)};}
+\node[anchor=west,font=\small\bfseries] at (-1.68,6.03) {Comparator};
+\node[font=\small\bfseries] at (.33,6.03) {Neural minus comparator};
+\node[anchor=west,font=\small\bfseries] at (1.43,6.03) {Estimate and 95\% interval};
+\foreach \yy/\comp/\lft/\md/\rgt/\cc/\est in {
+ 5/Affine-logit gate/-.408/-.021/.333/GOneRust/{-0.021\ \ [-0.408,+0.333]},
+ 4/Learned constant/-.586/.117/.734/GOneTeal/{+0.117\ \ [-0.586,+0.734]},
+ 3/Equal weights/-.011/.642/1.261/GOneTeal/{+0.642\ \ [-0.011,+1.261]},
+ 2/Trend only/-.340/.161/.652/GOneTeal/{+0.161\ \ [-0.340,+0.652]},
+ 1/Single logistic/-.517/.247/1.083/GOneTeal/{+0.247\ \ [-0.517,+1.083]}}{
+ \node[anchor=west] at (-1.68,\yy) {\comp};
+ \draw[\cc,line width=1.1pt] (\lft,\yy)--(\rgt,\yy);
+ \foreach \xx in {\lft,\rgt}{\draw[\cc,line width=.9pt] (\xx,\yy) ++(0,-.11) -- ++(0,.22);}
+ \fill[\cc] (\md,\yy) circle[radius=2.7pt];
+ \node[anchor=west] at (1.43,\yy) {\(\est\)};
+}
+\end{tikzpicture}}
+\caption{Paired annualised Sharpe differences for the calibrated strategies. Positive values favour the neural gate. All five pointwise bootstrap intervals cross zero. The dashed line marks equal Sharpe ratios.}
+\label{fig:gp1forest}
+\end{figure}
+
+The neural gate's largest estimated gain was against equal weights (\(+0.642\)). That contrast changes both the dependence on market context and the form of the allocation. Comparing the neural and affine gates isolates the extra flexibility more closely. Their interval also included zero with blocks of 3, 14 and 28 days. Without calibration, neural and affine gross returns were \(-39.75\%\) and \(-29.89\%\), with a Sharpe difference of \(-0.165\) and interval \([-0.515,+0.222]\).
+
+The neural model improved three-class log loss over the affine model in all nine year--seed pairs. To interpret this result, the average negative log likelihood of the three outcomes on observed origins \(F\) can be written as
+\begin{equation}
+ L_{\rm joint}=L(\widetilde b,h;F)+
+       \frac{|F^+|}{|F|} L(\widetilde d,u;F^+).
+ \label{eq:gp1nll}
+\end{equation}
+The breakout term is identical across arms. Only hit observations distinguish the directional forecasts in this score. The single logistic model achieved the lowest reported loss but lost \(14.10\%\) of capital on average. Trading performance also depends on which entries pass the thresholds and on gains or losses when neither barrier is reached.
+
+\GatePhasePage
+\subsection{Variation across seeds and years}
+Figure~\ref{fig:gp1paths} shows how much the linked return depended on training initialisation and minibatch order. The neural gate ended at \(-25.64\%\), \(+27.76\%\) and \(+17.21\%\) for seeds 42, 43 and 44. Its paired Sharpe differences against the affine gate were \(+0.027\), \(-0.198\) and \(+0.108\). The shortfall on seed 43 outweighed both positive differences.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small]
+\draw[GOneTeal,line width=1.2pt] (0,0)--(.75,0) node[anchor=west,text=black]{Neural};
+\draw[GOneRust,line width=1.2pt,dashed] (2.6,0)--(3.35,0) node[anchor=west,text=black]{Affine-logit};
+\end{tikzpicture}\par\smallskip
+% The three panels are independent to keep the TeX memory requirement low.
+\begin{minipage}{0.328\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+width=0.795\linewidth,height=38mm,scale only axis,
+xmin=0,xmax=1096,ymin=-42,ymax=74,
+xtick={182.5,548,913.5},xticklabels={2023,2024,2025},
+ytick={-40,-20,0,20,40,60},tick label style={font=\scriptsize},
+tick style={draw=none},axis line style={draw=GOneLight},
+title={Seed 42},title style={font=\small\bfseries,yshift=-2pt},
+yticklabel style={inner sep=1pt},xticklabel style={inner sep=1.5pt},
+ymajorgrids=true,major grid style={draw=GOneLight,very thin}]
+\draw[GOneInk!60,thin] (axis cs:0,0)--(axis cs:1096,0);
+\draw[GOneInk!60,thin] (axis cs:365,-42)--(axis cs:365,74);
+\draw[GOneInk!60,thin] (axis cs:731,-42)--(axis cs:731,74);
+\addplot[no marks,GOneRust,line width=.60pt,dash pattern=on 2pt off 1pt] coordinates {
+(0,0.000000) (1,0.000000) (2,0.067785) (3,-0.051422) (4,0.252024)
+(5,0.252024) (6,0.249334) (7,0.249334) (8,0.385236) (9,0.385236)
+(10,0.385236) (11,1.459818) (12,5.981509) (13,7.215676) (14,6.440727)
+(15,4.931983) (16,5.510363) (17,5.450203) (18,7.417033) (19,7.567112)
+(20,8.020955) (21,6.066706) (22,7.071486) (23,7.522933) (24,6.446985)
+(25,11.103421) (26,10.876965) (27,11.218129) (28,11.218129) (29,9.657081)
+(30,10.489935) (31,10.814586) (32,10.733055) (33,11.795186) (34,10.584607)
+(35,10.756129) (36,10.412396) (37,10.470493) (38,13.103206) (39,13.500005)
+(40,13.493330) (41,12.488113) (42,12.488113) (43,12.099935) (44,11.856881)
+(45,13.713958) (46,16.791499) (47,18.500704) (48,21.793739) (49,21.434586)
+(50,22.292369) (51,22.533459) (52,23.822961) (53,23.345245) (54,21.713377)
+(55,22.360933) (56,21.498470) (57,21.674976) (58,22.459206) (59,21.502574)
+(60,21.517457) (61,20.581478) (62,21.380066) (63,21.379522) (64,21.262825)
+(65,20.934210) (66,20.510077) (67,19.988000) (68,20.413253) (69,21.105626)
+(70,21.152698) (71,22.083214) (72,19.759383) (73,18.964179) (74,21.396624)
+(75,18.909579) (76,10.540853) (77,11.356922) (78,11.156107) (79,9.439280)
+(80,10.013119) (81,14.470211) (82,13.525643) (83,11.010338) (84,10.871557)
+(85,10.996514) (86,12.667705) (87,11.614614) (88,12.219697) (89,14.937186)
+(90,15.392584) (91,14.988791) (92,15.611858) (93,16.148754) (94,14.591797)
+(95,13.948538) (96,13.000805) (97,12.361755) (98,12.167824) (99,12.051994)
+(100,11.837275) (101,11.865679) (102,11.857105) (103,12.219410) (104,12.632793)
+(105,12.632793) (106,12.248734) (107,12.990224) (108,13.504221) (109,13.718846)
+(110,13.757656) (111,14.590514) (112,14.386652) (113,14.916258) (114,16.818948)
+(115,16.583285) (116,21.154753) (117,22.177661) (118,21.787418) (119,21.554189)
+(120,21.440408) (121,20.484531) (122,21.108053) (123,21.020718) (124,20.432629)
+(125,19.735935) (126,20.103783) (127,21.024719) (128,20.751526) (129,19.140656)
+(130,20.212919) (131,20.448199) (132,19.798745) (133,19.233744) (134,18.204334)
+(135,18.064099) (136,17.967051) (137,18.158428) (138,19.066418) (139,18.812612)
+(140,18.800766) (141,18.383936) (142,18.896263) (143,18.776630) (144,20.315495)
+(145,20.039064) (146,19.805825) (147,19.389903) (148,19.435500) (149,18.664428)
+(150,18.428676) (151,18.564436) (152,19.664458) (153,18.849089) (154,18.275029)
+(155,18.035739) (156,19.912838) (157,21.392794) (158,19.658007) (159,19.582202)
+(160,19.494731) (161,20.096628) (162,19.306381) (163,17.380892) (164,15.070483)
+(165,14.315141) (166,15.912824) (167,17.003471) (168,16.996973) (169,16.453736)
+(170,18.118491) (171,21.630462) (172,23.442822) (173,23.268136) (174,19.919631)
+(175,19.288810) (176,18.815206) (177,19.198163) (178,19.428668) (179,18.470356)
+(180,19.169378) (181,18.458037) (182,18.458037) (183,17.162571) (184,16.260675)
+(185,16.118928) (186,15.782271) (187,17.983058) (188,17.673608) (189,17.530396)
+(190,17.430196) (191,17.536001) (192,16.742358) (193,16.003387) (194,15.137162)
+(195,16.555661) (196,16.555661) (197,17.117021) (198,16.191572) (199,15.210755)
+(200,15.210369) (201,15.236156) (202,15.092361) (203,15.051649) (204,15.057366)
+(205,14.182250) (206,14.182250) (207,13.660226) (208,13.660226) (209,13.660226)
+(210,13.660226) (211,14.015263) (212,13.881853) (213,14.096768) (214,13.885062)
+(215,13.885062) (216,13.885062) (217,13.885062) (218,13.885062) (219,13.691382)
+(220,13.530406) (221,13.320449) (222,13.320449) (223,13.320449) (224,13.362416)
+(225,13.414804) (226,13.369907) (227,13.501638) (228,13.397105) (229,17.060599)
+(230,17.928828) (231,17.928828) (232,17.503761) (233,17.503761) (234,17.635232)
+(235,18.123041) (236,17.456703) (237,16.570588) (238,16.570588) (239,16.570588)
+(240,15.761664) (241,15.204966) (242,14.670987) (243,15.427274) (244,15.337454)
+(245,15.337454) (246,15.946255) (247,15.175243) (248,14.997280) (249,15.134936)
+(250,14.965702) (251,15.403138) (252,15.403138) (253,15.039374) (254,14.014132)
+(255,15.556003) (256,12.679658) (257,13.555707) (258,13.604630) (259,13.604630)
+(260,13.604630) (261,13.907569) (262,13.107547) (263,11.755012) (264,11.174595)
+(265,11.174595) (266,11.174595) (267,10.755359) (268,10.438224) (269,10.438224)
+(270,11.076848) (271,10.530984) (272,11.274762) (273,11.274762) (274,10.848840)
+(275,11.992621) (276,11.348671) (277,11.735570) (278,10.901266) (279,11.264231)
+(280,11.264231) (281,11.233927) (282,10.837869) (283,10.195630) (284,9.852664)
+(285,9.852664) (286,10.129108) (287,10.129108) (288,10.139252) (289,8.652238)
+(290,8.437495) (291,8.859352) (292,8.910463) (293,11.642966) (294,10.818637)
+(295,10.282090) (296,13.176421) (297,11.190351) (298,9.982256) (299,11.119134)
+(300,10.681917) (301,10.512292) (302,10.088902) (303,10.197906) (304,9.494772)
+(305,12.292342) (306,12.351054) (307,12.111293) (308,12.002586) (309,10.941848)
+(310,10.941848) (311,10.432477) (312,10.513420) (313,10.922098) (314,9.352674)
+(315,9.190909) (316,8.794192) (317,7.891964) (318,8.038544) (319,8.743583)
+(320,9.440701) (321,10.554010) (322,10.251204) (323,10.142192) (324,9.317799)
+(325,10.520122) (326,11.591674) (327,11.591674) (328,12.014255) (329,12.014255)
+(330,11.605836) (331,10.870903) (332,11.288523) (333,11.333374) (334,11.489125)
+(335,11.534590) (336,11.126693) (337,11.377113) (338,11.436610) (339,9.901186)
+(340,9.645748) (341,8.635069) (342,8.834314) (343,8.567526) (344,8.567526)
+(345,6.979996) (346,6.324553) (347,7.158474) (348,7.467621) (349,7.482457)
+(350,7.482457) (351,6.834203) (352,6.152107) (353,6.672168) (354,5.390056)
+(355,4.996608) (356,4.875661) (357,4.875661) (358,4.875661) (359,4.928492)
+(360,5.895378) (361,5.818866) (362,5.120730) (363,5.465026) (364,5.267040)
+(365,4.935247) (366,4.997251) (367,6.022299) (368,8.362087) (369,8.195770)
+(370,8.025715) (371,8.025715) (372,7.506471) (373,8.068874) (374,7.817271)
+(375,9.394426) (376,11.444739) (377,10.541861) (378,9.359546) (379,7.632493)
+(380,8.000659) (381,8.819085) (382,7.922369) (383,7.641884) (384,8.190451)
+(385,8.004455) (386,8.004455) (387,7.108737) (388,5.473251) (389,4.861958)
+(390,4.309054) (391,2.663494) (392,2.657801) (393,2.427864) (394,2.040216)
+(395,3.479348) (396,4.457902) (397,3.777420) (398,3.306226) (399,3.306226)
+(400,2.580864) (401,2.022728) (402,2.048519) (403,1.328711) (404,2.009972)
+(405,3.546007) (406,3.090543) (407,3.384554) (408,4.550482) (409,3.302825)
+(410,3.392564) (411,3.181399) (412,1.926325) (413,2.387471) (414,2.821277)
+(415,2.794158) (416,3.328466) (417,1.275121) (418,1.005026) (419,1.005026)
+(420,1.005026) (421,1.005026) (422,2.173972) (423,6.535078) (424,6.038632)
+(425,3.730784) (426,1.572881) (427,1.323973) (428,1.352336) (429,3.290570)
+(430,9.514505) (431,0.054880) (432,-0.647890) (433,-3.334927) (434,-3.334927)
+(435,-3.389306) (436,-3.340698) (437,-2.441225) (438,-5.783360) (439,-5.794885)
+(440,3.069987) (441,0.918209) (442,0.372706) (443,1.679794) (444,7.984199)
+(445,4.240508) (446,2.575827) (447,2.010149) (448,0.203753) (449,-1.176585)
+(450,-3.209664) (451,-5.108071) (452,-5.654074) (453,-8.276022) (454,-9.190239)
+(455,-9.190239) (456,-9.162182) (457,-9.261879) (458,-10.607881) (459,-9.785450)
+(460,-8.864101) (461,-8.483164) (462,-8.323726) (463,-8.672044) (464,-6.663011)
+(465,-5.784072) (466,-5.710611) (467,-4.633022) (468,-5.940081) (469,-3.178388)
+(470,-4.253607) (471,-6.716526) (472,-1.905991) (473,-1.823468) (474,-1.562537)
+(475,-0.226926) (476,-3.867059) (477,-5.318868) (478,-4.943885) (479,-5.924013)
+(480,-7.694790) (481,-6.718023) (482,-7.156988) (483,-7.604939) (484,-8.183134)
+(485,-7.492190) (486,-4.207509) (487,2.915226) (488,0.266593) (489,-0.251568)
+(490,-1.100017) (491,-1.143833) (492,0.371108) (493,0.236959) (494,-0.444335)
+(495,-0.612031) (496,0.549154) (497,0.163648) (498,-0.151818) (499,0.192156)
+(500,2.091191) (501,0.126406) (502,-1.832210) (503,-1.378117) (504,-1.808554)
+(505,-2.500046) (506,-2.159927) (507,-5.880892) (508,-7.634639) (509,-5.591081)
+(510,-5.213385) (511,-5.277695) (512,-5.135836) (513,-4.470971) (514,-3.784173)
+(515,-5.569678) (516,-5.802808) (517,-5.132149) (518,-5.132149) (519,-5.373546)
+(520,-4.411141) (521,-5.097435) (522,-5.655860) (523,-5.961918) (524,-6.008860)
+(525,-6.008860) (526,-6.008860) (527,-6.026581) (528,-6.501981) (529,-6.275134)
+(530,-7.920843) (531,-8.688181) (532,-8.688181) (533,-9.035202) (534,-10.364572)
+(535,-9.003911) (536,-8.650989) (537,-7.982255) (538,-7.517793) (539,-7.517793)
+(540,-7.616675) (541,-5.368629) (542,-4.409796) (543,-4.872176) (544,-4.501432)
+(545,-5.641066) (546,-5.641066) (547,-5.423195) (548,-5.572325) (549,-6.521706)
+(550,-7.779151) (551,-5.213743) (552,-8.677362) (553,-8.412182) (554,-7.808746)
+(555,-4.983412) (556,-4.780568) (557,-4.382138) (558,-8.915127) (559,-9.933214)
+(560,-9.688756) (561,-9.951074) (562,-13.788283) (563,-14.720918) (564,-14.461323)
+(565,-14.557636) (566,-14.174827) (567,-14.249482) (568,-13.252105) (569,-14.633724)
+(570,-14.156549) (571,-15.085824) (572,-14.750081) (573,-13.466501) (574,-14.477242)
+(575,-14.017467) (576,-13.076511) (577,-14.213310) (578,-14.828680) (579,-13.608298)
+(580,-11.356524) (581,-12.493528) (582,-12.009393) (583,-2.337621) (584,-0.571213)
+(585,-4.735019) (586,-0.515854) (587,1.287818) (588,0.262540) (589,-1.896143)
+(590,3.407545) (591,3.586293) (592,1.758694) (593,1.083894) (594,-2.810298)
+(595,-2.810298) (596,-3.186746) (597,-5.370432) (598,-5.997811) (599,-6.020641)
+(600,-8.336875) (601,-6.738714) (602,-6.656105) (603,-7.115071) (604,-9.451107)
+(605,-6.262212) (606,-5.131567) (607,-4.590384) (608,-5.540629) (609,-5.540629)
+(610,-8.008969) (611,-8.228298) (612,-7.028741) (613,-6.765684) (614,-8.971304)
+(615,-6.228440) (616,-6.588799) (617,-6.525179) (618,-7.155924) (619,-8.799079)
+(620,-8.599961) (621,-9.212368) (622,-7.706021) (623,-8.250813) (624,-8.150004)
+(625,-9.861105) (626,-8.951249) (627,-11.905481) (628,-11.940930) (629,-11.903665)
+(630,-11.903665) (631,-10.151578) (632,-10.000524) (633,-12.759967) (634,-13.573342)
+(635,-14.224900) (636,-13.797578) (637,-13.797578) (638,-13.784959) (639,-13.406118)
+(640,-14.555893) (641,-14.705221) (642,-14.533836) (643,-12.948070) (644,-12.948070)
+(645,-13.186141) (646,-11.563623) (647,-10.094301) (648,-9.869671) (649,-9.324679)
+(650,-9.583738) (651,-9.506098) (652,-9.727714) (653,-7.758155) (654,-5.090014)
+(655,-5.289826) (656,-5.714316) (657,-6.739003) (658,-6.739003) (659,-6.745776)
+(660,-6.917701) (661,-6.235690) (662,-6.937996) (663,-6.521116) (664,-3.354835)
+(665,-3.390332) (666,-3.533754) (667,-5.504395) (668,-5.784819) (669,-5.718036)
+(670,-6.842482) (671,-5.184371) (672,-5.184371) (673,-6.653213) (674,-8.365316)
+(675,-8.224628) (676,-7.137254) (677,-9.927721) (678,-9.223028) (679,-9.232680)
+(680,-8.300286) (681,-1.379295) (682,8.203335) (683,8.760682) (684,8.343818)
+(685,7.554744) (686,7.397664) (687,4.856006) (688,6.601310) (689,3.397714)
+(690,1.462648) (691,-1.105365) (692,-3.428059) (693,-3.677633) (694,-3.300768)
+(695,-2.419189) (696,1.581238) (697,1.205556) (698,0.382241) (699,-0.142481)
+(700,-0.262415) (701,-0.262415) (702,0.188128) (703,0.934738) (704,1.310535)
+(705,3.662437) (706,5.889885) (707,5.953244) (708,5.775816) (709,9.009234)
+(710,2.482125) (711,2.102653) (712,-0.457486) (713,0.206589) (714,1.137383)
+(715,1.155145) (716,1.778526) (717,0.849875) (718,-0.209963) (719,3.745708)
+(720,-0.041901) (721,0.395181) (722,-0.515813) (723,2.353731) (724,1.653210)
+(725,1.576575) (726,0.963541) (727,3.266174) (728,3.093526) (729,3.266489)
+(730,5.516705) (731,4.324828) (732,3.685010) (733,2.761477) (734,0.508626)
+(735,0.685995) (736,0.396510) (737,1.876830) (738,-0.831837) (739,-3.079215)
+(740,0.223259) (741,2.269283) (742,2.269283) (743,2.333566) (744,5.197117)
+(745,5.307645) (746,4.352635) (747,4.389353) (748,4.574930) (749,5.261203)
+(750,4.023758) (751,0.737822) (752,0.053114) (753,-2.319500) (754,-0.570577)
+(755,-5.566643) (756,-6.003615) (757,-5.535137) (758,-2.078849) (759,-3.632679)
+(760,-3.730061) (761,-3.949996) (762,-2.657260) (763,-2.824828) (764,-3.086801)
+(765,-2.142001) (766,1.401662) (767,-0.328824) (768,-2.288920) (769,-1.104410)
+(770,-1.137849) (771,-0.050654) (772,-0.859742) (773,-1.785529) (774,-1.337513)
+(775,-2.878989) (776,-2.750236) (777,-2.750236) (778,-2.412335) (779,-2.384592)
+(780,-1.787906) (781,-1.293213) (782,-1.116095) (783,-1.635535) (784,-1.635535)
+(785,-1.635535) (786,-1.570902) (787,-4.469918) (788,-2.667819) (789,-3.775362)
+(790,-2.288873) (791,-1.626557) (792,1.727271) (793,-0.131806) (794,-0.983557)
+(795,-6.221753) (796,-8.063200) (797,-7.354634) (798,-7.325965) (799,-9.234885)
+(800,-6.690246) (801,-6.520785) (802,-6.243113) (803,-10.118845) (804,-11.174426)
+(805,-11.174426) (806,-11.784100) (807,-13.275888) (808,-11.851890) (809,-12.243186)
+(810,-11.804942) (811,-11.556037) (812,-11.556037) (813,-11.674223) (814,-11.106748)
+(815,-12.958777) (816,-13.815426) (817,-13.069417) (818,-14.477226) (819,-14.289226)
+(820,-13.604713) (821,-12.343418) (822,-11.472831) (823,-11.862451) (824,-13.147094)
+(825,-13.479022) (826,-13.644304) (827,-15.350871) (828,-15.350348) (829,-16.716718)
+(830,-13.633816) (831,-12.597280) (832,-12.997114) (833,-14.438898) (834,-14.761911)
+(835,-15.249362) (836,-15.164694) (837,-14.133735) (838,-13.783478) (839,-13.783478)
+(840,-13.919855) (841,-14.003673) (842,-13.008580) (843,-12.330195) (844,-13.729773)
+(845,-13.209675) (846,-14.440274) (847,-14.519230) (848,-14.708808) (849,-14.747883)
+(850,-14.846805) (851,-13.539504) (852,-13.596485) (853,-14.174047) (854,-14.174047)
+(855,-14.042641) (856,-14.789178) (857,-16.169369) (858,-16.145885) (859,-13.907285)
+(860,-13.471403) (861,-13.061694) (862,-13.372227) (863,-12.734665) (864,-14.119746)
+(865,-14.701812) (866,-15.391202) (867,-14.961244) (868,-15.063580) (869,-13.377775)
+(870,-14.022484) (871,-15.274239) (872,-14.434876) (873,-15.020846) (874,-14.137594)
+(875,-15.105195) (876,-15.612518) (877,-16.775914) (878,-17.571475) (879,-17.701408)
+(880,-17.996231) (881,-18.163706) (882,-17.980162) (883,-18.026187) (884,-18.130513)
+(885,-18.724358) (886,-18.586815) (887,-18.450438) (888,-18.694695) (889,-18.694695)
+(890,-18.694695) (891,-18.513427) (892,-18.439998) (893,-19.295742) (894,-19.475667)
+(895,-19.217388) (896,-19.082025) (897,-19.116741) (898,-19.046997) (899,-19.876041)
+(900,-21.649413) (901,-21.402350) (902,-21.864632) (903,-22.140867) (904,-20.776303)
+(905,-19.661799) (906,-19.593579) (907,-19.868160) (908,-19.993839) (909,-20.074714)
+(910,-20.074714) (911,-20.074714) (912,-20.319578) (913,-20.466798) (914,-20.703394)
+(915,-20.718242) (916,-20.869049) (917,-20.869049) (918,-21.032669) (919,-21.434153)
+(920,-21.297091) (921,-20.701472) (922,-19.752630) (923,-20.684788) (924,-20.684788)
+(925,-20.693750) (926,-20.702929) (927,-21.150510) (928,-20.799102) (929,-20.498029)
+(930,-20.925825) (931,-20.989786) (932,-20.847378) (933,-21.444073) (934,-22.445894)
+(935,-21.922299) (936,-21.238427) (937,-21.814094) (938,-21.814094) (939,-21.689937)
+(940,-21.795023) (941,-22.013906) (942,-21.545423) (943,-21.800159) (944,-21.983920)
+(945,-21.826751) (946,-21.966083) (947,-21.522975) (948,-21.187442) (949,-21.624046)
+(950,-21.570708) (951,-21.604890) (952,-21.604890) (953,-21.472497) (954,-21.778926)
+(955,-22.494288) (956,-22.167817) (957,-23.671082) (958,-24.770747) (959,-24.770747)
+(960,-24.952844) (961,-24.974769) (962,-24.322323) (963,-23.656452) (964,-24.585055)
+(965,-24.573561) (966,-24.532525) (967,-25.120295) (968,-26.199457) (969,-27.507002)
+(970,-27.361041) (971,-27.144211) (972,-27.433377) (973,-27.433377) (974,-27.433377)
+(975,-26.914642) (976,-26.628161) (977,-26.216229) (978,-25.603029) (979,-26.179974)
+(980,-26.179974) (981,-26.179974) (982,-26.290761) (983,-26.347732) (984,-26.305664)
+(985,-26.508793) (986,-26.508793) (987,-26.508793) (988,-26.508793) (989,-26.670478)
+(990,-26.905296) (991,-28.553894) (992,-28.625068) (993,-28.625068) (994,-28.625068)
+(995,-28.625068) (996,-27.773284) (997,-27.447753) (998,-27.331020) (999,-27.012679)
+(1000,-26.979723) (1001,-26.979723) (1002,-27.012119) (1003,-26.493896) (1004,-26.667452)
+(1005,-26.203088) (1006,-26.018398) (1007,-25.417243) (1008,-25.417243) (1009,-24.608047)
+(1010,-25.356108) (1011,-25.230367) (1012,-24.685729) (1013,-25.692093) (1014,-22.658344)
+(1015,-21.044833) (1016,-23.489005) (1017,-23.127661) (1018,-25.164631) (1019,-26.468163)
+(1020,-27.152723) (1021,-26.735148) (1022,-26.520226) (1023,-26.030848) (1024,-25.907542)
+(1025,-24.808483) (1026,-27.606661) (1027,-28.339992) (1028,-29.233037) (1029,-29.233037)
+(1030,-29.028113) (1031,-29.639236) (1032,-29.348854) (1033,-29.694458) (1034,-30.494183)
+(1035,-30.525030) (1036,-30.525030) (1037,-30.391200) (1038,-30.476766) (1039,-29.659647)
+(1040,-31.730912) (1041,-33.580930) (1042,-33.848689) (1043,-34.866072) (1044,-35.264556)
+(1045,-35.237333) (1046,-36.893402) (1047,-36.235398) (1048,-34.773271) (1049,-34.530739)
+(1050,-35.751709) (1051,-36.758651) (1052,-36.084945) (1053,-35.513588) (1054,-35.702762)
+(1055,-34.840756) (1056,-32.447029) (1057,-32.543900) (1058,-32.566653) (1059,-31.155372)
+(1060,-30.942998) (1061,-30.314556) (1062,-30.868331) (1063,-30.731292) (1064,-30.574197)
+(1065,-30.838510) (1066,-27.895512) (1067,-26.481388) (1068,-26.008686) (1069,-26.158345)
+(1070,-26.667015) (1071,-27.034713) (1072,-26.752759) (1073,-29.179392) (1074,-27.896341)
+(1075,-29.299430) (1076,-27.504531) (1077,-26.180184) (1078,-26.180184) (1079,-27.187711)
+(1080,-26.645702) (1081,-28.939607) (1082,-26.952726) (1083,-27.872402) (1084,-28.106122)
+(1085,-28.106122) (1086,-28.585776) (1087,-27.472995) (1088,-27.968136) (1089,-28.654775)
+(1090,-28.652861) (1091,-27.339407) (1092,-27.418777) (1093,-27.391605) (1094,-25.758238)
+(1095,-25.787430) (1096,-25.903090) 
+};
+\addplot[no marks,GOneTeal,line width=.60pt] coordinates {
+(0,0.000000) (1,0.000000) (2,0.067785) (3,-0.051422) (4,0.447280)
+(5,0.447280) (6,0.444585) (7,0.444585) (8,0.580752) (9,0.580752)
+(10,0.580752) (11,1.657427) (12,5.391649) (13,7.288952) (14,7.010791)
+(15,5.690528) (16,6.442184) (17,7.087511) (18,7.199853) (19,7.316187)
+(20,6.257539) (21,4.537222) (22,5.522810) (23,5.944294) (24,5.519996)
+(25,10.243975) (26,9.664825) (27,10.568926) (28,10.568926) (29,9.482311)
+(30,9.510278) (31,9.839533) (32,10.828385) (33,12.970884) (34,11.116825)
+(35,11.289173) (36,10.584591) (37,10.102004) (38,12.676264) (39,13.149369)
+(40,12.864330) (41,11.568453) (42,11.568453) (43,11.183449) (44,11.081627)
+(45,12.425012) (46,15.519329) (47,16.354821) (48,19.798764) (49,19.445493)
+(50,20.696341) (51,21.064669) (52,22.976672) (53,21.362672) (54,20.310502)
+(55,20.706736) (56,19.684742) (57,20.359932) (58,20.614488) (59,19.791260)
+(60,19.868455) (61,18.945177) (62,19.120808) (63,19.120274) (64,18.926685)
+(65,18.734585) (66,17.809631) (67,16.429145) (68,17.523501) (69,21.748413)
+(70,20.528863) (71,20.249512) (72,19.603157) (73,18.808197) (74,22.425605)
+(75,18.844104) (76,10.943071) (77,9.708890) (78,9.338083) (79,8.526489)
+(80,9.508190) (81,13.457098) (82,12.275502) (83,10.164442) (84,10.157679)
+(85,10.043190) (86,12.779867) (87,10.895002) (88,11.351851) (89,13.990811)
+(90,14.202648) (91,13.803018) (92,14.419660) (93,14.216799) (94,12.957096)
+(95,12.922861) (96,11.981673) (97,11.095360) (98,10.903615) (99,10.985695)
+(100,10.203359) (101,10.259673) (102,9.321636) (103,9.675729) (104,10.558131)
+(105,10.558131) (106,10.181146) (107,10.850994) (108,11.339724) (109,11.759559)
+(110,12.403748) (111,11.977734) (112,11.778520) (113,12.296050) (114,14.559666)
+(115,14.355269) (116,19.563670) (117,21.148120) (118,21.460840) (119,21.228237)
+(120,22.473496) (121,21.005040) (122,21.151003) (123,20.010784) (124,19.492170)
+(125,18.661293) (126,18.846324) (127,19.757618) (128,18.634877) (129,17.052244)
+(130,17.911975) (131,17.525102) (132,16.091829) (133,15.845548) (134,14.845389)
+(135,14.840144) (136,14.745747) (137,14.760912) (138,15.634830) (139,15.480924)
+(140,15.469410) (141,15.064268) (142,15.597384) (143,15.481070) (144,17.064011)
+(145,16.506979) (146,16.280603) (147,15.899027) (148,15.845940) (149,15.534980)
+(150,15.305445) (151,15.471699) (152,15.823717) (153,14.680243) (154,14.126319)
+(155,14.166431) (156,17.327555) (157,19.862699) (158,19.292315) (159,18.677268)
+(160,18.590458) (161,19.200073) (162,18.438564) (163,16.483357) (164,14.591636)
+(165,14.894319) (166,16.502269) (167,19.209067) (168,19.202447) (169,18.648970)
+(170,20.100951) (171,22.000430) (172,22.972492) (173,22.641027) (174,19.093156)
+(175,18.466682) (176,17.996343) (177,17.649337) (178,17.508191) (179,16.913314)
+(180,17.706522) (181,17.163483) (182,17.163483) (183,15.882175) (184,15.088102)
+(185,14.947785) (186,14.614523) (187,17.512702) (188,16.866363) (189,16.724134)
+(190,16.624621) (191,17.056694) (192,16.266288) (193,15.801687) (194,16.564361)
+(195,16.150078) (196,16.150078) (197,16.924862) (198,16.340690) (199,15.713293)
+(200,15.712906) (201,15.738806) (202,15.594383) (203,15.553493) (204,15.559235)
+(205,14.680302) (206,14.680302) (207,14.156001) (208,14.156001) (209,14.156001)
+(210,14.156001) (211,14.512587) (212,14.378595) (213,14.574474) (214,14.649500)
+(215,14.649500) (216,14.649500) (217,14.649500) (218,14.649500) (219,14.454521)
+(220,14.292464) (221,14.081097) (222,14.081097) (223,14.081097) (224,14.123346)
+(225,14.176086) (226,14.130888) (227,14.263503) (228,14.158268) (229,18.985431)
+(230,17.796305) (231,17.796305) (232,17.371716) (233,17.371716) (234,16.895409)
+(235,17.598704) (236,16.809222) (237,16.176654) (238,16.176654) (239,16.176654)
+(240,15.370463) (241,14.780638) (242,13.813717) (243,14.366077) (244,14.388097)
+(245,14.388097) (246,14.991887) (247,14.227221) (248,14.050723) (249,14.255494)
+(250,14.108491) (251,14.542666) (252,14.542666) (253,14.181614) (254,12.462893)
+(255,13.303339) (256,9.954233) (257,11.232911) (258,10.583240) (259,10.583240)
+(260,10.583240) (261,10.835972) (262,11.400181) (263,9.515376) (264,9.061265)
+(265,9.061265) (266,9.061265) (267,8.564281) (268,7.970242) (269,7.970242)
+(270,8.400526) (271,8.169426) (272,8.392350) (273,8.392350) (274,7.574411)
+(275,8.543487) (276,7.702453) (277,8.449346) (278,7.421250) (279,7.475026)
+(280,7.475026) (281,7.445755) (282,6.853844) (283,6.312781) (284,5.543948)
+(285,5.543948) (286,6.243076) (287,6.243076) (288,6.252862) (289,6.074151)
+(290,5.825492) (291,6.292623) (292,6.452063) (293,9.319163) (294,8.884151)
+(295,8.356970) (296,9.542284) (297,9.748567) (298,7.557387) (299,7.616647)
+(300,7.193211) (301,7.028932) (302,6.686377) (303,6.852817) (304,6.176559)
+(305,10.065109) (306,10.211900) (307,9.860538) (308,9.754013) (309,8.539066)
+(310,8.539066) (311,6.960461) (312,6.757519) (313,8.326221) (314,7.168569)
+(315,7.010035) (316,6.621241) (317,5.737033) (318,5.383008) (319,5.999265)
+(320,6.783752) (321,7.870033) (322,7.574579) (323,7.468214) (324,6.859803)
+(325,8.613140) (326,9.381394) (327,9.381394) (328,9.885401) (329,9.885401)
+(330,9.484744) (331,8.763778) (332,8.998268) (333,9.042196) (334,9.194742)
+(335,9.229982) (336,8.830513) (337,9.075759) (338,10.105184) (339,9.304476)
+(340,9.066022) (341,8.802139) (342,8.958897) (343,8.628157) (344,8.628157)
+(345,7.428670) (346,5.821918) (347,7.415621) (348,8.105453) (349,8.222907)
+(350,8.222907) (351,7.570186) (352,7.094124) (353,7.142792) (354,7.072731)
+(355,6.297998) (356,6.175553) (357,6.175553) (358,6.175553) (359,6.229038)
+(360,6.948271) (361,6.880921) (362,6.494747) (363,6.373606) (364,6.178929)
+(365,5.999746) (366,6.062379) (367,7.132703) (368,9.635805) (369,9.561703)
+(370,9.692389) (371,9.692389) (372,9.165135) (373,9.736215) (374,9.800678)
+(375,10.839363) (376,12.164721) (377,12.932640) (378,11.867069) (379,10.396833)
+(380,10.560711) (381,11.809359) (382,10.888001) (383,10.526986) (384,11.090255)
+(385,10.899274) (386,10.899274) (387,9.979548) (388,8.054354) (389,7.428102)
+(390,6.861668) (391,4.760635) (392,4.754826) (393,4.520192) (394,4.124626)
+(395,5.593155) (396,6.658433) (397,5.963615) (398,5.482495) (399,5.482495)
+(400,4.741852) (401,4.171958) (402,4.198293) (403,3.201774) (404,3.895628)
+(405,5.467121) (406,5.003207) (407,5.302673) (408,5.415922) (409,4.392180)
+(410,4.454644) (411,3.884007) (412,2.620387) (413,2.694287) (414,3.129392)
+(415,3.102192) (416,2.751910) (417,0.536383) (418,0.268258) (419,0.268258)
+(420,0.268258) (421,0.268258) (422,1.325707) (423,5.122122) (424,2.661647)
+(425,3.391688) (426,2.369617) (427,2.118757) (428,2.001954) (429,5.438399)
+(430,11.756435) (431,3.537092) (432,2.806943) (433,-0.471048) (434,-0.471048)
+(435,-0.612194) (436,-0.800829) (437,0.886331) (438,-3.083380) (439,-4.715166)
+(440,6.066690) (441,3.489974) (442,3.302581) (443,3.029785) (444,6.782202)
+(445,3.837536) (446,2.232229) (447,1.426716) (448,0.125377) (449,-1.253881)
+(450,-3.434821) (451,-4.129277) (452,-4.343043) (453,-7.004021) (454,-7.930916)
+(455,-7.930916) (456,-7.902470) (457,-7.471681) (458,-8.675936) (459,-7.545363)
+(460,-7.000372) (461,-6.232149) (462,-6.068789) (463,-6.425675) (464,-4.837951)
+(465,-3.941826) (466,-4.115396) (467,-3.300442) (468,-4.268877) (469,-1.581053)
+(470,2.279527) (471,-0.694726) (472,3.038231) (473,2.784818) (474,4.563527)
+(475,8.195220) (476,3.969534) (477,2.399377) (478,3.067436) (479,2.004703)
+(480,-0.114243) (481,0.924666) (482,-0.297070) (483,-0.723998) (484,-1.345253)
+(485,-0.602852) (486,0.752274) (487,5.331468) (488,3.567778) (489,4.643862)
+(490,3.753772) (491,3.707806) (492,5.334375) (493,5.162942) (494,4.583131)
+(495,4.406967) (496,5.626791) (497,5.221817) (498,4.890420) (499,5.555022)
+(500,7.043308) (501,4.041973) (502,2.006763) (503,2.478614) (504,2.031345)
+(505,1.205238) (506,1.806269) (507,-2.047350) (508,-3.872529) (509,-4.168871)
+(510,-3.785485) (511,-3.850764) (512,-3.706769) (513,-3.031888) (514,-2.482482)
+(515,-4.251948) (516,-4.558202) (517,-3.633554) (518,-3.633554) (519,-3.878765)
+(520,-3.013067) (521,-3.709399) (522,-4.275992) (523,-4.586526) (524,-3.790737)
+(525,-3.790737) (526,-3.790737) (527,-3.808876) (528,-4.340890) (529,-3.752197)
+(530,-5.266263) (531,-6.174176) (532,-6.174176) (533,-6.530751) (534,-7.896722)
+(535,-7.536478) (536,-7.177865) (537,-6.498347) (538,-6.026395) (539,-6.026395)
+(540,-6.139555) (541,-4.938400) (542,-4.239397) (543,-4.702601) (544,-4.331196)
+(545,-5.346162) (546,-5.346162) (547,-5.189406) (548,-5.338905) (549,-6.290633)
+(550,-7.522458) (551,-5.544409) (552,-9.023685) (553,-8.849381) (554,-8.248826)
+(555,-6.713480) (556,-7.002826) (557,-6.432324) (558,-9.827603) (559,-10.878517)
+(560,-10.252726) (561,-10.438928) (562,-13.440488) (563,-13.656086) (564,-13.393249)
+(565,-13.490765) (566,-13.026728) (567,-13.102382) (568,-12.391478) (569,-13.786805)
+(570,-13.156918) (571,-14.097015) (572,-13.945044) (573,-12.649343) (574,-16.492844)
+(575,-16.043905) (576,-15.494204) (577,-16.554251) (578,-17.187557) (579,-16.307269)
+(580,-14.288273) (581,-15.110188) (582,-14.485576) (583,1.033690) (584,1.161667)
+(585,-2.515297) (586,3.853908) (587,5.581077) (588,4.480262) (589,2.248656)
+(590,8.647107) (591,9.211633) (592,8.424009) (593,7.289724) (594,3.742134)
+(595,3.742134) (596,3.340306) (597,0.794985) (598,0.150119) (599,0.499085)
+(600,-1.977835) (601,0.185578) (602,0.274320) (603,-0.218722) (604,-2.728201)
+(605,-2.900058) (606,-0.902446) (607,-0.269867) (608,0.630387) (609,0.630387)
+(610,-0.956934) (611,-1.190400) (612,0.244603) (613,1.169007) (614,-0.825347)
+(615,0.503423) (616,0.117194) (617,0.181114) (618,-1.045699) (619,-2.796993)
+(620,-3.052780) (621,-2.813689) (622,-1.170926) (623,-1.740098) (624,-1.632135)
+(625,-3.371478) (626,-2.440257) (627,-5.150746) (628,-5.810985) (629,-6.004011)
+(630,-6.004011) (631,-4.134590) (632,-3.941222) (633,-6.551310) (634,-7.422570)
+(635,-8.120499) (636,-7.662765) (637,-7.662765) (638,-7.649248) (639,-7.243445)
+(640,-8.063722) (641,-9.667563) (642,-10.535245) (643,-8.875288) (644,-8.875288)
+(645,-9.124497) (646,-7.267728) (647,-5.727032) (648,-5.494670) (649,-5.870277)
+(650,-6.139205) (651,-6.058607) (652,-6.288665) (653,-4.244073) (654,-0.073157)
+(655,-1.004050) (656,-1.447749) (657,-2.355754) (658,-2.355754) (659,-2.362846)
+(660,-2.542852) (661,-1.828786) (662,-2.564100) (663,-2.127628) (664,0.113176)
+(665,-0.005389) (666,-0.153837) (667,-2.193523) (668,-2.452695) (669,-2.383550)
+(670,-3.547765) (671,-2.203789) (672,-2.203789) (673,-3.811217) (674,-5.731997)
+(675,-5.435905) (676,-5.187478) (677,-8.036534) (678,-7.317045) (679,-7.326901)
+(680,-5.948619) (681,0.017091) (682,5.573922) (683,5.480218) (684,5.479103)
+(685,3.684115) (686,3.532689) (687,1.082498) (688,3.791387) (689,0.672236)
+(690,-1.133759) (691,-3.033713) (692,-4.218370) (693,-4.465901) (694,-4.092120)
+(695,-2.880026) (696,1.021636) (697,0.648023) (698,-0.170757) (699,-0.692588)
+(700,-0.811861) (701,-0.811861) (702,0.237987) (703,0.928798) (704,1.315724)
+(705,2.330402) (706,4.164618) (707,4.226945) (708,4.052407) (709,6.847694)
+(710,0.672881) (711,0.300108) (712,-1.725986) (713,-0.411302) (714,0.513753)
+(715,0.531405) (716,0.564804) (717,-0.995395) (718,-2.650493) (719,3.640306)
+(720,1.472814) (721,1.916519) (722,1.376434) (723,4.076762) (724,3.182326)
+(725,3.104538) (726,3.354768) (727,5.658339) (728,5.481691) (729,5.658660)
+(730,8.274077) (731,7.051053) (732,6.494569) (733,5.949141) (734,3.599419)
+(735,3.782242) (736,3.483855) (737,4.939855) (738,4.506402) (739,3.076654)
+(740,6.278204) (741,7.479805) (742,7.479805) (743,7.248235) (744,12.488570)
+(745,12.934087) (746,9.707818) (747,9.875396) (748,8.798535) (749,9.493323)
+(750,8.867547) (751,6.951969) (752,5.690237) (753,3.159482) (754,3.453792)
+(755,-1.580864) (756,-2.036280) (757,-1.335144) (758,1.000587) (759,0.060986)
+(760,-0.106706) (761,-0.386642) (762,1.160116) (763,0.682802) (764,1.575650)
+(765,2.867472) (766,5.995782) (767,4.206350) (768,0.391944) (769,2.557098)
+(770,2.522420) (771,3.518659) (772,2.401722) (773,2.589134) (774,3.722121)
+(775,2.279601) (776,3.435040) (777,3.435040) (778,2.760605) (779,2.967248)
+(780,3.659333) (781,4.427188) (782,4.276267) (783,3.624952) (784,3.624952)
+(785,3.624952) (786,2.039277) (787,-1.819176) (788,0.594971) (789,-1.876033)
+(790,-0.537565) (791,-0.153517) (792,0.798227) (793,0.652070) (794,1.380093)
+(795,-2.596921) (796,-7.215656) (797,-5.189321) (798,-4.828759) (799,-4.713080)
+(800,-0.147734) (801,-4.339234) (802,-3.195194) (803,-6.323556) (804,-6.676199)
+(805,-6.676199) (806,-6.106958) (807,-6.974212) (808,-6.227519) (809,-6.733162)
+(810,-5.135668) (811,-4.872483) (812,-4.872483) (813,-4.999601) (814,-4.257789)
+(815,-6.459867) (816,-6.633021) (817,-6.460603) (818,-7.819370) (819,-8.149782)
+(820,-7.077955) (821,-6.564515) (822,-5.527724) (823,-5.536124) (824,-9.354078)
+(825,-7.972738) (826,-8.148539) (827,-10.210443) (828,-7.324189) (829,-11.048278)
+(830,-8.057142) (831,-6.255130) (832,-5.923064) (833,-7.505467) (834,-7.405032)
+(835,-6.920974) (836,-6.921715) (837,-5.630257) (838,-5.446910) (839,-5.446910)
+(840,-5.596473) (841,-5.797080) (842,-4.250854) (843,-4.166171) (844,-6.003002)
+(845,-5.566724) (846,-7.480303) (847,-7.565681) (848,-7.470895) (849,-8.684683)
+(850,-8.997626) (851,-7.417511) (852,-7.146252) (853,-7.638335) (854,-7.638335)
+(855,-7.482438) (856,-8.285950) (857,-9.520886) (858,-10.104212) (859,-6.911895)
+(860,-7.493473) (861,-6.904512) (862,-7.420863) (863,-6.488177) (864,-8.106150)
+(865,-8.525827) (866,-9.281615) (867,-8.656332) (868,-8.766256) (869,-7.032556)
+(870,-7.866184) (871,-8.795178) (872,-8.720422) (873,-9.957055) (874,-7.928003)
+(875,-10.085067) (876,-10.028704) (877,-10.873822) (878,-11.506877) (879,-11.333001)
+(880,-12.141160) (881,-12.506800) (882,-12.128717) (883,-12.178026) (884,-12.033644)
+(885,-12.428359) (886,-12.280161) (887,-12.933137) (888,-13.157646) (889,-13.157646)
+(890,-13.157646) (891,-12.929728) (892,-12.796011) (893,-13.437867) (894,-13.766913)
+(895,-13.572407) (896,-13.427585) (897,-13.464727) (898,-12.750079) (899,-13.604768)
+(900,-14.761226) (901,-14.508605) (902,-14.697042) (903,-15.380229) (904,-15.969555)
+(905,-16.293412) (906,-16.097220) (907,-16.734948) (908,-16.865541) (909,-16.949578)
+(910,-16.949578) (911,-16.949578) (912,-17.126424) (913,-16.989952) (914,-17.216093)
+(915,-17.054970) (916,-17.212746) (917,-17.212746) (918,-17.383926) (919,-17.803961)
+(920,-17.658426) (921,-16.596121) (922,-16.196122) (923,-16.990929) (924,-16.990929)
+(925,-17.000308) (926,-17.427021) (927,-16.808393) (928,-17.194049) (929,-16.842208)
+(930,-16.734190) (931,-16.801542) (932,-16.651585) (933,-17.604575) (934,-18.893437)
+(935,-18.746138) (936,-18.493160) (937,-19.993261) (938,-19.993261) (939,-19.866213)
+(940,-20.065414) (941,-20.289138) (942,-20.080576) (943,-20.340068) (944,-19.106813)
+(945,-18.964229) (946,-19.108663) (947,-18.687696) (948,-18.081181) (949,-18.718196)
+(950,-18.662880) (951,-18.514487) (952,-18.514487) (953,-18.499446) (954,-18.603755)
+(955,-19.348575) (956,-18.570504) (957,-18.802136) (958,-20.117484) (959,-20.117484)
+(960,-20.310844) (961,-20.334125) (962,-19.793905) (963,-18.616683) (964,-19.606587)
+(965,-19.933371) (966,-19.889811) (967,-19.609293) (968,-20.785141) (969,-20.820529)
+(970,-20.822690) (971,-20.474252) (972,-20.155811) (973,-20.155811) (974,-20.155811)
+(975,-19.438530) (976,-18.980997) (977,-19.072861) (978,-18.400294) (979,-17.877334)
+(980,-17.877334) (981,-17.877334) (982,-18.000581) (983,-18.164851) (984,-17.992703)
+(985,-17.930155) (986,-17.930155) (987,-17.930155) (988,-17.930155) (989,-18.110714)
+(990,-18.372942) (991,-19.163424) (992,-19.243473) (993,-19.243473) (994,-19.243473)
+(995,-19.243473) (996,-18.697286) (997,-18.330848) (998,-18.199447) (999,-17.802065)
+(1000,-17.661376) (1001,-17.661376) (1002,-17.650103) (1003,-17.009730) (1004,-17.205678)
+(1005,-16.681400) (1006,-16.472880) (1007,-15.472607) (1008,-15.472607) (1009,-14.569361)
+(1010,-15.037603) (1011,-14.737406) (1012,-14.613122) (1013,-14.855913) (1014,-12.984954)
+(1015,-10.904040) (1016,-14.278793) (1017,-14.156519) (1018,-16.494126) (1019,-18.290144)
+(1020,-18.139679) (1021,-17.722945) (1022,-17.481586) (1023,-16.892832) (1024,-16.874338)
+(1025,-16.340041) (1026,-19.573873) (1027,-20.374391) (1028,-21.275309) (1029,-21.275309)
+(1030,-20.964551) (1031,-21.645108) (1032,-20.579675) (1033,-20.686682) (1034,-21.296116)
+(1035,-21.971682) (1036,-21.971682) (1037,-21.787837) (1038,-23.051520) (1039,-22.586279)
+(1040,-24.021812) (1041,-26.196399) (1042,-26.404670) (1043,-27.560794) (1044,-27.873111)
+(1045,-27.957717) (1046,-29.488975) (1047,-28.977876) (1048,-28.551067) (1049,-30.639241)
+(1050,-32.089142) (1051,-32.670894) (1052,-31.398320) (1053,-31.057555) (1054,-32.380160)
+(1055,-32.785012) (1056,-28.877268) (1057,-29.357398) (1058,-29.540375) (1059,-28.488028)
+(1060,-27.892498) (1061,-27.431073) (1062,-28.589201) (1063,-28.704246) (1064,-28.547345)
+(1065,-28.904490) (1066,-26.309191) (1067,-25.639684) (1068,-26.009928) (1069,-26.578740)
+(1070,-25.630803) (1071,-26.042585) (1072,-26.090132) (1073,-29.794274) (1074,-27.540926)
+(1075,-29.172511) (1076,-27.540704) (1077,-26.268080) (1078,-26.268080) (1079,-27.061154)
+(1080,-27.583346) (1081,-30.297868) (1082,-27.841879) (1083,-28.280755) (1084,-28.235746)
+(1085,-28.235746) (1086,-28.417626) (1087,-28.135016) (1088,-28.261744) (1089,-28.898963)
+(1090,-28.897056) (1091,-27.184878) (1092,-27.264417) (1093,-27.237187) (1094,-25.751424)
+(1095,-25.780618) (1096,-25.638292) 
+};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}%
+\hfill%
+\begin{minipage}{0.328\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+width=0.795\linewidth,height=38mm,scale only axis,
+xmin=0,xmax=1096,ymin=-42,ymax=74,
+xtick={182.5,548,913.5},xticklabels={2023,2024,2025},
+ytick={-40,-20,0,20,40,60},tick label style={font=\scriptsize},
+tick style={draw=none},axis line style={draw=GOneLight},
+title={Seed 43},title style={font=\small\bfseries,yshift=-2pt},
+yticklabel style={inner sep=1pt},xticklabel style={inner sep=1.5pt},
+ymajorgrids=true,major grid style={draw=GOneLight,very thin}]
+\draw[GOneInk!60,thin] (axis cs:0,0)--(axis cs:1096,0);
+\draw[GOneInk!60,thin] (axis cs:365,-42)--(axis cs:365,74);
+\draw[GOneInk!60,thin] (axis cs:731,-42)--(axis cs:731,74);
+\addplot[no marks,GOneRust,line width=.60pt,dash pattern=on 2pt off 1pt] coordinates {
+(0,0.000000) (1,0.000000) (2,0.067785) (3,0.179911) (4,0.530397)
+(5,0.530397) (6,0.527700) (7,0.527700) (8,0.716316) (9,0.759244)
+(10,0.759244) (11,1.534624) (12,5.627718) (13,6.625159) (14,6.623025)
+(15,5.265912) (16,5.044319) (17,4.280609) (18,3.477514) (19,3.622088)
+(20,3.827198) (21,2.294417) (22,2.750192) (23,3.210300) (24,2.968417)
+(25,7.597277) (26,7.406104) (27,7.650915) (28,7.650915) (29,6.640204)
+(30,7.483649) (31,7.467300) (32,7.327251) (33,9.256029) (34,8.705340)
+(35,8.873947) (36,8.536056) (37,8.255319) (38,10.277458) (39,10.508221)
+(40,11.014199) (41,9.627267) (42,9.627267) (43,9.248962) (44,8.809935)
+(45,10.373955) (46,12.564862) (47,14.538003) (48,16.966420) (49,16.621502)
+(50,17.288808) (51,16.814507) (52,17.480229) (53,16.556984) (54,18.059032)
+(55,17.418645) (56,16.700839) (57,17.275188) (58,17.816827) (59,17.488180)
+(60,16.911515) (61,16.292103) (62,16.296112) (63,16.295592) (64,16.139667)
+(65,15.824935) (66,14.261963) (67,13.773541) (68,14.381887) (69,17.402765)
+(70,18.364680) (71,19.886974) (72,15.992093) (73,13.030020) (74,15.845045)
+(75,12.292350) (76,4.976102) (77,4.083659) (78,4.282798) (79,2.954360)
+(80,2.060082) (81,3.572741) (82,4.081253) (83,2.707357) (84,2.047619)
+(85,2.427121) (86,3.443252) (87,2.167460) (88,2.415689) (89,4.996848)
+(90,5.360419) (91,4.803461) (92,5.250491) (93,5.769934) (94,4.384395)
+(95,4.856477) (96,3.984365) (97,3.396305) (98,3.217848) (99,3.106456)
+(100,3.662451) (101,2.752574) (102,3.372076) (103,3.706898) (104,4.275315)
+(105,4.275315) (106,3.919754) (107,4.432704) (108,4.988896) (109,4.476916)
+(110,4.595263) (111,5.438329) (112,5.248060) (113,5.735355) (114,7.602471)
+(115,7.613314) (116,10.774506) (117,12.515145) (118,12.275493) (119,12.060480)
+(120,12.463863) (121,12.207969) (122,12.065995) (123,13.548759) (124,13.496911)
+(125,14.224098) (126,14.575013) (127,15.370074) (128,15.292533) (129,13.873931)
+(130,14.446080) (131,15.519234) (132,14.728409) (133,14.288157) (134,13.301445)
+(135,13.194555) (136,13.101510) (137,13.396639) (138,13.585145) (139,12.185832)
+(140,12.412885) (141,12.018467) (142,12.508842) (143,12.395635) (144,13.326801)
+(145,13.090273) (146,12.870536) (147,12.370049) (148,12.493027) (149,12.344652)
+(150,11.746367) (151,11.388255) (152,12.537004) (153,12.008317) (154,11.467299)
+(155,11.414703) (156,13.641810) (157,14.586614) (158,13.263662) (159,13.191909)
+(160,13.109112) (161,14.408343) (162,13.655525) (163,12.161958) (164,9.954274)
+(165,9.887777) (166,11.148613) (167,12.513892) (168,12.507643) (169,11.985251)
+(170,13.586127) (171,14.972012) (172,16.083966) (173,16.899217) (174,15.289704)
+(175,14.536292) (176,14.081557) (177,14.056989) (178,14.301112) (179,13.573602)
+(180,14.243731) (181,15.157293) (182,15.157293) (183,13.882633) (184,13.002352)
+(185,13.034846) (186,12.707131) (187,16.848629) (188,16.546225) (189,16.404386)
+(190,16.305146) (191,16.517552) (192,15.511580) (193,14.780400) (194,14.719656)
+(195,15.833706) (196,15.833706) (197,16.051000) (198,15.202043) (199,14.229578)
+(200,14.229197) (201,14.379193) (202,14.236467) (203,14.196057) (204,14.437205)
+(205,13.485645) (206,13.485645) (207,13.052325) (208,13.052325) (209,13.052325)
+(210,13.052325) (211,13.405463) (212,13.272767) (213,13.486533) (214,13.332027)
+(215,13.332027) (216,13.332027) (217,13.332027) (218,13.332027) (219,12.962577)
+(220,12.698007) (221,12.489589) (222,12.489589) (223,12.489589) (224,12.531248)
+(225,12.583252) (226,12.538684) (227,12.669450) (228,12.565683) (229,16.341640)
+(230,16.331368) (231,16.331368) (232,15.912059) (233,15.320172) (234,15.111089)
+(235,15.413758) (236,14.762704) (237,13.205373) (238,13.198409) (239,13.198409)
+(240,12.549170) (241,11.369300) (242,10.973237) (243,11.410893) (244,11.320243)
+(245,11.320243) (246,11.907840) (247,10.750730) (248,10.579604) (249,10.421878)
+(250,10.485241) (251,10.905630) (252,10.905630) (253,10.556042) (254,9.498067)
+(255,10.931639) (256,8.267719) (257,9.178063) (258,9.636360) (259,9.636360)
+(260,9.636360) (261,9.718193) (262,9.992454) (263,8.677169) (264,7.837534)
+(265,7.837534) (266,7.837534) (267,7.430883) (268,6.908972) (269,6.908972)
+(270,7.344621) (271,6.879873) (272,7.222926) (273,7.222926) (274,6.812513)
+(275,7.936492) (276,7.251074) (277,7.690135) (278,7.276374) (279,7.502710)
+(280,7.502710) (281,7.473431) (282,7.090762) (283,6.559297) (284,6.122787)
+(285,5.988073) (286,6.528962) (287,6.528962) (288,6.538775) (289,6.764138)
+(290,5.874379) (291,6.301410) (292,6.061533) (293,7.941919) (294,7.238868)
+(295,6.719653) (296,7.466155) (297,9.270146) (298,5.690496) (299,6.454811)
+(300,6.040240) (301,5.929213) (302,5.648555) (303,6.068004) (304,5.396712)
+(305,9.698993) (306,9.622618) (307,9.106801) (308,9.017003) (309,8.674952)
+(310,8.674952) (311,8.034917) (312,8.267095) (313,8.655125) (314,8.516729)
+(315,8.478310) (316,8.084182) (317,7.149569) (318,7.978987) (319,9.644113)
+(320,9.599180) (321,10.527511) (322,10.224778) (323,10.115792) (324,8.809515)
+(325,10.927056) (326,11.472889) (327,11.288193) (328,11.709626) (329,11.709626)
+(330,11.302317) (331,10.633522) (332,11.087869) (333,11.132639) (334,11.288109)
+(335,11.259522) (336,10.852631) (337,11.102434) (338,12.009958) (339,10.471409)
+(340,10.697798) (341,9.989313) (342,10.322443) (343,10.064311) (344,10.064311)
+(345,8.477612) (346,6.866337) (347,8.454744) (348,8.711734) (349,8.865677)
+(350,8.865677) (351,8.213451) (352,7.869732) (353,8.205088) (354,7.950990)
+(355,7.936151) (356,7.811818) (357,7.811818) (358,7.811818) (359,8.044765)
+(360,9.017786) (361,8.663667) (362,7.946763) (363,8.240818) (364,8.042724)
+(365,7.702182) (366,7.765821) (367,7.907101) (368,10.979978) (369,11.136569)
+(370,11.259090) (371,11.259090) (372,10.724305) (373,11.173698) (374,12.235638)
+(375,13.297357) (376,15.599972) (377,16.613644) (378,16.025430) (379,14.500541)
+(380,14.790975) (381,15.648351) (382,14.695358) (383,14.358686) (384,14.305419)
+(385,14.108910) (386,14.108910) (387,12.792395) (388,11.305863) (389,10.667853)
+(390,10.084337) (391,8.218996) (392,8.212995) (393,7.970615) (394,7.371772)
+(395,8.748757) (396,10.653838) (397,9.642265) (398,9.144442) (399,9.144442)
+(400,8.378087) (401,7.826614) (402,7.963293) (403,7.094743) (404,7.814770)
+(405,10.709333) (406,10.253971) (407,10.449409) (408,11.527017) (409,10.833315)
+(410,10.157835) (411,9.722981) (412,8.642290) (413,8.799972) (414,9.260947)
+(415,9.446059) (416,8.709885) (417,6.793434) (418,6.508622) (419,6.508622)
+(420,6.508622) (421,6.508622) (422,7.412089) (423,11.454226) (424,11.447335)
+(425,16.438189) (426,14.516629) (427,14.236002) (428,14.520872) (429,19.468075)
+(430,29.806649) (431,23.593692) (432,22.037762) (433,18.516379) (434,18.516379)
+(435,17.061670) (436,18.005936) (437,18.694724) (438,13.755286) (439,10.877377)
+(440,21.868270) (441,20.864699) (442,19.517731) (443,19.030655) (444,24.075790)
+(445,21.670108) (446,20.624715) (447,19.931332) (448,18.122758) (449,17.907377)
+(450,15.563224) (451,14.614287) (452,13.658530) (453,10.496786) (454,9.395460)
+(455,9.395460) (456,9.429259) (457,9.680439) (458,7.035151) (459,8.048093)
+(460,8.512365) (461,8.341187) (462,8.529936) (463,8.172253) (464,10.214701)
+(465,13.807436) (466,14.480510) (467,15.321214) (468,15.232219) (469,17.008046)
+(470,19.197550) (471,15.153152) (472,18.576727) (473,17.399059) (474,18.578670)
+(475,23.320774) (476,19.748198) (477,17.939750) (478,18.825924) (479,17.600705)
+(480,16.672012) (481,17.730671) (482,18.117759) (483,18.168822) (484,17.429339)
+(485,17.453727) (486,19.808490) (487,30.200216) (488,27.946242) (489,28.607180)
+(490,28.184311) (491,27.600553) (492,29.619305) (493,29.304740) (494,28.513094)
+(495,28.419455) (496,30.104682) (497,29.151128) (498,28.744365) (499,28.821586)
+(500,31.067050) (501,29.291931) (502,26.192783) (503,26.776510) (504,26.223193)
+(505,26.271282) (506,27.651928) (507,23.088017) (508,21.002243) (509,21.495892)
+(510,22.042115) (511,21.959312) (512,22.181872) (513,23.010271) (514,23.525283)
+(515,21.012180) (516,20.276221) (517,20.645013) (518,20.645013) (519,20.338024)
+(520,21.616059) (521,21.217344) (522,20.412949) (523,19.753846) (524,20.702052)
+(525,20.702052) (526,20.702052) (527,20.679295) (528,19.940586) (529,21.403126)
+(530,20.371808) (531,19.072143) (532,19.072143) (533,18.619623) (534,16.886102)
+(535,16.101429) (536,16.551720) (537,17.404953) (538,18.501118) (539,18.501118)
+(540,18.342429) (541,19.908828) (542,20.758401) (543,19.910148) (544,20.377476)
+(545,18.995635) (546,18.995635) (547,19.104000) (548,18.387889) (549,17.774926)
+(550,15.278421) (551,16.908330) (552,16.478343) (553,16.675232) (554,17.443959)
+(555,20.562327) (556,20.644108) (557,20.117344) (558,17.047118) (559,15.115502)
+(560,16.022997) (561,15.782279) (562,10.817136) (563,10.859556) (564,11.598045)
+(565,11.453067) (566,12.010767) (567,11.913333) (568,12.833638) (569,11.151081)
+(570,11.668578) (571,9.524008) (572,9.616248) (573,11.362531) (574,10.373184)
+(575,10.650787) (576,12.128713) (577,10.824437) (578,9.682185) (579,11.169884)
+(580,16.418168) (581,13.975007) (582,15.235478) (583,28.242661) (584,25.706899)
+(585,25.627243) (586,33.320517) (587,34.361462) (588,33.287584) (589,30.218368)
+(590,36.056352) (591,35.761140) (592,34.874257) (593,33.854169) (594,31.452984)
+(595,31.452984) (596,30.943823) (597,27.726110) (598,27.252397) (599,27.222702)
+(600,24.373909) (601,28.653298) (602,28.381047) (603,27.749806) (604,23.850479)
+(605,26.352677) (606,28.213318) (607,30.114479) (608,29.649428) (609,29.649428)
+(610,27.768698) (611,27.051198) (612,28.711897) (613,30.285543) (614,26.427079)
+(615,28.757315) (616,28.038163) (617,28.125367) (618,27.137961) (619,25.026231)
+(620,27.080327) (621,27.299743) (622,29.411897) (623,28.648007) (624,28.753659)
+(625,26.167283) (626,27.333730) (627,24.145630) (628,23.179143) (629,23.184116)
+(630,23.184116) (631,25.589301) (632,25.909731) (633,22.489353) (634,21.347335)
+(635,20.884945) (636,21.487182) (637,21.487182) (638,21.504965) (639,21.698793)
+(640,22.114011) (641,19.647061) (642,17.764040) (643,19.779620) (644,19.779620)
+(645,19.452044) (646,22.018011) (647,24.457293) (648,24.656835) (649,24.845804)
+(650,24.503279) (651,24.610189) (652,24.305025) (653,27.558394) (654,32.311761)
+(655,30.702453) (656,30.116646) (657,28.805413) (658,28.805413) (659,28.796058)
+(660,28.558607) (661,29.517476) (662,28.547375) (663,29.123214) (664,31.638523)
+(665,31.482621) (666,31.287428) (667,29.474555) (668,29.269222) (669,28.354916)
+(670,27.719198) (671,30.782303) (672,30.782303) (673,29.328083) (674,27.163074)
+(675,28.135844) (676,30.607032) (677,27.157648) (678,28.237176) (679,28.223540)
+(680,29.818783) (681,39.987083) (682,59.038402) (683,60.619588) (684,59.392580)
+(685,58.173640) (686,57.942634) (687,54.876040) (688,57.933434) (689,52.757564)
+(690,50.077749) (691,47.074619) (692,44.633747) (693,44.259965) (694,44.824389)
+(695,46.358818) (696,50.367513) (697,49.955397) (698,48.743933) (699,48.100698)
+(700,47.922821) (701,47.922821) (702,48.217382) (703,49.020301) (704,48.880100)
+(705,49.896216) (706,52.571088) (707,52.662379) (708,52.406732) (709,57.404595)
+(710,45.881601) (711,45.058460) (712,42.405635) (713,44.310700) (714,45.016565)
+(715,45.004488) (716,45.474135) (717,43.991053) (718,41.975907) (719,45.684249)
+(720,43.239313) (721,43.555575) (722,42.471929) (723,47.350277) (724,46.496467)
+(725,46.349677) (726,44.017484) (727,46.360412) (728,46.115716) (729,46.486893)
+(730,49.673110) (731,50.345211) (732,47.816175) (733,46.765829) (734,43.947012)
+(735,44.201037) (736,43.786441) (737,46.608174) (738,43.626656) (739,39.927650)
+(740,42.440675) (741,44.651947) (742,44.457997) (743,44.544846) (744,44.046121)
+(745,44.669828) (746,42.797588) (747,45.158839) (748,46.733918) (749,46.859645)
+(750,41.833452) (751,50.367797) (752,47.480690) (753,45.727403) (754,51.748142)
+(755,44.743999) (756,44.234991) (757,44.953859) (758,48.981261) (759,47.601186)
+(760,49.623658) (761,49.029259) (762,50.934918) (763,50.605336) (764,50.702124)
+(765,57.595093) (766,58.515629) (767,57.107366) (768,53.281866) (769,54.104132)
+(770,54.052024) (771,55.769503) (772,54.886802) (773,53.100297) (774,55.627370)
+(775,52.842973) (776,55.325248) (777,55.325248) (778,55.864936) (779,55.203508)
+(780,56.848761) (781,57.368801) (782,57.587466) (783,57.275106) (784,57.275106)
+(785,57.275106) (786,56.887872) (787,54.779231) (788,61.122827) (789,58.553648)
+(790,56.369093) (791,57.455420) (792,65.908897) (793,66.143526) (794,64.977283)
+(795,59.614135) (796,58.623378) (797,65.774822) (798,65.291971) (799,63.165087)
+(800,69.958333) (801,66.172314) (802,66.852520) (803,63.680881) (804,64.565300)
+(805,64.565300) (806,64.974973) (807,61.103814) (808,61.645752) (809,60.171708)
+(810,63.385530) (811,63.289599) (812,63.289599) (813,62.544516) (814,62.733621)
+(815,58.800529) (816,57.961210) (817,59.941333) (818,58.144913) (819,58.097436)
+(820,59.615002) (821,59.844739) (822,60.687080) (823,61.964984) (824,59.831697)
+(825,60.961131) (826,60.619391) (827,64.290137) (828,60.757980) (829,60.017993)
+(830,63.575392) (831,67.218431) (832,67.808935) (833,65.258443) (834,64.900642)
+(835,64.814979) (836,64.062124) (837,63.628146) (838,63.898863) (839,63.898863)
+(840,63.639609) (841,63.291877) (842,64.176791) (843,65.208761) (844,62.566344)
+(845,62.411557) (846,60.305658) (847,60.157726) (848,59.802531) (849,56.718781)
+(850,55.716512) (851,56.889359) (852,57.287102) (853,56.076241) (854,56.076241)
+(855,56.318414) (856,54.653203) (857,53.946148) (858,52.698185) (859,57.491898)
+(860,58.221180) (861,58.888421) (862,58.557395) (863,59.131850) (864,58.294192)
+(865,56.546557) (866,56.138076) (867,56.476177) (868,56.485175) (869,59.064521)
+(870,60.176462) (871,59.107913) (872,61.345544) (873,58.693828) (874,59.610227)
+(875,57.013146) (876,55.075119) (877,53.009402) (878,52.021734) (879,51.673062)
+(880,51.044352) (881,49.328970) (882,49.848478) (883,49.764391) (884,49.188743)
+(885,48.084735) (886,48.298066) (887,48.326943) (888,47.803146) (889,47.803146)
+(890,47.803146) (891,48.241466) (892,47.975757) (893,46.814770) (894,47.386777)
+(895,47.103833) (896,47.350326) (897,47.287109) (898,48.274491) (899,46.262979)
+(900,45.553856) (901,46.012832) (902,46.216568) (903,44.964551) (904,47.864366)
+(905,49.640483) (906,49.750280) (907,49.090998) (908,48.836792) (909,48.575061)
+(910,48.575061) (911,48.529347) (912,48.429161) (913,48.618092) (914,48.282427)
+(915,48.416019) (916,48.133706) (917,48.133706) (918,47.892777) (919,47.393118)
+(920,47.650253) (921,49.227698) (922,51.511982) (923,50.016130) (924,50.016130)
+(925,49.999180) (926,51.015759) (927,51.514933) (928,51.466014) (929,52.696806)
+(930,52.462909) (931,52.339586) (932,52.303991) (933,51.475081) (934,49.339477)
+(935,50.280817) (936,51.205780) (937,50.339037) (938,50.339037) (939,50.577771)
+(940,50.606447) (941,49.692808) (942,50.603654) (943,50.115519) (944,49.912941)
+(945,49.560974) (946,49.265227) (947,50.043327) (948,51.031792) (949,50.195111)
+(950,50.153159) (951,50.087717) (952,50.087717) (953,50.321726) (954,49.923897)
+(955,48.485858) (956,49.759425) (957,48.083665) (958,47.027465) (959,47.027465)
+(960,46.671577) (961,46.828999) (962,47.482519) (963,48.247082) (964,47.108355)
+(965,49.388239) (966,49.469513) (967,47.079836) (968,47.035770) (969,45.365783)
+(970,42.900013) (971,42.867335) (972,43.310246) (973,43.310246) (974,43.310246)
+(975,44.466495) (976,44.421029) (977,44.803690) (978,45.508873) (979,44.734464)
+(980,44.734464) (981,44.734464) (982,44.470213) (983,44.405793) (984,44.488271)
+(985,44.441402) (986,43.990044) (987,43.990044) (988,43.990044) (989,43.673257)
+(990,43.061511) (991,40.827607) (992,40.687315) (993,40.687315) (994,40.687315)
+(995,40.687315) (996,42.323429) (997,42.930390) (998,43.160357) (999,42.205194)
+(1000,42.718043) (1001,42.718043) (1002,42.654726) (1003,43.764045) (1004,43.424603)
+(1005,44.382205) (1006,45.702903) (1007,47.797031) (1008,47.797031) (1009,47.798088)
+(1010,47.112958) (1011,48.914560) (1012,50.146215) (1013,50.222492) (1014,55.308914)
+(1015,60.713883) (1016,55.075005) (1017,53.923396) (1018,52.183171) (1019,49.738796)
+(1020,50.134463) (1021,52.732318) (1022,53.226769) (1023,53.263841) (1024,53.760645)
+(1025,56.185054) (1026,50.489311) (1027,48.884962) (1028,47.174489) (1029,47.174489)
+(1030,46.947346) (1031,45.621840) (1032,45.967937) (1033,45.798761) (1034,45.089888)
+(1035,44.626606) (1036,44.445314) (1037,44.723561) (1038,43.540352) (1039,45.017881)
+(1040,45.229746) (1041,42.891269) (1042,41.192898) (1043,39.046572) (1044,38.470497)
+(1045,38.944629) (1046,35.957566) (1047,36.692879) (1048,35.839315) (1049,35.127799)
+(1050,32.737729) (1051,31.153155) (1052,33.704401) (1053,33.384617) (1054,34.101586)
+(1055,34.931814) (1056,41.691589) (1057,41.021603) (1058,39.439765) (1059,37.884948)
+(1060,38.448436) (1061,40.261737) (1062,39.545221) (1063,41.433945) (1064,41.667060)
+(1065,41.212210) (1066,45.605223) (1067,49.101614) (1068,49.360341) (1069,47.241576)
+(1070,46.959789) (1071,46.222919) (1072,50.137882) (1073,41.591784) (1074,44.943258)
+(1075,40.831356) (1076,40.724102) (1077,41.776345) (1078,41.776345) (1079,40.087534)
+(1080,43.245647) (1081,39.760049) (1082,43.928022) (1083,44.118581) (1084,41.620064)
+(1085,41.620064) (1086,41.143461) (1087,43.266258) (1088,44.143493) (1089,42.713082)
+(1090,42.531863) (1091,46.256649) (1092,46.096887) (1093,46.151582) (1094,48.761745)
+(1095,48.556683) (1096,48.803954) 
+};
+\addplot[no marks,GOneTeal,line width=.60pt] coordinates {
+(0,0.000000) (1,0.000000) (2,0.067785) (3,0.179911) (4,0.712810)
+(5,0.712810) (6,0.540100) (7,0.540100) (8,0.728740) (9,0.771673)
+(10,0.771673) (11,1.547148) (12,4.396700) (13,6.284051) (14,4.422178)
+(15,3.245431) (16,3.342339) (17,3.598841) (18,3.837694) (19,3.950379)
+(20,4.128907) (21,2.498408) (22,2.923828) (23,2.982671) (24,2.765636)
+(25,5.645977) (26,5.090982) (27,5.942921) (28,5.942921) (29,5.060644)
+(30,5.200808) (31,5.139365) (32,4.595198) (33,7.228379) (34,5.883241)
+(35,6.047471) (36,5.376075) (37,4.916217) (38,7.369230) (39,8.177981)
+(40,8.130451) (41,7.004366) (42,7.004366) (43,6.635112) (44,6.558191)
+(45,7.810674) (46,11.404664) (47,11.804958) (48,15.883413) (49,15.541689)
+(50,15.813028) (51,15.701416) (52,17.268997) (53,16.330095) (54,15.905271)
+(55,16.446493) (56,15.460568) (57,15.920666) (58,16.934643) (59,16.333106)
+(60,16.461456) (61,15.844428) (62,14.874055) (63,14.873541) (64,14.721334)
+(65,14.410446) (66,13.713415) (67,13.671701) (68,14.390815) (69,17.029286)
+(70,16.543527) (71,16.812561) (72,17.654637) (73,16.375080) (74,21.252418)
+(75,18.340558) (76,12.171150) (77,11.871972) (78,12.653862) (79,12.533798)
+(80,13.214178) (81,19.168307) (82,19.709346) (83,19.040835) (84,18.807050)
+(85,18.292335) (86,21.248196) (87,18.839722) (88,19.528026) (89,22.062144)
+(90,21.908398) (91,21.804690) (92,22.324236) (93,22.551143) (94,20.636901)
+(95,21.026008) (96,20.017282) (97,19.067368) (98,18.861864) (99,18.861340)
+(100,18.002641) (101,15.890460) (102,15.088348) (103,15.461120) (104,16.811977)
+(105,16.811977) (106,16.413667) (107,17.121406) (108,17.856441) (109,18.599782)
+(110,20.186741) (111,18.934640) (112,18.704428) (113,19.254025) (114,21.655097)
+(115,21.355493) (116,27.438051) (117,29.410216) (118,29.744263) (119,29.479807)
+(120,30.879203) (121,31.419098) (122,31.655652) (123,30.764239) (124,30.484074)
+(125,31.242282) (126,31.446931) (127,32.604757) (128,32.088495) (129,30.819328)
+(130,32.315633) (131,32.226281) (132,31.033262) (133,30.623589) (134,29.495844)
+(135,29.813296) (136,29.785906) (137,30.014816) (138,30.735512) (139,30.547924)
+(140,30.812140) (141,30.353166) (142,30.957118) (143,30.822482) (144,33.097616)
+(145,32.683311) (146,32.425504) (147,31.864955) (148,32.013974) (149,31.161696)
+(150,30.463202) (151,30.357882) (152,31.426362) (153,30.499177) (154,29.868845)
+(155,29.894037) (156,35.084160) (157,37.221141) (158,39.131941) (159,38.598724)
+(160,38.497342) (161,40.423035) (162,39.525943) (163,37.787992) (164,35.550279)
+(165,35.279920) (166,37.339156) (167,39.405263) (168,39.397521) (169,38.750274)
+(170,40.384616) (171,41.847074) (172,44.963049) (173,44.180421) (174,40.179752)
+(175,39.442355) (176,38.888737) (177,38.269370) (178,37.790668) (179,37.043808)
+(180,37.319836) (181,36.751796) (182,36.751796) (183,35.256268) (184,34.329436)
+(185,34.368064) (186,33.978498) (187,39.010088) (188,37.943259) (189,37.775380)
+(190,37.657919) (191,37.804710) (192,36.874206) (193,36.205683) (194,37.133427)
+(195,37.542214) (196,37.542214) (197,38.204650) (198,37.514161) (199,36.772581)
+(200,36.821007) (201,36.945906) (202,36.775020) (203,36.726638) (204,37.015363)
+(205,36.270769) (206,36.270769) (207,35.589630) (208,35.589630) (209,35.589630)
+(210,35.589630) (211,36.013167) (212,35.854017) (213,36.086674) (214,36.151997)
+(215,36.151997) (216,36.151997) (217,36.151997) (218,36.151997) (219,35.708156)
+(220,35.516007) (221,35.265390) (222,35.265390) (223,35.265390) (224,35.315484)
+(225,35.378017) (226,35.324426) (227,35.481668) (228,35.356891) (229,41.395031)
+(230,41.384815) (231,41.384815) (232,40.875202) (233,39.944894) (234,39.551761)
+(235,39.961688) (236,39.022075) (237,38.726619) (238,38.718085) (239,38.718085)
+(240,37.755472) (241,37.567851) (242,36.292298) (243,36.629001) (244,36.622805)
+(245,36.622805) (246,37.343959) (247,36.430658) (248,36.219852) (249,36.637352)
+(250,36.483896) (251,37.273483) (252,37.273483) (253,36.840781) (254,35.418518)
+(255,36.551740) (256,32.883146) (257,34.225087) (258,34.015155) (259,34.015155)
+(260,34.015155) (261,34.064202) (262,34.973215) (263,32.689572) (264,31.784478)
+(265,31.784478) (266,31.784478) (267,31.287524) (268,30.856952) (269,30.856952)
+(270,31.183998) (271,30.904326) (272,30.632673) (273,30.632673) (274,29.646906)
+(275,31.276956) (276,30.443321) (277,31.347916) (278,29.076888) (279,29.269757)
+(280,29.269757) (281,29.234550) (282,28.522606) (283,27.870908) (284,27.347097)
+(285,27.185441) (286,27.867161) (287,27.867161) (288,27.878939) (289,27.334656)
+(290,26.345393) (291,26.903102) (292,27.211405) (293,30.411698) (294,29.247021)
+(295,28.621251) (296,31.312265) (297,30.279496) (298,26.799125) (299,26.405958)
+(300,25.989818) (301,25.796733) (302,25.158113) (303,25.692804) (304,24.897309)
+(305,29.575865) (306,29.215213) (307,28.803266) (308,28.678375) (309,27.253940)
+(310,27.253940) (311,25.569860) (312,24.516372) (313,23.856853) (314,23.644730)
+(315,23.600955) (316,23.151883) (317,21.868290) (318,21.503479) (319,23.115850)
+(320,24.296722) (321,25.712640) (322,25.368314) (323,25.244355) (324,24.671082)
+(325,26.917041) (326,27.339121) (327,27.128137) (328,27.713916) (329,27.713916)
+(330,27.248254) (331,26.443610) (332,26.668233) (333,26.719283) (334,26.896558)
+(335,26.937511) (336,26.473283) (337,26.758287) (338,29.593418) (339,28.649875)
+(340,28.529068) (341,28.821184) (342,29.160623) (343,28.858414) (344,28.858414)
+(345,28.122735) (346,25.914962) (347,27.466189) (348,27.654929) (349,27.793622)
+(350,27.793622) (351,27.022866) (352,26.288595) (353,26.401502) (354,26.559024)
+(355,26.291228) (356,26.145752) (357,26.145752) (358,26.145752) (359,26.209297)
+(360,27.063808) (361,26.662831) (362,26.205183) (363,25.645222) (364,25.415276)
+(365,25.354404) (366,25.428474) (367,26.574819) (368,29.931920) (369,30.115252)
+(370,30.086920) (371,30.086920) (372,29.461636) (373,30.138894) (374,29.868157)
+(375,31.096675) (376,34.121636) (377,34.055577) (378,33.207967) (379,31.402170)
+(380,31.735476) (381,32.610420) (382,31.517652) (383,31.171758) (384,31.314147)
+(385,31.088398) (386,31.088398) (387,29.575985) (388,27.259995) (389,26.911540)
+(390,26.242376) (391,25.094738) (392,25.087801) (393,24.807624) (394,24.241585)
+(395,25.834916) (396,26.764149) (397,25.605299) (398,25.034997) (399,25.034997)
+(400,24.157067) (401,23.525304) (402,23.556531) (403,22.685015) (404,23.509859)
+(405,25.732506) (406,25.430866) (407,25.233602) (408,26.244931) (409,24.046650)
+(410,23.447334) (411,23.549801) (412,23.549435) (413,24.159731) (414,24.685783)
+(415,24.678322) (416,24.465117) (417,22.034670) (418,21.709211) (419,21.709211)
+(420,21.709211) (421,21.709211) (422,22.842395) (423,27.888091) (424,24.174802)
+(425,26.428967) (426,23.732185) (427,23.428975) (428,24.036228) (429,27.942455)
+(430,38.651724) (431,32.707863) (432,31.523275) (433,27.627647) (434,27.627647)
+(435,26.209401) (436,24.889260) (437,25.886246) (438,20.928640) (439,18.837460)
+(440,30.342321) (441,30.464757) (442,28.340608) (443,29.204115) (444,37.774660)
+(445,31.959490) (446,30.844731) (447,29.549852) (448,27.584073) (449,25.855879)
+(450,22.956214) (451,20.827833) (452,20.940902) (453,18.388180) (454,17.208200)
+(455,17.208200) (456,17.244414) (457,17.517145) (458,16.080022) (459,17.241622)
+(460,18.499915) (461,18.991658) (462,19.198961) (463,18.806117) (464,20.073398)
+(465,22.993555) (466,24.153332) (467,25.321351) (468,25.377604) (469,27.337841)
+(470,31.974415) (471,28.586671) (472,32.193509) (473,30.704388) (474,30.907414)
+(475,33.847475) (476,29.874388) (477,28.462172) (478,29.209389) (479,27.877106)
+(480,25.666912) (481,25.907012) (482,26.320983) (483,25.087362) (484,24.304583)
+(485,24.480679) (486,26.651191) (487,35.048216) (488,32.326426) (489,33.050716)
+(490,32.832015) (491,32.777150) (492,35.612132) (493,35.430883) (494,34.454966)
+(495,34.228485) (496,36.416386) (497,35.405224) (498,34.978765) (499,35.680686)
+(500,36.911608) (501,34.406294) (502,31.293087) (503,31.900407) (504,31.324726)
+(505,31.091517) (506,31.548816) (507,26.606590) (508,24.602346) (509,25.054245)
+(510,25.616466) (511,25.531238) (512,25.760316) (513,26.612977) (514,27.341573)
+(515,24.978457) (516,24.309314) (517,24.841486) (518,24.841486) (519,24.523819)
+(520,25.793552) (521,25.344749) (522,24.607196) (523,23.925135) (524,24.863594)
+(525,24.863594) (526,24.863594) (527,24.840052) (528,24.413147) (529,25.639646)
+(530,24.371540) (531,23.284756) (532,23.284756) (533,22.816226) (534,20.983194)
+(535,21.018296) (536,21.487657) (537,22.377025) (538,23.613458) (539,23.613458)
+(540,23.447922) (541,24.261431) (542,25.227659) (543,24.348012) (544,24.832637)
+(545,23.064710) (546,23.064710) (547,23.257066) (548,22.515986) (549,21.284203)
+(550,18.676433) (551,20.961645) (552,17.577047) (553,17.918464) (554,18.695382)
+(555,22.308583) (556,22.165540) (557,22.099767) (558,16.264906) (559,14.346199)
+(560,15.247629) (561,15.057502) (562,10.123440) (563,9.470395) (564,10.326852)
+(565,10.322712) (566,11.400661) (567,11.303758) (568,12.509956) (569,10.718029)
+(570,11.233510) (571,9.739891) (572,11.075795) (573,12.967053) (574,9.706776)
+(575,10.101800) (576,10.816412) (577,9.586694) (578,8.823529) (579,9.788381)
+(580,14.423233) (581,12.555448) (582,13.453600) (583,44.948050) (584,41.229587)
+(585,37.966070) (586,47.071369) (587,47.799994) (588,46.618710) (589,44.170737)
+(590,51.265748) (591,51.242354) (592,49.188138) (593,48.897020) (594,45.463729)
+(595,45.463729) (596,45.124285) (597,41.892565) (598,40.611714) (599,40.887675)
+(600,38.159682) (601,42.569373) (602,42.267673) (603,41.568152) (604,38.175144)
+(605,40.194177) (606,42.792172) (607,42.940710) (608,43.765619) (609,43.765619)
+(610,42.080904) (611,41.174878) (612,42.360545) (613,44.131227) (614,40.445393)
+(615,43.831243) (616,43.027898) (617,43.125312) (618,40.433022) (619,38.100464)
+(620,40.172687) (621,39.948090) (622,42.099960) (623,41.261174) (624,41.377185)
+(625,38.738098) (626,40.020765) (627,36.726570) (628,35.662138) (629,35.667616)
+(630,35.667616) (631,37.773932) (632,38.125450) (633,34.234744) (634,32.983219)
+(635,31.811919) (636,32.559955) (637,32.559955) (638,32.579360) (639,32.622868)
+(640,32.936668) (641,31.940773) (642,31.935032) (643,34.382996) (644,34.382996)
+(645,34.015483) (646,36.894290) (647,39.102344) (648,39.445201) (649,39.611222)
+(650,39.228188) (651,39.347742) (652,39.006486) (653,42.644629) (654,48.125365)
+(655,46.500358) (656,45.843745) (657,44.221471) (658,44.221471) (659,44.210996)
+(660,43.945126) (661,45.812069) (662,44.719919) (663,45.368204) (664,48.720905)
+(665,48.544772) (666,48.324249) (667,45.743188) (668,45.405014) (669,44.728595)
+(670,43.867387) (671,47.613973) (672,47.613973) (673,45.971732) (674,43.626396)
+(675,44.286213) (676,45.510112) (677,41.917502) (678,43.133387) (679,43.118167)
+(680,45.313291) (681,57.433946) (682,68.792402) (683,68.111030) (684,66.520593)
+(685,65.018371) (686,64.777368) (687,60.910770) (688,63.285818) (689,59.883746)
+(690,58.220699) (691,55.635114) (692,51.147656) (693,50.757040) (694,51.346884)
+(695,51.951197) (696,57.607877) (697,57.175918) (698,55.906121) (699,55.231913)
+(700,55.045471) (701,55.045471) (702,55.354591) (703,56.440009) (704,56.302781)
+(705,57.865756) (706,62.208006) (707,62.305063) (708,62.033269) (709,66.430864)
+(710,56.769227) (711,55.884653) (712,52.122248) (713,53.137097) (714,53.886134)
+(715,53.913159) (716,54.483556) (717,52.570893) (718,51.498035) (719,56.540670)
+(720,52.044083) (721,52.379785) (722,50.718597) (723,54.716338) (724,53.078828)
+(725,52.153478) (726,50.906914) (727,54.023765) (728,53.766257) (729,54.156868)
+(730,58.094568) (731,57.235672) (732,55.131858) (733,54.379870) (734,51.140161)
+(735,51.406880) (736,50.971566) (737,53.392648) (738,52.391530) (739,49.060747)
+(740,54.712873) (741,55.475843) (742,55.267379) (743,54.931382) (744,58.589265)
+(745,58.993041) (746,57.661253) (747,60.478647) (748,60.453992) (749,60.393772)
+(750,57.373682) (751,62.993223) (752,59.508809) (753,55.738343) (754,60.522405)
+(755,52.440241) (756,51.904168) (757,52.991361) (758,59.023156) (759,56.711214)
+(760,55.886283) (761,54.878314) (762,58.561503) (763,57.925840) (764,52.895222)
+(765,53.878253) (766,55.763031) (767,52.793992) (768,49.553936) (769,50.319962)
+(770,50.269134) (771,51.404325) (772,50.540502) (773,48.760849) (774,50.549932)
+(775,48.438100) (776,50.959774) (777,50.959774) (778,50.733067) (779,50.352497)
+(780,52.968672) (781,54.294227) (782,54.071236) (783,54.124094) (784,54.124094)
+(785,54.124094) (786,53.482443) (787,51.165744) (788,56.335344) (789,54.278916)
+(790,53.436008) (791,55.077110) (792,59.910515) (793,59.883756) (794,64.525379)
+(795,52.141413) (796,48.421683) (797,50.823795) (798,50.484657) (799,50.689065)
+(800,66.034531) (801,63.263313) (802,65.658141) (803,60.587845) (804,60.649532)
+(805,60.649532) (806,59.084436) (807,58.437630) (808,59.338138) (809,59.016921)
+(810,62.208476) (811,62.658495) (812,62.658495) (813,61.916292) (814,63.414468)
+(815,58.561499) (816,58.918168) (817,59.765166) (818,58.511870) (819,57.852420)
+(820,59.697120) (821,61.323493) (822,62.915637) (823,64.255167) (824,58.665995)
+(825,63.698882) (826,63.386165) (827,63.034255) (828,65.100471) (829,61.812518)
+(830,63.120197) (831,65.818220) (832,65.075468) (833,62.083208) (834,60.965740)
+(835,61.870647) (836,61.574405) (837,62.243486) (838,62.797884) (839,62.797884)
+(840,62.540372) (841,62.194976) (842,64.755459) (843,66.183852) (844,64.400959)
+(845,65.209496) (846,62.917893) (847,62.767551) (848,62.962385) (849,61.141969)
+(850,61.580939) (851,63.974348) (852,64.498329) (853,63.279330) (854,63.279330)
+(855,63.558286) (856,62.250964) (857,60.439999) (858,60.766326) (859,64.958596)
+(860,63.874681) (861,64.000228) (862,62.918951) (863,65.699095) (864,63.029427)
+(865,62.284876) (866,60.949093) (867,62.114814) (868,62.124136) (869,65.079360)
+(870,64.421549) (871,62.794243) (872,62.660918) (873,61.392394) (874,64.402903)
+(875,62.246747) (876,61.048146) (877,59.145173) (878,57.750182) (879,57.829129)
+(880,56.396303) (881,55.402884) (882,55.088646) (883,55.001619) (884,54.417655)
+(885,53.235775) (886,53.495097) (887,52.990721) (888,52.477213) (889,52.477213)
+(890,52.477213) (891,52.925870) (892,53.179519) (893,51.871954) (894,51.678081)
+(895,50.419539) (896,50.671588) (897,50.606946) (898,51.986513) (899,50.613038)
+(900,48.597921) (901,49.038317) (902,48.865902) (903,48.087244) (904,47.420475)
+(905,48.311991) (906,48.671434) (907,47.321077) (908,47.290539) (909,47.141648)
+(910,47.141648) (911,47.096375) (912,46.645722) (913,46.914663) (914,46.372066)
+(915,45.543026) (916,45.266179) (917,45.266179) (918,44.965811) (919,44.228779)
+(920,44.484148) (921,46.412047) (922,47.659547) (923,42.678427) (924,42.678427)
+(925,42.892436) (926,41.831140) (927,41.440117) (928,40.981479) (929,41.472549)
+(930,41.023443) (931,40.909372) (932,41.128462) (933,39.791033) (934,37.614457)
+(935,37.751274) (936,38.059539) (937,35.240310) (938,35.240310) (939,35.455068)
+(940,34.851729) (941,34.033664) (942,34.739825) (943,34.184041) (944,36.357303)
+(945,36.237879) (946,35.933902) (947,36.578065) (948,37.411841) (949,36.597894)
+(950,36.559741) (951,36.808883) (952,36.808883) (953,37.022188) (954,36.791578)
+(955,35.487641) (956,36.943585) (957,34.642048) (958,33.328533) (959,33.328533)
+(960,33.005804) (961,33.015959) (962,34.446492) (963,35.827154) (964,34.590240)
+(965,35.575487) (966,35.649246) (967,34.550740) (968,32.012935) (969,29.391309)
+(970,28.173231) (971,28.737286) (972,28.856710) (973,28.856710) (974,28.856710)
+(975,30.013235) (976,30.966843) (977,30.818346) (978,31.620419) (979,31.683078)
+(980,31.683078) (981,31.683078) (982,31.485452) (983,31.264991) (984,31.339964)
+(985,31.292031) (986,30.881762) (987,30.881762) (988,30.881762) (989,30.593815)
+(990,29.820718) (991,28.401269) (992,28.274119) (993,28.274119) (994,28.274119)
+(995,28.274119) (996,29.563647) (997,30.147601) (998,30.357002) (999,31.349046)
+(1000,31.573861) (1001,31.573861) (1002,31.591875) (1003,32.756719) (1004,32.443267)
+(1005,33.283877) (1006,35.052742) (1007,36.401287) (1008,36.401287) (1009,36.951654)
+(1010,36.172993) (1011,37.426138) (1012,37.577762) (1013,36.983811) (1014,38.747942)
+(1015,41.309527) (1016,35.640462) (1017,36.258546) (1018,34.095345) (1019,31.359416)
+(1020,32.068390) (1021,31.925998) (1022,32.481373) (1023,32.445872) (1024,32.212935)
+(1025,33.328003) (1026,25.618959) (1027,23.992055) (1028,22.824776) (1029,22.824776)
+(1030,22.494648) (1031,21.511895) (1032,22.986627) (1033,22.314873) (1034,20.681735)
+(1035,19.914268) (1036,19.763954) (1037,20.046133) (1038,17.427783) (1039,18.939723)
+(1040,18.090307) (1041,14.591865) (1042,13.405648) (1043,11.644961) (1044,11.332355)
+(1045,11.528317) (1046,8.949021) (1047,9.768924) (1048,11.731247) (1049,9.802525)
+(1050,7.970587) (1051,6.755510) (1052,9.269902) (1053,8.123031) (1054,6.621148)
+(1055,9.187504) (1056,16.513515) (1057,16.096881) (1058,15.012671) (1059,14.331427)
+(1060,14.413329) (1061,15.398559) (1062,13.734713) (1063,14.006968) (1064,13.962443)
+(1065,13.243327) (1066,17.985150) (1067,20.670673) (1068,21.764548) (1069,21.312017)
+(1070,24.743665) (1071,23.976505) (1072,23.353106) (1073,19.228412) (1074,21.663735)
+(1075,18.963765) (1076,21.427380) (1077,23.487465) (1078,23.487465) (1079,22.071643)
+(1080,22.546713) (1081,18.159751) (1082,22.610750) (1083,21.664464) (1084,22.364194)
+(1085,22.364194) (1086,22.054073) (1087,22.711131) (1088,23.200485) (1089,21.994724)
+(1090,21.757446) (1091,24.482387) (1092,24.346410) (1093,24.392962) (1094,27.337749)
+(1095,27.398007) (1096,27.758783) 
+};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}%
+\hfill%
+\begin{minipage}{0.328\linewidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+width=0.795\linewidth,height=38mm,scale only axis,
+xmin=0,xmax=1096,ymin=-42,ymax=74,
+xtick={182.5,548,913.5},xticklabels={2023,2024,2025},
+ytick={-40,-20,0,20,40,60},tick label style={font=\scriptsize},
+tick style={draw=none},axis line style={draw=GOneLight},
+title={Seed 44},title style={font=\small\bfseries,yshift=-2pt},
+yticklabel style={inner sep=1pt},xticklabel style={inner sep=1.5pt},
+ymajorgrids=true,major grid style={draw=GOneLight,very thin}]
+\draw[GOneInk!60,thin] (axis cs:0,0)--(axis cs:1096,0);
+\draw[GOneInk!60,thin] (axis cs:365,-42)--(axis cs:365,74);
+\draw[GOneInk!60,thin] (axis cs:731,-42)--(axis cs:731,74);
+\addplot[no marks,GOneRust,line width=.60pt,dash pattern=on 2pt off 1pt] coordinates {
+(0,0.000000) (1,0.000000) (2,0.067785) (3,0.179911) (4,0.377641)
+(5,0.377641) (6,0.374948) (7,0.374948) (8,0.563278) (9,0.606141)
+(10,0.606141) (11,1.683088) (12,5.929517) (13,6.658738) (14,8.345330)
+(15,6.966296) (16,6.950584) (17,6.430596) (18,5.304852) (19,5.451980)
+(20,5.590872) (21,3.338626) (22,3.668293) (23,4.898351) (24,4.220399)
+(25,8.110824) (26,7.492619) (27,7.771156) (28,7.771156) (29,6.583834)
+(30,7.506205) (31,7.257401) (32,7.559110) (33,9.308640) (34,8.580684)
+(35,8.749098) (36,8.558871) (37,8.615993) (38,10.732525) (39,10.964240)
+(40,10.926473) (41,10.209708) (42,10.209708) (43,9.829392) (44,9.158869)
+(45,10.013416) (46,12.711182) (47,16.358584) (48,19.756835) (49,19.403689)
+(50,20.354648) (51,19.032811) (52,19.958640) (53,18.676956) (54,19.116486)
+(55,19.781173) (56,19.168369) (57,19.341490) (58,19.886608) (59,19.359292)
+(60,18.773443) (61,18.144166) (62,18.515922) (63,18.515391) (64,18.407729)
+(65,18.086851) (66,17.060565) (67,16.560180) (68,17.182706) (69,20.230166)
+(70,21.773994) (71,24.164310) (72,21.042123) (73,19.265838) (74,21.420436)
+(75,18.382680) (76,9.374824) (77,7.578761) (78,7.520984) (79,5.106628)
+(80,5.077230) (81,8.001415) (82,8.057019) (83,7.408345) (84,6.718410)
+(85,6.964766) (86,7.953608) (87,6.651753) (88,7.697612) (89,10.411889)
+(90,10.769429) (91,10.435508) (92,11.033903) (93,11.585534) (94,10.091845)
+(95,10.648201) (96,9.727918) (97,9.107376) (98,8.919063) (99,8.801518)
+(100,9.607362) (101,8.703432) (102,8.966076) (103,9.319017) (104,9.896793)
+(105,9.896793) (106,9.522063) (107,10.062666) (108,10.768855) (109,9.916832)
+(110,10.312916) (111,11.698322) (112,11.499606) (113,12.015845) (114,13.858031)
+(115,13.869506) (116,17.231696) (117,17.856073) (118,17.605045) (119,17.379825)
+(120,17.657683) (121,17.334624) (122,17.882991) (123,18.629283) (124,18.575116)
+(125,19.171348) (126,19.537462) (127,20.471805) (128,20.390834) (129,18.909501)
+(130,19.886693) (131,20.747712) (132,19.977064) (133,19.326071) (134,18.295864)
+(135,18.184262) (136,18.087116) (137,18.341947) (138,18.692703) (139,17.810903)
+(140,18.049340) (141,17.635147) (142,18.150109) (143,18.031226) (144,19.462873)
+(145,19.213538) (146,18.981904) (147,18.455661) (148,18.500901) (149,18.344603)
+(150,17.417779) (151,17.154423) (152,18.272340) (153,17.770901) (154,17.202049)
+(155,16.857781) (156,19.167558) (157,20.902964) (158,19.457249) (159,19.381572)
+(160,19.294247) (161,20.652028) (162,19.858126) (163,18.085197) (164,15.760926)
+(165,15.690918) (166,17.018338) (167,18.039298) (168,18.032743) (169,17.484697)
+(170,19.337237) (171,22.334629) (172,22.300805) (173,22.880497) (174,21.086484)
+(175,20.295190) (176,19.817591) (177,20.399481) (178,20.359065) (179,19.313690)
+(180,20.017688) (181,19.064016) (182,19.064016) (183,17.761923) (184,16.851656)
+(185,16.885258) (186,16.546378) (187,20.549464) (188,19.973520) (189,19.827510)
+(190,19.725351) (191,20.079781) (192,19.441448) (193,18.994185) (194,18.448070)
+(195,19.360458) (196,19.360458) (197,19.584368) (198,18.607576) (199,17.606365)
+(200,17.605972) (201,17.760402) (202,17.613457) (203,17.571853) (204,17.820129)
+(205,16.840439) (206,16.840439) (207,16.306263) (208,16.306263) (209,16.306263)
+(210,16.306263) (211,16.669565) (212,16.533049) (213,16.752968) (214,16.535530)
+(215,16.535530) (216,16.535530) (217,16.535530) (218,16.535530) (219,16.155636)
+(220,15.883588) (221,15.669279) (222,15.669279) (223,15.669279) (224,15.712116)
+(225,15.765589) (226,15.719762) (227,15.854224) (228,15.747524) (229,19.027440)
+(230,19.730099) (231,19.730099) (232,19.298539) (233,18.689359) (234,18.474168)
+(235,18.808054) (236,18.137852) (237,16.534720) (238,16.534720) (239,16.534720)
+(240,15.866346) (241,17.428756) (242,17.011143) (243,17.472611) (244,17.218516)
+(245,17.218516) (246,17.837246) (247,16.618827) (248,16.438634) (249,16.274099)
+(250,16.340821) (251,16.783490) (252,16.783490) (253,16.415375) (254,15.339442)
+(255,16.757399) (256,13.953578) (257,14.877334) (258,15.421211) (259,15.421211)
+(260,15.421211) (261,15.507362) (262,15.506444) (263,14.125223) (264,13.243496)
+(265,13.243496) (266,13.243496) (267,12.816459) (268,12.268385) (269,12.268385)
+(270,12.725873) (271,12.237828) (272,12.619530) (273,12.619530) (274,12.188460)
+(275,12.774911) (276,12.284459) (277,12.744125) (278,12.310946) (279,12.547904)
+(280,12.547904) (281,12.517251) (282,11.983626) (283,11.427879) (284,11.081077)
+(285,10.940068) (286,11.506229) (287,11.506229) (288,11.411276) (289,11.521083)
+(290,10.286983) (291,10.716035) (292,10.466196) (293,11.597996) (294,11.308864)
+(295,10.769943) (296,14.275426) (297,14.308421) (298,10.497447) (299,10.524188)
+(300,10.093770) (301,9.925046) (302,9.297816) (303,9.731753) (304,8.947153)
+(305,12.947950) (306,12.604204) (307,12.128532) (308,12.019809) (309,11.668335)
+(310,11.668335) (311,11.152167) (312,11.431364) (313,10.676651) (314,10.043109)
+(315,9.880323) (316,9.481101) (317,8.534408) (318,9.273135) (319,9.852452)
+(320,10.415469) (321,11.398351) (322,11.093233) (323,10.983388) (324,9.954183)
+(325,11.906633) (326,11.933199) (327,11.747740) (328,12.170913) (329,12.170913)
+(330,11.761923) (331,11.025961) (332,11.481920) (333,11.526849) (334,11.682871)
+(335,11.663678) (336,11.255308) (337,11.506018) (338,12.315457) (339,10.420200)
+(340,10.078658) (341,9.510521) (342,9.842201) (343,9.986038) (344,9.986038)
+(345,8.601094) (346,7.865043) (347,9.327421) (348,9.693624) (349,9.857417)
+(350,9.857417) (351,9.564561) (352,9.216550) (353,9.556093) (354,9.728898)
+(355,9.686134) (356,9.559786) (357,9.559786) (358,9.559786) (359,9.796510)
+(360,10.752349) (361,10.174206) (362,9.519755) (363,9.896312) (364,9.690007)
+(365,9.344273) (366,9.408883) (367,10.135750) (368,13.040539) (369,12.852928)
+(370,12.455469) (371,12.455469) (372,12.136153) (373,12.785872) (374,12.439358)
+(375,13.126171) (376,14.460431) (377,16.431080) (378,15.473009) (379,13.495128)
+(380,13.663606) (381,14.271916) (382,13.491995) (383,13.164026) (384,13.003405)
+(385,12.809135) (386,12.809135) (387,12.317165) (388,12.078860) (389,11.276577)
+(390,10.494818) (391,9.165563) (392,9.159509) (393,8.915009) (394,9.029772)
+(395,9.749103) (396,10.753987) (397,9.735905) (398,10.134312) (399,10.134312)
+(400,9.503626) (401,8.907824) (402,8.975072) (403,7.489528) (404,8.212210)
+(405,10.824589) (406,9.810555) (407,10.024938) (408,11.380784) (409,10.718834)
+(410,10.372764) (411,10.232614) (412,8.891771) (413,8.936908) (414,9.123701)
+(415,8.838020) (416,9.446717) (417,7.691034) (418,7.403828) (419,7.403828)
+(420,7.403828) (421,7.403828) (422,8.930851) (423,11.612094) (424,11.047684)
+(425,12.406996) (426,9.871974) (427,9.602730) (428,8.521674) (429,12.335370)
+(430,20.671036) (431,15.604065) (432,15.011379) (433,13.190766) (434,13.190766)
+(435,12.824033) (436,13.546939) (437,13.633529) (438,10.831650) (439,9.112212)
+(440,20.266553) (441,15.964890) (442,17.620809) (443,19.190882) (444,19.724984)
+(445,19.133804) (446,17.255571) (447,15.602712) (448,13.835939) (449,13.871762)
+(450,10.854925) (451,9.134294) (452,8.559844) (453,5.733289) (454,4.538627)
+(455,4.538627) (456,4.628697) (457,5.198305) (458,2.392920) (459,3.514843)
+(460,3.632476) (461,3.578186) (462,3.570919) (463,3.655136) (464,4.134696)
+(465,6.342060) (466,6.204968) (467,5.903591) (468,5.959119) (469,8.913460)
+(470,10.963548) (471,7.216452) (472,11.184046) (473,9.553541) (474,12.348345)
+(475,15.271578) (476,11.157857) (477,10.611664) (478,11.346953) (479,10.344061)
+(480,8.765204) (481,10.535870) (482,9.753079) (483,10.027687) (484,9.427092)
+(485,10.250245) (486,11.652941) (487,20.154072) (488,18.404460) (489,19.254865)
+(490,18.516129) (491,17.642764) (492,18.650975) (493,18.376479) (494,17.582033)
+(495,17.496359) (496,18.544175) (497,17.685712) (498,17.315060) (499,17.366258)
+(500,18.405662) (501,16.828506) (502,14.353282) (503,14.842120) (504,14.340890)
+(505,13.660169) (506,14.531581) (507,10.298750) (508,8.429695) (509,8.983990)
+(510,9.173375) (511,9.099304) (512,9.262694) (513,9.921424) (514,10.381636)
+(515,8.161313) (516,8.558857) (517,9.163404) (518,9.163404) (519,8.885632)
+(520,9.302857) (521,8.952985) (522,8.229976) (523,7.878873) (524,8.683958)
+(525,8.683958) (526,8.683958) (527,8.663466) (528,7.842395) (529,8.599814)
+(530,7.132514) (531,7.647605) (532,7.647605) (533,7.238503) (534,5.375021)
+(535,5.603519) (536,6.013095) (537,6.789179) (538,7.159348) (539,7.159348)
+(540,7.015846) (541,8.734400) (542,9.355233) (543,8.667971) (544,9.091485)
+(545,8.105445) (546,8.105445) (547,8.532753) (548,8.361617) (549,7.713373)
+(550,6.158735) (551,8.379610) (552,7.306746) (553,7.488132) (554,9.280547)
+(555,12.860887) (556,12.327519) (557,11.196128) (558,9.019615) (559,7.504632)
+(560,8.259506) (561,7.899101) (562,5.006885) (563,5.635920) (564,6.142359)
+(565,6.066331) (566,6.375213) (567,6.253570) (568,6.920095) (569,5.493443)
+(570,6.249712) (571,3.679274) (572,4.128120) (573,5.293607) (574,2.272506)
+(575,2.711107) (576,3.368008) (577,2.396951) (578,1.850831) (579,2.868408)
+(580,6.735610) (581,3.863441) (582,4.560681) (583,16.358221) (584,13.591097)
+(585,10.946219) (586,17.405980) (587,19.989405) (588,18.837000) (589,15.488783)
+(590,21.724941) (591,23.119591) (592,22.820515) (593,23.000476) (594,19.519473)
+(595,19.519473) (596,19.056535) (597,16.105763) (598,16.241774) (599,16.044797)
+(600,13.756677) (601,15.911846) (602,16.014518) (603,15.444083) (604,11.792109)
+(605,13.432364) (606,16.595236) (607,16.514445) (608,16.667546) (609,16.667546)
+(610,14.522831) (611,14.044226) (612,14.954867) (613,16.075761) (614,13.398772)
+(615,15.904938) (616,15.833365) (617,15.912257) (618,13.765357) (619,12.300862)
+(620,12.964947) (621,13.460322) (622,15.378169) (623,14.713688) (624,14.807897)
+(625,13.228670) (626,14.608670) (627,10.978407) (628,10.009434) (629,9.907549)
+(630,9.907549) (631,12.032987) (632,10.555704) (633,7.793324) (634,6.788323)
+(635,6.552543) (636,7.521071) (637,7.521071) (638,7.536810) (639,7.681632)
+(640,7.246190) (641,5.237963) (642,3.663456) (643,5.575951) (644,5.575951)
+(645,5.287220) (646,6.541152) (647,8.082412) (648,8.255700) (649,7.770934)
+(650,7.463032) (651,7.555311) (652,7.291912) (653,9.632805) (654,13.691744)
+(655,13.507835) (656,12.838195) (657,11.099089) (658,11.099089) (659,11.042595)
+(660,11.011310) (661,10.767242) (662,10.296435) (663,10.216971) (664,13.035072)
+(665,12.901203) (666,12.784908) (667,10.573822) (668,10.892384) (669,11.232542)
+(670,10.423585) (671,13.625312) (672,13.625312) (673,12.074103) (674,9.236665)
+(675,9.945569) (676,10.596018) (677,8.512520) (678,9.361483) (679,9.300540)
+(680,10.841570) (681,16.477626) (682,22.497504) (683,21.885797) (684,19.924041)
+(685,19.774524) (686,19.599598) (687,18.153734) (688,20.577152) (689,17.009040)
+(690,14.830253) (691,13.025259) (692,11.477596) (693,11.553787) (694,11.868666)
+(695,14.775422) (696,16.794817) (697,16.598625) (698,15.650086) (699,15.045556)
+(700,14.907380) (701,14.907380) (702,16.208923) (703,16.827424) (704,16.646552)
+(705,18.863666) (706,20.065696) (707,20.137537) (708,20.258040) (709,24.712549)
+(710,17.540232) (711,17.031668) (712,15.193686) (713,16.462572) (714,17.605058)
+(715,18.537315) (716,18.993111) (717,17.438326) (718,16.145983) (719,19.036846)
+(720,17.791573) (721,18.139135) (722,17.022677) (723,19.512046) (724,19.627934)
+(725,19.552263) (726,19.739509) (727,21.808099) (728,21.604451) (729,21.733354)
+(730,25.162119) (731,24.174951) (732,22.219904) (733,22.732109) (734,20.594454)
+(735,20.807269) (736,20.459933) (737,23.009743) (738,20.809867) (739,18.320162)
+(740,21.307314) (741,21.877624) (742,21.714210) (743,21.768198) (744,22.510422)
+(745,22.669515) (746,21.341769) (747,21.991396) (748,23.203348) (749,23.241512)
+(750,20.899125) (751,25.783633) (752,24.788147) (753,21.156242) (754,23.432279)
+(755,18.535877) (756,18.119033) (757,18.707739) (758,20.899004) (759,19.778088)
+(760,21.175707) (761,20.647132) (762,22.275840) (763,21.443626) (764,19.750501)
+(765,22.010292) (766,21.758578) (767,20.116996) (768,16.676808) (769,17.984618)
+(770,17.944724) (771,19.144060) (772,18.685979) (773,17.891051) (774,19.148007)
+(775,16.522480) (776,17.982039) (777,17.982039) (778,18.352361) (779,17.850122)
+(780,18.279854) (781,18.626363) (782,18.958676) (783,18.098266) (784,18.098266)
+(785,18.098266) (786,16.280673) (787,14.785166) (788,17.959375) (789,16.827745)
+(790,16.516812) (791,16.730146) (792,24.496375) (793,24.974898) (794,22.739527)
+(795,16.867072) (796,16.479147) (797,20.977044) (798,20.755965) (799,18.389050)
+(800,23.372730) (801,23.117492) (802,22.772654) (803,20.063215) (804,20.178025)
+(805,20.178025) (806,19.823602) (807,17.787224) (808,18.507229) (809,17.315363)
+(810,18.293199) (811,17.291281) (812,17.291281) (813,17.134546) (814,16.756028)
+(815,13.940314) (816,13.096756) (817,14.238972) (818,13.165180) (819,13.129697)
+(820,13.844960) (821,14.068040) (822,14.600159) (823,16.714308) (824,15.153653)
+(825,15.954073) (826,15.707888) (827,17.880926) (828,20.493385) (829,20.332761)
+(830,21.674078) (831,22.335126) (832,23.089501) (833,21.439223) (834,20.254084)
+(835,20.307072) (836,20.034364) (837,19.434991) (838,19.731397) (839,19.731397)
+(840,19.542007) (841,19.425606) (842,20.184655) (843,21.157845) (844,18.885896)
+(845,18.583353) (846,17.367739) (847,17.367739) (848,17.107443) (849,15.656955)
+(850,15.060303) (851,15.755162) (852,16.144876) (853,15.395481) (854,15.395481)
+(855,15.574532) (856,14.338563) (857,13.652942) (858,13.090666) (859,15.568838)
+(860,17.361924) (861,17.827282) (862,16.865218) (863,16.933723) (864,16.134038)
+(865,14.612746) (866,13.816465) (867,14.062923) (868,14.069482) (869,16.176809)
+(870,16.683951) (871,15.099850) (872,17.337782) (873,15.811098) (874,16.754558)
+(875,15.156291) (876,14.194566) (877,12.631190) (878,12.295241) (879,11.855270)
+(880,11.721229) (881,10.565921) (882,11.034147) (883,10.971841) (884,10.766213)
+(885,9.612374) (886,9.770282) (887,9.781706) (888,9.177460) (889,9.177460)
+(890,9.177460) (891,9.430652) (892,9.234123) (893,8.673559) (894,8.876471)
+(895,8.591883) (896,8.773844) (897,8.727178) (898,9.118901) (899,8.131665)
+(900,8.139360) (901,8.480356) (902,8.248675) (903,7.321767) (904,9.832647)
+(905,11.101986) (906,11.267356) (907,10.944967) (908,10.789145) (909,10.631577)
+(910,10.631577) (911,10.597538) (912,10.522938) (913,10.552289) (914,10.409881)
+(915,10.773753) (916,10.563042) (917,10.563042) (918,10.383219) (919,10.052130)
+(920,10.151069) (921,10.636320) (922,11.971178) (923,10.237203) (924,10.237203)
+(925,10.224747) (926,11.099915) (927,10.618570) (928,10.316270) (929,10.559891)
+(930,11.121460) (931,11.031577) (932,11.030336) (933,10.050671) (934,8.689737)
+(935,8.567562) (936,9.180001) (937,8.053925) (938,8.053925) (939,8.225512)
+(940,8.091939) (941,7.373818) (942,8.116371) (943,7.753739) (944,7.573523)
+(945,7.262179) (946,7.050075) (947,7.608113) (948,7.644165) (949,7.047841)
+(950,7.017941) (951,6.971299) (952,6.971299) (953,6.818339) (954,6.801369)
+(955,5.798057) (956,6.565977) (957,5.208029) (958,4.556635) (959,4.556635)
+(960,4.303550) (961,4.021667) (962,4.143377) (963,4.690701) (964,4.141846)
+(965,4.745696) (966,4.802682) (967,3.117940) (968,2.361417) (969,1.669957)
+(970,0.448271) (971,0.481694) (972,0.824183) (973,0.824183) (974,0.824183)
+(975,1.423490) (976,1.267862) (977,2.056472) (978,2.553479) (979,1.675312)
+(980,1.675312) (981,1.675312) (982,1.489677) (983,1.444422) (984,1.502363)
+(985,1.366802) (986,1.050046) (987,1.050046) (988,1.050046) (989,1.124698)
+(990,0.694119) (991,-0.878219) (992,-0.976963) (993,-0.976963) (994,-0.976963)
+(995,-0.976963) (996,-0.150257) (997,0.275567) (998,0.436906) (999,-0.316690)
+(1000,-0.097442) (1001,-0.097442) (1002,-0.141764) (1003,0.567241) (1004,0.329792)
+(1005,1.016488) (1006,1.723694) (1007,2.999717) (1008,2.999717) (1009,3.276847)
+(1010,2.794276) (1011,3.923247) (1012,4.625936) (1013,4.246589) (1014,7.691766)
+(1015,10.971889) (1016,8.124379) (1017,7.458670) (1018,5.756700) (1019,2.878996)
+(1020,2.627361) (1021,2.655300) (1022,3.268504) (1023,3.076822) (1024,3.376416)
+(1025,6.204116) (1026,3.246208) (1027,2.897117) (1028,1.634179) (1029,1.634179)
+(1030,1.477321) (1031,0.561968) (1032,0.809101) (1033,0.276715) (1034,0.861787)
+(1035,0.373004) (1036,0.247185) (1037,0.440292) (1038,-0.340632) (1039,1.264309)
+(1040,0.294077) (1041,-1.315356) (1042,-2.727604) (1043,-4.236010) (1044,-4.948394)
+(1045,-4.654885) (1046,-6.605192) (1047,-6.479389) (1048,-4.806725) (1049,-5.443464)
+(1050,-7.425980) (1051,-8.251153) (1052,-7.246645) (1053,-6.197108) (1054,-5.993065)
+(1055,-4.549461) (1056,0.808410) (1057,0.719592) (1058,-0.316324) (1059,0.995652)
+(1060,1.034264) (1061,2.476629) (1062,2.014987) (1063,3.732321) (1064,3.724440)
+(1065,3.391412) (1066,6.617927) (1067,9.689634) (1068,9.858322) (1069,7.966760)
+(1070,7.618445) (1071,7.078837) (1072,9.236621) (1073,5.133702) (1074,7.789926)
+(1075,5.724514) (1076,5.599091) (1077,7.211150) (1078,7.211150) (1079,5.812605)
+(1080,6.783666) (1081,4.107083) (1082,5.645158) (1083,5.149169) (1084,3.748391)
+(1085,3.748391) (1086,3.101438) (1087,3.687462) (1088,3.937799) (1089,2.943023)
+(1090,2.812305) (1091,5.473063) (1092,5.357850) (1093,5.397293) (1094,7.488333)
+(1095,7.276086) (1096,7.206631) 
+};
+\addplot[no marks,GOneTeal,line width=.60pt] coordinates {
+(0,0.000000) (1,0.000000) (2,0.067785) (3,0.179911) (4,0.679767)
+(5,0.679767) (6,0.677066) (7,0.677066) (8,0.865963) (9,0.908954)
+(10,0.908954) (11,1.989143) (12,5.424187) (13,7.094106) (14,3.524652)
+(15,2.068694) (16,2.312694) (17,1.623409) (18,2.026708) (19,2.137427)
+(20,2.024082) (21,1.041254) (22,1.582460) (23,1.314801) (24,1.260507)
+(25,6.041958) (26,5.326447) (27,6.194781) (28,6.194781) (29,5.293656)
+(30,5.461456) (31,5.776249) (32,4.272936) (33,7.120315) (34,6.219759)
+(35,6.384511) (36,5.710981) (37,5.249662) (38,7.339311) (39,7.747982)
+(40,8.116401) (41,6.765672) (42,6.765672) (43,6.397241) (44,5.696905)
+(45,7.322255) (46,10.371503) (47,12.643575) (48,15.679319) (49,15.338196)
+(50,15.968403) (51,16.271566) (52,16.496230) (53,15.429722) (54,15.827558)
+(55,16.347617) (56,15.503889) (57,15.671686) (58,15.833026) (59,15.156432)
+(60,14.786502) (61,14.178349) (62,13.155611) (63,13.155104) (64,12.996585)
+(65,12.690371) (66,11.310789) (67,11.467856) (68,11.991393) (69,15.369795)
+(70,16.842270) (71,17.709433) (72,16.713959) (73,12.981177) (74,14.108934)
+(75,10.087495) (76,4.115813) (77,1.157539) (78,1.944431) (79,2.083332)
+(80,0.571303) (81,4.522484) (82,4.734678) (83,4.074512) (84,3.832158)
+(85,3.269945) (86,4.767174) (87,2.702071) (88,3.665422) (89,5.770773)
+(90,5.431946) (91,5.114115) (92,5.683677) (93,5.694562) (94,4.359709)
+(95,4.976082) (96,4.101128) (97,3.277188) (98,3.098937) (99,3.170434)
+(100,2.425091) (101,1.697608) (102,0.977573) (103,1.304640) (104,2.278103)
+(105,2.278103) (106,1.929351) (107,2.078264) (108,2.872088) (109,3.312479)
+(110,3.691972) (111,3.674070) (112,3.486985) (113,3.966126) (114,5.577641)
+(115,5.317631) (116,11.142843) (117,13.110087) (118,12.834967) (119,12.618882)
+(120,13.364262) (121,13.602909) (122,14.385143) (123,13.742340) (124,13.676288)
+(125,14.165688) (126,14.343709) (127,15.350884) (128,14.586839) (129,13.485836)
+(130,14.464456) (131,14.078564) (132,13.019159) (133,12.585465) (134,11.613453)
+(135,11.762948) (136,11.671080) (137,11.868040) (138,12.949212) (139,12.696719)
+(140,12.924806) (141,12.528593) (142,13.015581) (143,12.901864) (144,14.744489)
+(145,14.438815) (146,14.216457) (147,13.732986) (148,13.680892) (149,12.946972)
+(150,12.345479) (151,12.237675) (152,13.305123) (153,12.425518) (154,11.882485)
+(155,11.484614) (156,15.757667) (157,17.838450) (158,16.999623) (159,16.818201)
+(160,16.732751) (161,18.219188) (162,17.266918) (163,15.585180) (164,13.708046)
+(165,13.215960) (166,14.907821) (167,16.889523) (168,16.883031) (169,16.340323)
+(170,17.760112) (171,19.228581) (172,21.846961) (173,21.848666) (174,17.744657)
+(175,17.125277) (176,16.660263) (177,17.119729) (178,17.003335) (179,16.357971)
+(180,16.592334) (181,15.867969) (182,15.867969) (183,14.600828) (184,13.815536)
+(185,13.848264) (186,13.518190) (187,17.808004) (188,16.705102) (189,16.563069)
+(190,16.463694) (191,16.903496) (192,16.144208) (193,15.763361) (194,16.551865)
+(195,17.073760) (196,17.073760) (197,17.589179) (198,17.143789) (199,16.512062)
+(200,16.553314) (201,16.659711) (202,16.514139) (203,16.472924) (204,16.718879)
+(205,15.536934) (206,15.536934) (207,15.008717) (208,15.008717) (209,15.008717)
+(210,15.008717) (211,15.367966) (212,15.232973) (213,15.403529) (214,15.458924)
+(215,15.458924) (216,15.458924) (217,15.458924) (218,15.458924) (219,15.082540)
+(220,14.872246) (221,14.659807) (222,14.659807) (223,14.659807) (224,14.702270)
+(225,14.755277) (226,14.709850) (227,14.843138) (228,14.737369) (229,19.824219)
+(230,19.732894) (231,19.732894) (232,19.301325) (233,18.692130) (234,18.937464)
+(235,19.105023) (236,18.305428) (237,17.376430) (238,17.376430) (239,17.376430)
+(240,16.703229) (241,15.958269) (242,15.091400) (243,14.992081) (244,14.977835)
+(245,14.977835) (246,15.584738) (247,14.816129) (248,14.638721) (249,14.251703)
+(250,14.123388) (251,14.557619) (252,14.557619) (253,14.196520) (254,13.272966)
+(255,14.308665) (256,11.402979) (257,12.598373) (258,12.422265) (259,12.422265)
+(260,12.422265) (261,12.653339) (262,13.308088) (263,11.391003) (264,10.530401)
+(265,10.530401) (266,10.530401) (267,10.113595) (268,9.511079) (269,9.511079)
+(270,9.957331) (271,9.687319) (272,9.518882) (273,9.518882) (274,8.692442)
+(275,9.832654) (276,9.135194) (277,9.959823) (278,9.365336) (279,10.727704)
+(280,10.727704) (281,10.697547) (282,10.185969) (283,9.090979) (284,8.644098)
+(285,8.506184) (286,9.059923) (287,9.059923) (288,9.069969) (289,8.196621)
+(290,7.294924) (291,7.681696) (292,7.479563) (293,10.228584) (294,9.096478)
+(295,8.568269) (296,11.824038) (297,13.204986) (298,11.352703) (299,11.475616)
+(300,11.218745) (301,11.048298) (302,10.824184) (303,11.264181) (304,10.560003)
+(305,15.837657) (306,15.590728) (307,15.439569) (308,15.327635) (309,14.050990)
+(310,14.050990) (311,13.160698) (312,12.516081) (313,11.555243) (314,11.729381)
+(315,11.564101) (316,11.158761) (317,10.092105) (318,10.159402) (319,11.564944)
+(320,13.094921) (321,14.383234) (322,14.069940) (323,13.957152) (324,12.812125)
+(325,15.179971) (326,15.477658) (327,15.286326) (328,15.817541) (329,15.817541)
+(330,15.395255) (331,14.635368) (332,14.867607) (333,14.913900) (334,15.074660)
+(335,15.045101) (336,14.624365) (337,14.882668) (338,16.231042) (339,13.152672)
+(340,12.819208) (341,13.088764) (342,13.467711) (343,13.202221) (344,13.202221)
+(345,12.444756) (346,10.981807) (347,12.613421) (348,13.293304) (349,13.180454)
+(350,13.180454) (351,12.878739) (352,12.427304) (353,12.682829) (354,12.174526)
+(355,11.597965) (356,11.469414) (357,11.469414) (358,11.469414) (359,11.710264)
+(360,12.466609) (361,12.146989) (362,11.741789) (363,12.256449) (364,12.051007)
+(365,11.861914) (366,11.928011) (367,12.687275) (368,15.909792) (369,15.717419)
+(370,15.309871) (371,15.309871) (372,14.965378) (373,15.631490) (374,14.677259)
+(375,15.377742) (376,17.039998) (377,18.444697) (378,17.470058) (379,15.926183)
+(380,16.098269) (381,17.409457) (382,16.608122) (383,16.313533) (384,15.227032)
+(385,15.028939) (386,15.028939) (387,14.012428) (388,13.217696) (389,12.427887)
+(390,11.700110) (391,10.066391) (392,10.060288) (393,9.813770) (394,9.398170)
+(395,10.941075) (396,11.439690) (397,10.415306) (398,9.913973) (399,9.913973)
+(400,9.142214) (401,8.548379) (402,8.675527) (403,7.636190) (404,8.359857)
+(405,10.930976) (406,10.253266) (407,10.468513) (408,10.721532) (409,9.994981)
+(410,9.764207) (411,9.624830) (412,8.291379) (413,8.674390) (414,8.860734)
+(415,8.575741) (416,9.479912) (417,7.332794) (418,7.046544) (419,7.046544)
+(420,7.046544) (421,7.046544) (422,8.173579) (423,12.538757) (424,12.245535)
+(425,13.243540) (426,10.866182) (427,10.594502) (428,10.855614) (429,15.238106)
+(430,23.578617) (431,18.380799) (432,17.646953) (433,15.245395) (434,15.245395)
+(435,15.073413) (436,16.753244) (437,17.201779) (438,13.165607) (439,11.925929)
+(440,22.924532) (441,19.839328) (442,20.333970) (443,20.856815) (444,23.031233)
+(445,20.233445) (446,19.138230) (447,18.412420) (448,16.736392) (449,16.773127)
+(450,13.905012) (451,12.485699) (452,13.115608) (453,10.170436) (454,9.072363)
+(455,9.072363) (456,9.166339) (457,9.921315) (458,8.529601) (459,9.347266)
+(460,9.690707) (461,9.386107) (462,9.455529) (463,9.039659) (464,9.784324)
+(465,13.355978) (466,14.197413) (467,13.932925) (468,13.401525) (469,16.251324)
+(470,18.347814) (471,14.351361) (472,18.883989) (473,18.548472) (474,21.702259)
+(475,23.625632) (476,19.219069) (477,17.487862) (478,18.549613) (479,17.481847)
+(480,16.337879) (481,17.901966) (482,16.413368) (483,16.687805) (484,15.957589)
+(485,16.744657) (486,18.120003) (487,26.160869) (488,23.726928) (489,24.033565)
+(490,23.283017) (491,22.489800) (492,23.838268) (493,23.398712) (494,22.568879)
+(495,22.479571) (496,23.970099) (497,23.070155) (498,22.682544) (499,23.503935)
+(500,25.005612) (501,23.235459) (502,20.639633) (503,21.155344) (504,20.626560)
+(505,19.908417) (506,19.674976) (507,14.559429) (508,12.618175) (509,12.722101)
+(510,13.173061) (511,13.096276) (512,13.265653) (513,13.948516) (514,14.615829)
+(515,12.286694) (516,12.458239) (517,12.912133) (518,12.912133) (519,12.624821)
+(520,12.875810) (521,12.754946) (522,12.006707) (523,11.643352) (524,13.041773)
+(525,13.041773) (526,13.041773) (527,13.020460) (528,11.554961) (529,11.296953)
+(530,9.996348) (531,10.091578) (532,10.091578) (533,9.673188) (534,7.767399)
+(535,7.775829) (536,8.193830) (537,8.985878) (538,9.535988) (539,9.535988)
+(540,9.404088) (541,11.687894) (542,12.325589) (543,11.619660) (544,12.054678)
+(545,11.173440) (546,11.173440) (547,11.612874) (548,11.436882) (549,10.770240)
+(550,9.351836) (551,11.330462) (552,10.162337) (553,10.239859) (554,10.966186)
+(555,13.580934) (556,12.879877) (557,12.923642) (558,11.243977) (559,9.687952)
+(560,10.458157) (561,10.090433) (562,6.224103) (563,7.965066) (564,8.881070)
+(565,8.621261) (566,9.150085) (567,9.055140) (568,9.398995) (569,7.767655)
+(570,8.753581) (571,6.332482) (572,6.561036) (573,7.675506) (574,5.578931)
+(575,6.031711) (576,7.027521) (577,6.022086) (578,4.885184) (579,6.185990)
+(580,9.314689) (581,7.261034) (582,8.492142) (583,26.746597) (584,25.902578)
+(585,21.705240) (586,28.827051) (587,32.181156) (588,30.871479) (589,27.479773)
+(590,34.316592) (591,34.829992) (592,33.578915) (593,33.626494) (594,31.114863)
+(595,31.114863) (596,30.607012) (597,27.652894) (598,26.406797) (599,28.000101)
+(600,25.148575) (601,27.594305) (602,27.707325) (603,27.079396) (604,23.829654)
+(605,24.402119) (606,27.968613) (607,27.879941) (608,28.244766) (609,28.244766)
+(610,26.083583) (611,25.509708) (612,27.120950) (613,28.112659) (614,25.645736)
+(615,28.567590) (616,28.488197) (617,28.570231) (618,27.773582) (619,26.139871)
+(620,26.919774) (621,27.731485) (622,29.535569) (623,28.789553) (624,28.895321)
+(625,26.245062) (626,27.308912) (627,25.391394) (628,24.296578) (629,24.041851)
+(630,24.041851) (631,26.440625) (632,25.695070) (633,22.554413) (634,21.411789)
+(635,21.143721) (636,22.244878) (637,22.244878) (638,22.262773) (639,22.427426)
+(640,23.656987) (641,21.401273) (642,19.736232) (643,21.945256) (644,21.945256)
+(645,21.611757) (646,24.492058) (647,26.560425) (648,26.763339) (649,25.918513)
+(650,25.558764) (651,25.666581) (652,25.358830) (653,28.117492) (654,33.516462)
+(655,32.482731) (656,31.888944) (657,29.856221) (658,29.856221) (659,29.846790)
+(660,29.810208) (661,30.661768) (662,30.106401) (663,30.012665) (664,33.818486)
+(665,33.660003) (666,33.522324) (667,30.960946) (668,30.432252) (669,30.832347)
+(670,29.880847) (671,33.263689) (672,33.263689) (673,31.436404) (674,28.108761)
+(675,28.815131) (676,31.723175) (677,29.463403) (678,30.476278) (679,30.403568)
+(680,32.520462) (681,38.579398) (682,48.989572) (683,48.075411) (684,48.016610)
+(685,49.391700) (686,49.173520) (687,47.029697) (688,49.803488) (689,46.741430)
+(690,44.089115) (691,42.200692) (692,40.419636) (693,40.515607) (694,40.912236)
+(695,44.448894) (696,47.838380) (697,47.374694) (698,46.175789) (699,45.411694)
+(700,45.237047) (701,45.237047) (702,45.494098) (703,46.268464) (704,45.918158)
+(705,49.995823) (706,51.755511) (707,51.846314) (708,51.998622) (709,57.322937)
+(710,47.497259) (711,46.970767) (712,44.662592) (713,46.597851) (714,47.959563)
+(715,49.186059) (716,48.878572) (717,47.245424) (718,45.143196) (719,48.800991)
+(720,46.462169) (721,47.102597) (722,46.365972) (723,48.424288) (724,47.186077)
+(725,46.146061) (726,46.690475) (727,49.199794) (728,48.950351) (729,49.108241)
+(730,53.161108) (731,52.041266) (732,49.866018) (733,48.220315) (734,45.206160)
+(735,45.462407) (736,45.044184) (737,47.906642) (738,46.092462) (739,41.402823)
+(740,44.591314) (741,45.767599) (742,45.572153) (743,45.661204) (744,48.681734)
+(745,48.350516) (746,46.020787) (747,46.629037) (748,47.728124) (749,48.244307)
+(750,46.969953) (751,49.107615) (752,48.405187) (753,42.729540) (754,48.515104)
+(755,40.788434) (756,40.293336) (757,40.992558) (758,45.630896) (759,44.136688)
+(760,46.145719) (761,45.491173) (762,48.333661) (763,48.186520) (764,49.436114)
+(765,53.164115) (766,56.081933) (767,54.618208) (768,51.498147) (769,53.802155)
+(770,53.750149) (771,55.221530) (772,54.090706) (773,52.174766) (774,54.942555)
+(775,52.366112) (776,52.467179) (777,52.467179) (778,52.862829) (779,52.214142)
+(780,54.916021) (781,55.924263) (782,55.971704) (783,53.181113) (784,53.181113)
+(785,53.181113) (786,53.226723) (787,50.457987) (788,54.787488) (789,51.282422)
+(790,51.441250) (791,52.502645) (792,59.203135) (793,57.526998) (794,57.093973)
+(795,46.861793) (796,42.844995) (797,43.743480) (798,43.901052) (799,41.973960)
+(800,49.064228) (801,45.417494) (802,48.658516) (803,45.913482) (804,45.080354)
+(805,45.080354) (806,44.065515) (807,41.975404) (808,42.825286) (809,42.142216)
+(810,44.012482) (811,44.013977) (812,44.013977) (813,43.821532) (814,44.922016)
+(815,41.734709) (816,40.882487) (817,41.932501) (818,40.331346) (819,40.814348)
+(820,42.459937) (821,43.251003) (822,44.702355) (823,47.097961) (824,42.404883)
+(825,43.344444) (826,43.070611) (827,41.970795) (828,45.602250) (829,45.234547)
+(830,50.282910) (831,51.253728) (832,51.175351) (833,48.505710) (834,49.127359)
+(835,47.654038) (836,48.507420) (837,49.846727) (838,50.512335) (839,50.512335)
+(840,50.274256) (841,49.954925) (842,50.633156) (843,49.316669) (844,46.490693)
+(845,47.040192) (846,45.061261) (847,44.927397) (848,44.605979) (849,43.292718)
+(850,43.624269) (851,44.662043) (852,45.161264) (853,43.957895) (854,43.957895)
+(855,44.434425) (856,43.144483) (857,41.217033) (858,40.119603) (859,45.010005)
+(860,43.467590) (861,44.072612) (862,43.519199) (863,44.517494) (864,43.544391)
+(865,42.685286) (866,40.364376) (867,41.159246) (868,41.167364) (869,43.300859)
+(870,43.199112) (871,41.168382) (872,42.022531) (873,39.272001) (874,40.938744)
+(875,37.636828) (876,36.296718) (877,34.379746) (878,33.477702) (879,33.426295)
+(880,32.419947) (881,31.777848) (882,31.362347) (883,31.288633) (884,30.784000)
+(885,29.758346) (886,29.977938) (887,29.817039) (888,29.607222) (889,29.607222)
+(890,29.607222) (891,29.993766) (892,29.927302) (893,28.910140) (894,27.636194)
+(895,27.853344) (896,28.067581) (897,28.012637) (898,28.347710) (899,26.906479)
+(900,25.584616) (901,25.980623) (902,24.668078) (903,24.227335) (904,25.555057)
+(905,26.014314) (906,26.308093) (907,24.997788) (908,24.971877) (909,24.845548)
+(910,24.845548) (911,24.807134) (912,24.424768) (913,24.583144) (914,24.212534)
+(915,23.702777) (916,23.467474) (917,23.467474) (918,23.212179) (919,22.828928)
+(920,23.043210) (921,24.304844) (922,26.049438) (923,24.318426) (924,24.318426)
+(925,24.304379) (926,25.086878) (927,25.834648) (928,26.614937) (929,27.641768)
+(930,27.452578) (931,27.349485) (932,27.348062) (933,25.985227) (934,24.040484)
+(935,24.640539) (936,25.820432) (937,24.226793) (938,24.226793) (939,24.424061)
+(940,24.416304) (941,23.661545) (942,24.362928) (943,23.764256) (944,26.034720)
+(945,26.131143) (946,25.906334) (947,26.502978) (948,27.516837) (949,27.333529)
+(950,27.297963) (951,27.242482) (952,27.242482) (953,27.440872) (954,27.033642)
+(955,25.840264) (956,25.970712) (957,23.666977) (958,23.005117) (959,23.005117)
+(960,22.707377) (961,22.716746) (962,23.682753) (963,24.809585) (964,23.462066)
+(965,24.763300) (966,24.831177) (967,23.686207) (968,22.613839) (969,21.177222)
+(970,19.805310) (971,19.706962) (972,20.050582) (973,20.050582) (974,20.050582)
+(975,21.042153) (976,21.560258) (977,22.175021) (978,22.924100) (979,22.173694)
+(980,22.173694) (981,22.173694) (982,21.918122) (983,22.067720) (984,22.137441)
+(985,22.092866) (986,21.711344) (987,21.711344) (988,21.711344) (989,21.443571)
+(990,20.724643) (991,19.108706) (992,18.990757) (993,18.990757) (994,18.990757)
+(995,18.990757) (996,20.464262) (997,21.007205) (998,21.201899) (999,21.329370)
+(1000,21.537036) (1001,21.537036) (1002,21.553676) (1003,22.498907) (1004,22.209675)
+(1005,22.985333) (1006,24.466820) (1007,25.504044) (1008,25.504044) (1009,26.102233)
+(1010,25.339537) (1011,26.128105) (1012,27.001896) (1013,26.431549) (1014,30.442500)
+(1015,33.123534) (1016,28.059572) (1017,28.113344) (1018,25.600534) (1019,22.199050)
+(1020,21.796557) (1021,23.281594) (1022,23.897435) (1023,23.874816) (1024,24.093353)
+(1025,25.571053) (1026,21.229977) (1027,20.080105) (1028,18.748049) (1029,18.748049)
+(1030,18.428879) (1031,17.400353) (1032,18.188053) (1033,18.179270) (1034,18.155533)
+(1035,17.702289) (1036,17.554747) (1037,17.831721) (1038,15.216627) (1039,16.391848)
+(1040,14.165359) (1041,11.527932) (1042,10.202588) (1043,8.468437) (1044,7.767026)
+(1045,7.829770) (1046,5.295858) (1047,6.320994) (1048,7.175143) (1049,7.653579)
+(1050,5.399203) (1051,3.843682) (1052,5.984323) (1053,5.608343) (1054,5.489292)
+(1055,6.891807) (1056,13.468040) (1057,12.676266) (1058,12.139593) (1059,11.647551)
+(1060,12.549627) (1061,14.788609) (1062,13.610043) (1063,13.951721) (1064,13.632963)
+(1065,13.051108) (1066,17.086927) (1067,18.989374) (1068,18.555598) (1069,18.026836)
+(1070,18.563490) (1071,17.965727) (1072,19.160861) (1073,13.557191) (1074,16.454684)
+(1075,12.102778) (1076,11.427278) (1077,12.277638) (1078,12.277638) (1079,10.893540)
+(1080,14.421044) (1081,10.765826) (1082,15.613344) (1083,14.195409) (1084,13.000580)
+(1085,13.000580) (1086,12.714190) (1087,13.767673) (1088,14.068886) (1089,13.009053)
+(1090,12.687810) (1091,14.897853) (1092,14.772345) (1093,14.815313) (1094,17.145415)
+(1095,16.882512) (1096,17.213509) 
+};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Cumulative gross returns in per cent, starting from zero on 1 January 2023. Each panel plots daily UTC account marks on a common scale. Vertical lines separate the three walk-forward years.}
+\label{fig:gp1paths}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Annual gross returns, neural exit frequencies and the entry threshold.}
+\label{tab:gp1years}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Year & Neural (\%) & Affine (\%) & Hit (\%) & Expiry (\%) & \(\pi_A\) (\%)\\
+\midrule
+2023 & \(+14.41\) & \(+7.33\)  & 32.06 & 67.29 & 15.04\\
+2024 & \(+20.78\) & \(+17.53\) & 29.34 & 69.81 & 10.25\\
+2025 & \(-24.06\) & \(-14.55\) & 18.98 & 80.83 & 7.65\\
+\bottomrule
+\end{tabular*}
+\GOneNote{Returns are annual means across seeds. The shares pool neural trades within each year. Remaining trades closed after a quote gap. The minimum hit probability \(\pi_A\) came from the corresponding training block.}
+\end{table}
+Both gates gained on average in the first two years. In 2025 the neural arm lost 9.51 percentage points more than the affine arm. That year also had the lowest hit rate among neural trades. The entry threshold fell as the expanding sample changed. Since the forecasts, thresholds and market paths all varied between folds, the separate effect of that threshold cannot be identified from these three observations.
+
+\subsubsection{Which decisions changed?}
+At each eligible minute, the two gates were first compared as if both accounts were flat. Among 4,637,280 minute--seed pairs, both signalled the same side 238,599 times, only the neural gate signalled 56,116 times, and only the affine gate signalled 7,400 times. They never signalled opposite trades. Both abstained on the remaining 4,335,165 occasions. These are potential signals. An existing position can prevent a new order.
+
+The raw directional experts favoured opposite sides at approximately 70--71\% of origins. Nevertheless, 74,886 of the 74,887 actual calibrated neural entries followed the trend forecast. This pattern suggests that the gate primarily determined when the trend signal was strong enough to trade.
+
+\GatePhasePage
+\subsection{Return attribution by exit event}
+A correct forecast of the first barrier concerns only paths that reach a barrier. A trader must commit capital before knowing whether either barrier will be reached. In the calibrated neural arm, almost three quarters of positions expired without a hit. Their losses absorbed the gains on positions that reached a barrier.
+
+\begin{table}[H]
+\centering\small
+\caption{Exit attribution for 74,887 calibrated neural round trips, pooled across seeds.}
+\label{tab:gp1exits}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Exit & Trades & Share (\%) & Mean (bp) & Winners (\%) & \(C_j\) (log bp)\\
+\midrule
+Barrier hit & 19,419 & 25.93 & \(+7.29\) & 56.99 & \(+1.856\)\\
+Ten-minute expiry & 55,050 & 73.51 & \(-2.52\) & 44.65 & \(-1.867\)\\
+Gap recovery & 418 & 0.56 & \(+4.54\) & 53.59 & \(+0.025\)\\
+\bottomrule
+\end{tabular*}
+\GOneNote{Mean returns are arithmetic basis points within each category. Winners have a positive fill-to-fill return. The final column gives additive log-return contributions per trade across the full sample, as defined in Equation~\eqref{eq:gp1attrib}.}
+\end{table}
+For \(n\) trades with exit categories \(J_i\) and simple returns \(r_i\), define
+\begin{equation}
+ C_j=\frac{10^4}{n}\sum_{i:J_i=j}\log(1+r_i),\qquad
+ \sum_j C_j=\frac{10^4}{n}\sum_{i=1}^{n}\log(1+r_i).
+ \label{eq:gp1attrib}
+\end{equation}
+The common denominator accounts for how often each type of exit occurs. The three contributions sum to \(+0.014\) log basis points per trade. This pooled log measure and the arithmetic mean of three compounded seed returns answer different questions.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.95\linewidth}{!}{%
+\begin{tikzpicture}[x=1.48cm,y=.73cm,font=\small]
+\foreach \x in {-3,-2,-1,1,2,3}{
+ \draw[GOneLight] (\x,.3)--(\x,5.75);
+ \node[anchor=north] at (\x,.3) {\(\x\)};}
+\draw[GOneInk] (0,.3)--(0,5.75);
+\node[anchor=north] at (0,.3) {0};
+\node[GOneRust,font=\small\bfseries] at (-1.75,6.14) {Expiry};
+\node[GOneTeal,font=\small\bfseries] at (1.75,6.14) {Barrier hit};
+\foreach \yyy/\yr/\lost/\gain/\llab/\glab in {5/2023/-3.284/3.440/-3.28/+3.44,3.15/2024/-1.429/1.597/-1.43/+1.60,1.3/2025/-1.612/1.318/-1.61/+1.32}{
+ \node[anchor=east,font=\small\bfseries] at (-4.2,\yyy) {\yr};
+ \fill[GOneRust] (0,\yyy-.40) rectangle (\lost,\yyy+.40);
+ \fill[GOneTeal] (0,\yyy-.40) rectangle (\gain,\yyy+.40);
+ \node[anchor=east] at (\lost,\yyy) {\(\llab\)};
+ \node[anchor=west] at (\gain,\yyy) {\(\glab\)};
+}
+\end{tikzpicture}}
+\caption{Contribution in log basis points per neural trade within each year. All trades in that year enter the denominator. The omitted contributions from gap exits were \(+0.110\), \(+0.005\) and \(+0.003\) respectively.}
+\label{fig:gp1attribution}
+\end{figure}
+
+\subsubsection{Sensitivity to missing quotes}
+On 15 November 2023 both gates entered long at 18:11:00.1 UTC. A gap delayed closure until 19:00:00.7, producing a \(+2.12\%\) trade. In a retrospective sensitivity calculation, setting the entire return of each gap-exited trade to zero while retaining the recorded order sequence reduced the neural mean from \(+6.44\%\) to \(-0.22\%\) and the affine mean from \(+10.04\%\) to \(+4.00\%\). This calculation also removes any movement before the gap. It cannot isolate the recovery jump or define an implementable entry filter.
+
+\GatePhasePage
+\subsection{Interpretation and next experiment}
+The neural gate improved the reported probabilistic score relative to the affine gate, yet the experiment did not establish an incremental Sharpe benefit. The results raise a more specific question about the second expert. A gate can adjust confidence in trend following even if the second forecast contains no useful directional information.
+
+Standalone reversion had conditional validation losses between 0.6968 and 0.7144, all above \(\log 2\approx0.6931\) for a constant probability of one half. Its directional calibration slopes ranged from 0.00040 to 0.00427. This pulled its standalone probabilities close enough to 0.5 to eliminate entries. The raw reversion arm returned \(-39.10\%\) on average. The mixtures used the raw heads before their own calibration, so standalone inactivity does not prove that the reversion forecast had no influence.
+
+For a diagnostic at recorded neural entries, the weight was recovered as \(a_t=(d_t-d_{M,t})/(d_{T,t}-d_{M,t})\) when the denominator was nonzero. Replacing the second forecast by 0.5 while preserving that weight and the original calibration left 73,759 of 74,887 entries (98.49\%) eligible on the same side. This calculation cannot capture new entries at previously inactive times or their effect on later holdings.
+
+\subsubsection{Proposed matched control for Phase 1B}
+The proposed comparison crosses affine and neural gates with two second forecasts,
+\begin{equation}
+ d_t^{\rm real}=a_t d_{T,t}+(1-a_t)d_{M,t},\qquad
+ d_t^{\rm neutral}=\tfrac12+a_t(d_{T,t}-\tfrac12).
+ \label{eq:gp1neutral}
+\end{equation}
+The neutral form can attenuate trend confidence but cannot reverse its sign. Each of the four gates should be fitted independently on \(B\), calibrated on \(C\) and replayed from the beginning of each \(E\) with the same frozen heads, seeds and trading rules. The primary follow-up contrast is calibrated neural Sharpe with real reversion minus neural Sharpe with the neutral forecast. This comparison remains prospective.
+
+\textbf{Limits on interpretation.} In 36 of 63 fits, epoch 50 was the best available checkpoint, including all nine affine fits. A matched longer training budget can test sensitivity to the cap. The archive lacked the original 100\,ms grid, per-origin outcomes and frozen run manifest. The available split file was marked as proposed. Source-level verification of crossings, intraday drawdowns and label alignment remains necessary. The reported predictive scores can include end-of-year forecasts beyond the entry buffer. A strictly year-bounded score should accompany the local replication.
+\par
+\endgroup
+% === End thesis section ===
+\ifdefined\GatePhaseEmbedded
+\else
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{gp1jacobs1991}
+R.~A. Jacobs, M.~I. Jordan, S.~J. Nowlan and G.~E. Hinton (1991).
+Adaptive mixtures of local experts. \emph{Neural Computation}, 3(1), 79--87.
+doi:10.1162/neco.1991.3.1.79.
+\bibitem{gp1kingma2015}
+D.~P. Kingma and J.~Ba (2015). Adam: A method for stochastic optimization.
+\emph{International Conference on Learning Representations}. arXiv:1412.6980.
+\bibitem{gp1lo2002}
+A.~W. Lo (2002). The statistics of Sharpe ratios.
+\emph{Financial Analysts Journal}, 58(4), 36--52. doi:10.2469/faj.v58.n4.2453.
+\bibitem{gp1kunsch1989}
+H.~R. K\"unsch (1989). The jackknife and the bootstrap for general stationary observations.
+\emph{Annals of Statistics}, 17(3), 1217--1241. doi:10.1214/aos/1176347265.
+\end{thebibliography}}
+\end{document}
+\fi
+

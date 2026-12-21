@@ -1,0 +1,592 @@
+% Standalone document. Compile twice with pdflatex. Figures are native TikZ/PGFPlots.
+% In a thesis load amsmath,amssymb,booktabs,pgfplots,float, then set
+% \pgfplotsset{compat=1.18}
+% \def\GatePhaseBEmbedded{1}
+% \input{Gate_MoE_Phase1B_Thesis.tex}
+% May follow the Phase 1 section. All cross-references have a distinct prefix.
+\ifdefined\GatePhaseBEmbedded
+\newcommand{\GPBPage}{\par}
+\else
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,pgfplots,float,microtype,fancyhdr}
+\usepackage[labelfont=bf,labelsep=period,font=small]{caption}
+\usepackage[a4paper,top=26mm,bottom=25mm,left=25mm,right=25mm,headheight=15pt]{geometry}
+\pgfplotsset{compat=1.18}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{GPBInk}Gate BTC/USDT\enspace/\enspace Phase 1B}
+\fancyhead[R]{\small\sffamily\color{GPBInk}Walk-forward evaluation\enspace 2023--2025}
+\fancyfoot[L]{\footnotesize\sffamily\color{GPBInk}Regime-aware mixture of experts for cryptocurrency trading}
+\fancyfoot[R]{\small\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\GPBPage}{\clearpage}
+\raggedbottom
+\pdfinfo{/Title (Does the mean-reversion expert add value? - Gate BTC/USDT, Phase 1B)}
+\begin{document}
+\fi
+\definecolor{GPBInk}{HTML}{20354D}
+\definecolor{GPBTeal}{HTML}{006F71}
+\definecolor{GPBRust}{HTML}{AE4422}
+\definecolor{GPBLight}{HTML}{DCE5EB}
+\begingroup
+\newcommand{\GPBNote}[1]{\par\smallskip\begin{minipage}{\linewidth}\footnotesize #1\end{minipage}}
+\section{Does the mean-reversion expert add value?}
+\label{sec:gpb}
+In Phase 1, the neural mixture followed the sign of the trend forecast in 74,886 of 74,887 simulated entries. A second expert could still change performance by moving the mixture above or below the entry threshold. Phase 1B therefore asked whether its fitted mean-reversion forecast was more useful than a neutral forecast with no directional information.
+
+\subsection{A control for confidence in the trend signal}
+Let \(d_{T,t}\) and \(d_{M,t}\) denote the trend and mean-reversion estimates of an upper first hit, conditional on either barrier being reached. The two specifications were
+\begin{align}
+ d_t^{R} &= a_t^{R}d_{T,t}+(1-a_t^{R})d_{M,t}, \label{eq:gpbReal}\\
+ d_t^{N} &= \tfrac12+a_t^{N}(d_{T,t}-\tfrac12). \label{eq:gpbNeutral}
+\end{align}
+The weights \(a_t^R,a_t^N\in[0,1]\) were learned separately. The neutral model can weaken the trend forecast but cannot reverse its sign. For example, with \(d_T=0.60\) and \(a^N=0.40\), it predicts \(0.54\) before calibration. This isolates an important alternative explanation for apparent switching between strategies.
+
+Each specification was fitted separately with an affine-logit gate and with a neural gate with eight hidden \(\tanh\) units. Both gates used standardised log volatility, absolute five-minute momentum and absolute displacement from the trailing log-price mean. For the common breakout probability \(b_t\), the three outcome probabilities were \((b_td_t,b_t(1-d_t),1-b_t)\). Calibration applied the common breakout transform and an arm-specific positive slope to the directional logit.
+
+\begin{table}[H]
+\centering\small
+\caption{Chronological procedure repeated for each evaluation year \(y\).}
+\label{tab:gpbdesign}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Block & Period in UTC & Role\\
+\midrule
+\(P\) & Jul--Dec 2021 & Fixed context scaling\\
+\(A\) & Jan 2022--Jul of \(y-1\) & Reuse frozen expert checkpoints\\
+\(B\) & Aug--Oct of \(y-1\) & Fit and select the gate on hits\\
+\(C\) & Nov--Dec of \(y-1\) & Estimate probability calibration\\
+\(E\) & Jan--Dec of \(y\) & Replay raw and calibrated forecasts\\
+\bottomrule
+\end{tabular*}
+\GPBNote{The three development years were 2023, 2024 and 2025. The final 15\% of elapsed time in each of \(A\) and \(B\) served as validation. The supervised boundary rule required \(t+600.2\,\mathrm{s}\) to precede the relevant endpoint strictly. Future label availability was excluded from the trading rule.}
+\end{table}
+
+At each eligible minute, entry required a flat account and a breakout probability at least as high as its training prevalence. The directional cutoffs were 0.55 for long and 0.45 for short. The midpoint 100\,ms later anchored the \(\pm0.5\%\) barriers. Positions started at \(1\times\) equity with fixed quantity. The first hit or ten-minute expiry triggered an exit 100\,ms later. Open positions closed upon quote recovery after gaps. Direct reversal was prohibited.
+
+The protocol specified Adam, a learning rate of \(10^{-3}\), batches of 512, and conditional binary log loss on observed hits. The primary cap was 50 epochs with patience 6. A second schedule used a cap of 300 and patience 20. Both used a minimum validation improvement of \(10^{-7}\). Four variants, two schedules, three folds and three paired seeds (42--44) produced 72 gate fits and 144 annual replays. The same development dates had been examined previously, so this is a retrospective experiment.
+
+\GPBPage
+\subsection{Risk-adjusted performance}
+The primary comparison was the calibrated neural gate with fitted reversion minus its neutral control under the 50-epoch cap. Reversion increased the mean three-year gross return by 3.31 percentage points, but the mean maximum drawdown also grew by 3.43 percentage points. The annualised Sharpe difference was \(+0.0176\), with a paired 95\% interval of \([-0.2339,+0.2456]\). This interval accommodates meaningful effects in either direction.
+
+\begin{table}[H]
+\centering\small
+\caption{Calibrated BTC/USDT results over the linked 2023--2025 period.}
+\label{tab:gpbmain}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Gate & Second forecast & Gross (\%) & Sharpe & MDD (\%) & Turnover & In market (\%)\\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Primary schedule, 50-epoch cap}}\\
+Affine & Reversion & \(+10.04\) & 0.201 & 32.98 & 45,301 & 12.26\\
+Affine & Neutral & \(+7.42\) & 0.188 & 34.18 & 47,119 & 12.78\\
+Neural & Reversion & \(+6.44\) & 0.180 & 38.98 & 49,925 & 13.67\\
+Neural & Neutral & \(+3.13\) & 0.162 & 35.56 & 50,127 & 13.73\\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Sensitivity schedule, 300-epoch cap}}\\
+Affine & Reversion & \(-8.61\) & 0.020 & 48.41 & 49,845 & 13.77\\
+Affine & Neutral & \(+0.38\) & 0.144 & 42.58 & 49,485 & 13.65\\
+Neural & Reversion & \(-3.78\) & 0.097 & 42.11 & 50,759 & 13.95\\
+Neural & Neutral & \(-1.41\) & 0.111 & 37.90 & 50,165 & 13.79\\
+\bottomrule
+\end{tabular*}
+\GPBNote{Each statistic was computed per seed, then averaged. Gross returns are cumulative. Maximum drawdown (MDD) uses daily UTC account marks and may miss intraday losses. Turnover counts entry and exit separately. In-market time is the share of the calendar with a long or short position.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\resizebox{.99\linewidth}{!}{%
+\begin{tikzpicture}[x=6.9cm,y=.66cm,font=\small]
+\draw[GPBLight] (-.45,.5) rectangle (.45,5.5);
+\foreach \x in {-.4,-.2,.2,.4}{\draw[GPBLight] (\x,.5)--(\x,5.5);}
+\draw[GPBInk,dashed] (0,.5)--(0,5.5);
+\foreach \x/\lab in {-.4/-0.4,-.2/-0.2,0/0,.2/0.2,.4/0.4}{
+\node[anchor=north] at (\x,.5) {\(\lab\)};}
+\node[anchor=west,font=\small\bfseries] at (-1.22,6.03) {Contrast};
+\node[font=\small\bfseries] at (0,6.03) {Sharpe difference};
+\node[anchor=west,font=\small\bfseries] at (.48,6.03) {Estimate and 95\% interval};
+\foreach \yy/\comp/\lft/\md/\rgt/\cc/\est in {
+5/{Neural, reversion minus neutral}/-.233904/.017587/.245633/GPBRust/{+0.018\ \ [-0.234,+0.246]},
+4/{Affine, reversion minus neutral}/-.214503/.012503/.237560/GPBTeal/{+0.013\ \ [-0.215,+0.238]},
+3/Neural minus affine (reversion)/-.412156/-.020923/.336771/GPBTeal/{-0.021\ \ [-0.412,+0.337]},
+2/Neural minus affine (neutral)/-.376169/-.026007/.328053/GPBTeal/{-0.026\ \ [-0.376,+0.328]},
+1/Interaction/-.257914/.005084/.245291/GPBTeal/{+0.005\ \ [-0.258,+0.245]}}{
+\node[anchor=west] at (-1.22,\yy) {\comp};
+\draw[\cc,line width=1.1pt] (\lft,\yy)--(\rgt,\yy);
+\foreach \xx in {\lft,\rgt}{\draw[\cc,line width=.9pt] (\xx,\yy) ++(0,-.11) -- ++(0,.22);}
+\fill[\cc] (\md,\yy) circle[radius=2.7pt];
+\node[anchor=west] at (.48,\yy) {\(\est\)};
+}
+\end{tikzpicture}}
+\caption{Primary schedule with calibration. The first row is the main contrast. The interaction subtracts the affine gate's reversion effect from the neural gate's reversion effect. All five pointwise intervals include zero.}
+\label{fig:gpbforest}
+\end{figure}
+
+For each seed the three years were linked before calculating \(S=\sqrt{365}\,\bar R/s_R\) on 1,096 simple daily returns, including idle days, with zero interest and sample standard deviation \(s_R\). Each bootstrap draw resampled contiguous seven-day blocks with replacement within each year, using identical calendar indices for every arm and seed. The last block was truncated to preserve the year length. Both ratios were recomputed before averaging their paired differences. Intervals use the 2.5th and 97.5th percentiles of 5,000 draws. They condition on the fitted models. The primary interval also crossed zero with 3-, 14- and 28-day blocks.
+
+The affine gate with reversion achieved the highest primary Sharpe ratio. The neural gate trailed it by 0.021. Replacing the second forecast by 0.5 left that ranking unchanged. These comparisons provide little evidence that the extra hidden layer learned to exploit this second forecast more effectively.
+
+\GPBPage
+\subsection{Why the neutral control was competitive}
+The strongest evidence about the expert itself came from solving a one-parameter estimation problem. Let \(Z_i\) be the current log midpoint minus the mean of the preceding 30 one-minute log midpoints, divided by their standard deviation with a floor of \(10^{-8}\). The structured reversion model predicts
+\begin{equation}
+ p_i(g)=\sigma(-g Z_i),\qquad g\geq 0 .
+ \label{eq:gpbmodel}
+\end{equation}
+For an unusually high price, increasing the gain \(g\) decreases the probability of an upward hit. A gain of zero assigns an upward probability of one half at every origin. On the \(n\) observed hits of the expert fitting interval, \(u_i=1\) denotes an upper first hit. The mean log loss and its derivatives are
+\begin{align}
+ L(g)&=\frac1n\sum_i\left[\log(1+\exp(-gZ_i))+u_i gZ_i\right],\\
+ L'(0)&=\frac1n\sum_i (u_i-\tfrac12)Z_i,\qquad
+ L''(g)=\frac1n\sum_i Z_i^2 p_i(g)(1-p_i(g))\geq 0 .
+ \label{eq:gpbslope}
+\end{align}
+Convexity makes the sign of \(L'(0)\) decisive. The archived scalar diagnostic found a positive derivative in all three fitting windows. Moving away from zero in the permitted direction increased training loss. The constrained optimum was consequently \(g^\star=0\) in each window.
+
+\begin{table}[H]
+\centering\small
+\caption{Direct estimation of the Phase 1 reversion gain on \(A\).}
+\label{tab:gpbgain}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Year evaluated & Fit hits & \(L'(0)\) & Frozen gain & Optimal gain & Validation loss\\
+\midrule
+2023 & 35,907 & 0.1078 & 0.1176 & 0 & 0.7144\\
+2024 & 68,611 & 0.1603 & 0.0342 & 0 & 0.7067\\
+2025 & 83,509 & 0.1848 & 0.0188 & 0 & 0.6968\\
+\bottomrule
+\end{tabular*}
+\GPBNote{The frozen gains and their validation losses are means over three seeds. The direct optimum predicts 0.5 and has loss \(\log 2=0.6931\) on every validation set. The expanding fitting windows overlap and are not independent replications.}
+\end{table}
+
+The original parameterisation \(g=\log(1+\exp\theta)\) can approach zero only as \(\theta\) tends to minus infinity. All nine reversion fits selected epoch 50. Phase 1B kept their fitted positive gains frozen. Had the direct optimum been substituted, Equations~\eqref{eq:gpbReal} and~\eqref{eq:gpbNeutral} would have described exactly the same function of a given weight. Preserving the original checkpoints allowed the experiment to test the actual residual signal.
+
+A directional prediction can be accurate on a set of hit events and still have poor trading performance. Sign accuracy weights all hits equally. Equation~\eqref{eq:gpbslope} additionally weights the evidence at the boundary by displacement magnitude. Neither quantity accounts for expiry returns. Both are useful diagnostics of the expert before any portfolio rule is applied.
+
+On 83,447 observed hit origins with horizons entirely inside their evaluation year, the archived Phase 1 reversion expert classified the first direction correctly 39.44\% of the time, compared with 56.98\% for trend. Their raw conditional log losses were 0.7080 and 0.6874. These scores describe the underlying heads. The result concerns this price displacement, barrier and horizon. It leaves open whether reversion is supported in a subset of market conditions.
+
+\GPBPage
+\subsection{Where the trading difference arose}
+Under the primary schedule, the neural mixture with reversion earned a higher mean gross return than its neutral control in 2024 alone. Its Sharpe advantage across the three linked years also depended on initialisation. The differences were \(-0.093\), \(+0.105\) and \(+0.041\) for seeds 42, 43 and 44. Within each seed, the two strategies' daily returns had correlations between 0.943 and 0.955. Similar daily returns do not establish that the gates selected identical entries.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+width=.97\linewidth,height=66mm,ybar=7pt,bar width=23pt,
+xmin=.5,xmax=3.5,ymin=-32,ymax=29,
+xtick={1,2,3},xticklabels={2023,2024,2025},
+ytick={-30,-20,-10,0,10,20},ylabel={Gross return (\%)},
+tick label style={font=\small},label style={font=\small},
+axis line style={draw=GPBLight},tick style={draw=none},
+ymajorgrids=true,major grid style={draw=GPBLight},
+legend style={at={(.5,1.03)},anchor=south,legend columns=2,/tikz/every even column/.append style={column sep=10pt},draw=none,font=\small},
+nodes near coords, nodes near coords style={font=\footnotesize,text=black,/pgf/number format/fixed,/pgf/number format/fixed zerofill,/pgf/number format/precision=2}]
+\draw[GPBInk,thin] (axis cs:.5,0)--(axis cs:3.5,0);
+\addplot[fill=GPBTeal,draw=GPBTeal] coordinates {(1,14.4054) (2,20.7811) (3,-24.0633)};
+\addplot[fill=GPBLight,draw=GPBInk] coordinates {(1,15.5505) (2,14.0284) (3,-22.2856)};
+\legend{Neural with reversion,Neural with neutral control}
+\end{axis}
+\end{tikzpicture}
+\caption{Annual gross returns averaged over seeds under the 50-epoch cap. Both variants used calibrated probabilities. Annual means cannot be compounded to recover the mean linked return.}
+\label{fig:gpbyearly}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Exit attribution for the same two neural strategies.}
+\label{tab:gpbexits}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Round trips} & \multicolumn{2}{c}{Mean return (bp)} & \multicolumn{2}{c}{Contribution (log bp)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Exit & Reversion & Neutral & Reversion & Neutral & Reversion & Neutral\\
+\midrule
+Barrier & 19,419 & 19,400 & \(+7.29\) & \(+7.52\) & \(+1.856\) & \(+1.907\)\\
+Expiry & 55,050 & 55,361 & \(-2.52\) & \(-2.60\) & \(-1.867\) & \(-1.927\)\\
+Gap & 418 & 430 & \(+4.54\) & \(+4.85\) & \(+0.025\) & \(+0.028\)\\
+\bottomrule
+\end{tabular*}
+\GPBNote{Counts pool seeds over common dates. Mean basis points are arithmetic returns for that exit type. The contribution for type \(j\) is \(10^4\sum_{i\in j}\log(1+r_i)/n\), where \(n\) counts all round trips for the strategy and \(r_i\) is its simple trade return.}
+\end{table}
+
+Expiry accounted for 73.51\% of neural trades with reversion and 73.63\% with the neutral control. In each year the reversion arm had a smaller loss contribution from expiry and a smaller gain contribution from barrier hits. In 2024, for instance, the respective expiry contributions were \(-1.429\) and \(-1.486\) log basis points per trade. Hit contributions were \(+1.597\) and \(+1.600\). The observed improvement came mainly from smaller expiry losses that year.
+
+The same offset is visible in the full sample without dividing by the trade count. Subtracting neutral from reversion, the change in mean cumulative log return across seeds was
+\[
+  \underbrace{-0.1466}_{\text{barrier}}
+  +\underbrace{0.1700}_{\text{expiry}}
+  -\underbrace{0.0062}_{\text{gap}}
+  =+0.0172 .
+\]
+This decomposition uses the sum of log returns within each seed. It therefore differs from the difference in mean compounded returns. As the two strategies traded different paths, the attribution cannot identify a causal effect on identical trades.
+
+\GPBPage
+\subsection{Sensitivity to individual dates and missing quotes}
+To identify influential days, I repeated the primary Sharpe comparison after omitting each UTC daily return in turn. Each omission applied to both strategies and all seeds. The statistic was recomputed on the remaining 1,095 daily observations. This retrospective calculation leaves the order sequence unchanged and does not simulate a rule that avoids trading on a given date.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+width=.95\linewidth,height=70mm,
+xmin=0,xmax=1095,ymin=-.041,ymax=.045,
+xtick={182,548,913},xticklabels={2023,2024,2025},
+ytick={-.03,-.015,0,.015,.03},
+yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3},
+ylabel={Sharpe difference},xlabel={Date omitted},
+tick label style={font=\small},label style={font=\small},
+axis line style={draw=GPBLight},tick style={draw=none},
+ymajorgrids=true,major grid style={draw=GPBLight},
+scaled ticks=false]
+\draw[GPBInk!60] (axis cs:365,-.041)--(axis cs:365,.045);
+\draw[GPBInk!60] (axis cs:731,-.041)--(axis cs:731,.045);
+\draw[GPBInk] (axis cs:0,0)--(axis cs:1095,0);
+\addplot[only marks,mark=*,mark size=.62pt,GPBTeal] coordinates {
+(0,0.017594862) (1,0.017616700) (2,0.017609220) (3,0.018019377)
+(4,0.017594862) (5,0.018248599) (6,0.017594862) (7,0.017650520)
+(8,0.017604596) (9,0.017594862) (10,0.017675324) (11,0.006530459)
+(12,0.013876079) (13,0.024820334) (14,0.017629708) (15,0.017115142)
+(16,0.017351853) (17,0.014207702) (18,0.017629825) (19,0.013293073)
+(20,0.015033589) (21,0.015305420) (22,0.019651353) (23,0.014222737)
+(24,0.021788966) (25,0.022066295) (26,0.017019333) (27,0.017594862)
+(28,0.014709554) (29,0.015811698) (30,0.019275875) (31,0.017286520)
+(32,0.017222959) (33,0.018563668) (34,0.017644837) (35,0.019910819)
+(36,0.019859498) (37,0.017494031) (38,0.020546686) (39,0.016560187)
+(40,0.015680447) (41,0.017594862) (42,0.017483751) (43,0.017821259)
+(44,0.017810232) (45,0.019775168) (46,0.035586153) (47,0.027718662)
+(48,0.017499908) (49,0.017876955) (50,0.018087409) (51,0.015446939)
+(52,0.016367857) (53,0.008392889) (54,0.031292630) (55,0.016843909)
+(56,0.015722181) (57,0.018085538) (58,0.016156572) (59,0.020634761)
+(60,0.017399901) (61,0.022252419) (62,0.017594718) (63,0.017049077)
+(64,0.017922830) (65,0.016371421) (66,0.019479645) (67,0.022128217)
+(68,0.029572250) (69,0.013708811) (70,0.029427286) (71,0.021371734)
+(72,0.021872141) (73,0.010381154) (74,0.016865475) (75,0.025492179)
+(76,0.001867256) (77,0.014106649) (78,0.009655324) (79,0.011220474)
+(80,-0.013188451) (81,0.020411134) (82,0.022484412) (83,0.016562716)
+(84,0.016743547) (85,0.020439457) (86,0.017415276) (87,0.020302198)
+(88,0.022040702) (89,0.019194011) (90,0.015527652) (91,0.017738226)
+(92,0.015895850) (93,0.011843251) (94,0.016978664) (95,0.017326604)
+(96,0.017340115) (97,0.017539278) (98,0.017329532) (99,0.018151948)
+(100,0.022482085) (101,0.018137763) (102,0.017699254) (103,0.019559681)
+(104,0.017594862) (105,0.017485070) (106,0.017762720) (107,0.018111861)
+(108,0.017161983) (109,0.018575771) (110,0.021412232) (111,0.017601209)
+(112,0.017271267) (113,0.017785709) (114,0.017522101) (115,0.015586350)
+(116,0.020678226) (117,0.013496030) (118,0.017575441) (119,0.012929422)
+(120,0.018351722) (121,0.012129405) (122,0.018094276) (123,0.018549759)
+(124,0.019448499) (125,0.017897738) (126,0.017869414) (127,0.017995588)
+(128,0.017245581) (129,0.014889564) (130,0.017094107) (131,0.016684506)
+(132,0.014604079) (133,0.017316993) (134,0.017460064) (135,0.018172785)
+(136,0.017636530) (137,0.017077718) (138,0.013528713) (139,0.017640346)
+(140,0.017481890) (141,0.017733930) (142,0.017544934) (143,0.018436798)
+(144,0.018254653) (145,0.017532289) (146,0.017467933) (147,0.017880194)
+(148,0.015965963) (149,0.017456210) (150,0.022637998) (151,0.018316658)
+(152,0.017617333) (153,0.017439360) (154,0.016999423) (155,0.019369939)
+(156,0.020053925) (157,0.014186152) (158,0.016613241) (159,0.017571302)
+(160,0.018185573) (161,0.018045015) (162,0.016236958) (163,0.017778951)
+(164,0.013396699) (165,0.017458500) (166,0.016061140) (167,0.017593074)
+(168,0.017445377) (169,0.017394115) (170,0.023677363) (171,0.019997260)
+(172,0.013849603) (173,0.031200620) (174,0.017497870) (175,0.017467034)
+(176,0.018698576) (177,0.017376315) (178,0.016746096) (179,0.014034970)
+(180,0.010748003) (181,0.017594862) (182,0.017242920) (183,0.017374293)
+(184,0.017589880) (185,0.017501505) (186,0.017150806) (187,0.019625712)
+(188,0.017555666) (189,0.017567403) (190,0.017224313) (191,0.017834301)
+(192,0.016333942) (193,0.015044200) (194,0.023811662) (195,0.017594862)
+(196,0.018090534) (197,0.017808184) (198,0.016243113) (199,0.017602915)
+(200,0.017484088) (201,0.017554673) (202,0.017583468) (203,0.017643776)
+(204,0.020084692) (205,0.017594862) (206,0.016522721) (207,0.017594862)
+(208,0.017594862) (209,0.017594862) (210,0.017695534) (211,0.017557176)
+(212,0.023251537) (213,0.016954522) (214,0.017594862) (215,0.017594862)
+(216,0.017594862) (217,0.017594862) (218,0.017504998) (219,0.017710072)
+(220,0.017535305) (221,0.017594862) (222,0.017594862) (223,0.017606793)
+(224,0.017609750) (225,0.017582111) (226,0.017632299) (227,0.017565199)
+(228,0.012998245) (229,0.023318611) (230,0.017594862) (231,0.017478807)
+(232,0.016275930) (233,0.021799977) (234,0.015232504) (235,0.017378767)
+(236,0.018559039) (237,0.017593208) (238,0.017594862) (239,0.017366090)
+(240,0.025789743) (241,0.016541036) (242,0.020708859) (243,0.019010617)
+(244,0.017594862) (245,0.017765049) (246,0.017380814) (247,0.017545100)
+(248,0.015711362) (249,0.017557131) (250,0.015740853) (251,0.017594862)
+(252,0.017493366) (253,0.028984505) (254,0.020666526) (255,0.015769160)
+(256,0.019214595) (257,0.018371658) (258,0.017594862) (259,0.017594862)
+(260,0.016966224) (261,0.016517336) (262,0.017773398) (263,0.018515289)
+(264,0.017594862) (265,0.017594862) (266,0.017769652) (267,0.019132179)
+(268,0.017594862) (269,0.016881629) (270,0.017164399) (271,0.018091146)
+(272,0.017594862) (273,0.017723457) (274,0.021817759) (275,0.017376172)
+(276,0.017816285) (277,0.017640473) (278,0.011097561) (279,0.017594862)
+(280,0.017586089) (281,0.016207201) (282,0.017453922) (283,0.018019166)
+(284,0.017566004) (285,0.016267818) (286,0.017594862) (287,0.017597830)
+(288,0.033973279) (289,0.016434794) (290,0.018051512) (291,0.014644862)
+(292,0.012738061) (293,0.020225242) (294,0.017438990) (295,0.011038324)
+(296,0.011045834) (297,0.027384137) (298,0.016581155) (299,0.016714543)
+(300,0.015697432) (301,0.017674047) (302,0.017709128) (303,0.017391137)
+(304,0.013131169) (305,0.017731550) (306,0.016437148) (307,0.017563632)
+(308,0.018641524) (309,0.017594862) (310,0.018134627) (311,0.018375298)
+(312,0.007428706) (313,0.016333612) (314,0.017577417) (315,0.017477880)
+(316,0.017773898) (317,0.014745972) (318,0.012585996) (319,0.022237557)
+(320,0.017952681) (321,0.017506664) (322,0.017563016) (323,0.017618662)
+(324,0.025069147) (325,0.017888897) (326,0.017557236) (327,0.017743407)
+(328,0.017594862) (329,0.017477465) (330,0.017146102) (331,0.017558487)
+(332,0.017607845) (333,0.017639936) (334,0.017673395) (335,0.017477111)
+(336,0.017667478) (337,0.019481595) (338,0.020850511) (339,0.017379825)
+(340,0.015505971) (341,0.017542069) (342,0.020569091) (343,0.017594862)
+(344,0.015216275) (345,0.021181264) (346,0.015180806) (347,0.014548596)
+(348,0.016130506) (349,0.017594862) (350,0.017386038) (351,0.016488905)
+(352,0.012663477) (353,0.018442903) (354,0.020357545) (355,0.017557762)
+(356,0.017594862) (357,0.017594862) (358,0.016964605) (359,0.017813226)
+(360,0.017599610) (361,0.020879876) (362,0.015294600) (363,0.017535924)
+(364,0.018037377) (365,0.017613898) (366,0.014526287) (367,0.017434349)
+(368,0.018118187) (369,0.013945878) (370,0.017594862) (371,0.017432238)
+(372,0.017094672) (373,0.012872735) (374,0.019797050) (375,0.017580494)
+(376,0.016577293) (377,0.018611877) (378,0.017001524) (379,0.019167207)
+(380,0.016409963) (381,0.017323172) (382,0.016921478) (383,0.018751000)
+(384,0.017539497) (385,0.017594862) (386,0.020123873) (387,0.016856421)
+(388,0.017495071) (389,0.017896763) (390,0.019574091) (391,0.017593076)
+(392,0.017522733) (393,0.018806710) (394,0.018015075) (395,0.022836651)
+(396,0.017964209) (397,0.017448684) (398,0.017594862) (399,0.017368854)
+(400,0.017429081) (401,0.018000986) (402,0.018323100) (403,0.017811698)
+(404,0.017205763) (405,0.017514185) (406,0.017571158) (407,0.019074249)
+(408,0.020580852) (409,0.019454848) (410,0.016036353) (411,0.017324918)
+(412,0.017407458) (413,0.017741242) (414,0.018550382) (415,0.020276304)
+(416,0.020842769) (417,0.017508983) (418,0.017594862) (419,0.017594862)
+(420,0.017594862) (421,0.015080330) (422,0.013380694) (423,0.024991252)
+(424,0.016784334) (425,0.013385761) (426,0.017515950) (427,0.015749369)
+(428,0.007814990) (429,0.021623312) (430,0.007929388) (431,0.013332838)
+(432,0.020953367) (433,0.017594862) (434,0.014107813) (435,0.021108356)
+(436,0.016795957) (437,0.015066783) (438,0.023216259) (439,0.011575826)
+(440,0.003760419) (441,0.016740098) (442,0.018096410) (443,0.011053355)
+(444,0.027423570) (445,0.009995468) (446,0.011688800) (447,0.012586021)
+(448,0.017868897) (449,0.015715620) (450,0.012714756) (451,0.012519021)
+(452,0.017589039) (453,0.017577517) (454,0.017594862) (455,0.017602583)
+(456,0.016278553) (457,0.004649621) (458,0.016755478) (459,0.019605501)
+(460,0.013983077) (461,0.017598629) (462,0.017485853) (463,0.027079778)
+(464,0.006247753) (465,0.015697075) (466,0.019389957) (467,0.017113318)
+(468,0.019733980) (469,0.021062695) (470,0.016408375) (471,0.022582088)
+(472,0.009618635) (473,0.020416932) (474,0.013868934) (475,0.028226890)
+(476,0.017216708) (477,0.018028898) (478,0.017256886) (479,0.018547171)
+(480,0.018590249) (481,0.017213876) (482,0.018674205) (483,0.018166541)
+(484,0.017654403) (485,0.032840533) (486,0.034076126) (487,0.009702371)
+(488,0.011146060) (489,0.016595145) (490,0.016769775) (491,0.018337865)
+(492,0.016846195) (493,0.017077679) (494,0.017536642) (495,0.013441718)
+(496,0.017391536) (497,0.017493450) (498,0.015290005) (499,0.015759121)
+(500,0.018673124) (501,0.018934047) (502,0.017745314) (503,0.017454345)
+(504,0.018310284) (505,0.018455269) (506,0.019070221) (507,0.018140103)
+(508,0.028455150) (509,0.017737260) (510,0.017573009) (511,0.017778072)
+(512,0.018194138) (513,0.017779263) (514,0.016843568) (515,0.015871117)
+(516,0.018445512) (517,0.017594862) (518,0.017512923) (519,0.019948396)
+(520,0.020391656) (521,0.017408816) (522,0.017431005) (523,0.015728530)
+(524,0.017594862) (525,0.017594862) (526,0.017588789) (527,0.019715709)
+(528,0.024570225) (529,0.015559758) (530,0.013255229) (531,0.017594862)
+(532,0.017472500) (533,0.017130635) (534,0.019994990) (535,0.017719876)
+(536,0.017830995) (537,0.017176854) (538,0.017594862) (539,0.017448045)
+(540,0.024195465) (541,0.020369683) (542,0.017387478) (543,0.017720486)
+(544,0.016219002) (545,0.017594862) (546,0.016770803) (547,0.017425766)
+(548,0.019449163) (549,0.015918574) (550,0.019734071) (551,0.013821706)
+(552,0.018451467) (553,0.017807349) (554,0.029972427) (555,0.017805690)
+(556,0.017101205) (557,0.010075139) (558,0.017074556) (559,0.019033794)
+(560,0.017223658) (561,0.013914977) (562,0.007057286) (563,0.016539941)
+(564,0.017593111) (565,0.017899405) (566,0.018244210) (567,0.021579234)
+(568,0.017077146) (569,0.013919328) (570,0.017279046) (571,0.019301228)
+(572,0.017394645) (573,0.014478049) (574,0.016353054) (575,0.026762853)
+(576,0.015110174) (577,0.019422176) (578,0.015209655) (579,0.025657203)
+(580,0.007380613) (581,0.016922180) (582,-0.034354457) (583,0.026996548)
+(584,0.023723660) (585,0.017123442) (586,0.018574963) (587,0.017354829)
+(588,0.016247949) (589,-0.001276788) (590,0.014255358) (591,0.029641568)
+(592,0.016896849) (593,0.011478102) (594,0.017594862) (595,0.017511283)
+(596,0.018288894) (597,0.026445048) (598,0.013165606) (599,0.017935734)
+(600,0.016863315) (601,0.017542786) (602,0.017436568) (603,0.018906938)
+(604,0.031041724) (605,0.013979817) (606,0.021133166) (607,0.013007217)
+(608,0.017594862) (609,0.016847834) (610,0.019566887) (611,0.017432718)
+(612,0.014909294) (613,0.013323075) (614,0.022190668) (615,0.017411125)
+(616,0.017649537) (617,0.022010333) (618,0.015948672) (619,0.020327595)
+(620,0.015513205) (621,0.020395456) (622,0.017405653) (623,0.017726161)
+(624,0.015882840) (625,0.019985783) (626,0.007636162) (627,0.021280157)
+(628,0.019349220) (629,0.017594862) (630,0.018117836) (631,0.018829255)
+(632,0.014373537) (633,0.017294800) (634,0.017421002) (635,0.017759444)
+(636,0.017594862) (637,0.017599578) (638,0.018759923) (639,0.003023244)
+(640,0.027344130) (641,0.011564158) (642,0.018195531) (643,0.017594862)
+(644,0.017506798) (645,0.016595807) (646,0.018118561) (647,0.017677690)
+(648,0.020988110) (649,0.017505897) (650,0.017622527) (651,0.017516001)
+(652,0.017204333) (653,0.019356003) (654,0.019415063) (655,0.016756963)
+(656,0.016661440) (657,0.017594862) (658,0.017592523) (659,0.018850488)
+(660,0.011155991) (661,0.017339328) (662,0.017759845) (663,0.017791925)
+(664,0.017677946) (665,0.017545160) (666,0.016519417) (667,0.018227306)
+(668,0.017840623) (669,0.017346920) (670,0.017474855) (671,0.017594862)
+(672,0.017881332) (673,0.021949029) (674,0.018857475) (675,0.016849290)
+(676,0.014413680) (677,0.018381534) (678,0.017767424) (679,0.012485106)
+(680,0.025975955) (681,0.037682217) (682,0.015841280) (683,0.022558259)
+(684,0.011522864) (685,0.017547827) (686,0.016712564) (687,0.012113912)
+(688,0.013361921) (689,0.015856642) (690,0.011253086) (691,0.014797092)
+(692,0.017498116) (693,0.018070545) (694,0.014619795) (695,0.026171999)
+(696,0.017896407) (697,0.017334516) (698,0.017799699) (699,0.017556180)
+(700,0.017594862) (701,0.019824021) (702,0.017913680) (703,0.019306105)
+(704,0.024858905) (705,0.017437397) (706,0.017614139) (707,0.017529955)
+(708,0.014916950) (709,0.013631357) (710,0.017371769) (711,0.010870011)
+(712,0.014332922) (713,0.014839637) (714,0.017430812) (715,0.020463297)
+(716,0.006912416) (717,0.029608826) (718,0.012613826) (719,0.037992403)
+(720,0.017677185) (721,0.016722024) (722,0.020604552) (723,0.029486071)
+(724,0.017593877) (725,0.006196694) (726,0.016858267) (727,0.017541019)
+(728,0.017674686) (729,0.018910833) (730,0.017149266) (731,0.017254618)
+(732,0.015697628) (733,0.016901571) (734,0.017651724) (735,0.017502282)
+(736,0.019617081) (737,0.016980861) (738,0.011890910) (739,0.020145368)
+(740,0.009044192) (741,0.017564387) (742,0.016437751) (743,0.014719164)
+(744,0.017279434) (745,0.018623320) (746,0.018052030) (747,0.017982797)
+(748,0.017628647) (749,0.020321550) (750,0.021991151) (751,0.017182111)
+(752,0.020614245) (753,0.019007114) (754,0.015528472) (755,0.017470673)
+(756,0.018667788) (757,0.028940221) (758,0.016089268) (759,0.018936446)
+(760,0.018338653) (761,0.019142532) (762,0.016003220) (763,0.018116192)
+(764,0.017854003) (765,0.017587425) (766,0.015683969) (767,0.017509312)
+(768,0.011456207) (769,0.017583971) (770,0.017439567) (771,0.017752406)
+(772,0.017515098) (773,0.016444342) (774,0.017158008) (775,0.016757645)
+(776,0.017594862) (777,0.017480445) (778,0.017563721) (779,0.019230975)
+(780,0.017871520) (781,0.018049508) (782,0.018792854) (783,0.017594862)
+(784,0.017594862) (785,0.017018871) (786,0.017274131) (787,0.015963526)
+(788,0.013892730) (789,0.012522427) (790,0.017389994) (791,0.018176154)
+(792,0.028961286) (793,0.007025371) (794,0.021817832) (795,0.022155823)
+(796,0.026309410) (797,0.014403468) (798,0.012987433) (799,0.013703340)
+(800,0.021363346) (801,0.019633914) (802,0.012979070) (803,0.018313420)
+(804,0.017594862) (805,0.013832903) (806,0.013422084) (807,0.020601233)
+(808,0.017413372) (809,0.017749824) (810,0.017712908) (811,0.017594862)
+(812,0.017465608) (813,0.018440000) (814,0.016677068) (815,0.018014412)
+(816,0.018515804) (817,0.018915878) (818,0.017522288) (819,0.017972075)
+(820,0.017534187) (821,0.019787393) (822,0.021375565) (823,0.016384656)
+(824,0.018453394) (825,0.017533342) (826,0.022842653) (827,0.009422343)
+(828,0.016921577) (829,0.022383798) (830,0.025551394) (831,0.016980007)
+(832,0.015221374) (833,0.015484898) (834,0.020121334) (835,0.016800796)
+(836,0.016163092) (837,0.017687665) (838,0.017594862) (839,0.017543920)
+(840,0.017526431) (841,0.016097539) (842,0.020408418) (843,0.017898775)
+(844,0.017755401) (845,0.016999276) (846,0.017565140) (847,0.017645875)
+(848,0.016742700) (849,0.017626180) (850,0.017907977) (851,0.017694459)
+(852,0.016720941) (853,0.017594862) (854,0.017643449) (855,0.017334771)
+(856,0.017564848) (857,0.017998978) (858,0.018309079) (859,0.017601472)
+(860,0.017656416) (861,0.017381049) (862,0.018785269) (863,0.017423292)
+(864,0.017454099) (865,0.021667409) (866,0.017831255) (867,0.017584778)
+(868,0.018007753) (869,0.016662113) (870,0.017459926) (871,0.021066450)
+(872,0.016766231) (873,0.015592827) (874,0.017108289) (875,0.017615577)
+(876,0.020198202) (877,0.018018854) (878,0.017628154) (879,0.017295208)
+(880,0.012876526) (881,0.017746309) (882,0.017576788) (883,0.017525422)
+(884,0.017381357) (885,0.017649390) (886,0.016768591) (887,0.016800798)
+(888,0.017594862) (889,0.017594862) (890,0.017239479) (891,0.017655940)
+(892,0.017511207) (893,0.017919636) (894,0.019613616) (895,0.017648853)
+(896,0.017581043) (897,0.017907065) (898,0.017971661) (899,0.017531579)
+(900,0.017689639) (901,0.018288157) (902,0.015151888) (903,0.020215731)
+(904,0.018736167) (905,0.017672595) (906,0.017981006) (907,0.017575251)
+(908,0.017562304) (909,0.017594862) (910,0.017587849) (911,0.017505274)
+(912,0.017799150) (913,0.017482328) (914,0.017478842) (915,0.017533604)
+(916,0.017594862) (917,0.017528275) (918,0.017422613) (919,0.017642432)
+(920,0.018032681) (921,0.021859397) (922,0.017246059) (923,0.017594862)
+(924,0.017634659) (925,0.019359505) (926,0.016871112) (927,0.016750084)
+(928,0.018353186) (929,0.015672866) (930,0.017568809) (931,0.016985175)
+(932,0.017274906) (933,0.016983419) (934,0.017619538) (935,0.017648178)
+(936,0.021852113) (937,0.017594862) (938,0.017646027) (939,0.017452194)
+(940,0.017431963) (941,0.017739478) (942,0.017473692) (943,0.017347895)
+(944,0.017584628) (945,0.017525444) (946,0.017751747) (947,0.017995585)
+(948,0.018520766) (949,0.017594867) (950,0.017662764) (951,0.017594862)
+(952,0.017632312) (953,0.016838063) (954,0.017265908) (955,0.018064226)
+(956,0.014862736) (957,0.019539742) (958,0.017594862) (959,0.017516915)
+(960,0.017593853) (961,0.017918644) (962,0.016805687) (963,0.017129963)
+(964,0.016284117) (965,0.017612389) (966,0.013878817) (967,0.016302505)
+(968,0.012456800) (969,0.017505690) (970,0.017757416) (971,0.016771053)
+(972,0.017594862) (973,0.017594862) (974,0.017532585) (975,0.018041835)
+(976,0.017533880) (977,0.017279986) (978,0.017779234) (979,0.017594862)
+(980,0.017594862) (981,0.017549008) (982,0.017999677) (983,0.017033714)
+(984,0.018275722) (985,0.017524179) (986,0.017594862) (987,0.017594862)
+(988,0.017524014) (989,0.017431268) (990,0.018388700) (991,0.017562968)
+(992,0.017594862) (993,0.017594862) (994,0.017594862) (995,0.017872651)
+(996,0.017740157) (997,0.017646704) (998,0.017841332) (999,0.017668366)
+(1000,0.017594862) (1001,0.017599273) (1002,0.017875196) (1003,0.017518829)
+(1004,0.017799417) (1005,0.016827814) (1006,0.017962150) (1007,0.017594862)
+(1008,0.016753947) (1009,0.017415505) (1010,0.017853028) (1011,0.017611442)
+(1012,0.018264861) (1013,0.032347881) (1014,0.032958419) (1015,0.012114242)
+(1016,0.018022226) (1017,0.014393485) (1018,0.017668187) (1019,0.016407773)
+(1020,0.021825183) (1021,0.016999938) (1022,0.017015744) (1023,0.017542657)
+(1024,0.016253896) (1025,0.011881277) (1026,0.017193567) (1027,0.017279710)
+(1028,0.017594862) (1029,0.015926282) (1030,0.017333608) (1031,0.018482495)
+(1032,0.015353107) (1033,0.016073659) (1034,0.017974742) (1035,0.017566365)
+(1036,0.017670787) (1037,0.019529277) (1038,0.022730714) (1039,0.019093886)
+(1040,0.014782239) (1041,0.016133212) (1042,0.017094248) (1043,0.018641026)
+(1044,0.018121167) (1045,0.016217583) (1046,0.018996879) (1047,0.019315465)
+(1048,0.015124650) (1049,0.017464389) (1050,0.019015429) (1051,0.013234192)
+(1052,0.016857560) (1053,0.019146010) (1054,0.022016187) (1055,0.028273457)
+(1056,0.018083373) (1057,0.015240384) (1058,0.015552678) (1059,0.017102974)
+(1060,0.015816791) (1061,0.017388105) (1062,0.017632133) (1063,0.017284939)
+(1064,0.017399631) (1065,0.006244151) (1066,0.019807929) (1067,0.019300989)
+(1068,0.018186813) (1069,0.014537263) (1070,0.016967876) (1071,0.022809961)
+(1072,0.015855790) (1073,0.018220671) (1074,0.014940860) (1075,0.020121059)
+(1076,0.018287096) (1077,0.017594862) (1078,0.016856945) (1079,0.022214741)
+(1080,0.010781374) (1081,0.020815397) (1082,0.016977331) (1083,0.017867331)
+(1084,0.017594862) (1085,0.017513250) (1086,0.017765232) (1087,0.017911925)
+(1088,0.016717930) (1089,0.017222861) (1090,0.017051973) (1091,0.017559681)
+(1092,0.017606923) (1093,0.018374513) (1094,0.017948731) (1095,0.017677777)
+
+};
+\draw[GPBRust,dashed,semithick] (axis cs:0,.0175868)--(axis cs:1095,.0175868);
+\addplot[only marks,mark=*,mark size=1.65pt,GPBRust] coordinates {(80,-0.013188451) (582,-0.034354457) (589,-0.001276788) };
+\draw[GPBInk,thin,->,>=stealth] (axis cs:700,-.027)--(axis cs:586,-.033);
+\node[anchor=west,font=\footnotesize] at (axis cs:694,-.026) {5 August 2024};
+\end{axis}
+\end{tikzpicture}
+\caption{Calibrated neural Sharpe with reversion minus neutral after each single-day omission. The dashed line marks the full-sample estimate. The three observations below zero correspond to 22 March 2023, 5 August 2024 and 12 August 2024.}
+\label{fig:gpbinfluence}
+\end{figure}
+
+The largest change followed omission of 5 August 2024. That date was the best day for both neural strategies in every seed. The mean daily gross returns were \(+20.91\%\) with reversion and \(+15.57\%\) with the neutral forecast. Omitting it reduced the Sharpe contrast from \(+0.0176\) to \(-0.0344\). It also made mean compounded gross returns negative for all four calibrated strategies under the primary schedule.
+
+\begin{table}[H]
+\centering\small
+\caption{Sensitivity of three-year mean gross returns to two separate adjustments.}
+\label{tab:gpbdays}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Gate & Forecast & Full (\%) & Omit 5 Aug 2024 (\%) & Zero gap trades (\%)\\
+\midrule
+Affine & Reversion & \(+10.04\) & \(-1.06\) & \(+4.00\)\\
+Affine & Neutral & \(+7.42\) & \(-0.79\) & \(+1.33\)\\
+Neural & Reversion & \(+6.44\) & \(-12.24\) & \(-0.22\)\\
+Neural & Neutral & \(+3.13\) & \(-10.83\) & \(-3.82\)\\
+\bottomrule
+\end{tabular*}
+\GPBNote{The middle column removes one daily growth factor per seed. The final column retains all days and sets each gap-exited trade's full return to zero. The primary results retain all dates and actual recorded trade returns.}
+\end{table}
+
+The gap sensitivity removes both pre-gap price movement and the jump to the recovery quote. Its purpose is to show dependence on these trades. A future outage is unknown at entry. Neither sensitivity justifies excluding observations or revising thresholds. The large daily changes warrant a source-level reconciliation of the affected trades.
+
+\GPBPage
+\subsection{Training budget, calibration and interpretation}
+Increasing the epoch cap from 50 to 300 and patience from 6 to 20 reduced the point estimates of calibrated gross return and Sharpe in all four arms. The neural reversion arm's Sharpe changed by \(-0.084\), with a paired seven-day interval of \([-0.321,+0.190]\). This sensitivity changes two stopping parameters together. It cannot establish overfitting. A cap is an upper bound on the number of epochs and does not establish convergence.
+
+\begin{table}[H]
+\centering\small
+\caption{Sensitivity of the neural reversion comparison to calibration and schedule.}
+\label{tab:gpbraw}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Cap & Replay & \(S_R\) & \(S_N\) & \(S_R-S_N\) & 95\% interval\\
+\midrule
+50 & Calibrated & 0.180 & 0.162 & \(+0.018\) & \([-0.234,+0.246]\)\\
+50 & Raw & \(-0.496\) & \(-0.465\) & \(-0.031\) & \([-0.264,+0.181]\)\\
+300 & Calibrated & 0.097 & 0.111 & \(-0.015\) & \([-0.253,+0.277]\)\\
+300 & Raw & \(-0.780\) & \(-0.584\) & \(-0.196\) & \([-0.425,+0.014]\)\\
+\bottomrule
+\end{tabular*}
+\GPBNote{The differences use unrounded per-seed ratios. Intervals use seven-day blocks. The raw 300-epoch sensitivity excluded zero with 14- and 28-day blocks, favouring the neutral control. This effect was sensitive to the block length and did not hold in the primary comparison.}
+\end{table}
+
+The recorded directional calibration slopes ranged from 1.032 to 2.203, all with zero intercept. A positive slope preserves the sign relative to one half, while a slope above one increases confidence. With the same probability thresholds, calibrated and raw systems may enter on different dates. The common breakout probability was also recalibrated. The data therefore do not isolate the effect of directional calibration alone.
+
+\subsubsection{What the comparison establishes}
+The primary results provide no clear evidence that this reversion forecast improved Sharpe beyond attenuation of trend confidence, or that a hidden layer improved Sharpe beyond affine allocation. The intervals are too wide to claim equivalence. A separate direct fit of the Phase 1 constant blend placed 90.5--100\% weight on trend and improved validation loss in all nine fits. A future benchmark should include that converged constant allocation, recalibrated and replayed under the same protocol.
+
+A useful next test is to evaluate \(L'(0)\) and held-out reversion loss in a small set of prespecified market conditions. Using only the expert fitting interval, define the conditions, estimate each gain including zero, and evaluate against 0.5 on the subsequent validation segment. Report the number and clustering of hits. Recurrent improvement would motivate a test of filtered regime probabilities as additional gate inputs before fitting separate experts in six states.
+
+\subsubsection{Scope of verification}
+The compact archive supported reconstruction of all 144 annual return paths, 80 Sharpe contrasts and 160 interval endpoints. Its exit summaries reconciled to annual gross returns. The paired trading evidence is stronger than the evidence about the mechanism. Gate training histories, entry overlap and direct Phase 1B forecast scores still require the local records. The recorded interruption pilot matched after recovery but made no trades. Midpoint fills and synthetic shorts are idealised, with zero transaction costs throughout.
+\par
+\endgroup
+\ifdefined\GatePhaseBEmbedded
+\else
+\end{document}
+\fi
+

@@ -1,0 +1,19 @@
+{
+  "description": "User-supplied thesis sections kept separate from frozen experiment outputs.",
+  "files": [
+    {
+      "file": "Gate_MoE_Phase1B_Thesis.tex",
+      "source": "Downloads/Gate_MoE_Phase1B_Thesis.tex",
+      "source_and_export_sha256": "d967532721c16ef04ba1b94397fc9ef0100f602b5e7a7975c502181867564bfd",
+      "bytes": 43320,
+      "treatment": "unchanged user-supplied thesis text with native figures"
+    },
+    {
+      "file": "Gate_MoE_Phase1_Thesis.tex",
+      "source": "Downloads/Gate_MoE_Phase1_Thesis.tex",
+      "source_and_export_sha256": "558b5f4b3fddc456ae60a5be131216731f10f1f649797e0c07d8dc6385cef616",
+      "bytes": 137265,
+      "treatment": "unchanged user-supplied thesis text with native figures"
+    }
+  ]
+}
