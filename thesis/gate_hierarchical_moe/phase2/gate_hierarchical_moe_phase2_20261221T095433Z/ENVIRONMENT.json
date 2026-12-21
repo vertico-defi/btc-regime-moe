@@ -1,0 +1,14 @@
+{
+  "environment": {
+    "python": "3.11.13",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "torch": "2.6.0+cu124",
+    "threads": 1,
+    "device": "cpu",
+    "bytecode": "disabled"
+  },
+  "paths": "All scientific input paths are relative to the project root; local data and checkpoints are excluded from compact export.",
+  "code_manifest": "CONFIG_FROZEN.json"
+}

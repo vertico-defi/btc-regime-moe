@@ -1,11 +1,18 @@
 {
-  "status": "remaining-stage supervisor implemented; preflight and real pilot pending",
+  "status": "frozen configuration and real pilot verified; production running",
   "files": [
     {
       "source": "experiments/gate_hierarchical_moe_phase2_20261221T095433Z/AMENDMENTS.md",
       "export": "thesis/gate_hierarchical_moe/phase2/gate_hierarchical_moe_phase2_20261221T095433Z/AMENDMENTS.md",
       "source_sha256": "23b4c0e1db50d4328aa12a518c0483099abf91d998c9443e769275de23e88292",
       "export_sha256": "23b4c0e1db50d4328aa12a518c0483099abf91d998c9443e769275de23e88292",
+      "treatment": "unchanged"
+    },
+    {
+      "source": "experiments/gate_hierarchical_moe_phase2_20261221T095433Z/CONFIG_FROZEN.json",
+      "export": "thesis/gate_hierarchical_moe/phase2/gate_hierarchical_moe_phase2_20261221T095433Z/CONFIG_FROZEN.json",
+      "source_sha256": "dea6ce5e062356c1ef34612053acec8c61746cffccec9a5d54fbe52d1cf55bb5",
+      "export_sha256": "dea6ce5e062356c1ef34612053acec8c61746cffccec9a5d54fbe52d1cf55bb5",
       "treatment": "unchanged"
     },
     {
@@ -20,6 +27,13 @@
       "export": "thesis/gate_hierarchical_moe/phase2/gate_hierarchical_moe_phase2_20261221T095433Z/C_CALIBRATION_CONFIG.json",
       "source_sha256": "c1a6b6c17938e18c12fbb4c2bee4835bbf888dd2bbb916f5a6a545fe11c70f91",
       "export_sha256": "c1a6b6c17938e18c12fbb4c2bee4835bbf888dd2bbb916f5a6a545fe11c70f91",
+      "treatment": "unchanged"
+    },
+    {
+      "source": "experiments/gate_hierarchical_moe_phase2_20261221T095433Z/ENVIRONMENT.json",
+      "export": "thesis/gate_hierarchical_moe/phase2/gate_hierarchical_moe_phase2_20261221T095433Z/ENVIRONMENT.json",
+      "source_sha256": "558738ae32507d5fa9ed14c04eec2724658d4dbcb5fedeaeae1bf8017fa37b5f",
+      "export_sha256": "558738ae32507d5fa9ed14c04eec2724658d4dbcb5fedeaeae1bf8017fa37b5f",
       "treatment": "unchanged"
     },
     {
@@ -67,8 +81,8 @@
     {
       "source": "experiments/gate_hierarchical_moe_phase2_20261221T095433Z/STATUS.md",
       "export": "thesis/gate_hierarchical_moe/phase2/gate_hierarchical_moe_phase2_20261221T095433Z/STATUS.md",
-      "source_sha256": "51a558e6edb9946593dbb40492aa9f0eaa1245eaa942ca74e72988f9eb752141",
-      "export_sha256": "51a558e6edb9946593dbb40492aa9f0eaa1245eaa942ca74e72988f9eb752141",
+      "source_sha256": "9efcb9c1229161b6b1e5059f3ef0bc71b56c8db270e378509a0e7efc337631f9",
+      "export_sha256": "9efcb9c1229161b6b1e5059f3ef0bc71b56c8db270e378509a0e7efc337631f9",
       "treatment": "unchanged"
     },
     {
@@ -541,6 +555,13 @@
       "treatment": "unchanged"
     },
     {
+      "source": "experiments/gate_hierarchical_moe_phase2_20261221T095433Z/review/PILOT_REVIEW.md",
+      "export": "thesis/gate_hierarchical_moe/phase2/gate_hierarchical_moe_phase2_20261221T095433Z/review/PILOT_REVIEW.md",
+      "source_sha256": "62622bdc15d1525ea5753e168ab3785a3e127fd4d72527cec0a45d7073232872",
+      "export_sha256": "62622bdc15d1525ea5753e168ab3785a3e127fd4d72527cec0a45d7073232872",
+      "treatment": "unchanged"
+    },
+    {
       "source": "experiments/gate_hierarchical_moe_phase2_20261221T095433Z/review/TRAINING_REVIEW.md",
       "export": "thesis/gate_hierarchical_moe/phase2/gate_hierarchical_moe_phase2_20261221T095433Z/review/TRAINING_REVIEW.md",
       "source_sha256": "b9a02891eb1a78a0550abcddfc26fe434c166011fd6a8ee42370fd07381b450d",
@@ -576,6 +597,13 @@
       "treatment": "unchanged"
     },
     {
+      "source": "experiments/gate_hierarchical_moe_phase2_20261221T095433Z/review/freeze_grid_recheck.json",
+      "export": "thesis/gate_hierarchical_moe/phase2/gate_hierarchical_moe_phase2_20261221T095433Z/review/freeze_grid_recheck.json",
+      "source_sha256": "e4979886182017027e88bff2123967d5d7cf04df16b3cfe41bfb43839ee0bca1",
+      "export_sha256": "e4979886182017027e88bff2123967d5d7cf04df16b3cfe41bfb43839ee0bca1",
+      "treatment": "unchanged"
+    },
+    {
       "source": "experiments/gate_hierarchical_moe_phase2_20261221T095433Z/review/gate_fitting.json",
       "export": "thesis/gate_hierarchical_moe/phase2/gate_hierarchical_moe_phase2_20261221T095433Z/review/gate_fitting.json",
       "source_sha256": "ccd63f28a88e4640f2b71326e03a33bf62017aa3201b837dcc8fb8c12b3f8051",
@@ -594,6 +622,13 @@
       "export": "thesis/gate_hierarchical_moe/phase2/gate_hierarchical_moe_phase2_20261221T095433Z/review/input_verification.json",
       "source_sha256": "80f8fd1821c9ef5a7017b4e297ada715ad0e522532a466d657d2dd5bf9126633",
       "export_sha256": "80f8fd1821c9ef5a7017b4e297ada715ad0e522532a466d657d2dd5bf9126633",
+      "treatment": "unchanged"
+    },
+    {
+      "source": "experiments/gate_hierarchical_moe_phase2_20261221T095433Z/review/pilot_check.json",
+      "export": "thesis/gate_hierarchical_moe/phase2/gate_hierarchical_moe_phase2_20261221T095433Z/review/pilot_check.json",
+      "source_sha256": "bbf156a4497a60e91532f0a81a9858e9e53b428a0f348939b83790b88953d0a1",
+      "export_sha256": "bbf156a4497a60e91532f0a81a9858e9e53b428a0f348939b83790b88953d0a1",
       "treatment": "unchanged"
     },
     {

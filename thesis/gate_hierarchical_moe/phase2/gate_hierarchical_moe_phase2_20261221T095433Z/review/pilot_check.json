@@ -1,0 +1,53 @@
+{
+  "status": "pass",
+  "config_sha256": "dea6ce5e062356c1ef34612053acec8c61746cffccec9a5d54fbe52d1cf55bb5",
+  "fold": 1,
+  "seed": 42,
+  "start_ms": 1672531200000,
+  "end_ms": 1673136000000,
+  "guard_end_ms": 1704067200000,
+  "days": 7,
+  "arms": {
+    "T": {
+      "fills": 7,
+      "accounting": "pass"
+    },
+    "M": {
+      "fills": 0,
+      "accounting": "pass"
+    },
+    "F": {
+      "fills": 3,
+      "accounting": "pass"
+    },
+    "K": {
+      "fills": 7,
+      "accounting": "pass"
+    },
+    "A": {
+      "fills": 7,
+      "accounting": "pass"
+    },
+    "N": {
+      "fills": 7,
+      "accounting": "pass"
+    },
+    "A0": {
+      "fills": 7,
+      "accounting": "pass"
+    },
+    "N0": {
+      "fills": 7,
+      "accounting": "pass"
+    },
+    "U": {
+      "fills": 9,
+      "accounting": "pass"
+    }
+  },
+  "replay_restart_arm": "T",
+  "gate_recovery_fixture": "pass",
+  "neutral_identities": "pass",
+  "all_flat_reference_fallback": false,
+  "reference": "independent per-trade verify_account on every pilot fill; first examples in pilot_examples.json"
+}
