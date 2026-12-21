@@ -1,0 +1,120 @@
+{
+  "scope": "head fits only; not the complete Phase 2 frozen configuration",
+  "dependencies": {
+    "protocol_sha256": "5d621442cbc2684a337c857297e74aa5c990a50348996b2638fe2de54b044906",
+    "features_sha256": "a9c8b75542b286496b1a8a7e027aecd22f572cae8a09cbc596c9145c301befff",
+    "labels_sha256": "4da678aa0bc328e841332ca6979ed0a106ef953bb51441e137d66c6e0f65fcd9",
+    "split_sha256": "cbdfd3feb9ebab31790df98474126f04c9c62527ad562691964a3cb876fef28f",
+    "code_sha256": {
+      "fit_heads.py": "a37238701426b5a89475f064e6f91727feb5e6880c2d6ca279181f3b0ef89d3f",
+      "signals.py": "dc226eff60cfcca7c6bd4437c50cb0cc3a1ee59fa0fedd1699381abf73eae103",
+      "comparators.py": "ce4b2a68d4f45de9dbf0879b1b3f4fbd0924fb69bdc3d8e78d8e271cb129f6d5",
+      "clock.py": "a6b620b358d83eced0a73f5e5ac95e6d787f1ab49fa6e345d96d948986c92a69"
+    },
+    "transform_hashes": {
+      "fold1_seed42": "089c8e532ff285e65cd7e656d4cb5e3fb9ea6b403d91c265f636153b3c176fca",
+      "fold1_seed43": "d348b5ad9ec371dd53028d4e32bb7707c96fc5b0b30c840dc94f7a2720a36ee9",
+      "fold1_seed44": "e8c88e8421dd47d511964445d5bd59aecb276355f4a9351d083d9148c363410e",
+      "fold2_seed42": "fe35935b28536fb5ebd2a5222f6830cb4043d83f32bf4e1f99d2f0bec090bff6",
+      "fold2_seed43": "81706c7c3f8c0ce2cd9ce3123e6ee1434b572b24859dd42932b37b48aa56cbc9",
+      "fold2_seed44": "08d9075f30a4aae0066623c55f15001412b04395129c9da8d59867ce953d4414",
+      "fold3_seed42": "26301197e63d40bee25025f2ff5f834ac23a988b935d976ff522b81de38505a2",
+      "fold3_seed43": "f78a21c0c340c8a3f80fcf937e983a9bc06d14779d6ba47db8c28595b87012d2",
+      "fold3_seed44": "48f47c7199b1e9519427cdb9908a6a12cf4b0cceddf022c1d4667fbb4fe63ce0"
+    }
+  },
+  "splits": {
+    "1": {
+      "A_fit": [
+        1640995200000,
+        1656564480000
+      ],
+      "A_validation": [
+        1656564480000,
+        1659312000000
+      ],
+      "B_fit": [
+        1659312000000,
+        1666068480000
+      ],
+      "B_validation": [
+        1666068480000,
+        1667260800000
+      ],
+      "C": [
+        1667260800000,
+        1672531200000
+      ],
+      "E": [
+        1672531200000,
+        1704067200000
+      ]
+    },
+    "2": {
+      "A_fit": [
+        1640995200000,
+        1683370080000
+      ],
+      "A_validation": [
+        1683370080000,
+        1690848000000
+      ],
+      "B_fit": [
+        1690848000000,
+        1697604480000
+      ],
+      "B_validation": [
+        1697604480000,
+        1698796800000
+      ],
+      "C": [
+        1698796800000,
+        1704067200000
+      ],
+      "E": [
+        1704067200000,
+        1735689600000
+      ]
+    },
+    "3": {
+      "A_fit": [
+        1640995200000,
+        1710249120000
+      ],
+      "A_validation": [
+        1710249120000,
+        1722470400000
+      ],
+      "B_fit": [
+        1722470400000,
+        1729226880000
+      ],
+      "B_validation": [
+        1729226880000,
+        1730419200000
+      ],
+      "C": [
+        1730419200000,
+        1735689600000
+      ],
+      "E": [
+        1735689600000,
+        1767225600000
+      ]
+    }
+  },
+  "models": [
+    "T",
+    "M",
+    "old_negative_Z_probe",
+    "active_J_probe",
+    "U"
+  ],
+  "scalar_penalty": 1e-06,
+  "U_penalty": 0.0001,
+  "fitting": "A-fit observed hits only",
+  "validation": "A-validation diagnostic only",
+  "numpy": "1.26.4",
+  "scipy": "1.17.1",
+  "python": "3.11.13"
+}

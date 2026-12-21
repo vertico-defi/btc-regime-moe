@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "reference": "1F saved 00/P2 pilot",
+  "start_ms": 1672531200000,
+  "end_ms": 1672790400000,
+  "year_guard_ms": 1704067200000,
+  "trace_columns": [
+    "B",
+    "direction",
+    "equity",
+    "flat_opportunity",
+    "group",
+    "order",
+    "pending",
+    "position",
+    "scheduled",
+    "timestamp"
+  ],
+  "trade_count": 3,
+  "account_and_trace_match": true,
+  "no_new_E_performance_inspected": true
+}

@@ -1,0 +1,11 @@
+{
+  "scope": "B,C,E forecasts and contexts only; no target or breakout values",
+  "features_sha256": "a9c8b75542b286496b1a8a7e027aecd22f572cae8a09cbc596c9145c301befff",
+  "head_config_sha256": "b73b74d0f3e0350c7ae88452810181a5c07b19dfca4d3bf225b6418e8b19e79c",
+  "heads_sha256": {
+    "1": "cb2eceb3e72ea75265e74c2f96e16921efea7af20705a38af974e314ec1521ef",
+    "2": "e8e259b7a6a5a6c2e31634abf2dd52345a8ce6d3a8bbcb8f6c2307b592f5c606",
+    "3": "bfea803fa89d8a7c9888b83a3b0c51a1b4647f410a4f590539d3db2ee82f7980"
+  },
+  "code_sha256": "3ee020d68f66b94dfc40f78d889ba7e01ca55b4f9699a75d3a62d026da5decfd"
+}

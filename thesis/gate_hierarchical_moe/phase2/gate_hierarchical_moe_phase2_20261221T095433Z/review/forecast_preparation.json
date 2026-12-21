@@ -1,0 +1,32 @@
+{
+  "status": "pass",
+  "config_sha256": "033c5c95481e6b1513c54ed27a1bfb8edbdeacab040949b0ce01092d9d3fb100",
+  "records": [
+    {
+      "fold": 1,
+      "rows": 726821,
+      "first_ms": 1659312000000,
+      "last_ms": 1704067140000,
+      "forecast_sha256": "2decfa4ee06efd54ecb4682260a1b91c00d756de3cf6670d7c798f6ed0690e69",
+      "head_sha256": "cb2eceb3e72ea75265e74c2f96e16921efea7af20705a38af974e314ec1521ef"
+    },
+    {
+      "fold": 2,
+      "rows": 720317,
+      "first_ms": 1690848000000,
+      "last_ms": 1735689540000,
+      "forecast_sha256": "87d679a7921a6f44f49ce81d4a29187376f86f48a6fb090b7cd230b56dd153c1",
+      "head_sha256": "e8e259b7a6a5a6c2e31634abf2dd52345a8ce6d3a8bbcb8f6c2307b592f5c606"
+    },
+    {
+      "fold": 3,
+      "rows": 741464,
+      "first_ms": 1722470400000,
+      "last_ms": 1767225540000,
+      "forecast_sha256": "a0d1035bd6f00df6f31cb1ce7935512bad9e10772c6d7e64591ba5249feb84fd",
+      "head_sha256": "bfea803fa89d8a7c9888b83a3b0c51a1b4647f410a4f590539d3db2ee82f7980"
+    }
+  ],
+  "labels_accessed": false,
+  "breakout_accessed": false
+}

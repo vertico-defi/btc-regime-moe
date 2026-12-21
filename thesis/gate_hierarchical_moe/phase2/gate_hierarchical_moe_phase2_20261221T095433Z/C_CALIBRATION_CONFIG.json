@@ -1,0 +1,23 @@
+{
+  "scope": "C-only scoring calibration; no trading changes or E scoring",
+  "labels_sha256": "4da678aa0bc328e841332ca6979ed0a106ef953bb51441e137d66c6e0f65fcd9",
+  "forecast_hashes": {
+    "1": "2decfa4ee06efd54ecb4682260a1b91c00d756de3cf6670d7c798f6ed0690e69",
+    "2": "87d679a7921a6f44f49ce81d4a29187376f86f48a6fb090b7cd230b56dd153c1",
+    "3": "a0d1035bd6f00df6f31cb1ce7935512bad9e10772c6d7e64591ba5249feb84fd"
+  },
+  "gate_config_sha256": "2bd1f0754cec525b0b4ddc97680e10b39065063983b87d9ea2e6fc5aa9bd4a7e",
+  "phase1_calibration_source_sha256": "74eee052126621ef2f416973d036265ed0c71e2161a5a4b0d2856e7074630629",
+  "code_sha256": {
+    "calibrate_c.py": "4744a587a1ef66388a893baa9752b1a358f526d4fbdc4360dc0a22c40c6e60a8",
+    "model_streams.py": "8874f8fd7577c50efbbaae5a37310c7934bed73ef243bd43428dd4e4351fbe03",
+    "decision_stream.py": "22a97220c6f87d48ec23268f0f168a621190e1c4a3e52108030e338ded8fd25e"
+  },
+  "penalty": 0.0001,
+  "intercept": false,
+  "seeds": [
+    42,
+    43,
+    44
+  ]
+}

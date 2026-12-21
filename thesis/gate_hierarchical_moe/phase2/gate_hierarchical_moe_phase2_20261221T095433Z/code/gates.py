@@ -25,7 +25,7 @@ def _loss(gate,data):
 def _atomic_save(path,obj):
     p=Path(path);p.parent.mkdir(parents=True,exist_ok=True);tmp=p.with_name(p.name+'.tmp');torch.save(obj,tmp);os.replace(tmp,p)
 
-def fit_gate(train,validation,kind,seed,*,checkpoint=None,fingerprint=None,max_epochs=300,patience=20,min_improvement=1e-7,batch_size=512,interrupt_after=None):
+def fit_gate(train,validation,kind,seed,*,checkpoint=None,fingerprint=None,max_epochs=300,patience=20,min_improvement=1e-7,batch_size=512,interrupt_after=None,on_epoch=None):
     """Train with one deterministic sampler stream; `fingerprint` is caller-owned.
 
     Interrupts are injected only after an epoch is durably saved. A caller must
@@ -55,6 +55,7 @@ def fit_gate(train,validation,kind,seed,*,checkpoint=None,fingerprint=None,max_e
         history.append({'epoch':epoch,'train_loss':tr,'validation_loss':vl,'gradient_norm_max':grad_max,'saturated_fraction':sat})
         if checkpoint:
             _atomic_save(checkpoint,{'spec':spec,'epoch':epoch,'model':model.state_dict(),'optimizer':optimizer.state_dict(),'best':best,'best_loss':best_loss,'best_epoch':best_epoch,'stale':stale,'history':history,'sampler':sampler.get_state(),'torch_rng':torch.get_rng_state(),'numpy_rng':np.random.get_state(),'python_rng':random.getstate()})
+        if on_epoch is not None:on_epoch(epoch,history[-1])
         if interrupt_after is not None and epoch==interrupt_after:raise InterruptedError('deliberate isolated gate interruption')
     if best is None:raise ArithmeticError('no selected checkpoint')
     model.load_state_dict(best);model.eval()

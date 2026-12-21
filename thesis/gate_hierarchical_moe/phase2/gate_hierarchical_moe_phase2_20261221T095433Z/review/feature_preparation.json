@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "rows": 2040251,
+  "first_ms": 1640995200000,
+  "last_ms": 1767225540000,
+  "old_feature_max_abs": [
+    1.7763568394002505e-15,
+    8.881784197001252e-16,
+    3.552713678800501e-15
+  ],
+  "sha256": "a9c8b75542b286496b1a8a7e027aecd22f572cae8a09cbc596c9145c301befff",
+  "label_columns_accessed": false,
+  "grid_end_exclusive_ms": 1767225600000,
+  "elapsed_seconds": 9.050002146046609
+}

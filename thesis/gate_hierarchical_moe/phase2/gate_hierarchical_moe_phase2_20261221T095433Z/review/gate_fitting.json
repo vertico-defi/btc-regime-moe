@@ -1,0 +1,7 @@
+{
+  "status": "pass",
+  "gate_fit_keys": 36,
+  "K_fit_keys": 3,
+  "gate_config_sha256": "2bd1f0754cec525b0b4ddc97680e10b39065063983b87d9ea2e6fc5aa9bd4a7e",
+  "not_E_performance": true
+}

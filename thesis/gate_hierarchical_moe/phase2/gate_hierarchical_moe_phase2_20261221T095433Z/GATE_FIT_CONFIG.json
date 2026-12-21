@@ -1,0 +1,41 @@
+{
+  "scope": "B-only gate fitting; not the complete Phase 2 frozen configuration",
+  "forecast_config_sha256": "033c5c95481e6b1513c54ed27a1bfb8edbdeacab040949b0ce01092d9d3fb100",
+  "forecast_files": {
+    "1": "2decfa4ee06efd54ecb4682260a1b91c00d756de3cf6670d7c798f6ed0690e69",
+    "2": "87d679a7921a6f44f49ce81d4a29187376f86f48a6fb090b7cd230b56dd153c1",
+    "3": "a0d1035bd6f00df6f31cb1ce7935512bad9e10772c6d7e64591ba5249feb84fd"
+  },
+  "labels_sha256": "4da678aa0bc328e841332ca6979ed0a106ef953bb51441e137d66c6e0f65fcd9",
+  "split_sha256": "cbdfd3feb9ebab31790df98474126f04c9c62527ad562691964a3cb876fef28f",
+  "code_sha256": {
+    "fit_gates.py": "31d2bd1e40d021e9828623f8fe19532a35c8b62730f70d95560c4c32fe81469a",
+    "gates.py": "6064852149b1cd832ee0048aecd26271ea8cd8768c10ce6d8f09cac1438f70eb",
+    "comparators.py": "ce4b2a68d4f45de9dbf0879b1b3f4fbd0924fb69bdc3d8e78d8e271cb129f6d5",
+    "clock.py": "a6b620b358d83eced0a73f5e5ac95e6d787f1ab49fa6e345d96d948986c92a69"
+  },
+  "architectures": {
+    "A": "Linear(5,1) sigmoid",
+    "N": "Linear(5,8), tanh, Linear(8,1), sigmoid",
+    "A0": "independent affine neutral control",
+    "N0": "independent neural neutral control"
+  },
+  "optimizer": {
+    "name": "Adam",
+    "learning_rate": 0.001,
+    "batch_size": 512,
+    "max_epochs": 300,
+    "patience": 20,
+    "min_validation_improvement": 1e-07
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "gate_fit_keys": 36,
+  "K_fit_keys": 3,
+  "target": "B-fit observed hit direction only",
+  "numpy": "1.26.4",
+  "torch": "2.6.0+cu124"
+}

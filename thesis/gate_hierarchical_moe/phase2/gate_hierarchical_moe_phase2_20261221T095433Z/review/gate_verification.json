@@ -1,0 +1,459 @@
+{
+  "status": "pass",
+  "gate_fits_verified": 36,
+  "zero_M_paired_identical": [
+    {
+      "fold": 1,
+      "seed": 42,
+      "arms": [
+        "A",
+        "A0"
+      ],
+      "equal_weights_and_histories": true
+    },
+    {
+      "fold": 1,
+      "seed": 42,
+      "arms": [
+        "N",
+        "N0"
+      ],
+      "equal_weights_and_histories": true
+    },
+    {
+      "fold": 1,
+      "seed": 43,
+      "arms": [
+        "A",
+        "A0"
+      ],
+      "equal_weights_and_histories": true
+    },
+    {
+      "fold": 1,
+      "seed": 43,
+      "arms": [
+        "N",
+        "N0"
+      ],
+      "equal_weights_and_histories": true
+    },
+    {
+      "fold": 1,
+      "seed": 44,
+      "arms": [
+        "A",
+        "A0"
+      ],
+      "equal_weights_and_histories": true
+    },
+    {
+      "fold": 1,
+      "seed": 44,
+      "arms": [
+        "N",
+        "N0"
+      ],
+      "equal_weights_and_histories": true
+    },
+    {
+      "fold": 2,
+      "seed": 42,
+      "arms": [
+        "A",
+        "A0"
+      ],
+      "equal_weights_and_histories": true
+    },
+    {
+      "fold": 2,
+      "seed": 42,
+      "arms": [
+        "N",
+        "N0"
+      ],
+      "equal_weights_and_histories": true
+    },
+    {
+      "fold": 2,
+      "seed": 43,
+      "arms": [
+        "A",
+        "A0"
+      ],
+      "equal_weights_and_histories": true
+    },
+    {
+      "fold": 2,
+      "seed": 43,
+      "arms": [
+        "N",
+        "N0"
+      ],
+      "equal_weights_and_histories": true
+    },
+    {
+      "fold": 2,
+      "seed": 44,
+      "arms": [
+        "A",
+        "A0"
+      ],
+      "equal_weights_and_histories": true
+    },
+    {
+      "fold": 2,
+      "seed": 44,
+      "arms": [
+        "N",
+        "N0"
+      ],
+      "equal_weights_and_histories": true
+    },
+    {
+      "fold": 3,
+      "seed": 42,
+      "arms": [
+        "A",
+        "A0"
+      ],
+      "equal_weights_and_histories": true
+    },
+    {
+      "fold": 3,
+      "seed": 42,
+      "arms": [
+        "N",
+        "N0"
+      ],
+      "equal_weights_and_histories": true
+    },
+    {
+      "fold": 3,
+      "seed": 43,
+      "arms": [
+        "A",
+        "A0"
+      ],
+      "equal_weights_and_histories": true
+    },
+    {
+      "fold": 3,
+      "seed": 43,
+      "arms": [
+        "N",
+        "N0"
+      ],
+      "equal_weights_and_histories": true
+    },
+    {
+      "fold": 3,
+      "seed": 44,
+      "arms": [
+        "A",
+        "A0"
+      ],
+      "equal_weights_and_histories": true
+    },
+    {
+      "fold": 3,
+      "seed": 44,
+      "arms": [
+        "N",
+        "N0"
+      ],
+      "equal_weights_and_histories": true
+    }
+  ],
+  "records": [
+    {
+      "fold": 1,
+      "seed": 42,
+      "arm": "A",
+      "best_epoch": 300,
+      "final_epoch": 300,
+      "checkpoint_sha256": "aaa4f998949f24102378650312c1f9afabaf25503fa35047344a8e2df927c733"
+    },
+    {
+      "fold": 1,
+      "seed": 42,
+      "arm": "A0",
+      "best_epoch": 300,
+      "final_epoch": 300,
+      "checkpoint_sha256": "a882bf9d39a21c6a000a69beae441664800dbfd7219d57448f111398925b39a0"
+    },
+    {
+      "fold": 1,
+      "seed": 42,
+      "arm": "N",
+      "best_epoch": 66,
+      "final_epoch": 86,
+      "checkpoint_sha256": "82b18e9352a3eadfdf1d4dab667af97474b6f5dae4c08bfc35744c0e2e838c2c"
+    },
+    {
+      "fold": 1,
+      "seed": 42,
+      "arm": "N0",
+      "best_epoch": 66,
+      "final_epoch": 86,
+      "checkpoint_sha256": "d127dd6d8626a1dd224bbcc869008c0d2ed87c73dffa468d5911f14c7d063b86"
+    },
+    {
+      "fold": 1,
+      "seed": 43,
+      "arm": "A",
+      "best_epoch": 256,
+      "final_epoch": 276,
+      "checkpoint_sha256": "2798a1193f9ada06a595adb9d994247a0de0920d1e262315b1fca624a7bde36d"
+    },
+    {
+      "fold": 1,
+      "seed": 43,
+      "arm": "A0",
+      "best_epoch": 256,
+      "final_epoch": 276,
+      "checkpoint_sha256": "2095015095dedd02e9588ce3b3979a08d6e85e56319e5cd8c9a98d5fcdd06da6"
+    },
+    {
+      "fold": 1,
+      "seed": 43,
+      "arm": "N",
+      "best_epoch": 67,
+      "final_epoch": 87,
+      "checkpoint_sha256": "a0fa4c18a61d9d530c7d70deeeaaaabb9bf43c99639690661f4c67a22f500fd8"
+    },
+    {
+      "fold": 1,
+      "seed": 43,
+      "arm": "N0",
+      "best_epoch": 67,
+      "final_epoch": 87,
+      "checkpoint_sha256": "099fbd36fc03ec86d474dd9298f1ed9ad38844cd1f1963369178900559ae7b06"
+    },
+    {
+      "fold": 1,
+      "seed": 44,
+      "arm": "A",
+      "best_epoch": 263,
+      "final_epoch": 283,
+      "checkpoint_sha256": "a50710231845ccc9685d0da766f1f654d02071eb0a81806d897b2dcd80da9804"
+    },
+    {
+      "fold": 1,
+      "seed": 44,
+      "arm": "A0",
+      "best_epoch": 263,
+      "final_epoch": 283,
+      "checkpoint_sha256": "d2f2f100ed5429748a592b3d2c41fc518187cd064d862c5d7b22e9a12e19c80a"
+    },
+    {
+      "fold": 1,
+      "seed": 44,
+      "arm": "N",
+      "best_epoch": 34,
+      "final_epoch": 54,
+      "checkpoint_sha256": "8a84ca609206a21de45ad0c7a469f94ad06ef422483e1d07ee0c30e86f25f6c6"
+    },
+    {
+      "fold": 1,
+      "seed": 44,
+      "arm": "N0",
+      "best_epoch": 34,
+      "final_epoch": 54,
+      "checkpoint_sha256": "13986a21706ace19c2f9d22982aa202f70dc1fb75cc65ff03e2c0bf5885d11a7"
+    },
+    {
+      "fold": 2,
+      "seed": 42,
+      "arm": "A",
+      "best_epoch": 300,
+      "final_epoch": 300,
+      "checkpoint_sha256": "70b089216be1987856b54330631211018890edfd7db7283a90ab83623c816d14"
+    },
+    {
+      "fold": 2,
+      "seed": 42,
+      "arm": "A0",
+      "best_epoch": 300,
+      "final_epoch": 300,
+      "checkpoint_sha256": "76cad0334c32f15aabac7ef1c0acccfcb34189ff8aa666531015ee9c947dc936"
+    },
+    {
+      "fold": 2,
+      "seed": 42,
+      "arm": "N",
+      "best_epoch": 300,
+      "final_epoch": 300,
+      "checkpoint_sha256": "e333d8bd6f25c41ffc900870536694352fb0eec52b54b4e44d1c88388d6354e4"
+    },
+    {
+      "fold": 2,
+      "seed": 42,
+      "arm": "N0",
+      "best_epoch": 300,
+      "final_epoch": 300,
+      "checkpoint_sha256": "9bc8711b5cd488ed24f7ae39ed429deaa2f5c156b32548717e2ab3bf06b11b3e"
+    },
+    {
+      "fold": 2,
+      "seed": 43,
+      "arm": "A",
+      "best_epoch": 300,
+      "final_epoch": 300,
+      "checkpoint_sha256": "41a487db1449fee36fcef849894ae8d1d85464b04dbb5d6350fabeb1947155d2"
+    },
+    {
+      "fold": 2,
+      "seed": 43,
+      "arm": "A0",
+      "best_epoch": 300,
+      "final_epoch": 300,
+      "checkpoint_sha256": "00b21d33d6b70e9dcaa0efa5377318cd09a342c81dc18314befa09109c52278e"
+    },
+    {
+      "fold": 2,
+      "seed": 43,
+      "arm": "N",
+      "best_epoch": 300,
+      "final_epoch": 300,
+      "checkpoint_sha256": "d14a14e53aba34c88452d2b18c563ecf2d399d007d0bc4c53fb5530030e6722a"
+    },
+    {
+      "fold": 2,
+      "seed": 43,
+      "arm": "N0",
+      "best_epoch": 300,
+      "final_epoch": 300,
+      "checkpoint_sha256": "d9e8091f1c0b154c34325caa33dc3d1376b997d60c3dfafe878b1b046ebae360"
+    },
+    {
+      "fold": 2,
+      "seed": 44,
+      "arm": "A",
+      "best_epoch": 300,
+      "final_epoch": 300,
+      "checkpoint_sha256": "e97cd4d7b1960d1d11bba9c6af7caa6cb6ad2c70beab2920de2b9f502c09dead"
+    },
+    {
+      "fold": 2,
+      "seed": 44,
+      "arm": "A0",
+      "best_epoch": 300,
+      "final_epoch": 300,
+      "checkpoint_sha256": "95e403eec07f9730a0217dc5e54d2fb40c6d8ea9e2cc984eb72cb91fa75c05e7"
+    },
+    {
+      "fold": 2,
+      "seed": 44,
+      "arm": "N",
+      "best_epoch": 123,
+      "final_epoch": 143,
+      "checkpoint_sha256": "f53edf59c9f7ead9e74382ff587aa2d3aedd30de1e07f283641028ecf091a3a2"
+    },
+    {
+      "fold": 2,
+      "seed": 44,
+      "arm": "N0",
+      "best_epoch": 123,
+      "final_epoch": 143,
+      "checkpoint_sha256": "21cd79afcef3bfe95e4ccd426152d15a922c84d9cb27106382d9095ddd288392"
+    },
+    {
+      "fold": 3,
+      "seed": 42,
+      "arm": "A",
+      "best_epoch": 111,
+      "final_epoch": 131,
+      "checkpoint_sha256": "baa9b7f126e7b9bbdbb19e0eca8b19c8fdc2b77989b46735be2274000015a555"
+    },
+    {
+      "fold": 3,
+      "seed": 42,
+      "arm": "A0",
+      "best_epoch": 111,
+      "final_epoch": 131,
+      "checkpoint_sha256": "d4899411d626c78e50a034097240986fdd4aec11efe4f1afb6ed4fe51a2313e3"
+    },
+    {
+      "fold": 3,
+      "seed": 42,
+      "arm": "N",
+      "best_epoch": 41,
+      "final_epoch": 61,
+      "checkpoint_sha256": "87c314ce1c6467acbfd7dc9769a7f8c9539022349e3fb6115f2bd1dfd43d59cf"
+    },
+    {
+      "fold": 3,
+      "seed": 42,
+      "arm": "N0",
+      "best_epoch": 41,
+      "final_epoch": 61,
+      "checkpoint_sha256": "3d04745f328e33c004edf50de602fa5e085d7ed8d59782a2320a396314fbd5d9"
+    },
+    {
+      "fold": 3,
+      "seed": 43,
+      "arm": "A",
+      "best_epoch": 179,
+      "final_epoch": 199,
+      "checkpoint_sha256": "9d9a0d8317f8ea27e04786739c3eade02cc5fc073aa802a9aa2ef2b7559a97e8"
+    },
+    {
+      "fold": 3,
+      "seed": 43,
+      "arm": "A0",
+      "best_epoch": 179,
+      "final_epoch": 199,
+      "checkpoint_sha256": "fb4961f05d2af16998e50b729ce180567ed0cb542eec1ff82d8a93c051265f4a"
+    },
+    {
+      "fold": 3,
+      "seed": 43,
+      "arm": "N",
+      "best_epoch": 40,
+      "final_epoch": 60,
+      "checkpoint_sha256": "b9a367281bb69bc0f06f5b0c57b35ba65c0328c199d158288b1c96f7c88b00b4"
+    },
+    {
+      "fold": 3,
+      "seed": 43,
+      "arm": "N0",
+      "best_epoch": 40,
+      "final_epoch": 60,
+      "checkpoint_sha256": "0c85dae1004cbb92608ba591c890742903dd34f332de1b739044f6e4065ae48e"
+    },
+    {
+      "fold": 3,
+      "seed": 44,
+      "arm": "A",
+      "best_epoch": 108,
+      "final_epoch": 128,
+      "checkpoint_sha256": "270fddf0bc36ff1064d282b13023022d5d0ef6e10824091cac1ee61950c32477"
+    },
+    {
+      "fold": 3,
+      "seed": 44,
+      "arm": "A0",
+      "best_epoch": 108,
+      "final_epoch": 128,
+      "checkpoint_sha256": "a8f446ccc4cba2f886e7c735e18bcd7ba4efe24de9298a499ce5bc9dd120c1e0"
+    },
+    {
+      "fold": 3,
+      "seed": 44,
+      "arm": "N",
+      "best_epoch": 29,
+      "final_epoch": 49,
+      "checkpoint_sha256": "331db9646bd464a9653f8c0a1f11dee6e56eaeeb825d5652a8b5aed856ae2b93"
+    },
+    {
+      "fold": 3,
+      "seed": 44,
+      "arm": "N0",
+      "best_epoch": 29,
+      "final_epoch": 49,
+      "checkpoint_sha256": "7071e6a6f9d37ac1545241034a4d268f602bbf11148cff244cff4f776837ac86"
+    }
+  ],
+  "no_E_outcomes_accessed": true
+}

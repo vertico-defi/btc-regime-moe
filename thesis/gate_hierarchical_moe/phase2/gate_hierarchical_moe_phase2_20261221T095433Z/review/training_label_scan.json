@@ -1,0 +1,29 @@
+{
+  "status": "pass",
+  "sampling_seed": 20261219,
+  "samples_by_fold": [
+    {
+      "fold": 1,
+      "sample_count": 256,
+      "censored": 2,
+      "first_ms": 1641157380000,
+      "last_ms": 1656484260000
+    },
+    {
+      "fold": 2,
+      "sample_count": 256,
+      "censored": 1,
+      "first_ms": 1641075960000,
+      "last_ms": 1683252780000
+    },
+    {
+      "fold": 3,
+      "sample_count": 256,
+      "censored": 1,
+      "first_ms": 1641237120000,
+      "last_ms": 1710185700000
+    }
+  ],
+  "horizon_ticks": 6000,
+  "no_2026_quotes": true
+}
