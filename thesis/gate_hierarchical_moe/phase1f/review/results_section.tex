@@ -1,0 +1,293 @@
+% Compile twice with pdfLaTeX, or in your thesis load
+% amsmath,booktabs,graphicx,tikz,float and use
+% \def\GatePhaseFEmbedded{1}\input{results_section.tex}
+\ifdefined\GatePhaseFEmbedded
+\newcommand{\GPFPage}{\par}
+\else
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,tikz,float,microtype,fancyhdr}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily Gate BTC/USDT\enspace/\enspace Phase 1F}
+\fancyhead[R]{\small\sffamily Development replay\enspace 2023--2025}
+\fancyfoot[L]{\footnotesize\sffamily Regime-aware mixture of experts for cryptocurrency trading}
+\fancyfoot[R]{\small\sffamily\bfseries\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\intextsep}{7pt}\renewcommand{\arraystretch}{1.07}
+\newcommand{\GPFPage}{\clearpage}
+\raggedbottom
+\begin{document}
+\fi
+\begingroup
+\definecolor{GPFInk}{HTML}{20354D}
+\definecolor{GPFTeal}{HTML}{006F71}
+\definecolor{GPFRust}{HTML}{AE4422}
+\newsavebox{\GPFTable}
+
+
+\section{Phase 1F. Probability calibration and trade timing}
+
+Phase 1E changed the breakout and direction probabilities together. This retrospective replay changed one at a time to measure how each affected the difference in annualised gross Sharpe. The comparison used the same Gate BTC/USDT development years (2023--2025), parameters and trading rules. The two original settings supplied 54 annual accounts, and the two mixed settings supplied 54 new accounts.
+
+P2 follows a trend with strength conditioned on sign and volatility. Q follows displacement from the trailing mean. In the disagreement group D, trend and displacement have the same sign, so following trend conflicts with reverting to the mean. QD uses Q exactly in D and is neutral elsewhere.
+
+In a two-digit cell, the first digit selects breakout calibration and the second direction calibration. Each 0 uses raw probabilities and each 1 applies the original calibration. The decision rule combines the training hit-rate cutoff with conditional direction cutoffs of 0.55 and 0.45. Only a flat account can enter. The midpoint replay uses synthetic shorts, 100 ms entry latency, barriers at \(\pm\)0.5\%, a ten-minute deadline, delayed exits and the original recovery rule. Costs are zero.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Mean linked gross metrics, computed within each seed first.}
+\begin{lrbox}{\GPFTable}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Cell / arm & Return & Sharpe & Drawdown & Turnover\\\midrule
+00 / P2 & -46.30\% & -0.5956 & 67.81\% & 56,930.7\\
+00 / Q & -11.42\% & +0.0065 & 47.33\% & 66,242.7\\
+00 / QD & -27.03\% & -0.2152 & 57.36\% & 64,912.0\\
+\midrule
+10 / P2 & -24.89\% & -0.2248 & 53.64\% & 43,586.7\\
+10 / Q & +26.99\% & +0.4228 & 39.09\% & 49,871.3\\
+10 / QD & +8.91\% & +0.2377 & 44.66\% & 48,864.0\\
+\midrule
+01 / P2 & -41.33\% & -0.4495 & 56.82\% & 64,212.0\\
+01 / Q & -49.29\% & -0.5861 & 64.73\% & 70,464.0\\
+01 / QD & -37.62\% & -0.3747 & 59.57\% & 68,098.7\\
+\midrule
+11 / P2 & -14.36\% & -0.0434 & 37.26\% & 48,260.7\\
+11 / Q & -21.57\% & -0.1459 & 48.82\% & 52,563.3\\
+11 / QD & +1.32\% & +0.1540 & 41.55\% & 50,865.3\\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\GPFTable>\linewidth\resizebox{\linewidth}{!}{\usebox{\GPFTable}}
+\else\usebox{\GPFTable}\fi\end{table}
+
+Each account compounds 1,096 UTC daily returns including idle days across three years. Sharpe uses the daily arithmetic mean divided by sample standard deviation, multiplied by the square root of 365. The risk-free rate is zero. Drawdown uses the 100 ms equity path with peaks carried across years. A round trip adds two turnover units. The three seeds share the same historical dates.
+
+\begin{figure}[H]\centering\resizebox{.93\linewidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize,x=1cm,y=1cm]
+\node[font=\bfseries\footnotesize] at (2.6,1.6) {P2-Q};
+\draw[GPFInk!25] (0.0,-1.1)--(5.2,-1.1);
+\node[anchor=east] at (0.0,-1.1) {$ -0.7 $};
+\draw[GPFInk!25] (0.0,0.0)--(5.2,0.0);
+\node[anchor=east] at (0.0,0.0) {$ 0.0 $};
+\draw[GPFInk!25] (0.0,1.1)--(5.2,1.1);
+\node[anchor=east] at (0.0,1.1) {$ 0.7 $};
+\node at (0.65,-1.42) {Raw breakout};
+\node at (4.55,-1.42) {Calibrated breakout};
+\draw[GPFTeal,thick] (0.65,-0.94622)--(4.55,-1.01763);
+\fill[GPFTeal] (0.65,-0.94622) circle (2pt);
+\fill[GPFTeal] (4.55,-1.01763) circle (2pt);
+\draw[GPFRust,dashed,thick] (0.65,0.21459)--(4.55,0.16105);
+\draw[GPFRust,thick] (0.55,0.11459) rectangle (0.75,0.31459000000000004);
+\draw[GPFRust,thick] (4.45,0.06104999999999999) rectangle (4.6499999999999995,0.26105);
+\node[font=\bfseries\footnotesize] at (10.1,1.6) {QD-Q};
+\draw[GPFInk!25] (7.5,-1.1)--(12.7,-1.1);
+\node[anchor=east] at (7.5,-1.1) {$ -0.7 $};
+\draw[GPFInk!25] (7.5,0.0)--(12.7,0.0);
+\node[anchor=east] at (7.5,0.0) {$ 0.0 $};
+\draw[GPFInk!25] (7.5,1.1)--(12.7,1.1);
+\node[anchor=east] at (7.5,1.1) {$ 0.7 $};
+\node at (8.15,-1.42) {Raw breakout};
+\node at (12.05,-1.42) {Calibrated breakout};
+\draw[GPFTeal,thick] (8.15,-0.34847)--(12.05,-0.29092);
+\fill[GPFTeal] (8.15,-0.34847) circle (2pt);
+\fill[GPFTeal] (12.05,-0.29092) circle (2pt);
+\draw[GPFRust,dashed,thick] (8.15,0.33227)--(12.05,0.47131);
+\draw[GPFRust,thick] (8.05,0.23227) rectangle (8.25,0.43227000000000004);
+\draw[GPFRust,thick] (11.950000000000001,0.37131000000000003) rectangle (12.15,0.57131);
+\end{tikzpicture}}
+\caption{Annualised Sharpe differences by calibration setting. Solid lines use raw direction probabilities and dashed lines use calibrated direction probabilities.}
+\end{figure}
+
+\GPFPage
+
+\subsection{Changing one probability scale at a time}
+
+For each pair, S is the first arm's linked Sharpe minus the second's, averaged over matched seeds. Each effect compares S across cells. For example, 10 minus 00 changes breakout calibration at raw direction probabilities. The interaction measures how much the effect of one calibration changes when the other is already active.
+
+\[
+ I=S_{11}-S_{10}-S_{01}+S_{00},\qquad
+ S_{11}-S_{00}=(S_{10}-S_{00})+(S_{01}-S_{00})+I.
+\]
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Sharpe differences and changes with paired seven-day 95\% intervals.}
+\begin{lrbox}{\GPFTable}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Setting or change & P2-Q & QD-Q & P2-QD\\\midrule
+Both raw & -0.602 [-1.423, +0.092] & -0.222 [-0.492, +0.024] & -0.380 [-1.236, +0.374]\\
+Breakout only & -0.648 [-1.388, -0.012] & -0.185 [-0.419, +0.036] & -0.462 [-1.215, +0.174]\\
+Direction only & +0.137 [-0.559, +0.870] & +0.211 [-0.222, +0.642] & -0.075 [-0.709, +0.578]\\
+Both calibrated & +0.102 [-0.524, +0.852] & +0.300 [-0.061, +0.709] & -0.197 [-0.768, +0.435]\\
+\midrule
+10 minus 00 & -0.045 [-0.504, +0.446] & +0.037 [-0.117, +0.220] & -0.082 [-0.550, +0.401]\\
+11 minus 01 & -0.034 [-0.430, +0.448] & +0.088 [-0.211, +0.409] & -0.123 [-0.499, +0.301]\\
+01 minus 00 & +0.739 [-0.102, +1.707] & +0.433 [-0.065, +0.958] & +0.306 [-0.527, +1.255]\\
+11 minus 10 & +0.750 [+0.069, +1.611] & +0.485 [+0.067, +0.928] & +0.265 [-0.395, +1.078]\\
+\midrule
+Interaction & +0.011 [-0.520, +0.622] & +0.052 [-0.278, +0.384] & -0.040 [-0.542, +0.523]\\
+Breakout mean & -0.040 [-0.368, +0.339] & +0.063 [-0.112, +0.264] & -0.102 [-0.430, +0.264]\\
+Direction mean & +0.744 [+0.036, +1.621] & +0.459 [+0.032, +0.923] & +0.285 [-0.406, +1.108]\\
+11 minus 00 & +0.705 [-0.076, +1.712] & +0.522 [+0.081, +1.035] & +0.183 [-0.623, +1.129]\\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\GPFTable>\linewidth\resizebox{\linewidth}{!}{\usebox{\GPFTable}}
+\else\usebox{\GPFTable}\fi\end{table}
+
+The two mean effects average over the two orders of calibration and sum to the total. This divides the interaction equally by convention. The direct P2 minus Q difference equals P2 minus QD plus QD minus Q for each cell. Interval endpoints do not add.
+
+For P2-Q, breakout calibration contributed -0.040 Sharpe units and direction calibration +0.744, averaged across change orders. The breakout effect retains its sign when direction calibration changes. The direction effect retains its sign when breakout calibration changes. The interaction interval includes zero.
+
+For QD-Q, breakout calibration contributed +0.063 Sharpe units and direction calibration +0.459, averaged across change orders. The breakout effect retains its sign when direction calibration changes. The direction effect retains its sign when breakout calibration changes. The interaction interval includes zero.
+
+\begin{figure}[H]\centering\resizebox{.94\linewidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize,x=1cm,y=.55cm]
+\draw[GPFInk!18] (-4.7,.5)--(-4.7,6.5);
+\node[anchor=north] at (-4.7,.46) {$ -1.70 $};
+\draw[GPFInk!18] (-2.35,.5)--(-2.35,6.5);
+\node[anchor=north] at (-2.35,.46) {$ -0.85 $};
+\draw[GPFInk!65] (0.0,.5)--(0.0,6.5);
+\node[anchor=north] at (0.0,.46) {$ 0.00 $};
+\draw[GPFInk!18] (2.35,.5)--(2.35,6.5);
+\node[anchor=north] at (2.35,.46) {$ 0.85 $};
+\draw[GPFInk!18] (4.7,.5)--(4.7,6.5);
+\node[anchor=north] at (4.7,.46) {$ 1.70 $};
+\node[anchor=east,text=GPFTeal] at (-4.84,6) {P2-Q / Breakout mean};
+\draw[GPFTeal,thick] (-1.0166,6)--(0.9359,6);
+\fill[GPFTeal] (-0.10992,6) circle (2.3pt);
+\node[anchor=west] at (4.85,6) {$ -0.040 $};
+\node[anchor=east,text=GPFTeal] at (-4.84,5) {P2-Q / Direction mean};
+\draw[GPFTeal,thick] (0.09946,5)--(4.4815,5);
+\fill[GPFTeal] (2.05801,5) circle (2.3pt);
+\node[anchor=west] at (4.85,5) {$ +0.744 $};
+\node[anchor=east,text=GPFTeal] at (-4.84,4) {P2-Q / Interaction};
+\draw[GPFTeal,thick] (-1.43858,4)--(1.721,4);
+\fill[GPFTeal] (0.03143,4) circle (2.3pt);
+\node[anchor=west] at (4.85,4) {$ +0.011 $};
+\node[anchor=east,text=GPFRust] at (-4.84,3) {QD-Q / Breakout mean};
+\draw[GPFRust,thick] (-0.30958,3)--(0.73039,3);
+\fill[GPFRust] (0.17294,3) circle (2.3pt);
+\node[anchor=west] at (4.85,3) {$ +0.063 $};
+\node[anchor=east,text=GPFRust] at (-4.84,2) {QD-Q / Direction mean};
+\draw[GPFRust,thick] (0.08937,2)--(2.55214,2);
+\fill[GPFRust] (1.26935,2) circle (2.3pt);
+\node[anchor=west] at (4.85,2) {$ +0.459 $};
+\node[anchor=east,text=GPFRust] at (-4.84,1) {QD-Q / Interaction};
+\draw[GPFRust,thick] (-0.76721,1)--(1.06028,1);
+\fill[GPFRust] (0.14337,1) circle (2.3pt);
+\node[anchor=west] at (4.85,1) {$ +0.052 $};
+\end{tikzpicture}}
+\caption{Mean changes and interactions in Sharpe units. Lines show paired 95\% intervals.}
+\end{figure}
+
+\GPFPage
+
+\subsection{Which entries changed after abstention?}
+
+Each cell, year and seed was matched on entry timestamp and side. Skipping a call outside D may free an account for a later D trade. Net counts cannot identify a one-to-one substitution.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Matched and unique entries across three seeds. A is the first arm, B the second.}
+\begin{lrbox}{\GPFTable}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Pair / cell & Common & A only in D & B only in D & B only outside D & Net in D\\\midrule
+QD-Q / 00 & 91,044 & 6,324 & 3,000 & 5,320 & 3,324\\
+QD-Q / 10 & 68,898 & 4,398 & 2,038 & 3,871 & 2,360\\
+QD-Q / 01 & 86,926 & 15,222 & 9,168 & 9,602 & 6,054\\
+QD-Q / 11 & 67,567 & 8,731 & 4,996 & 6,282 & 3,735\\
+\midrule
+P2-QD / 00 & 46,116 & 39,280 & 51,252 & 0 & -11,972\\
+P2-QD / 10 & 37,610 & 27,770 & 35,686 & 0 & -7,916\\
+P2-QD / 01 & 55,338 & 40,980 & 46,810 & 0 & -5,830\\
+P2-QD / 11 & 44,113 & 28,278 & 32,185 & 0 & -3,907\\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\GPFTable>\linewidth\resizebox{\linewidth}{!}{\usebox{\GPFTable}}
+\else\usebox{\GPFTable}\fi\end{table}
+
+Summing log(1 + trade return) gives linked log growth. Common trades cancel. Inside D we subtract unique Q trades from unique QD trades. Outside D only Q enters, so its contribution changes sign. These differences add for log growth alone.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{QD minus Q contributions in cumulative log units, averaged over seeds.}
+\begin{lrbox}{\GPFTable}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Cell & QD only in D & Less Q only in D & Net in D & Outside D & Total\\\midrule
+00 & -0.21030 & +0.12074 & -0.08956 & -0.10419 & -0.19375\\
+10 & -0.12817 & +0.05405 & -0.07412 & -0.07926 & -0.15338\\
+01 & +0.08650 & +0.09680 & +0.18330 & +0.02423 & +0.20752\\
+11 & +0.15965 & +0.10639 & +0.26604 & -0.00969 & +0.25635\\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\GPFTable>\linewidth\resizebox{\linewidth}{!}{\usebox{\GPFTable}}
+\else\usebox{\GPFTable}\fi\end{table}
+
+With both streams calibrated, QD recorded +3,735 net entries in D relative to Q. The changed set of D trades contributed +0.26604 log units, while abstaining elsewhere contributed -0.00969. Those contributions in the raw replay were -0.08956 and -0.10419 respectively.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Why the other account missed an unmatched D trade.}
+\begin{lrbox}{\GPFTable}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Pair / cell & Direction only & State only & Both & Neither\\\midrule
+QD-Q / 00 & 0 & 9,324 & 0 & 0\\
+QD-Q / 10 & 0 & 6,436 & 0 & 0\\
+QD-Q / 01 & 0 & 24,390 & 0 & 0\\
+QD-Q / 11 & 0 & 13,727 & 0 & 0\\
+\midrule
+P2-QD / 00 & 37,582 & 37,939 & 15,011 & 0\\
+P2-QD / 10 & 27,458 & 26,430 & 9,568 & 0\\
+P2-QD / 01 & 30,270 & 43,644 & 13,876 & 0\\
+P2-QD / 11 & 22,848 & 28,586 & 9,029 & 0\\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\GPFTable>\linewidth\resizebox{\linewidth}{!}{\usebox{\GPFTable}}
+\else\usebox{\GPFTable}\fi\end{table}
+
+State includes open positions, pending exits and closing ticks. Inside D, QD and Q call identically. P2 and QD can differ at the direction threshold.
+
+\GPFPage
+
+\subsection{Consistency across years and resampling horizons}
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Annual differences and calibration effects in Sharpe units.}
+\begin{lrbox}{\GPFTable}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Pair / year & 00 & 10 & 01 & 11 & Breakout & Direction & Interaction\\\midrule
+P2-Q / 2023 & +0.217 & +0.304 & +0.191 & -0.347 & -0.225 & -0.338 & -0.625\\
+P2-Q / 2024 & -0.529 & -0.851 & +0.129 & +0.389 & -0.031 & +0.949 & +0.582\\
+P2-Q / 2025 & -1.025 & -0.791 & +0.328 & +0.241 & +0.074 & +1.193 & -0.322\\
+\midrule
+QD-Q / 2023 & +0.285 & +0.120 & +0.495 & +0.221 & -0.219 & +0.155 & -0.109\\
+QD-Q / 2024 & -0.345 & -0.175 & +0.074 & +0.536 & +0.315 & +0.565 & +0.292\\
+QD-Q / 2025 & -0.551 & -0.504 & +0.225 & +0.081 & -0.049 & +0.680 & -0.192\\
+\midrule
+P2-QD / 2023 & -0.068 & +0.184 & -0.303 & -0.568 & -0.006 & -0.493 & -0.517\\
+P2-QD / 2024 & -0.184 & -0.676 & +0.055 & -0.147 & -0.347 & +0.384 & +0.290\\
+P2-QD / 2025 & -0.474 & -0.287 & +0.104 & +0.160 & +0.122 & +0.513 & -0.131\\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\GPFTable>\linewidth\resizebox{\linewidth}{!}{\usebox{\GPFTable}}
+\else\usebox{\GPFTable}\fi\end{table}
+
+For P2-Q, the change from 00 to 11 changes sign across years. The annual values are -0.563, +0.918, +1.266. Sign reversals occurred in the mean breakout and direction effects.
+
+For QD-Q, the change from 00 to 11 changes sign across years. The annual values are -0.064, +0.880, +0.632. Sign reversals occurred in the mean breakout effect.
+
+Annual estimates are descriptive. Linking all years produces a different mean and volatility. Each of 5,000 draws per width resampled contiguous UTC day blocks with replacement inside each year, truncated to that year's length. Matched dates across cells, arms and seeds preserved pairing. All changes were recomputed within each draw.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Pointwise percentile 95\% intervals by block length.}
+\begin{lrbox}{\GPFTable}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Comparison & Three days & Seven days & Fourteen days\\\midrule
+P2-Q / Breakout mean & [-0.386, +0.326] & [-0.368, +0.339] & [-0.374, +0.317]\\
+P2-Q / Direction mean & [+0.005, +1.577] & [+0.036, +1.621] & [+0.056, +1.594]\\
+P2-Q / Interaction & [-0.572, +0.572] & [-0.520, +0.622] & [-0.435, +0.612]\\
+P2-Q / 11 minus 00 & [-0.111, +1.610] & [-0.076, +1.712] & [-0.068, +1.690]\\
+\midrule
+QD-Q / Breakout mean & [-0.120, +0.248] & [-0.112, +0.264] & [-0.083, +0.270]\\
+QD-Q / Direction mean & [+0.031, +0.902] & [+0.032, +0.923] & [+0.056, +0.957]\\
+QD-Q / Interaction & [-0.278, +0.359] & [-0.278, +0.384] & [-0.237, +0.411]\\
+QD-Q / 11 minus 00 & [+0.069, +0.989] & [+0.081, +1.035] & [+0.102, +1.090]\\
+\bottomrule\end{tabular}\end{lrbox}
+\ifdim\wd\GPFTable>\linewidth\resizebox{\linewidth}{!}{\usebox{\GPFTable}}
+\else\usebox{\GPFTable}\fi\end{table}
+
+All comparisons had 5,000 valid draws at each block length.
+
+These comparisons followed inspection of Phase 1E on previously studied years. Their intervals are exploratory and unadjusted for multiple comparisons. The original calibrated P2 minus Q result remains the Phase 1E comparison. The replay cannot establish net profitability, a learned reversion effect or an advantage from nonlinear gating. No calibration setting was selected.
+
+\par\endgroup
+\ifdefined\GatePhaseFEmbedded\else\end{document}\fi

@@ -1,0 +1,12 @@
+[
+  {
+    "path": "logs/production.log",
+    "bytes": 2274965,
+    "expected_sha256": "1ab9a6bb21cc54924a7bc67521a926ab38a1cc89cfac81768b144dd23cb3f8fc",
+    "actual_sha256": "4396eeb9ec1a76408cbee92fc70b22de80a90171f9c97e6ef581d4da684d77b3",
+    "match": false,
+    "explanation": "Archived log is an exact prefix; only archive verification and completion lines were appended after packaging.",
+    "archive_prefix_bytes": 2274731,
+    "local_bytes": 2274965
+  }
+]

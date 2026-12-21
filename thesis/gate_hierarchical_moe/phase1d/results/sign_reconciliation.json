@@ -1,0 +1,16 @@
+{
+  "all_observed_V_hits": 24880,
+  "D_hits": 18461,
+  "D_correct_T": 11502,
+  "A_same_hits": 6397,
+  "A_same_correct_T": 2665,
+  "zero_product_hits": 22,
+  "zero_lower": 13,
+  "nonzero_correct_T": 14167,
+  "nonzero_correct_plus_Z": 15234,
+  "D_low_hits": 2830,
+  "D_low_correct_T": 2139,
+  "D_high_hits": 15631,
+  "D_high_correct_T": 9363,
+  "reference_values_are_hypotheses_only": true
+}

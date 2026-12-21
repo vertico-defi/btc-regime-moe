@@ -1,0 +1,62 @@
+{
+  "all_observed_V_hits": {
+    "expected": 24880,
+    "actual": 24880,
+    "match": true
+  },
+  "D_hits": {
+    "expected": 18461,
+    "actual": 18461,
+    "match": true
+  },
+  "D_correct_T": {
+    "expected": 11502,
+    "actual": 11502,
+    "match": true
+  },
+  "A_same_hits": {
+    "expected": 6397,
+    "actual": 6397,
+    "match": true
+  },
+  "A_same_correct_T": {
+    "expected": 2665,
+    "actual": 2665,
+    "match": true
+  },
+  "zero_product_hits": {
+    "expected": 22,
+    "actual": 22,
+    "match": true
+  },
+  "zero_lower": {
+    "expected": 13,
+    "actual": 13,
+    "match": true
+  },
+  "nonzero_correct_plus_Z": {
+    "expected": 15234,
+    "actual": 15234,
+    "match": true
+  },
+  "D_low_hits": {
+    "expected": 2830,
+    "actual": 2830,
+    "match": true
+  },
+  "D_low_correct_T": {
+    "expected": 2139,
+    "actual": 2139,
+    "match": true
+  },
+  "D_high_hits": {
+    "expected": 15631,
+    "actual": 15631,
+    "match": true
+  },
+  "D_high_correct_T": {
+    "expected": 9363,
+    "actual": 9363,
+    "match": true
+  }
+}

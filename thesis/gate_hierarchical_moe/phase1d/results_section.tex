@@ -1,0 +1,20 @@
+\section{Phase 1D: contextual trend strength}
+The three expanding Gate BTC/USDT expert windows were split into F, W and V with a strict 600.2-second purge. The scalar models were fitted on F and scored on identical observed V hits; W was unused for these comparisons. Results are retrospective and the fitting histories and minute-level outcomes overlap.
+\begin{table}[htbp]
+\centering
+\caption{Paired validation log-loss differences; negative favors the first forecast.}
+\begin{tabular}{lrrr}
+\toprule
+Contrast & Difference & 95\% lower & 95\% upper \\
+\midrule
+P2 - P0 & -0.010552 & -0.013973 & -0.008258 \\
+P1 - P0 & -0.003881 & -0.004922 & -0.002873 \\
+P2 - P1 & -0.006671 & -0.009588 & -0.004797 \\
+P2 - Q & +0.001661 & -0.001780 & +0.004517 \\
+U - P0 & $\approx0$ & $\approx0$ & $\approx0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+The primary P2--P0 contrast favored context-dependent trend strength, but P2 did not clearly outperform the positive-displacement continuation control Q. The additive reversion coefficient in U was zero in every fold. Confidence intervals are conditional seven-day block-bootstrap intervals; they do not establish trading profitability or a Sharpe improvement.
+
+As a dependence sensitivity, P2--P0 was $-0.005218$ per equally weighted cluster across 2,461 clusters, compared with $-0.010552$ per hit. This sensitivity does not filter the decision set.

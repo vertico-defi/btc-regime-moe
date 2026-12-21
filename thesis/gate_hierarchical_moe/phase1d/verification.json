@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "daily_loss_arithmetic": "pass",
+  "all_15_bootstrap_reproductions": "pass",
+  "zero_hit_days": 15,
+  "phase1c_gains": "pass",
+  "inferred_sign_counts": "all_match",
+  "Q_tie_discrepancy": "zero-product V hits have T=0 but Z!=0, so Q predicts non-neutral; not a data discrepancy",
+  "cluster_count": 2461,
+  "U_minus_P0_note": "differences around 1e-16 are floating-point noise"
+}

@@ -1,0 +1,11 @@
+{
+  "annual_paths": 108,
+  "bytes": 754340,
+  "daily_rows": 39456,
+  "file": "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1f_20261220T173246Z/phase1f_calibration_review_small.zip",
+  "fingerprint": "3591a425e92a05192b0cdbf680ece17ae3db4f2a12bdf6d61035a55e87b13f7f",
+  "new": 54,
+  "protocol": "59e70e41004fe2655879c72da5fed9b401a1789befba269652c39a5c4ae2fcc1",
+  "reused": 54,
+  "sha256": "e0d751c822956757339ef8852282f0ca7daa625fc0edd1b544c938ddb2ff56ff"
+}

@@ -1,0 +1,7 @@
+{
+  "unique_exact_source_hit_triggers": 375,
+  "unique_timeout_pairs": 64,
+  "unique_gap_pairs": 0,
+  "all_first_hit_grid_checks_pass": true,
+  "note": "Earlier grid values checked with numerical tolerance; exact trigger compared using Decimal bid and ask."
+}

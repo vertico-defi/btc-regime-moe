@@ -1,0 +1,13 @@
+{
+ "run_id": "phase1_20261218",
+ "seeds": [42, 43, 44], "folds": [1, 2, 3], "arms": 7,
+ "feature_window_returns": 30, "midpoint_grid_ms": 100,
+ "entry_delay_ms": 100, "exit_delay_ms": 100, "horizon_ms": 600000,
+ "barrier_fraction": 0.005, "validation_fraction_elapsed": 0.15,
+ "optimizer": "Adam", "learning_rate": 0.001, "batch_size": 512,
+ "max_epochs": 50, "patience": 6, "min_delta": 1e-7,
+ "calibration_penalty": 0.0001, "direction_trade_cutoff": 0.55,
+ "fees": 0, "device": "CPU", "threads": 1,
+ "primary_contrast": "calibrated nonlinear gate minus affine gate gross annualized Sharpe",
+ "bootstrap_draws": 5000, "bootstrap_block_days": 7, "bootstrap_seed": 20261218
+}

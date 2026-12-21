@@ -1,0 +1,32 @@
+{
+  "phase1_code_hashes_verified": {
+    "decimal_midpoint.py": "c8efc2c2db0e5f091647f9d03ff666829282f94af236007e7ccddd91f652ddd0",
+    "simulator.py": "0beb5fa41840bc8aed4972cd707f0a6efa76518c1ba4e234fc0722fc08fd60e6",
+    "data/midpoint_hashes.json": "0e041694d381e9ca0dd54a7be0177870b97342969c90d7bc67d21f54be9647cb"
+  },
+  "grid_months_match_frozen_hashes": {
+    "2023-11": "4604d3723a00e28233cf05f631bd10377abb5607f17c825dc3d9b726463395d1",
+    "2024-01": "b0122851dc0f3ad8473f84f242f2eebfbc8d68967f4dc54a1d173a0d6f3d62cb",
+    "2024-08": "6926a2cdbc02e03e55290e9249f4a1e878e0157254a289708918f58d5eaca43a"
+  },
+  "source_parquet_fingerprints": {
+    "2023-11": {
+      "path": "<HOME>/TradingUni/orderbooks_100ms_top50/BTCUSDT_spot_orderbook_100ms_top50_2023-11.parquet",
+      "bytes": 5933052797,
+      "sha256": "02a3baad1d42064838115dcff9834e531dd9cfa57fdce23867e2e0259140e0ad",
+      "comparison": "newly computed fingerprint; no previous full Parquet hash available"
+    },
+    "2024-01": {
+      "path": "<HOME>/TradingUni/orderbooks_100ms_top50/BTCUSDT_spot_orderbook_100ms_top50_2024-01.parquet",
+      "bytes": 7391249701,
+      "sha256": "cd6843312c856965f3bd8caf90b7aea5f8a1d3dba8f0fbd432fb6d9cd431fa38",
+      "comparison": "newly computed fingerprint; no previous full Parquet hash available"
+    },
+    "2024-08": {
+      "path": "<HOME>/TradingUni/orderbooks_100ms_top50/BTCUSDT_spot_orderbook_100ms_top50_2024-08.parquet",
+      "bytes": 8295644264,
+      "sha256": "f1fda059d1097a2803662efc1bfb4661797a9fb1b77832b4865b3716d2f9bfa0",
+      "comparison": "newly computed fingerprint; no previous full Parquet hash available"
+    }
+  }
+}

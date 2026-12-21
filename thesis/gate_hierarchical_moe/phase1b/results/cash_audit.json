@@ -1,0 +1,18 @@
+{
+  "replays": 126,
+  "daily_rows": 46032,
+  "unique_invalid_midnights": [
+    "2023-11-20",
+    "2023-12-18",
+    "2024-01-06",
+    "2024-01-11",
+    "2024-02-23",
+    "2024-02-24",
+    "2024-02-25",
+    "2025-03-04"
+  ],
+  "recovered_flat_boundaries": 336,
+  "repaired_daily_rows": 588,
+  "unresolved": [],
+  "ledger_reconciliation": "terminal equity = initial cash plus closed-position pnl, tolerance 1e-8"
+}

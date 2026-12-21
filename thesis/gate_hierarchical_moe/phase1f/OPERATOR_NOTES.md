@@ -1,0 +1,3 @@
+# Phase 1F operation
+
+The supplied installer installed this workspace. Before scientific freezing, its source manifest key lookup was corrected as described in code/AMENDMENTS.md. Because the installer refuses to overwrite a modified installed file, resume this amended run with `bash run_phase1f.sh` from this directory, not by reinstalling the original ZIP. The launcher obtains the existing single-owner lock, rechecks frozen inputs, and resumes committed paths. Monitor with `tail -n 40 -F run.log` and `cat status.json`. The supervisor produces the review archive only after its scientific checks pass; check `ARCHIVE_VERIFIED.json` for the verified result.

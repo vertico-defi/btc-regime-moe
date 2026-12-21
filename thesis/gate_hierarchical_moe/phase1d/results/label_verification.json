@@ -1,0 +1,14 @@
+{
+  "stratified_samples": 60,
+  "classes": [
+    -1,
+    0,
+    1,
+    2
+  ],
+  "folds": 3,
+  "low_high_volatility": true,
+  "exact_source_fallback_for_ambiguous": true,
+  "status": "pass",
+  "future_feature_prefix_test": "pass"
+}

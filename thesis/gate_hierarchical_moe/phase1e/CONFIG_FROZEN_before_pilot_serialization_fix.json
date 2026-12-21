@@ -1,0 +1,250 @@
+{
+  "run_id": "gate_hierarchical_moe_phase1e_20261219T191902Z",
+  "created_utc": "2026-12-19T19:32:41.553241+00:00",
+  "primary": "calibrated linked Sharpe P2-Q",
+  "folds": [
+    1,
+    2,
+    3
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "arms": [
+    "P0",
+    "P1",
+    "P2",
+    "Q",
+    "QD"
+  ],
+  "modes": [
+    "raw",
+    "calibrated"
+  ],
+  "expected_paths": 90,
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 20261219,
+  "bootstrap_blocks_days": [
+    3,
+    7,
+    14
+  ],
+  "fees": 0,
+  "entry_delay_ms": 100,
+  "exit_delay_ms": 100,
+  "horizon_ms": 600000,
+  "barrier_fraction": 0.005,
+  "position_constraints": "short/flat/long; no reversal; one open position",
+  "calibration": "Phase1 C-only positive-slope BFGS, penalty 1e-4; QD inherits Q in D",
+  "source_hashes": {
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold1_seed42/breakout_best.pt": "3a9847e6e254f41cdb9eb2b924b2c116f3c07445303a053d11f2eaf830b4cad5",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold1_seed42/transforms.json": "089c8e532ff285e65cd7e656d4cb5e3fb9ea6b403d91c265f636153b3c176fca",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold1_seed42/predictions_e.npz": "d1220d162ee864071001d06cfe14f2f91013097172bc44490479c8249fb69ecc",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1b_20261219/runs/fold1_seed42/budget50/shared_predictions.npz": "0410f5f80b35b3134cbf47335cdda491ef7257ba5da71228db7ffc2d8f5ae0a8",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold1_seed43/breakout_best.pt": "a04080a451a9385976217a73fadce6c39def60bb562567a94f7e18c62fb115c7",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold1_seed43/transforms.json": "d348b5ad9ec371dd53028d4e32bb7707c96fc5b0b30c840dc94f7a2720a36ee9",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold1_seed43/predictions_e.npz": "9a521b7fbf4f61f4cea053f2b70782002e3f7c41749340aef965aa33cbb86205",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1b_20261219/runs/fold1_seed43/budget50/shared_predictions.npz": "6a5ea585fc79653dac65453b1c554accfc3934ec9c4566f17c39dbe8e1e83a72",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold1_seed44/breakout_best.pt": "c2cbb43c77d26afe1a66a55c47102dbe16bac7943b46032b9a1664297b0e6c60",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold1_seed44/transforms.json": "e8c88e8421dd47d511964445d5bd59aecb276355f4a9351d083d9148c363410e",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold1_seed44/predictions_e.npz": "f6709d19c33126b4ac197862738e0c4623298b24bcb22047bb17dce2ef8faffb",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1b_20261219/runs/fold1_seed44/budget50/shared_predictions.npz": "87502df4247dfadd8a080cb6635ee7e98156adf36b8c1bb7f5a65a1d73fb3c10",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold2_seed42/breakout_best.pt": "676cf2c772205da0677e5b6c9a6a8fa1531949f17ba54c922f2dbb1073aec5d2",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold2_seed42/transforms.json": "fe35935b28536fb5ebd2a5222f6830cb4043d83f32bf4e1f99d2f0bec090bff6",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold2_seed42/predictions_e.npz": "812199daee4cdaa3c496b828563ff9f50044de32cd559ccefd5f6edd43d1390b",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1b_20261219/runs/fold2_seed42/budget50/shared_predictions.npz": "a6ba8ea82baa846b1b0e60658a19f779049d982b1ef457565fcdcaf3761ea7ee",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold2_seed43/breakout_best.pt": "cf77506661d3eec423bf7c6f0040a487418e0c0e820af04650f5fcbfec42d40e",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold2_seed43/transforms.json": "81706c7c3f8c0ce2cd9ce3123e6ee1434b572b24859dd42932b37b48aa56cbc9",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold2_seed43/predictions_e.npz": "9ba5654bb093a21ab34f12de176b89386bb1956ad7dab350a525145c0f362d88",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1b_20261219/runs/fold2_seed43/budget50/shared_predictions.npz": "ddc7e2a5530ba344d4a972eaf75b0872e201060b58013e9c58ee31f35c99e508",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold2_seed44/breakout_best.pt": "7de5990e28559441d344d7fb218b70eaec2760f935e949ff5edf9e046b5e2be3",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold2_seed44/transforms.json": "08d9075f30a4aae0066623c55f15001412b04395129c9da8d59867ce953d4414",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold2_seed44/predictions_e.npz": "14f0afd45364e396ae072f2eef0c3a45e192d1e0e9a865853bab1be898168473",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1b_20261219/runs/fold2_seed44/budget50/shared_predictions.npz": "d91464e3e43a1327b2f0220335beb666fbdd79e7200cbba6982d7b0d12bfda63",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold3_seed42/breakout_best.pt": "47de35722b2b16409e80228e8af2fe029da3530025a31bdee6ba934214a197a4",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold3_seed42/transforms.json": "26301197e63d40bee25025f2ff5f834ac23a988b935d976ff522b81de38505a2",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold3_seed42/predictions_e.npz": "d529ea03e980fede935c111f20736e15d7a5fbb9b482daddd510fddacd41c929",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1b_20261219/runs/fold3_seed42/budget50/shared_predictions.npz": "2a04509c5e3b8b73324d133d505b6d143ccd16a5019f7d94f4213f19d2fd3dd9",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold3_seed43/breakout_best.pt": "5b16ee6da6fc708cdf4078e516d695a35fd502b0d1c0304171134b06aa7acca1",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold3_seed43/transforms.json": "f78a21c0c340c8a3f80fcf937e983a9bc06d14779d6ba47db8c28595b87012d2",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold3_seed43/predictions_e.npz": "9ff65aec86c7f4b39eaf25567a5b236e920f7e58b56775f832ab83855bdc8d16",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1b_20261219/runs/fold3_seed43/budget50/shared_predictions.npz": "d5beb758733ddba46b6ee4a66236d89cf758780ee3e4d9fe98e5c571454452b8",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold3_seed44/breakout_best.pt": "15b61e3b3b79ed61b5d2ad85dcb7d16d00123bc6e9bb9e9cb437660d3bb344de",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold3_seed44/transforms.json": "48f47c7199b1e9519427cdb9908a6a12cf4b0cceddf022c1d4667fbb4fe63ce0",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/runs/phase1/fold3_seed44/predictions_e.npz": "bca1463b8d528992d6cb16c67d75b074cca2ce1ae92e4746a941b336ef844437",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1b_20261219/runs/fold3_seed44/budget50/shared_predictions.npz": "4ba2c3f8e51a094908ba841679fcd17994549e68135da15ece4f7ddfac9d7a7e",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1e_20261219T191902Z/PROTOCOL.md": "aeda967d194eee1dbeda90b7c4b777a839f942f92304bb2f104dcd3bb804f322",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1e_20261219T191902Z/prepare.py": "7b553eb1d128e5a829c2d1dd6be6675035cb1573df90f6113604949ded489c40",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1e_20261219T191902Z/simulator.py": "52e00520b134b3e3047c1245a8d48783705ac7bde4d6f2a1832afdcbfa9e23c7",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1e_20261219T191902Z/replay_stage.py": "d450e91725cf5e205831f0d71be336d6bbb0c450eb2157712e44a0218bc4928f",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1e_20261219T191902Z/pilot.py": "18c8d2e0e0a4c27efb7cfd707a175c002a4806a37d72b5805c834d044cdde9ef",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1e_20261219T191902Z/pilot_worker.py": "836959e779997c14e37a448767bd33663111600356793103ea9d1caf79008a5f",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1e_20261219T191902Z/report.py": "a456b2a8f46c93e77534f53d0e11f29e6cea6487253457b59c07a5ead49551bf",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1e_20261219T191902Z/finalize.py": "4f8a61f55f9d389e78d7458e080f040bacf8dfe612cfbb8349b5125227c60e57",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1e_20261219T191902Z/production.py": "0cf1ffbb5e83f351dda359e9063192d1651655d607bad6e55c67f9fb03998b08",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1e_20261219T191902Z/grid_verify.py": "2957ac73037c8e9c81b55c958431387cbd738ab03814de55520163dcc7050573",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1e_20261219T191902Z/freeze.py": "d6f37626bf01a55bebb35b2e8b5cfe5de418562cf860425315d8616f53991cee",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1e_20261219T191902Z/test_phase1e.py": "e67b1fb7dcb18673131239fe1ff451fecad9da4a78a9341a723a71e19483486a",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1e_20261219T191902Z/test_simulator.py": "e3f9f36a73a2a5b047f083531015612319209e06754cd02601e50afc4b44e24f",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1e_20261219T191902Z/test_simulator_real.py": "1083cca0fccaada7395909362b4da2fbf4ddbabd919ef2a689f1ea9a7efc9027",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1e_20261219T191902Z/test_simulator_reference.py": "2da81d323b77d124d9865f7ba57014250fc67db59c31417b22ca56129a3f504a",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe_phase1d_20261219T175034Z/phase1d_diagnostic_review.zip": "ff19e1e4fd78b9b089ec6e3d3ce82f103190b69bddaf8df0615705061e11231c"
+  },
+  "phase1_split_manifest": {
+    "status": "proposed_before_data_support_checks",
+    "timezone": "UTC",
+    "interval_convention": "half-open",
+    "prefix_P": [
+      "2021-07-01T00:00:00Z",
+      "2022-01-01T00:00:00Z"
+    ],
+    "folds": [
+      {
+        "fold": 1,
+        "A": [
+          "2022-01-01T00:00:00Z",
+          "2022-08-01T00:00:00Z"
+        ],
+        "B": [
+          "2022-08-01T00:00:00Z",
+          "2022-11-01T00:00:00Z"
+        ],
+        "C": [
+          "2022-11-01T00:00:00Z",
+          "2023-01-01T00:00:00Z"
+        ],
+        "E": [
+          "2023-01-01T00:00:00Z",
+          "2024-01-01T00:00:00Z"
+        ]
+      },
+      {
+        "fold": 2,
+        "A": [
+          "2022-01-01T00:00:00Z",
+          "2023-08-01T00:00:00Z"
+        ],
+        "B": [
+          "2023-08-01T00:00:00Z",
+          "2023-11-01T00:00:00Z"
+        ],
+        "C": [
+          "2023-11-01T00:00:00Z",
+          "2024-01-01T00:00:00Z"
+        ],
+        "E": [
+          "2024-01-01T00:00:00Z",
+          "2025-01-01T00:00:00Z"
+        ]
+      },
+      {
+        "fold": 3,
+        "A": [
+          "2022-01-01T00:00:00Z",
+          "2024-08-01T00:00:00Z"
+        ],
+        "B": [
+          "2024-08-01T00:00:00Z",
+          "2024-11-01T00:00:00Z"
+        ],
+        "C": [
+          "2024-11-01T00:00:00Z",
+          "2025-01-01T00:00:00Z"
+        ],
+        "E": [
+          "2025-01-01T00:00:00Z",
+          "2026-01-01T00:00:00Z"
+        ]
+      }
+    ],
+    "comment": "A and B each reserve final 15% elapsed time for validation; strict 600.2-second purge at all supervised boundaries. Verify feasibility before freezing."
+  },
+  "phase1d_cutoffs_and_thresholds": {
+    "splits": [
+      {
+        "fold": 1,
+        "A": [
+          "2022-01-01T00:00:00+00:00",
+          "2022-08-01T00:00:00+00:00"
+        ],
+        "F": [
+          "2022-01-01T00:00:00+00:00",
+          "2022-05-25T03:50:24+00:00"
+        ],
+        "W": [
+          "2022-05-25T03:50:24+00:00",
+          "2022-06-30T04:48:00+00:00"
+        ],
+        "V": [
+          "2022-06-30T04:48:00+00:00",
+          "2022-08-01T00:00:00+00:00"
+        ],
+        "milliseconds": [
+          1640995200000,
+          1653450624000,
+          1656564480000,
+          1659312000000
+        ]
+      },
+      {
+        "fold": 2,
+        "A": [
+          "2022-01-01T00:00:00+00:00",
+          "2023-08-01T00:00:00+00:00"
+        ],
+        "F": [
+          "2022-01-01T00:00:00+00:00",
+          "2023-01-28T08:38:24+00:00"
+        ],
+        "W": [
+          "2023-01-28T08:38:24+00:00",
+          "2023-05-06T10:48:00+00:00"
+        ],
+        "V": [
+          "2023-05-06T10:48:00+00:00",
+          "2023-08-01T00:00:00+00:00"
+        ],
+        "milliseconds": [
+          1640995200000,
+          1674895104000,
+          1683370080000,
+          1690848000000
+        ]
+      },
+      {
+        "fold": 3,
+        "A": [
+          "2022-01-01T00:00:00+00:00",
+          "2024-08-01T00:00:00+00:00"
+        ],
+        "F": [
+          "2022-01-01T00:00:00+00:00",
+          "2023-10-04T05:45:36+00:00"
+        ],
+        "W": [
+          "2023-10-04T05:45:36+00:00",
+          "2024-03-12T13:12:00+00:00"
+        ],
+        "V": [
+          "2024-03-12T13:12:00+00:00",
+          "2024-08-01T00:00:00+00:00"
+        ],
+        "milliseconds": [
+          1640995200000,
+          1696398336000,
+          1710249120000,
+          1722470400000
+        ]
+      }
+    ],
+    "thresholds": {
+      "1": 0.0006248858027786441,
+      "2": 0.0005474742842814806,
+      "3": 0.0004530920283559967
+    }
+  },
+  "python": "3.11.13 (main, Jun  5 2025, 13:12:00) [GCC 11.2.0]",
+  "platform": "Linux-6.12.25-amd64-x86_64-with-glibc2.43"
+}

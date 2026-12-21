@@ -1,0 +1,18 @@
+{
+  "scope": "retrospective development only; no training",
+  "fit_checkpoints": 72,
+  "epoch_history_matched": 8345,
+  "saved_replays_reconciled": 144,
+  "real_segment_replayed_arms": 4,
+  "real_segment_fills_per_arm": 55,
+  "aug05_accounts": 12,
+  "aug05_unique_entry_exit_source_quotes": 875,
+  "aug05_exact_source_hit_triggers": 375,
+  "aug05_invalid_grid_slots": 0,
+  "archive_consumed_files_checked": 467,
+  "frozen_dependencies_checked": 46,
+  "unresolved_integrity_mismatches": 0,
+  "explained_difference": "production.log archive member is an exact prefix; completion lines appended after packaging",
+  "unavailable": ["recorded gradient norms", "historical initialization and per-epoch shuffle hashes", "independent replay implementation", "local feed receipt timestamps", "fresh confirmation"],
+  "original_phase1b_report_latex": "pdflatex failed; this audit does not claim that report compiled"
+}

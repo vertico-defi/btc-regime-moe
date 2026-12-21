@@ -1,0 +1,5 @@
+# Reproduction
+
+All scripts are read-only with respect to the completed Phase 1 and Phase 1B experiments. They require the original workspace paths, the existing `../macrohft_benchmark/.venv311/bin/python` environment, NumPy, pandas, PyTorch, SciPy and PyArrow, and the original local datasets. Source hash manifests are in `results/`. Set `PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1` and run each script with `nice -n 19 ionice -c 3` if reproducing alongside MacroHFT.
+
+`diagnostics.py` creates forecast, signal, reliability, paired daily loss, fit and epoch outputs. `accounting.py` checks the saved paths and 5-Aug fills. `behavior.py` summarizes realized entries. `replay_check.py` repeats the fixed three-day replay. `verify_epoch_histories.py`, `additional_checks.py`, `verify_hashes.py`, `verify_market_hashes.py`, and `verify_aug05_hits.py` produce their respective verification artifacts. The standalone ZIP contains the resulting compact tables, not raw books, per-origin forecasts, full ledgers or checkpoints.

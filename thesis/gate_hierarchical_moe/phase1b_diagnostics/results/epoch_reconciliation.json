@@ -1,0 +1,7 @@
+{
+  "checkpoint_epochs": 8345,
+  "matched": 8345,
+  "missing_log_epochs": [],
+  "mismatches": [],
+  "note": "training losses are online changing-weight minibatch means; fixed-checkpoint training evaluation and gradients were not recorded."
+}

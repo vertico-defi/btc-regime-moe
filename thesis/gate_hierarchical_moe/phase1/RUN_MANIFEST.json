@@ -1,0 +1,40 @@
+{
+  "run_id": "phase1_20261218",
+  "frozen_utc": "2026-12-18T13:26:52.940339+00:00",
+  "python": "3.11.13 (main, Jun  5 2025, 13:12:00) [GCC 11.2.0]",
+  "platform": "Linux-6.12.25-amd64-x86_64-with-glibc2.43",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "device": "cpu",
+  "epochs": 50,
+  "arms": 7,
+  "folds": 3,
+  "replays": [
+    "raw",
+    "calibrated"
+  ],
+  "files": {
+    "SOURCE_PROTOCOL.md": "a52deb99c89bd223f06cc5e0bd106e8186d12d0130ebe31640562e3db1d6a9a1",
+    "PROTOCOL.md": "185645cb8fc4ee88539645edd396b8ad3925b2bc7ce71fa7a56c207008115271",
+    "resolved_config.json": "b981438adb4c696d980e57f0d4d38df7d7820077ab4c7217459889f1b558dd03",
+    "split_manifest.json": "cbdfd3feb9ebab31790df98474126f04c9c62527ad562691964a3cb876fef28f",
+    "aggregation.py": "3a2e89f5d379be2428dd318ffc5c2ebedc8f6196045f1f1ad2a697794b873543",
+    "chronology.py": "5d2bc0c658fa6f0c9c1281ee63f620b7d651db5365ebc646e4d490d23ad3d376",
+    "features.py": "3998d8b6789030be61faca7ec07542264dc851c4595209bdab4e5af005cc7fa7",
+    "decimal_midpoint.py": "c8efc2c2db0e5f091647f9d03ff666829282f94af236007e7ccddd91f652ddd0",
+    "simulator.py": "0beb5fa41840bc8aed4972cd707f0a6efa76518c1ba4e234fc0722fc08fd60e6",
+    "phase1_models.py": "74eee052126621ef2f416973d036265ed0c71e2161a5a4b0d2856e7074630629",
+    "integration_training.py": "61dc2106b4b581af8c6119e065d900d0ad6146e41ee2d71b8590708b85c84733",
+    "evaluation.py": "5be67490b6dcdbb02e150849e8d0e614898ef8454fcf3daff9c2d388bd6f74f1",
+    "run_full.py": "4d01308a571d07febe18616783a0ec966183414499d360696a590b750a57cad4",
+    "generate_review.py": "d83ce033d1b4ed7f75c54a148c1dc43eca191d1b84f085814ac6a1111101d6dd",
+    "report_results.py": "0c39916d87829da05cd5a87344e39d7ed389e202842d3029c15c5f93b39fddb2",
+    "data/midpoint_hashes.json": "0e041694d381e9ca0dd54a7be0177870b97342969c90d7bc67d21f54be9647cb",
+    "data/phase0_corrected.csv": "8e98702db26f364985e5d0ac5999c1dd8ee40a229e95f95a7df61834184670d4",
+    "data/features.csv": "9e0c21e07731e04d7cce35d684557920f71a6e4dc5c4609434004449d639580d",
+    "data/phase0_precision_resolved.json": "1a5ebc2552cd9f72f88291caf3df7aa01eadb5a891c3a063ff128f404dd03e47"
+  }
+}

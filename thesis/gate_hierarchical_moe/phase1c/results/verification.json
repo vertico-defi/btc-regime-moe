@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "folds": 3,
+  "pooled_hits": 18461,
+  "pooled_estimate": 0.0,
+  "W_nesting": true,
+  "exact_neutral": true,
+  "code_hash_match": true,
+  "validation_dates_disjoint": true
+}

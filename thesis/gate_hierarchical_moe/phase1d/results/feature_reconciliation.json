@@ -1,0 +1,15 @@
+{
+  "eligible_minutes": 1298787,
+  "grid_historical_month_hashes_verified": 32,
+  "max_abs_T": 8.881784197001252e-16,
+  "max_abs_Z": 3.552713678800501e-15,
+  "max_abs_logvol": 1.7763568394002505e-15,
+  "nonfinite": 0,
+  "economic_sign_mismatches": 0,
+  "mismatch_examples": [],
+  "zero_T": 9214,
+  "zero_Z": 5,
+  "zero_volatility": 71,
+  "newest_feature_time": "exact decision timestamp t; source snapshot grid is as-of t, exchange timestamp not local receipt",
+  "input_offsets": "31 minute endpoints t-30 to t; fine-grid continuity from t-30 to t"
+}

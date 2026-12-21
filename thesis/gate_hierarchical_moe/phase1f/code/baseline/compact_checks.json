@@ -1,0 +1,9 @@
+{
+  "archive": "5823dfe117d9104404107bef63a4d8fc87638bcab838ac1f27700e2919a106df",
+  "archived_annual_summaries_reconciled": 54,
+  "archived_daily_rows": 19728,
+  "manifest_members": 54,
+  "paired_old_intervals": 18,
+  "recorded_grid_months": 43,
+  "scope": "Aggregate arithmetic only. No raw-data or per-trade validation claimed by this stage."
+}

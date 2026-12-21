@@ -1,0 +1,7 @@
+{
+  "phase1_manifest_sha256": "f332fe6bb95e30f32314eaf6e15e6790a3883d88ef8574e8710ac0c361b062bf",
+  "phase1b_protocol_sha256": "3e322b53c2909c74aa5a709adce5e375317548a4244d8d939c500398fd99b18e",
+  "checked_files": 19,
+  "failed": [],
+  "note": "split_manifest.json marked proposed, but its exact SHA-256 is present in the frozen pre-training manifest and was consumed by run_full.py; confirm chronology from code and log."
+}

@@ -1,0 +1,5 @@
+{
+  "unique_entry_exit_slots": 875,
+  "max_midpoint_difference_usdt": 7.275957614183426e-12,
+  "note": "all unique entry and exit prices checked against Gate source Decimal rows, not every intervening quote"
+}

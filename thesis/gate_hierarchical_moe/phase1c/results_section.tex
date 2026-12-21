@@ -1,0 +1,21 @@
+\section{Phase 1C: conditional reversion diagnostic}
+The analysis used the three original expanding Gate BTC/USDT expert windows, split chronologically into fitting, mixture-weight and validation periods with a strict 600.2-second boundary purge. All results are retrospective. The signed trend and reversion probabilities were $P=\sigma(hT)$ and $M=\sigma(-gZ)$ with $h,g\geq0$. The validation comparison was $R-S$, where $S$ shrinks $P$ toward $0.5$ and $R$ additionally permits $M$ with nonnegative simplex weights.
+
+\begin{table}[htbp]
+\centering
+\caption{Fitted nonnegative scalar gains by population and fold.}
+\begin{tabular}{lrrrrrr}
+\toprule
+Population & $h_1$ & $g_1$ & $h_2$ & $g_2$ & $h_3$ & $g_3$ \\
+\midrule
+disagree & 0.1907 & 0.0000 & 0.2280 & 0.0000 & 0.2887 & 0.0000 \\
+agree & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+all & 0.1582 & 0.0000 & 0.1899 & 0.0000 & 0.2445 & 0.0000 \\
+disagree\_low & 0.4849 & 0.0000 & 0.6090 & 0.0000 & 0.9117 & 0.0000 \\
+disagree\_high & 0.1376 & 0.0000 & 0.1807 & 0.0000 & 0.2379 & 0.0000 \\
+agree\_low & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+agree\_high & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+On 18,461 disagreement validation hits, $R-S=0.000000$ with a conditional seven-day block-bootstrap 95\% interval $[0.000000,0.000000]$. This interval is degenerate because every fitted reversion gain was zero, making $R$ and $S$ identical; the reversion weight is unidentified. It does not show that displacement contains no information under another model. The fitting histories overlap and the minute-level outcomes overlap, so the results do not imply independent replications or trading performance.

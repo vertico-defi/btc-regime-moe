@@ -1,0 +1,11 @@
+{
+  "primary": "R_minus_S_on_disagreement_validation_hits",
+  "estimate": 0.0,
+  "lower_95": 0.0,
+  "upper_95": 0.0,
+  "draws": 5000,
+  "valid_draws": 5000,
+  "undefined_draws": 0,
+  "validation_hits": 18461,
+  "interpretation": "conditional on fitted parameters; folds have overlapping training histories"
+}

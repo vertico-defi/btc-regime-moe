@@ -1,0 +1,114 @@
+{
+  "protocol_sha256": "c67ed429d895a7c586454d15aa741af0ce4186b191b01252483c65fc3191d714",
+  "study_sha256": "0b7be0dc405d3438e971365ca6d0c361d4615d972b8a373d39ace097afc1f2ae",
+  "models_sha256": "1400542a6bfeabeb27a2c4faed0b558a59409333878e6638539eddead870dff4",
+  "tests_sha256": "7ca7e3f21163955b835928ddcb8f540e73ac25833bc47ffae2ad14658ed68a10",
+  "phase1c_zip_sha256": "67e8d20c381f99096fd3bfdd277c2bed6ba0b57a9f55b0f42fc5d23ed5f63cae",
+  "phase1c_config_sha256": "de1d9d6b2f16822198279542d82d0aa1db54bea9054edebd53a59c5c47d93a0d",
+  "phase1c_splits_sha256": "129fcae417060e48161e44a82f879074da90667b0a600a4bdd242e48f4426643",
+  "inputs": {
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/split_manifest.json": "cbdfd3feb9ebab31790df98474126f04c9c62527ad562691964a3cb876fef28f",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/data/phase0_corrected.csv": "8e98702db26f364985e5d0ac5999c1dd8ee40a229e95f95a7df61834184670d4",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/data/features.csv": "9e0c21e07731e04d7cce35d684557920f71a6e4dc5c4609434004449d639580d"
+  },
+  "splits": [
+    {
+      "fold": 1,
+      "A": [
+        "2022-01-01T00:00:00+00:00",
+        "2022-08-01T00:00:00+00:00"
+      ],
+      "F": [
+        "2022-01-01T00:00:00+00:00",
+        "2022-05-25T03:50:24+00:00"
+      ],
+      "W": [
+        "2022-05-25T03:50:24+00:00",
+        "2022-06-30T04:48:00+00:00"
+      ],
+      "V": [
+        "2022-06-30T04:48:00+00:00",
+        "2022-08-01T00:00:00+00:00"
+      ],
+      "milliseconds": [
+        1640995200000,
+        1653450624000,
+        1656564480000,
+        1659312000000
+      ]
+    },
+    {
+      "fold": 2,
+      "A": [
+        "2022-01-01T00:00:00+00:00",
+        "2023-08-01T00:00:00+00:00"
+      ],
+      "F": [
+        "2022-01-01T00:00:00+00:00",
+        "2023-01-28T08:38:24+00:00"
+      ],
+      "W": [
+        "2023-01-28T08:38:24+00:00",
+        "2023-05-06T10:48:00+00:00"
+      ],
+      "V": [
+        "2023-05-06T10:48:00+00:00",
+        "2023-08-01T00:00:00+00:00"
+      ],
+      "milliseconds": [
+        1640995200000,
+        1674895104000,
+        1683370080000,
+        1690848000000
+      ]
+    },
+    {
+      "fold": 3,
+      "A": [
+        "2022-01-01T00:00:00+00:00",
+        "2024-08-01T00:00:00+00:00"
+      ],
+      "F": [
+        "2022-01-01T00:00:00+00:00",
+        "2023-10-04T05:45:36+00:00"
+      ],
+      "W": [
+        "2023-10-04T05:45:36+00:00",
+        "2024-03-12T13:12:00+00:00"
+      ],
+      "V": [
+        "2024-03-12T13:12:00+00:00",
+        "2024-08-01T00:00:00+00:00"
+      ],
+      "milliseconds": [
+        1640995200000,
+        1696398336000,
+        1710249120000,
+        1722470400000
+      ]
+    }
+  ],
+  "thresholds": {
+    "1": 0.0006248858027786441,
+    "2": 0.0005474742842814806,
+    "3": 0.0004530920283559967
+  },
+  "purge_ms": 600200,
+  "loss_floor": 1e-12,
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 20261219,
+  "bootstrap_widths": [
+    3,
+    7,
+    14
+  ],
+  "group_rule": "D:T*Z>0; A_same:T*Z<0; ties separate; low volatility <= F median",
+  "P1_P2_zero_products": 0.5,
+  "loss": "natural log, unpenalized",
+  "solver": "brentq scalar; L-BFGS-B plus axes/origin and KKT check; signed-margin separation test",
+  "python": "3.11.13 (main, Jun  5 2025, 13:12:00) [GCC 11.2.0]",
+  "platform": "Linux-6.12.25-amd64-x86_64-with-glibc2.43",
+  "numpy": "1.26.4",
+  "pandas": "2.3.3",
+  "scipy": "1.17.1"
+}

@@ -1,0 +1,6 @@
+{
+  "grid_slots": 864000,
+  "invalid_slots": 0,
+  "gaps": [],
+  "note": "cache invalidates stale and duplicate rows but does not preserve their individual reason"
+}

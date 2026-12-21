@@ -1,0 +1,112 @@
+{
+  "protocol_sha256": "babe74b25afbf24e80272b46543f8f26c889a86a075161ba643d6cf195f5414f",
+  "study_sha256": "c64a8d7713e5b720299d2cd212468c17bd466ff1acc0075eb0230be562a70c26",
+  "tests_sha256": "1280dcf7f4cb099604d2ae81706a5aeb74f014b205814074de71ae76479d3efc",
+  "input_hashes": {
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/split_manifest.json": "cbdfd3feb9ebab31790df98474126f04c9c62527ad562691964a3cb876fef28f",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/data/phase0_corrected.csv": "8e98702db26f364985e5d0ac5999c1dd8ee40a229e95f95a7df61834184670d4",
+    "<HOME>/TradingUni/experiments/gate_hierarchical_moe/data/features.csv": "9e0c21e07731e04d7cce35d684557920f71a6e4dc5c4609434004449d639580d"
+  },
+  "baseline_manifest_sha256": "f332fe6bb95e30f32314eaf6e15e6790a3883d88ef8574e8710ac0c361b062bf",
+  "phase1b_manifest_sha256": "248032a4faea90126e8f607283b5853800a6191989ad3b13f0c7da877d9b3e2a",
+  "feature_source_sha256": "3998d8b6789030be61faca7ec07542264dc851c4595209bdab4e5af005cc7fa7",
+  "grid_manifest_sha256": "0e041694d381e9ca0dd54a7be0177870b97342969c90d7bc67d21f54be9647cb",
+  "epsilon_feature": 1e-08,
+  "epsilon_log": 1e-12,
+  "bootstrap_seed": 20261219,
+  "bootstrap_draws": 5000,
+  "block_days": 7,
+  "groups": [
+    "disagree",
+    "agree",
+    "all",
+    "disagree_low",
+    "disagree_high",
+    "agree_low",
+    "agree_high"
+  ],
+  "splits": [
+    {
+      "fold": 1,
+      "A": [
+        "2022-01-01T00:00:00+00:00",
+        "2022-08-01T00:00:00+00:00"
+      ],
+      "F": [
+        "2022-01-01T00:00:00+00:00",
+        "2022-05-25T03:50:24+00:00"
+      ],
+      "W": [
+        "2022-05-25T03:50:24+00:00",
+        "2022-06-30T04:48:00+00:00"
+      ],
+      "V": [
+        "2022-06-30T04:48:00+00:00",
+        "2022-08-01T00:00:00+00:00"
+      ],
+      "milliseconds": [
+        1640995200000,
+        1653450624000,
+        1656564480000,
+        1659312000000
+      ]
+    },
+    {
+      "fold": 2,
+      "A": [
+        "2022-01-01T00:00:00+00:00",
+        "2023-08-01T00:00:00+00:00"
+      ],
+      "F": [
+        "2022-01-01T00:00:00+00:00",
+        "2023-01-28T08:38:24+00:00"
+      ],
+      "W": [
+        "2023-01-28T08:38:24+00:00",
+        "2023-05-06T10:48:00+00:00"
+      ],
+      "V": [
+        "2023-05-06T10:48:00+00:00",
+        "2023-08-01T00:00:00+00:00"
+      ],
+      "milliseconds": [
+        1640995200000,
+        1674895104000,
+        1683370080000,
+        1690848000000
+      ]
+    },
+    {
+      "fold": 3,
+      "A": [
+        "2022-01-01T00:00:00+00:00",
+        "2024-08-01T00:00:00+00:00"
+      ],
+      "F": [
+        "2022-01-01T00:00:00+00:00",
+        "2023-10-04T05:45:36+00:00"
+      ],
+      "W": [
+        "2023-10-04T05:45:36+00:00",
+        "2024-03-12T13:12:00+00:00"
+      ],
+      "V": [
+        "2024-03-12T13:12:00+00:00",
+        "2024-08-01T00:00:00+00:00"
+      ],
+      "milliseconds": [
+        1640995200000,
+        1696398336000,
+        1710249120000,
+        1722470400000
+      ]
+    }
+  ],
+  "validation_only_reporting": true,
+  "cluster_rule": "merge touching or overlapping scheduled [t+100ms,t+600100ms] windows among observed hits within each fold/block/group",
+  "python": "3.11.13 (main, Jun  5 2025, 13:12:00) [GCC 11.2.0]",
+  "platform": "Linux-6.12.25-amd64-x86_64-with-glibc2.43",
+  "numpy": "1.26.4",
+  "pandas": "2.3.3",
+  "scipy": "1.17.1"
+}

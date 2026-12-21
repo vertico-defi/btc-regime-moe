@@ -1,0 +1,9 @@
+# Pre-scoring amendment
+
+The first preparation run stopped before E scoring with `KeyError: phase1b_manifest_sha256`: the Phase 1D configuration records the Phase 1C config hash, while the Phase 1B manifest hash is nested in that verified Phase 1C config. `prepare.py` was corrected to read the hash from its actual location. No estimand, model, date, threshold or execution rule changed. The original frozen configuration and error remain in this directory and `run.log`; the completed 43-month grid verification is reused.
+
+Before any E replay or scoring, `report.py` was amended to assert the breakout series is identical across all five arms and to export the two prespecified exceptional dates. The earlier frozen configuration is retained. Forecast preparation is unaffected; no direction gain, C calibration, action or selection rule changed. The configuration is refrozen before pilot scoring.
+
+Before any Phase 1E pilot or evaluation replay, corrected Python import precedence so the replay resolves the local audited simulator with fine-grid extrema rather than the historical unextended module. The feature preparation imports are semantically unchanged. Added explicit pilot verification of the simulator path and extrema, and represented undefined precision and plot intervals as unavailable. The preceding frozen manifest is preserved. No comparative E results were inspected.
+
+The first real-data pilot stopped while comparing the in-memory restarted result (tuples) to the saved reference JSON (lists). Comparison of both persisted JSON records showed they matched except for measured elapsed seconds. The restart check now compares the two persisted records; the first attempt and traceback remain in the pilot directory and run log. No production paths were scored or thresholds changed.
