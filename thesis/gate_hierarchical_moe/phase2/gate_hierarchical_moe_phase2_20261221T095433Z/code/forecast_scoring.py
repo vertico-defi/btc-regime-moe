@@ -14,8 +14,10 @@ def score(b,p,outcome,observed,subset=None,cutoff=None):
  result={'eligible':int(q.sum()),'observed':n,'censored':int((q&~obs).sum()),'hits':nh,'upper':int((hit&upper).sum()),'lower':int((hit&lower).sum()),'ties':int((hit&(p==.5)).sum()),'non_tie':int(calls.sum()),'non_tie_coverage':_ratio(int(calls.sum()),nh),'accuracy':_ratio(tp+tn,tp+tn+fp+fn),'tp':tp,'fp':fp,'fn':fn,'tn':tn,'precision_upper':precision,'recall_upper':recall,'F1_upper':f1,'selective_calls':int(sel.sum()),'selective_coverage':_ratio(int(sel.sum()),nh),'selective_accuracy':_ratio(stp+stn,int(sel.sum())),'selective_tp':stp,'selective_fp':sfp,'selective_fn':sfn,'selective_tn':stn,'selective_precision_upper':_ratio(stp,stp+sfp),'selective_recall_upper':_ratio(stp,stp+sfn),'selective_F1_upper':_ratio(2*stp,2*stp+sfp+sfn),'direction_log_loss':float(-np.log(np.clip(np.where(upper[hit],p[hit],1-p[hit]),eps,1)).mean()) if nh else None,'direction_brier':float(np.square(p[hit]-tgt).mean()) if nh else None,'joint_log_loss':float(-np.log(np.clip(prob,eps,1)).mean()) if n else None,'joint_brier':float(np.square(joint-target).sum(axis=1).mean()) if n else None,'breakout_log_loss':float(-np.log(np.clip(np.where(bhit[use],b[use],1-b[use]),eps,1)).mean()) if n else None,'breakout_brier':float(np.square(b[use]-bhit[use].astype(float)).mean()) if n else None}
  if cutoff is not None:
   if not 0<cutoff<1:raise ValueError('invalid breakout threshold')
-  bp=use&(b>=cutoff);result.update(breakout_cutoff=float(cutoff),breakout_positive=int(bp.sum()),breakout_true_positive=int((bp&bhit).sum()),breakout_false_positive=int((bp&~bhit).sum()),breakout_false_negative=int((use&(b<cutoff)&bhit).sum()))
- bins=np.minimum((p*10).astype(np.int64),9);reliability=[]
- for i in range(10):
-  mask=hit&(bins==i);c=int(mask.sum());reliability.append({'bin':i,'count':c,'mean_probability':float(p[mask].mean()) if c else None,'upper_fraction':float(upper[mask].mean()) if c else None})
+  bp=use&(b>=cutoff);btp=int((bp&bhit).sum());bfp=int((bp&~bhit).sum());bfn=int((use&(b<cutoff)&bhit).sum());btn=int((use&(b<cutoff)&~bhit).sum());result.update(breakout_cutoff=float(cutoff),breakout_positive=int(bp.sum()),breakout_true_positive=btp,breakout_false_positive=bfp,breakout_false_negative=bfn,breakout_true_negative=btn,breakout_precision=_ratio(btp,btp+bfp),breakout_recall=_ratio(btp,btp+bfn),breakout_F1=_ratio(2*btp,2*btp+bfp+bfn),breakout_accuracy=_ratio(btp+btn,n))
+ reliability=[]
+ for kind,values,maskbase,target in (('direction',p,hit,upper),('breakout',b,use,bhit)):
+  bins=np.minimum((values*10).astype(np.int64),9)
+  for i in range(10):
+   mask=maskbase&(bins==i);c=int(mask.sum());reliability.append({'kind':kind,'bin':i,'count':c,'mean_probability':float(values[mask].mean()) if c else None,'observed_fraction':float(target[mask].mean()) if c else None})
  return result,reliability

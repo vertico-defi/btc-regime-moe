@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "fixture": "isolated subset of fold1 B-fit and B-validation",
+  "fit_hits": 256,
+  "validation_hits": 64,
+  "epochs": 5,
+  "interrupted_after_epoch": 2,
+  "histories_weights_and_predictions_identical": true,
+  "production_fits_modified": false,
+  "E_outcomes_accessed": false
+}
