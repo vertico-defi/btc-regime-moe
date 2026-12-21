@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "annual_accounts": 81,
+  "linked_accounts": 27,
+  "daily_rows": 29592,
+  "N_equals_N0_and_A_equals_A0": "economic and trace exact per account",
+  "M_sharpe": "undefined when constant",
+  "no_opposite_N_fills": true,
+  "config_sha256": "dea6ce5e062356c1ef34612053acec8c61746cffccec9a5d54fbe52d1cf55bb5"
+}

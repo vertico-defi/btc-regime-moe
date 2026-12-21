@@ -1,3 +1,3 @@
-# Phase 2 status
+# Phase 2 complete
 
-The full protocol configuration is frozen, and the seven-day nine-arm Phase 2 pilot passed accounting, neutral identity and replay-resume checks. Annual production is in progress. Read `status.json` and `run_remaining.log` for current progress; final evaluation and archive verification are pending.
+The 81 annual accounts, 27 linked accounts, paired evaluation and compact archive have passed the recorded checks. See ARCHIVE_VERIFIED.json and review/REPORT.md. Git delivery is tracked separately in github_final_status.json.
