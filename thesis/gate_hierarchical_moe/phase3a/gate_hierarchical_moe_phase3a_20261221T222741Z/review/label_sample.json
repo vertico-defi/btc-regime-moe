@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "seed": 20261219,
+  "samples_by_fold": [
+    {
+      "fold": 1,
+      "sample_count": 256,
+      "censored": 2
+    },
+    {
+      "fold": 2,
+      "sample_count": 256,
+      "censored": 1
+    },
+    {
+      "fold": 3,
+      "sample_count": 256,
+      "censored": 1
+    }
+  ],
+  "no_reserved_quotes": true
+}
