@@ -11,3 +11,7 @@ The independent `repairs/phase3a_publication_watcher.py` waits for the verified 
 The repair is outside the frozen scientific code. Its source checksums are recorded in `repairs/PUBLICATION_REPAIR_SHA256.txt`.
 
 At activation, the supplement, watcher and tests respectively had SHA-256 digests `2e4e2de7f18b178b5b0988d761c20263ca69c15e9d3192654e5b9e43d0f39fad`, `c227dbfb864752d03e2d92ac151da6f09f9f14d6321994ec5ffc036e66122ec1` and `d64b6eeadbd60bf848b50e69c67604e23691eba08ebf893a5698b775a53a8a15`.
+
+## Thesis interpretation clarification, 2026-12-22
+
+After the verified statistical tables were available, the report and LaTeX section were supplemented with the observed U reproduction, within-bank expert diversity, 2025 returns, exit contributions and an explicit recommendation on whether to prioritize top-two routing. This is a reporting-only clarification derived from the already verified aggregate tables; the frozen design, fits, replays, statistical calculations and input data are unchanged. The compact archive was rebuilt atomically and its independent checks and LaTeX compilation were rerun, followed by a scoped publication of the updated text and aggregate tables.

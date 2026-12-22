@@ -1,11 +1,11 @@
 {
-  "status": "Phase 3A final_status",
+  "status": "Phase 3A final_results_complete",
   "files": [
     {
       "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/AMENDMENTS.md",
       "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/AMENDMENTS.md",
-      "source_sha256": "450d31775dacb5d4a7b70ea8267411265869ad1d735a59a08984da404e219dd4",
-      "export_sha256": "450d31775dacb5d4a7b70ea8267411265869ad1d735a59a08984da404e219dd4",
+      "source_sha256": "ce931affd0e2cb43d97442841256c89768036a4f8e13df34f0278b4133ab4a37",
+      "export_sha256": "ce931affd0e2cb43d97442841256c89768036a4f8e13df34f0278b4133ab4a37",
       "treatment": "unchanged"
     },
     {
@@ -508,8 +508,8 @@
     {
       "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/review/REPORT.md",
       "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/review/REPORT.md",
-      "source_sha256": "563073c37ee7055f827b6ee0e21a15a1bee49a8944cd5028b4a4d47815ede9bd",
-      "export_sha256": "563073c37ee7055f827b6ee0e21a15a1bee49a8944cd5028b4a4d47815ede9bd",
+      "source_sha256": "3ed5959847f50406cb0440d91bde37a15f5d9ae503270316f9c64122fcc65af1",
+      "export_sha256": "3ed5959847f50406cb0440d91bde37a15f5d9ae503270316f9c64122fcc65af1",
       "treatment": "unchanged"
     },
     {
@@ -634,8 +634,8 @@
     {
       "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/review/results_section.tex",
       "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/review/results_section.tex",
-      "source_sha256": "478b58f3232a9027350bae64235fbfc4eb2d81abd8590931a8819617a62e3219",
-      "export_sha256": "478b58f3232a9027350bae64235fbfc4eb2d81abd8590931a8819617a62e3219",
+      "source_sha256": "6963cfa70fba4d8a3eb6abeb208d90218368789112ee2b3f8d89eb25c2fe9b62",
+      "export_sha256": "6963cfa70fba4d8a3eb6abeb208d90218368789112ee2b3f8d89eb25c2fe9b62",
       "treatment": "unchanged"
     },
     {
