@@ -54,6 +54,7 @@ def fit(fold,seed,model_id,train,validation,*,fingerprint,checkpoint_dir,max_epo
   else:stale+=1
   history.append({'epoch':epoch,'train_loss':summed/len(tr[0]),'validation_loss':vl,'gradient_norm_max':gradmax,'probability_spread':spread,'saturation':saturation,'updates':updates})
   state={'spec':spec,'epoch':epoch,'model':net.state_dict(),'optimizer':opt.state_dict(),'best_state':best_state,'best_loss':best,'best_epoch':best_epoch,'stale':stale,'history':history,'updates':updates,'sampler_rng':gen.get_state(),'torch_rng':torch.get_rng_state(),'numpy_rng':np.random.get_state(),'python_rng':random.getstate()};filename=f'epoch_{epoch:03d}.pt';target=path/filename;tmp=path/(filename+'.tmp');torch.save(state,tmp);os.replace(tmp,target);atomic_json(head,{'file':filename,'sha256':sha(target),'epoch':epoch,'fingerprint':fingerprint})
+  print('FIT_CHECKPOINT',fold,seed,model_id,'epoch',epoch,'best_epoch',best_epoch,'updates',updates,flush=True)
   if interrupt_after==epoch:raise InterruptedError('isolated checkpoint interruption')
  if best_state is None:raise ArithmeticError('no selected model')
  net.load_state_dict(best_state);net.eval();return net,{'best_epoch':best_epoch,'best_loss':best,'final_epoch':len(history),'cap_hit':len(history)==max_epochs,'history':history,'updates':updates}

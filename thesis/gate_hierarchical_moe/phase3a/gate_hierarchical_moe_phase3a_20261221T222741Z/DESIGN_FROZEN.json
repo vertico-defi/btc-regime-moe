@@ -1,0 +1,698 @@
+{
+  "arms": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "F",
+    "K",
+    "A",
+    "N",
+    "S",
+    "U"
+  ],
+  "code_sha256": {
+    "allocators.py": "77180e65df5d08d2d0ef6bcd28f271af4dd23b898730cc174e0a0ccfb4bb16a4",
+    "bank.py": "f0ef731c22d2d6e3b9f3331a88d113d0a3ef647e6ad69e30b8724b5cb95c0a20",
+    "clock.py": "a6b620b358d83eced0a73f5e5ac95e6d787f1ab49fa6e345d96d948986c92a69",
+    "compile_streams.py": "3bb45463438bb89db2a460d207e0c14a6c6fffe2d6b30249d00a019e2dcf295b",
+    "constant_gate.py": "6028b50f4824e30843dedbddaa0c05ddbfdc80c5844e75f0e579dd9c96383a0c",
+    "fit_core.py": "e5f35e915a7a503fc277950f4f8dece65d69e9bf98774871b1ff2bdb4636fb0b",
+    "mixture.py": "2f05fb9c601c0bc5a635d989532eea6371bf0e92780e914db1fe0cbef1582b48",
+    "phase1_models_ref.py": "74eee052126621ef2f416973d036265ed0c71e2161a5a4b0d2856e7074630629",
+    "routing.py": "4f26d32d11391b227b81d8ab1db9a2a0abe245e20fcca61c7dcc49ac54d5047c",
+    "training_data.py": "81bcce5998d41c12cda91482d490120121d5cbfd8dd035d677963a5db16a4544"
+  },
+  "comparisons": [
+    "N-A",
+    "N-F",
+    "N-K",
+    "N-S",
+    "N-U",
+    "N-E1",
+    "N-E2",
+    "N-E3",
+    "N-E4",
+    "A-K",
+    "K-F"
+  ],
+  "context": [
+    "context_log_v",
+    "context_abs_T",
+    "context_abs_Z",
+    "I",
+    "D"
+  ],
+  "dependency_sha256": {
+    "features": "a9c8b75542b286496b1a8a7e027aecd22f572cae8a09cbc596c9145c301befff",
+    "labels": "4da678aa0bc328e841332ca6979ed0a106ef953bb51441e137d66c6e0f65fcd9",
+    "phase1_manifest": "f332fe6bb95e30f32314eaf6e15e6790a3883d88ef8574e8710ac0c361b062bf",
+    "phase2_config": "dea6ce5e062356c1ef34612053acec8c61746cffccec9a5d54fbe52d1cf55bb5",
+    "phase2_review_zip": "1307e14d7c547de47a3f93cfe73d5c083db078fb6951003e39e89e4eb89f4b48",
+    "split": "cbdfd3feb9ebab31790df98474126f04c9c62527ad562691964a3cb876fef28f"
+  },
+  "execution": {
+    "breakout": "shared calibrated phase 2",
+    "direction": "raw",
+    "guard": "annual end; no quote from next year",
+    "priority": "nice 19 idle I/O if available",
+    "replay": "phase3a_reader authenticated committed account",
+    "single_worker": true,
+    "thread_count": 1
+  },
+  "expected": {
+    "account_days": 32880,
+    "annual_accounts": 90,
+    "banks": 9,
+    "calibrations": 90,
+    "constant_solutions": 9,
+    "expert_fits": 36,
+    "gate_fits": 18,
+    "keys": [
+      [
+        1,
+        42,
+        "E1"
+      ],
+      [
+        1,
+        42,
+        "E2"
+      ],
+      [
+        1,
+        42,
+        "E3"
+      ],
+      [
+        1,
+        42,
+        "E4"
+      ],
+      [
+        1,
+        42,
+        "F"
+      ],
+      [
+        1,
+        42,
+        "K"
+      ],
+      [
+        1,
+        42,
+        "A"
+      ],
+      [
+        1,
+        42,
+        "N"
+      ],
+      [
+        1,
+        42,
+        "S"
+      ],
+      [
+        1,
+        42,
+        "U"
+      ],
+      [
+        1,
+        43,
+        "E1"
+      ],
+      [
+        1,
+        43,
+        "E2"
+      ],
+      [
+        1,
+        43,
+        "E3"
+      ],
+      [
+        1,
+        43,
+        "E4"
+      ],
+      [
+        1,
+        43,
+        "F"
+      ],
+      [
+        1,
+        43,
+        "K"
+      ],
+      [
+        1,
+        43,
+        "A"
+      ],
+      [
+        1,
+        43,
+        "N"
+      ],
+      [
+        1,
+        43,
+        "S"
+      ],
+      [
+        1,
+        43,
+        "U"
+      ],
+      [
+        1,
+        44,
+        "E1"
+      ],
+      [
+        1,
+        44,
+        "E2"
+      ],
+      [
+        1,
+        44,
+        "E3"
+      ],
+      [
+        1,
+        44,
+        "E4"
+      ],
+      [
+        1,
+        44,
+        "F"
+      ],
+      [
+        1,
+        44,
+        "K"
+      ],
+      [
+        1,
+        44,
+        "A"
+      ],
+      [
+        1,
+        44,
+        "N"
+      ],
+      [
+        1,
+        44,
+        "S"
+      ],
+      [
+        1,
+        44,
+        "U"
+      ],
+      [
+        2,
+        42,
+        "E1"
+      ],
+      [
+        2,
+        42,
+        "E2"
+      ],
+      [
+        2,
+        42,
+        "E3"
+      ],
+      [
+        2,
+        42,
+        "E4"
+      ],
+      [
+        2,
+        42,
+        "F"
+      ],
+      [
+        2,
+        42,
+        "K"
+      ],
+      [
+        2,
+        42,
+        "A"
+      ],
+      [
+        2,
+        42,
+        "N"
+      ],
+      [
+        2,
+        42,
+        "S"
+      ],
+      [
+        2,
+        42,
+        "U"
+      ],
+      [
+        2,
+        43,
+        "E1"
+      ],
+      [
+        2,
+        43,
+        "E2"
+      ],
+      [
+        2,
+        43,
+        "E3"
+      ],
+      [
+        2,
+        43,
+        "E4"
+      ],
+      [
+        2,
+        43,
+        "F"
+      ],
+      [
+        2,
+        43,
+        "K"
+      ],
+      [
+        2,
+        43,
+        "A"
+      ],
+      [
+        2,
+        43,
+        "N"
+      ],
+      [
+        2,
+        43,
+        "S"
+      ],
+      [
+        2,
+        43,
+        "U"
+      ],
+      [
+        2,
+        44,
+        "E1"
+      ],
+      [
+        2,
+        44,
+        "E2"
+      ],
+      [
+        2,
+        44,
+        "E3"
+      ],
+      [
+        2,
+        44,
+        "E4"
+      ],
+      [
+        2,
+        44,
+        "F"
+      ],
+      [
+        2,
+        44,
+        "K"
+      ],
+      [
+        2,
+        44,
+        "A"
+      ],
+      [
+        2,
+        44,
+        "N"
+      ],
+      [
+        2,
+        44,
+        "S"
+      ],
+      [
+        2,
+        44,
+        "U"
+      ],
+      [
+        3,
+        42,
+        "E1"
+      ],
+      [
+        3,
+        42,
+        "E2"
+      ],
+      [
+        3,
+        42,
+        "E3"
+      ],
+      [
+        3,
+        42,
+        "E4"
+      ],
+      [
+        3,
+        42,
+        "F"
+      ],
+      [
+        3,
+        42,
+        "K"
+      ],
+      [
+        3,
+        42,
+        "A"
+      ],
+      [
+        3,
+        42,
+        "N"
+      ],
+      [
+        3,
+        42,
+        "S"
+      ],
+      [
+        3,
+        42,
+        "U"
+      ],
+      [
+        3,
+        43,
+        "E1"
+      ],
+      [
+        3,
+        43,
+        "E2"
+      ],
+      [
+        3,
+        43,
+        "E3"
+      ],
+      [
+        3,
+        43,
+        "E4"
+      ],
+      [
+        3,
+        43,
+        "F"
+      ],
+      [
+        3,
+        43,
+        "K"
+      ],
+      [
+        3,
+        43,
+        "A"
+      ],
+      [
+        3,
+        43,
+        "N"
+      ],
+      [
+        3,
+        43,
+        "S"
+      ],
+      [
+        3,
+        43,
+        "U"
+      ],
+      [
+        3,
+        44,
+        "E1"
+      ],
+      [
+        3,
+        44,
+        "E2"
+      ],
+      [
+        3,
+        44,
+        "E3"
+      ],
+      [
+        3,
+        44,
+        "E4"
+      ],
+      [
+        3,
+        44,
+        "F"
+      ],
+      [
+        3,
+        44,
+        "K"
+      ],
+      [
+        3,
+        44,
+        "A"
+      ],
+      [
+        3,
+        44,
+        "N"
+      ],
+      [
+        3,
+        44,
+        "S"
+      ],
+      [
+        3,
+        44,
+        "U"
+      ]
+    ],
+    "linked_accounts": 30,
+    "paired_intervals": 33,
+    "single_fits": 9
+  },
+  "features": [
+    "T",
+    "Z",
+    "J",
+    "R",
+    "context_log_v",
+    "context_abs_T",
+    "context_abs_Z",
+    "I",
+    "D"
+  ],
+  "folds": [
+    1,
+    2,
+    3
+  ],
+  "launcher_sha256": "43f63a2a12cec71c4f4f04a0c31eabff80f7d369485abc3d13abb0265382ecb1",
+  "models": {
+    "A": "linear 5-to-4 softmax, 24 parameters",
+    "F": "uniform mean",
+    "K": "float64 simplex mean BCE minimisation",
+    "N": "5-8-4 tanh softmax, 84 parameters; 440 including bank",
+    "S": "9-40-1 tanh MLP, 441 parameters",
+    "U": "frozen phase 2 logistic",
+    "experts": "four independent 9-8-1 tanh MLPs, 89 parameters each"
+  },
+  "optimisation": {
+    "batch_size": 512,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "deterministic": true,
+    "device": "cpu",
+    "dtype": "float64",
+    "eps": 1e-08,
+    "loss": "natural prevalence mean binary cross entropy",
+    "lr": 0.001,
+    "max_epochs": 300,
+    "min_improvement": 1e-07,
+    "optimizer": "Adam",
+    "patience": 20,
+    "validation": "strict first improvement; never refit on validation"
+  },
+  "partitions": {
+    "A_B_fit_fraction_of_elapsed_time": 0.85,
+    "A_end": "August 1 of evaluation year minus 1",
+    "A_start": "2022-01-01",
+    "B": [
+      "August 1 of evaluation year minus 1",
+      "November 1 of evaluation year minus 1"
+    ],
+    "C": [
+      "November 1 of evaluation year minus 1",
+      "January 1 of evaluation year"
+    ],
+    "E": [
+      "January 1 of evaluation year",
+      "January 1 of following year"
+    ],
+    "P": [
+      "2021-07-01",
+      "2022-01-01"
+    ],
+    "market_stop_exclusive_ms": 1767225600000,
+    "purge_ms": 600200,
+    "strict_purge": true
+  },
+  "preflight_sha256": "bf56480e4680dfcc5ab224a43e54b29004abffa7211402304feec183c77657a3",
+  "protocol_sha256": "21ac1fd7d4839c5e91d5ae426b26b920417f7e4ac5b3b0ccde4a4853192c6b63",
+  "scientific_authority": "PROTOCOL.md sections 1\u201312; all details therein are binding",
+  "seed_map": "first 8 SHA256 bytes big endian of p3a|fold|seed|model|purpose|epoch modulo 2^63; AN shared gate order",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "source_inventory_sha256": {
+    "aggregation.py": "3a2e89f5d379be2428dd318ffc5c2ebedc8f6196045f1f1ad2a697794b873543",
+    "allocators.py": "77180e65df5d08d2d0ef6bcd28f271af4dd23b898730cc174e0a0ccfb4bb16a4",
+    "bank.py": "f0ef731c22d2d6e3b9f3331a88d113d0a3ef647e6ad69e30b8724b5cb95c0a20",
+    "clock.py": "a6b620b358d83eced0a73f5e5ac95e6d787f1ab49fa6e345d96d948986c92a69",
+    "compile_streams.py": "3bb45463438bb89db2a460d207e0c14a6c6fffe2d6b30249d00a019e2dcf295b",
+    "constant_gate.py": "6028b50f4824e30843dedbddaa0c05ddbfdc80c5844e75f0e579dd9c96383a0c",
+    "diagnostics_phase3a.py": "c152230770829576b1684897c6963bc5f3d1220b5ec87cc5b855039167d30799",
+    "engine.py": "86f4129fdc32c860896bca9a21f18f62e3a5ef58121ae26e44aad21ce5cc72f0",
+    "evaluation_fixture.py": "0a70f2842203bf38511f8c3d4c515b2ec19801f2c878ef679ef33a9a37636548",
+    "evaluation_labels.py": "846f65985ce6c00faa015806c54204def1703cd4aac82e6f510f9346081ab16b",
+    "fit_core.py": "e5f35e915a7a503fc277950f4f8dece65d69e9bf98774871b1ff2bdb4636fb0b",
+    "fitting_fixture.py": "5dfdfdb20619d938023fcb71f6f27aa4774b7dcdaf305c9a4342599e16fb5497",
+    "forecast_scoring.py": "6429f56474010eba0ec62303d285b2b028b0b574ae54f625e3f3eac636618561",
+    "inputs_f_reference.py": "d85097cc195914aa7877410a4757693242d2a23fb2a3d1c9a5c6c447a63646aa",
+    "label_scan.py": "8354129f3a3146bd3cbe3d8a82a7da21709c80557f8a35e0f9fe6c9b6107cc3f",
+    "match_phase3a.py": "f63dcdd094e4d55f7e366a6bdb5f58d9a3a8e9a5eb3be1ffa0213db1ea61e7a3",
+    "mixture.py": "2f05fb9c601c0bc5a635d989532eea6371bf0e92780e914db1fe0cbef1582b48",
+    "paired.py": "25f4762659191140018a6e092f6dfcd0d53cf912fa8d1d356c334a498c355c0a",
+    "paths.py": "d472a993334b3051e13ec8fbad1e8d67e3637acd3bd2cdebb8c311d5383bc531",
+    "phase1_models_ref.py": "74eee052126621ef2f416973d036265ed0c71e2161a5a4b0d2856e7074630629",
+    "phase3a_driver.py": "2ef1816d168c2f071c80c285221457948e5e6e7b0df55b6e060b10590e34189d",
+    "phase3a_evaluate.py": "349ccf5d38301a23b307faeb27ffd8c0948f6bad90e2c7187cb67c1f497ceb35",
+    "phase3a_freeze.py": "7db35229a488bd224999f217814bc80e9dc9c46617ad6e71e1939fc8cd119714",
+    "phase3a_package.py": "5d41406dd8fe0e4dddc7916421b3c41d2203dc026fecb5febb1f1003dbc5379a",
+    "phase3a_pilot_checks.py": "f392fd38e77e5f5f70404482950ee1128c5b9ed5e814b71780410811f49611e1",
+    "phase3a_publish.py": "27b58691015de2782397b8ac7ddd4d17742840e384ad7d91e612a3c2b4865f6a",
+    "phase3a_reader.py": "96fec883f150be77d189023f28a9d3f6222ff5e1c6cfd61e349076e883372dbb",
+    "phase3a_report.py": "97bfc8a3b88ea5fcdc97a816bbcbdee3835dadef74a85cdbf4413b56b68549df",
+    "phase3a_run_paths.py": "d0869067d0e9a7fecbac95c880cd7fca6d1815018ff8d818160c9591d7fcabf9",
+    "preflight.py": "01ac5386a65d524c73b5b3da8e1145e5ed6139de450f831056b1f3af8baa9849",
+    "replay_adapter.py": "a72ea4dfafc2294345f5fba9d56caabfc8b7960eb8e38d3765c162cf3111967a",
+    "report_fixture.py": "15e4c5d1d32413492b726aeba04b98871cdaee804cb83baf75fc14ff54340c0f",
+    "routing.py": "4f26d32d11391b227b81d8ab1db9a2a0abe245e20fcca61c7dcc49ac54d5047c",
+    "sample_labels.py": "eabafb4b5393f4e795031a2c5f3ef70663bae722332e1747dcef00156daccc74",
+    "simulator.py": "959fd886af59a9990f9125eaa5553d3ef89199d77adc3d76887b2c9a71c63a17",
+    "test_aggregation.py": "7790da5e33fa8ce17ab719468bb0517074088851a667a7e438ab2bbe548af4dd",
+    "test_allocators.py": "a4e8b12e4c4dbbd4136ca1fe3bf26b99ddf9ae2fdd13729c4ef1ceb59c5526a6",
+    "test_bank.py": "5077f5f2afc4129674161389a94fce39a8bcc223cddd4d6c9bd68191b052f33f",
+    "test_causal_integrity.py": "050a6cab808955b8d336f7c381d96beb773af509f0abfbcc1a5413d6ce91aba7",
+    "test_clock.py": "ffe69ffd53c0580b0a58e45c3124d42ac4316960f7747267acd99cda3e677138",
+    "test_constant_gate.py": "fda50ff182eda71060559f161f588a8b9997ec9d1dd27205585b5ed369e43f1b",
+    "test_context_phase3a.py": "686afd48e9ed338fd9be087db623ac4e5c74528e730b0b3623b60ec8e351408d",
+    "test_diagnostics_phase3a.py": "0f1ee805f0f311d1919a79a1bbbbae6736010a2b6b9e0dfc118b6aa5ec6b5ec1",
+    "test_evaluation_fixture.py": "f27bdd2f03942c9c75a2e4a20ef5a43f0b1f1f98a3c5322eaef8dd65f2e6ce2d",
+    "test_fit_core.py": "99bc69b23ed60c76ad98c24d4a13e80b3263b2f1a32e6d76d927f62bc14825d3",
+    "test_forecast_scoring.py": "6dd2dbd0efdc7483fb344ec08c1eeb2d35d24e6bd65e1f4d5262832fc97ca219",
+    "test_label_scan.py": "8cdc46d25965fe15e3c68cee7a7100ad4d0fb45bcdb60282fed63988d2efc6da",
+    "test_mixture.py": "cec55cd033bd1e8994b713aca2a976c61fbc4831629b59921939a0ff26915ba2",
+    "test_paired.py": "cfebef50d902be80557175bee4e42ce316e93d76d250fc9db1d440e985e80a10",
+    "test_paths.py": "00d91dd1a5942a84baac20adcc7d874833f7381929db56509db5c68e20024152",
+    "test_phase3a_integration.py": "e46077b80d2559a58a2506fbf88bd161befb506fbfc83f5d9fe9ef8fb7ca39f4",
+    "test_phase3a_reader.py": "6a3a234cad4e4cb9ca9b306a55613936ca526bb7ee783db6dd05b15e66aee560",
+    "test_routing.py": "ab69a4c3d55c4983ac3300b783a3a2445f7f85e33fa12a181cee75d4a08128c1",
+    "test_simulator.py": "e3f9f36a73a2a5b047f083531015612319209e06754cd02601e50afc4b44e24f",
+    "test_simulator_reference.py": "2da81d323b77d124d9865f7ba57014250fc67db59c31417b22ca56129a3f504a",
+    "test_training_data.py": "6e59b983b2d5ba45428639c83ed46260778bb0645adfad7c3ca925a311cf0be4",
+    "training_data.py": "81bcce5998d41c12cda91482d490120121d5cbfd8dd035d677963a5db16a4544",
+    "verify.py": "84616d963376c0467bc6a2111679be903245b1b78cb523b3a66bd66f6d661917",
+    "verify_daily.py": "bfe7d08dc110766cf53beb9642e7ffbe1523955037d2840b371d97a62ef739d8",
+    "verify_review.py": "df9b38f0ffe3583038fc4369d7708ebedb719babf0b2b35ed1ef7f20cf72c8f1"
+  },
+  "standardisation": "A-fit observed hits only; population scale, constants map to zero",
+  "statistics": {
+    "batch": 100,
+    "bootstrap": "paired non-wrapping moving blocks independently per year, same days across all accounts",
+    "draws": 5000,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "primary": "mean across seeds of linked N minus A gross Sharpe",
+    "seed": 20261219,
+    "sharpe": "sqrt(365)*mean daily simple return/sample std ddof 1",
+    "widths_days": [
+      7,
+      3,
+      14
+    ]
+  },
+  "status": "frozen_complete",
+  "supervision": "observed first hits only; upper=1, lower=0; observed neither excluded",
+  "tolerances": {
+    "simplex_baseline_objective": 1e-09,
+    "simplex_feasibility": 1e-10,
+    "simplex_gap": 1e-07
+  },
+  "versions": {
+    "numpy": "1.26.4",
+    "platform": "Linux-6.12.25-amd64-x86_64-with-glibc2.43",
+    "python": "3.11.13",
+    "scipy": "1.17.1",
+    "torch": "2.6.0+cu124"
+  }
+}

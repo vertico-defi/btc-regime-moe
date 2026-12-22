@@ -8,6 +8,7 @@ from routing import ARMS
 P=Path(__file__).resolve().parent.parent; ROOT=P.parents[1]
 A=ROOT/'experiments/gate_hierarchical_moe'; B=ROOT/'experiments/gate_hierarchical_moe_phase2_20261221T095433Z'; F=ROOT/'experiments/gate_hierarchical_moe_phase1f_20261220T173246Z'
 BASE=1625097600000; STOP=1767225600000; DAY=86400000
+_GRID_VERIFIED={}
 
 def sha(p):
  h=hashlib.sha256()
@@ -29,7 +30,37 @@ def resolver():
  return exact
 def year_grid(lo,hi):
  if not (BASE<=lo<hi<=STOP and (lo-BASE)%100==0 and (hi-lo)%100==0):raise ValueError('grid exceeds permitted interval')
- return np.memmap(ROOT/'studies/gate_midpoint_05pct/cache/midpoint_100ms.dat',mode='r',dtype='float64',offset=(lo-BASE)//100*8,shape=((hi-lo)//100,))
+ source=ROOT/'studies/gate_midpoint_05pct/cache/midpoint_100ms.dat'
+ manifest=A/'RUN_MANIFEST.json';hashes=A/'data/midpoint_hashes.json'
+ if sha(manifest)!='f332fe6bb95e30f32314eaf6e15e6790a3883d88ef8574e8710ac0c361b062bf' or sha(hashes)!=json.loads(manifest.read_text())['files']['data/midpoint_hashes.json']:raise ValueError('grid manifest identity mismatch')
+ prepath=P/'review/preflight.json';design=P/'DESIGN_FROZEN.json'
+ if design.exists() and sha(prepath)!=json.loads(design.read_text())['preflight_sha256']:raise ValueError('grid preflight digest changed after design freeze')
+ pre=json.loads(prepath.read_text());expected={r['month']:r for r in pre['grid_months']}
+ if pre.get('status')!='pass' or len(expected)!=49:raise ValueError('grid preflight missing or incomplete')
+ first=datetime.datetime.fromtimestamp(lo/1000,datetime.timezone.utc).strftime('%Y-%m');last=datetime.datetime.fromtimestamp((hi-1)/1000,datetime.timezone.utc).strftime('%Y-%m')
+ st=source.stat();identity=(st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns);months=json.loads(hashes.read_text())['months'];offset=0;selected=[]
+ with source.open('rb',buffering=0) as f:
+  for month,item in months.items():
+   if month>'2025-12':break
+   size=item['bytes']
+   if first<=month<=last:
+    row=expected.get(month)
+    if row is None or row['bytes']!=size or row['sha256']!=item['sha256']:raise ValueError('grid preflight identity mismatch: '+month)
+    if _GRID_VERIFIED.get(month)!=identity:
+     f.seek(offset);h=hashlib.sha256();left=size
+     while left:
+      chunk=f.read(min(4*1024*1024,left))
+      if not chunk:raise ValueError('truncated grid: '+month)
+      h.update(chunk);left-=len(chunk)
+     if h.hexdigest()!=item['sha256']:raise ValueError('grid digest mismatch: '+month)
+     _GRID_VERIFIED[month]=identity
+     print('GRID_REVALIDATED',month,flush=True)
+    selected.append(month)
+   offset+=size
+  after=os.fstat(f.fileno())
+  if (after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)!=identity:raise ValueError('grid changed during verification')
+ if not selected or selected[0]!=first or selected[-1]!=last:raise ValueError('grid months do not cover requested bounds')
+ return np.memmap(source,mode='r',dtype='float64',offset=(lo-BASE)//100*8,shape=((hi-lo)//100,))
 def load_stream(fold,seed,arm,*,hi=None):
  if fold not in (1,2,3) or seed not in (42,43,44) or arm not in ARMS:raise ValueError('invalid key')
  import pandas as pd
@@ -84,8 +115,34 @@ def pilot(design_hash):
  left,right=records['N'][1],records['A'][1];assert np.array_equal(left['timestamp'],right['timestamp']);divergence={}
  for label,key in (('forecast','direction'),('order','order'),('position','position')):
   where=np.flatnonzero(left[key]!=right[key]);divergence[label]=int(left['timestamp'][where[0]]) if len(where) else None
- atomic(P/'review/pilot_divergence.json',{'first_gate_divergence_utc_ms':divergence,'selection':'first chronological divergence'})
+ action=np.flatnonzero((left['order']!=right['order'])|(left['position']!=right['position']))
+ example=None
+ if len(action):
+  i=int(action[0]);example={'timestamp':int(left['timestamp'][i]),'cutoff':float(stream['cutoff']),'direction_thresholds':[0.45,0.55],'N':{},'A':{}}
+  for name,tr in (('N',left),('A',right)):
+   for field in ('B','direction','scheduled','flat_opportunity','position','pending','order'):
+    example[name][field]=tr[field][i].item()
+  for name in ('N','A'):
+   v=example[name];v['breakout_pass']=v['B']>=example['cutoff'];v['direction_signal']='long' if v['direction']>=.55 else ('short' if v['direction']<=.45 else 'abstain')
+  n,a=example['N'],example['A']
+  if n['direction_signal']!=a['direction_signal']:reason='The raw direction signals differ at this origin.'
+  elif any(n[k]!=a[k] for k in ('flat_opportunity','position','pending','scheduled')):reason='The accounts differ in schedule, availability, pending state or position at this origin.'
+  else:raise ValueError('first pilot action divergence is not explained by signal or account state')
+  example['explanation']=reason+' Breakout, schedule, opportunity and order values are recorded for both accounts.'
+ atomic(P/'review/pilot_divergence.json',{'first_gate_divergence_utc_ms':divergence,'first_action_detail':example,'no_action_divergence':not len(action),'selection':'first chronological divergence'})
  d={'status':'pass','design_sha256':design_hash,'fold':1,'seed':42,'start_ms':lo,'end_ms':hi,'guard_end_ms':guard,'days':day,'arms':state,'replay_restart_arm':chosen,'fit_recovery':recovery,'U_reference':u_check,'first_divergence':'pilot_divergence.json','elapsed_seconds':time.monotonic()-start};atomic(out,d);status('pilot_complete',days=day,arms=len(records));return d
+
+def verify_key_sets():
+ keys=[(f,s) for f in (1,2,3) for s in (42,43,44)]
+ def exact_paths(pattern,expected,label):
+  actual={p.relative_to(P).as_posix() for p in P.glob(pattern) if p.is_file()}
+  if actual!=expected:raise ValueError(label+' key set mismatch; missing='+str(sorted(expected-actual))+' unexpected='+str(sorted(actual-expected)))
+ exact_paths('data/fold*_seed*_bank_COMMIT.json',{f'data/fold{f}_seed{s}_bank_COMMIT.json' for f,s in keys},'banks')
+ exact_paths('models/fold*_seed*/*/COMMIT.json',{f'models/fold{f}_seed{s}/{a}/COMMIT.json' for f,s in keys for a in ('E1','E2','E3','E4','S')},'expert and single fits')
+ exact_paths('allocators/fold*_seed*/*/COMMIT.json',{f'allocators/fold{f}_seed{s}/{a}/COMMIT.json' for f,s in keys for a in ('A','N')},'allocator fits')
+ exact_paths('allocators/fold*_seed*/K.json',{f'allocators/fold{f}_seed{s}/K.json' for f,s in keys},'constant solutions')
+ exact_paths('calibration/fold*_seed*_*.json',{f'calibration/fold{f}_seed{s}_{a}.json' for f,s in keys for a in ARMS},'calibrations')
+ exact_paths('runs/fold*_seed*/*/COMMIT.json',{f'runs/fold{f}_seed{s}/{a}/COMMIT.json' for f,s in keys for a in ARMS},'annual accounts')
 
 def production(config_hash):
  pilot=json.loads((P/'review/pilot_check.json').read_text());assert pilot['status']=='pass';expected={(f,s,a) for f in (1,2,3) for s in (42,43,44) for a in ARMS};assert len(expected)==90
@@ -98,4 +155,6 @@ def production(config_hash):
     if not cached:durations.append(elapsed)
     completed+=1;status('production',completed=completed,expected=90,key=list(key),stage='verified',elapsed_seconds=round(time.monotonic()-started,2),path_seconds=round(elapsed,2),eta_seconds=(sum(durations)/len(durations)*(90-completed) if durations else None),max_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,reused=cached);del r,tr
   del grid
- assert completed==90;atomic(P/'review/production_complete.json',{'status':'pass','config_sha256':config_hash,'accounts':90,'elapsed_session_seconds':time.monotonic()-started});status('production_complete',completed=90,expected=90)
+ assert completed==90
+ verify_key_sets()
+ atomic(P/'review/production_complete.json',{'status':'pass','config_sha256':config_hash,'banks':9,'adam_fits':63,'constant_solutions':9,'calibrations':90,'accounts':90,'exact_key_sets':'pass','elapsed_session_seconds':time.monotonic()-started});status('production_complete',completed=90,expected=90)

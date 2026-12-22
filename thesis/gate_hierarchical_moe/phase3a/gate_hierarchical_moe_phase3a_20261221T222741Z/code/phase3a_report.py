@@ -1,6 +1,6 @@
 """Generate Phase 3A thesis text from validated, committed aggregate results."""
 from pathlib import Path
-import json, math
+import json, math, hashlib
 import numpy as np
 import pandas as pd
 P=Path(__file__).resolve().parent.parent
@@ -47,10 +47,16 @@ def mechanism_plots(detail,diversity,routing,entry):
     yearcoords=' '.join(f'({r.period},{r.estimate:.8g})' for r in yr.itertuples() if np.isfinite(r.estimate))
     year=r"\begin{figure}[H]\centering\begin{tikzpicture}\begin{axis}[ybar,width=.8\linewidth,height=5cm,xtick={2023,2024,2025},xlabel={year},ylabel={N minus A Sharpe}]\addplot coordinates {"+yearcoords+r"};\end{axis}\end{tikzpicture}\caption{Annual primary contrast averaged after seed-specific calculation.}\label{fig:phase3a-years}\end{figure}"
     # Average the six pairs within each bank; do not align expert slots across banks.
-    dv=diversity.groupby(['fold','seed'],as_index=False).mean(numeric_only=True)
-    coords=' '.join(f'({i},{r.mean_abs_difference:.8g})' for i,r in enumerate(dv.itertuples()))
-    diversityplot=r"\begin{figure}[H]\centering\begin{tikzpicture}\begin{axis}[ybar,width=.9\linewidth,height=5cm,xlabel={fold-seed bank index},ylabel={mean absolute pair difference}]\addplot coordinates {"+coords+r"};\end{axis}\end{tikzpicture}\caption{Forecast diversity, six pair means within each fold-seed bank; populations are described in the accompanying table.}\label{fig:phase3a-diversity}\end{figure}"
-    rt=routing.groupby(['arm','fold','seed'],as_index=False).mean(numeric_only=True)
+    dv=diversity[diversity['subset'].eq('all')].copy() if 'subset' in diversity else diversity.copy()
+    if {'side_disagreement','non_tie'}<=set(dv.columns):
+        dv['disagreement_rate']=np.divide(dv.side_disagreement,dv.non_tie,out=np.full(len(dv),np.nan),where=dv.non_tie.to_numpy()!=0)
+        column='disagreement_rate';ylabel='non-tie disagreement rate'
+    else:
+        column='mean_abs_difference';ylabel='mean absolute pair difference'
+    dv=dv.groupby(['fold','seed'],as_index=False).mean(numeric_only=True)
+    coords=' '.join(f'({i},{getattr(r,column):.8g})' for i,r in enumerate(dv.itertuples()) if np.isfinite(getattr(r,column)))
+    diversityplot=r"\begin{figure}[H]\centering\begin{tikzpicture}\begin{axis}[ybar,width=.9\linewidth,height=5cm,xlabel={fold-seed bank index},ylabel={"+ylabel+r"}]\addplot coordinates {"+coords+r"};\end{axis}\end{tikzpicture}\caption{Forecast diversity, six pair means over all eligible E times within each fold-seed bank; undefined non-tie rates are omitted.}\label{fig:phase3a-diversity}\end{figure}"
+    rt=(routing[routing['subset'].eq('all')] if 'subset' in routing else routing).groupby(['arm','fold','seed'],as_index=False).mean(numeric_only=True)
     rlines=[]
     for arm in ('K','A','N'):
         v=rt[rt.arm==arm].sort_values(['fold','seed']);co=' '.join(f'({i},{r.mean_effective_experts:.8g})' for i,r in enumerate(v.itertuples()))
@@ -69,6 +75,9 @@ def mechanism_plots(detail,diversity,routing,entry):
 def write():
     checks=json.loads((OUT/'EVALUATION_COMMIT.json').read_text())
     if checks.get('status')!='pass' or any(checks.get(k)!=v for k,v in [('annual_accounts',90),('linked_accounts',30),('daily_rows',32880)]): raise ValueError('evaluation completeness checks failed')
+    for name,digest in checks.get('sha256',{}).items():
+        if hashlib.sha256((OUT/name).read_bytes()).hexdigest()!=digest:raise ValueError('evaluation output digest mismatch: '+name)
+    if not checks.get('sha256'):raise ValueError('evaluation receipt has no output digests')
     annual=pd.read_csv(OUT/'annual_metrics.csv'); linked=pd.read_csv(OUT/'linked_metrics.csv'); means=pd.read_csv(OUT/'linked_means.csv'); pair=pd.read_csv(OUT/'paired.csv'); detail=pd.read_csv(OUT/'paired_seed_year.csv',dtype={'seed':str,'period':str}); daily=pd.read_csv(OUT/'daily_returns.csv.gz')
     if (len(annual),len(linked),len(daily),len(pair))!=(90,30,32880,33):raise ValueError('invalid output counts')
     if set(means.arm)!=set(ARMS) or len(means)!=10:raise ValueError('missing or duplicate means')
@@ -82,7 +91,7 @@ def write():
     method=('Experts and S minimise conditional binary log loss on A-fit observed hits and are selected on A-validation. Allocators are trained on the frozen expert forecasts on B-fit and selected on B-validation. K is a constrained constant simplex mixture and F is uniform. Given breakout probability b, raw conditional p and mixture weights w, p=sum(w_j p_j), and the three-outcome probabilities are (bp,b(1-p),1-b). C is used solely for diagnostic calibration; raw direction and the common frozen breakout score drive the trading policy. Entries use the prescribed 0.45/0.55 directional thresholds and fold-specific breakout cutoffs; exits use barrier, expiry and recovery rules. The period is repeatedly examined development data, not untouched confirmation.')
     limits=('Sharpe is annualised using daily simple returns with sample standard deviation; gross return and drawdowns are not annualised. Fine drawdown uses the marked path. The eleven prespecified contrasts use common-date non-wrapping moving blocks independently within years, 5,000 draws and three widths; intervals are pointwise, unadjusted and conditional on defined draws. Fit uncertainty, fees, spread, slippage, live fills and independent market histories are not represented. A difference from F alone does not establish a nonlinear advantage over A. S also differs in training chronology. Expert identities do not align across independently fitted banks.')
     diagnostics=[]
-    for file,title in [('diversity.csv','Forecast diversity'),('routing.csv','Router weights and utilisation'),('influence.csv','Forecast and decision influence'),('context.csv','Market context'),('forecast_scores.csv','Predictive scores'),('match_summary.csv','Matched trades'),('entry_groups.csv','Entry funnel and exit contributions')]:
+    for file,title in [('historical_controls.csv','Historical Phase 2 T/M controls'),('U_reproduction.csv','U control reproduction'),('diversity.csv','Forecast diversity'),('routing.csv','Router weights and utilisation'),('influence.csv','Forecast and decision influence'),('context.csv','Market context'),('forecast_scores.csv','Predictive scores'),('match_summary.csv','Matched trades'),('entry_groups.csv','Entry funnel and exit contributions')]:
         frame=pd.read_csv(OUT/file)
         if frame.empty: raise ValueError('empty diagnostic '+file)
         diagnostics.append((title,file,frame))
