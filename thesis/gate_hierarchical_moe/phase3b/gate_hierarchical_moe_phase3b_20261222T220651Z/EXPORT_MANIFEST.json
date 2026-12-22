@@ -344,6 +344,13 @@
       "treatment": "unchanged"
     },
     {
+      "source": "experiments/gate_hierarchical_moe_phase3b_20261222T220651Z/review/pilot_public_summary.json",
+      "export": "thesis/gate_hierarchical_moe/phase3b/gate_hierarchical_moe_phase3b_20261222T220651Z/review/pilot_public_summary.json",
+      "source_sha256": "f69e738a19a704ba3886261314bef4e7b67b599d875bb9a077cd6f7064154c98",
+      "export_sha256": "f69e738a19a704ba3886261314bef4e7b67b599d875bb9a077cd6f7064154c98",
+      "treatment": "unchanged"
+    },
+    {
       "source": "experiments/gate_hierarchical_moe_phase3b_20261222T220651Z/run_phase3b.sh",
       "export": "thesis/gate_hierarchical_moe/phase3b/gate_hierarchical_moe_phase3b_20261222T220651Z/run_phase3b.sh",
       "source_sha256": "821e69753f18ad4786a2e485dfcb3f655490eaf12bfd4040bd55573fefda44f6",
@@ -351,5 +358,5 @@
       "treatment": "unchanged"
     }
   ],
-  "status": "Phase 3B implementation"
+  "status": "Phase 3B verified_pilot"
 }

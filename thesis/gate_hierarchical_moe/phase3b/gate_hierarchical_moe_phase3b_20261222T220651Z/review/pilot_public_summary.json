@@ -1,0 +1,52 @@
+{
+  "status": "pass",
+  "fold": 1,
+  "seed": 42,
+  "days": 7,
+  "arms": {
+    "Ff": {
+      "accounting": "pass",
+      "fills": 9
+    },
+    "Af": {
+      "accounting": "pass",
+      "fills": 9
+    },
+    "Nf": {
+      "accounting": "pass",
+      "fills": 9
+    },
+    "Fj": {
+      "accounting": "pass",
+      "fills": 9
+    },
+    "Aj": {
+      "accounting": "pass",
+      "fills": 9
+    },
+    "Nj": {
+      "accounting": "pass",
+      "fills": 9
+    },
+    "Sf": {
+      "accounting": "pass",
+      "fills": 9
+    },
+    "Sj": {
+      "accounting": "pass",
+      "fills": 9
+    },
+    "U": {
+      "accounting": "pass",
+      "fills": 9
+    }
+  },
+  "fixed_control_checks": {
+    "Ff": "pass",
+    "Sf": "pass",
+    "U": "pass"
+  },
+  "fit_recovery": "pass",
+  "replay_recovery": "pass",
+  "has_action_divergence": false
+}
