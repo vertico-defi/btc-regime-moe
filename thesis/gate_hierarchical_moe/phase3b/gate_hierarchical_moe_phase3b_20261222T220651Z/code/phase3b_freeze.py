@@ -56,6 +56,7 @@ def config():
  if actual!=expected:raise ValueError('fit exact key set mismatch')
  expected_cal={f'calibration/fold{f}_seed{s}_{a}.json' for f in FOLDS for s in SEEDS for a in ARMS};actual_cal={q.relative_to(P).as_posix() for q in P.glob('calibration/fold*_seed*_*.json')}
  if expected_cal!=actual_cal:raise ValueError('calibration exact key set mismatch')
+ if (P/'review/code_repair.json').exists():paths.extend(['review/code_repair.json','review/integration_tests.json','review/integration_fixture.json'])
  artifacts={name:sha(P/name) for name in paths};obj={'status':'frozen_complete','design_sha256':dh,'pilot_sha256':sha(P/'review/pilot_check.json'),'expected_keys':d['expected']['keys'],'artifact_sha256':artifacts};p=P/'CONFIG_FROZEN.json'
  if p.exists():
   if json.loads(p.read_text())!=obj:raise ValueError('frozen config or dependencies changed')

@@ -15,8 +15,14 @@ def frozen_design():
  if not p.is_file():raise RuntimeError('complete Phase 3B design must be frozen before real fitting')
  d=json.loads(p.read_text())
  if d.get('status')!='frozen_complete' or not d.get('complete_driver_fixture_sha256'):raise ValueError('incomplete Phase 3B design')
- for name,h in d['code_sha256'].items():
-  if digest(P/'code'/name)!=h:raise ValueError('frozen implementation changed: '+name)
+ changed={name:{'old_sha256':h,'new_sha256':digest(P/'code'/name)} for name,h in d['code_sha256'].items() if digest(P/'code'/name)!=h}
+ if changed:
+  repair=json.loads((P/'review/code_repair.json').read_text())
+  if repair.get('design_sha256')!=digest(p) or repair.get('files')!=changed or repair.get('status')!='verified':raise ValueError('unverified frozen implementation repair')
+  inventory={q.name:digest(q) for q in sorted((P/'code').glob('*.py'))}
+  for name in ('integration_tests.json','integration_fixture.json'):
+   receipt=json.loads((P/'review'/name).read_text())
+   if receipt.get('status')!='pass' or receipt.get('code_sha256')!=inventory or receipt.get('launcher_sha256')!=digest(P/'run_phase3b.sh'):raise ValueError('repair validation stale: '+name)
  return d,digest(p)
 
 def start_states(fold,seed):

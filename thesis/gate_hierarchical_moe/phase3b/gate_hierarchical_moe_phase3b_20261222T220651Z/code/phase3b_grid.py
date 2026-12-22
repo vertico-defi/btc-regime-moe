@@ -1,5 +1,5 @@
 """Authenticated bounded grid and exact-price resolver, no run side effects."""
-import datetime,hashlib,json,sys
+import datetime,hashlib,json,os,sys
 from pathlib import Path
 import numpy as np
 from fit_core import sha

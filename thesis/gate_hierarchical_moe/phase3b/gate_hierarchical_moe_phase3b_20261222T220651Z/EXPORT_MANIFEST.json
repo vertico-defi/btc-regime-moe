@@ -3,8 +3,8 @@
     {
       "source": "experiments/gate_hierarchical_moe_phase3b_20261222T220651Z/AMENDMENTS.md",
       "export": "thesis/gate_hierarchical_moe/phase3b/gate_hierarchical_moe_phase3b_20261222T220651Z/AMENDMENTS.md",
-      "source_sha256": "30b3e533a904077a9f508044137668ef30bf2db78a72a377a2cd980078082728",
-      "export_sha256": "30b3e533a904077a9f508044137668ef30bf2db78a72a377a2cd980078082728",
+      "source_sha256": "08a2ec63832f19e2bedfaac1c36692e05dc41681a631754583d989ac053e6d30",
+      "export_sha256": "08a2ec63832f19e2bedfaac1c36692e05dc41681a631754583d989ac053e6d30",
       "treatment": "unchanged"
     },
     {
@@ -150,15 +150,15 @@
     {
       "source": "experiments/gate_hierarchical_moe_phase3b_20261222T220651Z/code/phase3b_freeze.py",
       "export": "thesis/gate_hierarchical_moe/phase3b/gate_hierarchical_moe_phase3b_20261222T220651Z/code/phase3b_freeze.py",
-      "source_sha256": "4db59b154b4f0c426d9e47a09ec4d255b2da1cc564bc42af7ac3877bd1353805",
-      "export_sha256": "4db59b154b4f0c426d9e47a09ec4d255b2da1cc564bc42af7ac3877bd1353805",
+      "source_sha256": "59ab40b22fac4dd6992bbbf76f51e3b9f9b130f92be444b62eebbc2a570f4b0c",
+      "export_sha256": "59ab40b22fac4dd6992bbbf76f51e3b9f9b130f92be444b62eebbc2a570f4b0c",
       "treatment": "unchanged"
     },
     {
       "source": "experiments/gate_hierarchical_moe_phase3b_20261222T220651Z/code/phase3b_grid.py",
       "export": "thesis/gate_hierarchical_moe/phase3b/gate_hierarchical_moe_phase3b_20261222T220651Z/code/phase3b_grid.py",
-      "source_sha256": "0f75bec295934a9a5c94bbf3e9292e25462320ccbd4d51db942e06c5bd54c630",
-      "export_sha256": "0f75bec295934a9a5c94bbf3e9292e25462320ccbd4d51db942e06c5bd54c630",
+      "source_sha256": "61bfffd0e71439fb822cb9df2420738b3c24eaad5f405d862d6897757eaf3351",
+      "export_sha256": "61bfffd0e71439fb822cb9df2420738b3c24eaad5f405d862d6897757eaf3351",
       "treatment": "unchanged"
     },
     {
@@ -262,8 +262,8 @@
     {
       "source": "experiments/gate_hierarchical_moe_phase3b_20261222T220651Z/code/phase3b_training.py",
       "export": "thesis/gate_hierarchical_moe/phase3b/gate_hierarchical_moe_phase3b_20261222T220651Z/code/phase3b_training.py",
-      "source_sha256": "c2c212bb6b58d5134e4163576e239f25b31f75a9a1f9b1400fe5def87b6191b4",
-      "export_sha256": "c2c212bb6b58d5134e4163576e239f25b31f75a9a1f9b1400fe5def87b6191b4",
+      "source_sha256": "31a78a8af21ec47ca9d7f285a73944446ad36899ee546393d1bb5cd5d5f1670e",
+      "export_sha256": "31a78a8af21ec47ca9d7f285a73944446ad36899ee546393d1bb5cd5d5f1670e",
       "treatment": "unchanged"
     },
     {
