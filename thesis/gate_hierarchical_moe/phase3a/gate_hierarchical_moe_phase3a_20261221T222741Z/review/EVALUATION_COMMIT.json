@@ -1,0 +1,38 @@
+{
+  "U_verified": 9,
+  "annual_accounts": 90,
+  "config_sha256": "c4f786cd70544b7c80d42709da993eed15470c1c5cf6e3f4757e01c98e4db3f8",
+  "daily_rows": 32880,
+  "independent_daily": {
+    "days": 1096,
+    "paired_rows": 33,
+    "rows": 32880,
+    "status": "pass"
+  },
+  "linked_accounts": 30,
+  "paired_rows": 33,
+  "sha256": {
+    "U_reproduction.csv": "3be3a53bcd4e85d575258c3abb78a24aa75548f232fc9117371b998cc8b979ef",
+    "annual_means.csv": "59b349b24dd0ad95afd2990b8583a48385063a5287dbfaabe4c4c28673ca500e",
+    "annual_metrics.csv": "b80f90587d5bb70b42d4161c7bf981961abee1f3239cfbea12070375358979e0",
+    "context.csv": "8c805c461952dad80a9fab9fadcf92341148796f3a184dce7cb7c5234fba1e83",
+    "daily_returns.csv.gz": "06ed76dab3006c8336f5cac0b7f5f1fee64ec914cbe686d39bb18ae67e28a2d2",
+    "diversity.csv": "7fcdc3c5e8e0318fa4c010197c57a4f6814fa889b747902586d3fe6a23ad3899",
+    "entry_groups.csv": "21e6b8ec8f13116744f9ea2ecc27465433f799cc6eabdbe37326d739b9300c33",
+    "first_divergence.csv": "281b76dc11235c531293be3df1efe92da811b78b89d685766c35de007f7866c6",
+    "forecast_scores.csv": "ed01180027902cfc05e0048861af25b7af1bc73bca4640d49580354b7ec0cee4",
+    "historical_controls.csv": "b240ef90207264a66a20eb5653f807f08321c6d0328b4957b239d5d86eab0b3c",
+    "influence.csv": "95fa4e73d28d68fdecdbca6d1144c03a808cfa69b184fded8470ed8259d90aa6",
+    "linked_means.csv": "4b21c93593b69ce622d6c7bb0f7b91dc1a0fa95dca9a84b8e79b121026ddba5c",
+    "linked_metrics.csv": "3c14bd9e4ac5826c6693c334113bf98e6c27883c955e03825cfce7c75cf5ef98",
+    "match_summary.csv": "2d21bb8158188f09191df4f243b81c1b9dff455722111100ad2c29b56bd0af05",
+    "mean_daily_equity.csv": "e60b5033f3603efc2f5d751d6bf5ea5c670903e81b6834f3de66a137a8c729ac",
+    "paired.csv": "d56536d523be00440e6f17c0aa200c4cc9ab196d363dc08b8c38d6cbc9e7f792",
+    "paired_seed_year.csv": "d24d12417f2416fcba353c0fb01ea20b118066176e27958d1a5775a474b624e8",
+    "reliability.csv": "b6438fa7381703cacd70206128c739773461974c1a0b6abdbf17fe957c991e68",
+    "routing.csv": "73dad7f3a536ceca253e5788829583387b6d34b8651bac33848f682d175f8245",
+    "single_day_influence.csv": "c3fd6a74ca2f7c042b5559b50732e8ebe717a95d45dcf349f2f02be2340e8f51",
+    "trade_matching.csv": "e44477c42b1439263ec821f3a919bc6ef3a9103441a743674b9ed5893ab84208"
+  },
+  "status": "pass"
+}

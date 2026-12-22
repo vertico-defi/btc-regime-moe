@@ -1,0 +1,81 @@
+{
+  "columns": [
+    "seed",
+    "cell",
+    "arm",
+    "gross_return",
+    "sharpe",
+    "max_drawdown_fine",
+    "max_drawdown_daily",
+    "turnover",
+    "interpretation"
+  ],
+  "rows": [
+    [
+      "42",
+      "phase2",
+      "M",
+      "0",
+      "",
+      "0",
+      "0",
+      "0",
+      "Phase 2 historical control; not a controlled Phase 2 versus Phase 3A comparison"
+    ],
+    [
+      "42",
+      "phase2",
+      "T",
+      "-0.34629662057698096",
+      "-0.3367195556129603",
+      "0.55584084172762072",
+      "0.54563175868961755",
+      "48176",
+      "Phase 2 historical control; not a controlled Phase 2 versus Phase 3A comparison"
+    ],
+    [
+      "43",
+      "phase2",
+      "M",
+      "0",
+      "",
+      "0",
+      "0",
+      "0",
+      "Phase 2 historical control; not a controlled Phase 2 versus Phase 3A comparison"
+    ],
+    [
+      "43",
+      "phase2",
+      "T",
+      "-0.32153934807690265",
+      "-0.2909206720994546",
+      "0.55622538550006562",
+      "0.54600135233772507",
+      "49042",
+      "Phase 2 historical control; not a controlled Phase 2 versus Phase 3A comparison"
+    ],
+    [
+      "44",
+      "phase2",
+      "M",
+      "0",
+      "",
+      "0",
+      "0",
+      "0",
+      "Phase 2 historical control; not a controlled Phase 2 versus Phase 3A comparison"
+    ],
+    [
+      "44",
+      "phase2",
+      "T",
+      "-0.28788914455515546",
+      "-0.23786268836356994",
+      "0.56962768255695095",
+      "0.55971242219297523",
+      "48552",
+      "Phase 2 historical control; not a controlled Phase 2 versus Phase 3A comparison"
+    ]
+  ]
+}
