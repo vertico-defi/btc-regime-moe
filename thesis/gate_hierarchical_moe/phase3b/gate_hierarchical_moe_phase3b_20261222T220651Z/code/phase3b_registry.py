@@ -1,4 +1,5 @@
 """Frozen Phase 3B arm, trainable-parameter and contrast registry."""
+REGISTRY_VERSION='phase3b-v1'
 ARMS=('Ff','Af','Nf','Fj','Aj','Nj','Sf','Sj','U')
 TASKS=('Af','Nf','Fj','Aj','Nj','Sj')
 FOLDS=(1,2,3)

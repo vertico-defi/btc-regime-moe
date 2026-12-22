@@ -1,5 +1,5 @@
 """Authenticated inference, C-only scoring calibration and bounded E streams."""
-import hashlib,json,os
+import hashlib,json,os,uuid
 from pathlib import Path
 import numpy as np,torch
 from scipy.special import expit,logit
@@ -11,6 +11,8 @@ from phase1_models_ref import calibrate
 
 def atomic(path,obj):
  path.parent.mkdir(parents=True,exist_ok=True);tmp=path.with_name(path.name+'.tmp');tmp.write_text(json.dumps(obj,indent=2,allow_nan=False)+'\n');os.replace(tmp,path)
+def quarantine(path):
+ directory=P/'quarantine';directory.mkdir(exist_ok=True);os.replace(path,directory/(path.stem+'_'+uuid.uuid4().hex+path.suffix))
 def save_npz(path,**values):
  path.parent.mkdir(parents=True,exist_ok=True);tmp=path.with_name(path.stem+'.tmp.npz');np.savez(tmp,**values);os.replace(tmp,path)
 def predict(model,x,h,batch=32768):
@@ -75,7 +77,7 @@ def compile_cell(fold,seed):
   meta=json.loads(marker.read_text())
   if meta['fingerprint']!=fingerprint or digest(target)!=meta['sha256']:raise ValueError('inference commit mismatch')
   return meta
- if target.exists():raise ValueError('uncommitted inference requires quarantine')
+ if target.exists():quarantine(target)
  save_npz(target,**output)
  with np.load(target,allow_pickle=False) as z:
   for k,v in output.items():
@@ -130,5 +132,5 @@ def compile_E(fold,seed):
   meta=json.loads(marker.read_text())
   if meta['fingerprint']!=fp or digest(target)!=meta['sha256']:raise ValueError('E commit mismatch')
   return meta
- if target.exists():raise ValueError('uncommitted E stream requires quarantine')
+ if target.exists():quarantine(target)
  save_npz(target,**data);meta={'fold':fold,'seed':seed,'fingerprint':fp,'sha256':digest(target),'rows':len(et),'fixed_control_streams_exact':True,'E_labels_accessed':False};atomic(marker,meta);return meta

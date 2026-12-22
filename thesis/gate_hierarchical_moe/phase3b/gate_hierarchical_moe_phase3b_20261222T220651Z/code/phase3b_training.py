@@ -1,5 +1,5 @@
 """Authenticated P3A starting states and B-only Phase 3B fit adapter."""
-import hashlib,json,os
+import hashlib,json,os,uuid
 from pathlib import Path
 import numpy as np,torch
 import phase3b_data
@@ -61,10 +61,24 @@ def fit_cell(fold,seed):
    net=System(fold,seed,arm,states)
    with np.load(target,allow_pickle=False) as z:net.load_state_dict({k:torch.from_numpy(z[k].copy()) for k in z.files},strict=True)
   else:
-   if target.exists():raise ValueError('uncommitted selected state requires quarantine: '+str(target))
+   if target.exists():
+    quarantine=P/'quarantine';quarantine.mkdir(exist_ok=True);os.replace(target,quarantine/(f'{fold}_{seed}_{arm}_selected_{uuid.uuid4().hex}.npz'))
    net,result=fit(fold,seed,arm,states,train,valid,fingerprint=fingerprint,checkpoint_dir=root/'checkpoints');tmp=root/'selected.tmp.npz';np.savez(tmp,**{k:v.detach().numpy() for k,v in net.state_dict().items()});os.replace(tmp,target);meta={'fold':fold,'seed':seed,'arm':arm,'fingerprint':fingerprint,'inputs':spec,'selected_sha256':digest(target),'fit_hits':len(train[2]),'validation_hits':len(valid[2]),**result};atomic_json(marker,meta)
    check=System(fold,seed,arm,states)
    with np.load(target,allow_pickle=False) as z:check.load_state_dict({k:torch.from_numpy(z[k].copy()) for k in z.files},strict=True)
    if any(not torch.equal(a,b) for a,b in zip(net.parameters(),check.parameters())):raise ValueError('selected reload mismatch')
   records.append(meta);print('PHASE3B_FIT_VERIFIED',fold,seed,arm,meta['best_epoch'],flush=True)
+ byarm={x['arm']:x for x in records};initial=[byarm[a]['history'][0]['validation_loss'] for a in ('Af','Nf','Fj','Aj','Nj')]
+ if not np.allclose(initial,initial[0],rtol=0,atol=1e-14):raise ValueError('epoch-zero mixture loss mismatch')
+ xx,hh,yy=(torch.from_numpy(np.ascontiguousarray(v)) for v in valid)
+ with torch.no_grad():sf=float(System(fold,seed,'Sj',states).loss(xx,hh,yy))
+ if not np.isclose(sf,byarm['Sj']['history'][0]['validation_loss'],rtol=0,atol=1e-14):raise ValueError('epoch-zero single loss mismatch')
+ oldconfig=json.loads((P3A/'CONFIG_FROZEN.json').read_text());prefix={}
+ for arm in ('Af','Nf'):
+  oldpath=P3A/f'allocators/fold{fold}_seed{seed}/{arm[0]}/COMMIT.json';rel=oldpath.relative_to(P3A).as_posix()
+  if digest(oldpath)!=oldconfig['artifact_sha256'][rel]:raise ValueError('historical gate history checksum')
+  old=json.loads(oldpath.read_text())['history'];new=byarm[arm]['history'];count=min(len(old),len(new)-1);differences=[abs(new[i+1]['validation_loss']-old[i]['validation_loss']) for i in range(count)];largest=max(differences,default=0.)
+  if largest>1e-8:raise ValueError('historical frozen-gate validation prefix mismatch: '+arm)
+  prefix[arm]={'epochs_compared':count,'max_abs_validation_loss_difference':largest}
+ atomic_json(P/f'fits/fold{fold}_seed{seed}/INITIALIZATION.json',{'status':'pass','fold':fold,'seed':seed,'five_epoch_zero_mixture_losses':initial,'single_epoch_zero_loss':sf,'phase3a_frozen_gate_prefixes':prefix})
  return records

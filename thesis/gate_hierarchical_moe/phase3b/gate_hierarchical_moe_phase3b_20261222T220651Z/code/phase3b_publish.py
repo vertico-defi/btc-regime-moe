@@ -1,4 +1,4 @@
-"""Best-effort scoped GitHub publication after verified Phase 2 archive creation."""
+"""Scoped, aggregate-only Phase 3B GitHub publication."""
 import csv,hashlib,json,os,re,subprocess,tempfile
 from pathlib import Path
 P=Path(__file__).resolve().parent.parent;ROOT=P.parents[1];URL='https://github.com/vertico-defi/btc-regime-moe.git';BASELINE='e10eb467e805a21e061a3e5e5722e0d7a1bf76d3'
@@ -25,10 +25,24 @@ def publish(milestone='final_results'):
   for name in ('PROTOCOL.md','CONTINUATION.md','AMENDMENTS.md','RUNBOOK.md','STATUS.md','DESIGN_FROZEN.json','CONFIG_FROZEN.json','ENVIRONMENT.json','run_phase3b.sh'):
    q=P/name
    if q.is_file():files.append(q)
-  shared={'clock.py','training_data.py','mixture.py','fit_core.py','preflight.py','inputs_f_reference.py','label_scan.py','phase1_models_ref.py','engine.py','simulator.py','verify.py','forecast_scoring.py'}
+  shared={'clock.py','training_data.py','mixture.py','fit_core.py','preflight.py','inputs_f_reference.py','label_scan.py','phase1_models_ref.py','engine.py','simulator.py','verify.py','forecast_scoring.py','diagnostics_phase3a.py','evaluation_labels.py'}
   files.extend(x for x in (P/'code').iterdir() if x.is_file() and not x.is_symlink() and x.suffix=='.py' and (x.name.startswith('phase3b_') or x.name.startswith('test_phase3b') or x.name in shared))
-  # Final aggregate export is gated separately; progress publishes source only.
-  if milestone=='final_results':raise RuntimeError('Phase 3B final aggregate inventory is not implemented')
+  if milestone in ('verified_pilot','final_results'):
+   pilot=P/'review/pilot_public_summary.json'
+   if not pilot.is_file() or json.loads(pilot.read_text()).get('status')!='pass':raise ValueError('verified pilot public summary required')
+   files.append(pilot)
+  if milestone=='final_results':
+   import zipfile,phase3b_package
+   archive=P/phase3b_package.NAME;receipt=json.loads((P/'ARCHIVE_VERIFIED.json').read_text());evaluation=json.loads((P/'review/EVALUATION_COMMIT.json').read_text())
+   if receipt.get('sha256')!=phase3b_package.sha(archive) or receipt.get('offline_recomputation')!='pass' or evaluation.get('status')!='pass' or evaluation.get('paired_rows')!=39:raise ValueError('verified final archive and evaluation required')
+   phase3b_package.audit(archive)
+   with zipfile.ZipFile(archive) as z:archived={x['path']:x['sha256'] for x in json.loads(z.read('MANIFEST.json'))}
+   if archived.get('review/pilot_public_summary.json')!=phase3b_package.sha(P/'review/pilot_public_summary.json'):raise ValueError('pilot summary not archive-verified')
+   approved=('REPORT.md','results_section.tex','standalone.tex','EVALUATION_COMMIT.json','annual_metrics.csv','linked_metrics.csv','annual_means.csv','linked_means.csv','paired.csv','paired_seed_year.csv','omission_summary.csv','learning.csv','learning_history_summary.csv','historical_controls.csv','bank_loss.csv','validation_winners.csv','diversity.csv','routing.csv','influence.csv','context.csv','forecast_scores.csv','reliability.csv','entry_groups.csv','trade_matching.csv','match_summary.csv','controls.csv')
+   for name in approved:
+    q=P/'review'/name
+    if not q.is_file() or archived.get('review/'+name)!=phase3b_package.sha(q):raise ValueError('final aggregate missing or not archive-verified: '+name)
+    files.append(q)
   paths=[]
   for src in sorted(files):
    rel=src.relative_to(P);data=src.read_bytes();text=data.decode('utf-8');treatment='unchanged'
@@ -36,7 +50,7 @@ def publish(milestone='final_results'):
    if src.suffix=='.csv':
     rows=list(csv.reader(text.splitlines()));
     if rows and (len(set(rows[0]))!=len(rows[0]) or any(len(x)!=len(rows[0]) for x in rows)):raise ValueError('nonrectangular aggregate CSV: '+rel.as_posix())
-    text=json.dumps({'columns':rows[0] if rows else [],'rows':rows[1:] if rows else []},ensure_ascii=False,indent=2)+'\n';rel=rel.with_suffix('.csv.json');treatment='CSV exported as JSON string columns and rows'
+    text=json.dumps({'columns':rows[0] if rows else [],'rows':rows[1:] if rows else []},ensure_ascii=False,separators=(',',':'))+'\n';rel=rel.with_suffix('.csv.json');treatment='CSV exported as JSON string columns and rows'
    out=checkout/prefix/rel;out.parent.mkdir(parents=True,exist_ok=True);export=text.encode('utf-8');out.write_bytes(export);key=(prefix/rel).as_posix();paths.append(key);by[key]={'source':(Path('experiments')/P.name/src.relative_to(P)).as_posix(),'export':key,'source_sha256':sha_bytes(data),'export_sha256':sha_bytes(export),'treatment':treatment}
   m['status']='Phase 3B '+milestone;m['files']=[by[k] for k in sorted(by)];manifest_path.parent.mkdir(parents=True,exist_ok=True);manifest_path.write_text(json.dumps(m,indent=2)+'\n');paths.append((prefix/'EXPORT_MANIFEST.json').as_posix())
   with tempfile.NamedTemporaryFile('w',suffix='.json',delete=False) as f:json.dump(sorted(paths),f);allow=f.name

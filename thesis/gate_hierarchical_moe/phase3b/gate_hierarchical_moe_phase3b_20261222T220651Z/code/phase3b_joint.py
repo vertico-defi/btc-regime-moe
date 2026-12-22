@@ -75,7 +75,10 @@ def fit(fold,seed,arm,states,train,validation,*,fingerprint,checkpoint_dir,max_e
   if st['spec']!=spec:raise ValueError('checkpoint fingerprint or specification mismatch')
   net.load_state_dict(st['model']);optimizer.load_state_dict(st['optimizer']);torch.set_rng_state(st['torch_rng']);np.random.set_state(st['numpy_rng']);random.setstate(st['python_rng']);epoch0=st['epoch'];best=st['best_loss'];best_epoch=st['best_epoch'];best_state=st['best_state'];stale=st['stale'];updates=st['updates'];history=st['history']
  else:
-  best,spread,sat=measure();best_state=copy.deepcopy(net.state_dict());history.append({'epoch':0,'validation_loss':best,'probability_spread':spread,'saturation':sat,'updates':0,'train_loss':None,'gradient_norms':{},'permutation_sha256':None});save(0,None)
+  best,spread,sat=measure()
+  with torch.no_grad():initial_train=float(net.loss(*tr))
+  if not np.isfinite(initial_train):raise ArithmeticError('nonfinite epoch-zero training loss')
+  best_state=copy.deepcopy(net.state_dict());history.append({'epoch':0,'validation_loss':best,'probability_spread':spread,'saturation':sat,'updates':0,'train_loss':initial_train,'gradient_norms':{},'permutation_sha256':None});save(0,None)
   if interrupt_after==0:raise InterruptedError('controlled epoch-zero interruption')
  for epoch in range(epoch0+1,max_epochs+1):
   if stale>=patience:break
