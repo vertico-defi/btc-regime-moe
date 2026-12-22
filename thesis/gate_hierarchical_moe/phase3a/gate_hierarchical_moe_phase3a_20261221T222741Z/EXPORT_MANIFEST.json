@@ -1,5 +1,5 @@
 {
-  "status": "Phase 3A final_results_complete",
+  "status": "Phase 3A final_status",
   "files": [
     {
       "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/AMENDMENTS.md",
@@ -46,8 +46,8 @@
     {
       "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/STATUS.md",
       "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/STATUS.md",
-      "source_sha256": "2f30bcc5360ed3750f4444e329452f02e08524544e22bd36be328a3305337419",
-      "export_sha256": "2f30bcc5360ed3750f4444e329452f02e08524544e22bd36be328a3305337419",
+      "source_sha256": "ff0d6aab819825000492caeba32605d7d75927d2ec14efb634aafae5fc163514",
+      "export_sha256": "ff0d6aab819825000492caeba32605d7d75927d2ec14efb634aafae5fc163514",
       "treatment": "unchanged"
     },
     {
