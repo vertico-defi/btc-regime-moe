@@ -1,11 +1,18 @@
 {
-  "status": "Phase 3A verified_pilot",
+  "status": "Phase 3A verified_progress",
   "files": [
     {
       "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/AMENDMENTS.md",
       "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/AMENDMENTS.md",
       "source_sha256": "61fd908683c92a5578069f7ba994d9a0a9be9555ec9e9b6a217c7dd1d63eb877",
       "export_sha256": "61fd908683c92a5578069f7ba994d9a0a9be9555ec9e9b6a217c7dd1d63eb877",
+      "treatment": "unchanged"
+    },
+    {
+      "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/CONFIG_FROZEN.json",
+      "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/CONFIG_FROZEN.json",
+      "source_sha256": "c4f786cd70544b7c80d42709da993eed15470c1c5cf6e3f4757e01c98e4db3f8",
+      "export_sha256": "c4f786cd70544b7c80d42709da993eed15470c1c5cf6e3f4757e01c98e4db3f8",
       "treatment": "unchanged"
     },
     {
@@ -39,8 +46,8 @@
     {
       "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/STATUS.md",
       "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/STATUS.md",
-      "source_sha256": "8675b721ae9903e7a67ece53210f582369bfca64871b6b7eb8d097cf87e422a0",
-      "export_sha256": "8675b721ae9903e7a67ece53210f582369bfca64871b6b7eb8d097cf87e422a0",
+      "source_sha256": "2f30bcc5360ed3750f4444e329452f02e08524544e22bd36be328a3305337419",
+      "export_sha256": "2f30bcc5360ed3750f4444e329452f02e08524544e22bd36be328a3305337419",
       "treatment": "unchanged"
     },
     {

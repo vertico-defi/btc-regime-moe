@@ -1,0 +1,741 @@
+{
+  "artifact_sha256": {
+    "allocators/fold1_seed42/A/COMMIT.json": "a14fe3ddad24c6a89aaf6da355e345e6e521b3c08ac64ddff985862dd5d067fe",
+    "allocators/fold1_seed42/A/selected.npz": "9530069a1c2a58b8f03ea08e36a6bc10bd3566a6bc7dccc486734fff9ba37194",
+    "allocators/fold1_seed42/K.json": "2b4f14ee771cdcdb9701a3ff774b13e8e30b378d410f2e0de8645a17e89ced32",
+    "allocators/fold1_seed42/N/COMMIT.json": "5abb26d270814a20fa7028d062b735c726764d6f363f0441ede9bcc77db9bab7",
+    "allocators/fold1_seed42/N/selected.npz": "fbab464bee9a01065e046b98b1d5d20e51808ed3ad9dad866d090b29b7a6f185",
+    "allocators/fold1_seed43/A/COMMIT.json": "494bd39125285009354229cf7f0b3568474a8b73f613a6a3c708cb4bc70ffbdd",
+    "allocators/fold1_seed43/A/selected.npz": "2f62d7d2a1de95610e36bfb741f63b30abe790eb60620f6a83e0ab756e4fd077",
+    "allocators/fold1_seed43/K.json": "c2288d97c0605ad90701c0767e7db45568e65dadcdb4604c585c3bbaa3f097b6",
+    "allocators/fold1_seed43/N/COMMIT.json": "25cd1b12bf8a95486bc55a18f6e756b060703710071e486e858e3d7a45b26d33",
+    "allocators/fold1_seed43/N/selected.npz": "060cf824706bb7be1ab9df407f664a6b516b70fdea055cf2ca12ed8f557ccf88",
+    "allocators/fold1_seed44/A/COMMIT.json": "24df8f6d737d6a0b9d8697bb5a9346792a90b51f5d5b20e8eb20943d70a7e8db",
+    "allocators/fold1_seed44/A/selected.npz": "b4ae723edccc4eefc8ed2afb7b91bc2f44c18a74c8f634ebeeb1d002eae2b7d1",
+    "allocators/fold1_seed44/K.json": "415f9810d3e46da70caea063aec5ba1ab55485d5c3b27cb6ab1cef3e3fc6aa26",
+    "allocators/fold1_seed44/N/COMMIT.json": "da8e3b2efff34f26109ee5313a1345aebe4166001f653de74fb24d2e9e073cb7",
+    "allocators/fold1_seed44/N/selected.npz": "7ed6c14c7ee162d2fb5285fe11d207650f50f7b0ca230e17a2cefeabf83414de",
+    "allocators/fold2_seed42/A/COMMIT.json": "daa2fd79eaed9fc316db8d21a4da536d3c866d335ccf2b743de1772f629d7181",
+    "allocators/fold2_seed42/A/selected.npz": "c59b758b19fb9793ea88fd5a7f268b2f9746668f412f4bee31812c788b08bd0b",
+    "allocators/fold2_seed42/K.json": "bd54bb71d978eed98d1deba141cc5ad6aeee7727b28a1b83c8763afa21275669",
+    "allocators/fold2_seed42/N/COMMIT.json": "69d0f13cc90f4a8fde1313d0ff48645b5d90c994b0e70f768f135f255186c227",
+    "allocators/fold2_seed42/N/selected.npz": "3d83729448d9327b21fc1e233df86a0e0e720b72e3c52962f3f68a6caa42bd2e",
+    "allocators/fold2_seed43/A/COMMIT.json": "516fb6c489293c847996c5d837bee451f0c8583be685a025e589abae46d3babd",
+    "allocators/fold2_seed43/A/selected.npz": "d1402140114297a0c937b7c49dee19c89cf484b4f1cb721a2bf94f0fe503a255",
+    "allocators/fold2_seed43/K.json": "f4c7f5177d6057b73c7b657bc006c1eb7dc6620c044ad1c621d4f591d5689356",
+    "allocators/fold2_seed43/N/COMMIT.json": "ec17031f2fc7045b2d015bc1b3d84628d1803c4d3c326624d0c87dd4932c37a9",
+    "allocators/fold2_seed43/N/selected.npz": "b5f1dca340572a90c7b246ee6acb1a61659bcc2bd55d072157b361a399d7db55",
+    "allocators/fold2_seed44/A/COMMIT.json": "a2c0ce4dc9a540a59d3b90dfeb8306cff7ce32d184572afe88e4c00064973051",
+    "allocators/fold2_seed44/A/selected.npz": "929ff4816386e51d413b5a0534ab7c9e815c772b0178a94a9a8bc0bd980743d2",
+    "allocators/fold2_seed44/K.json": "7c7ad0135d42e9519c3e72bc9bd0a632258c973ae0b692144d0d20a28f80ed0d",
+    "allocators/fold2_seed44/N/COMMIT.json": "5e4c38450abd1f92a8a9aa417173bee6a43d4b47e9ba1f8f1d3188ab228b2e18",
+    "allocators/fold2_seed44/N/selected.npz": "7f87595f2bcf19c1c6c251fb6e63efbbcb67fc7e87a0a33f25a05cda67eae2a5",
+    "allocators/fold3_seed42/A/COMMIT.json": "3c0a3680ca33fe746cf218a411ab4b34557bc6d829fef8cf32b37307b4e2c830",
+    "allocators/fold3_seed42/A/selected.npz": "4cc660533111147d1173584fa001bce1445f3e5a77966206181adf09cb2643f1",
+    "allocators/fold3_seed42/K.json": "7331b407839651cc5fb2392d7fe9d7bed79fff043cd63f0f2b86f7e40cf13771",
+    "allocators/fold3_seed42/N/COMMIT.json": "5fbba73bf3b6fdc4f68f21b6d5aa8119c1846ce3b92babc30fdf267c4ff9db6e",
+    "allocators/fold3_seed42/N/selected.npz": "dee1f85b6e977aafcaaa504913dc02a878ba85daf81f887fc37071fb869eeef8",
+    "allocators/fold3_seed43/A/COMMIT.json": "334b3501802a1557e784186b9a1cb6458f3203fd82dc42cbe9fa4e8ddc4d57db",
+    "allocators/fold3_seed43/A/selected.npz": "cfbf66e0fce572e1c76127ed9343a6ab32ebcf99b8eaf50ce71f973a1dd7bad7",
+    "allocators/fold3_seed43/K.json": "6cf7519bb555089f4638c766c3055a2a6aa81ca51037c3fa119ce4b7468cdf16",
+    "allocators/fold3_seed43/N/COMMIT.json": "8d1af541719c8a05b3ee52d2c000293fcbc9844e045ff28153c8e04c39831595",
+    "allocators/fold3_seed43/N/selected.npz": "fc2ba4d82d7fc00c4b1becb38054229c6733dd0d5565e1486ce78331efc15e3e",
+    "allocators/fold3_seed44/A/COMMIT.json": "0d249fa57cff2881319c3c9fb530eaba4b5ae0ee1d2e14bfef9f8c94382140e0",
+    "allocators/fold3_seed44/A/selected.npz": "01e9b630ba36f0637ba3f032178ed144079ba8c1b7ec0bcbf8638d7d1eb1c4fa",
+    "allocators/fold3_seed44/K.json": "caec13bda7a87ee1aec7ed1d26a1df02508f70606afd054c8f68198929c54be3",
+    "allocators/fold3_seed44/N/COMMIT.json": "aa273c1151fdc08dc59c0af63c84cb9078057821acfc0a8ef86ffe953f6ac3c6",
+    "allocators/fold3_seed44/N/selected.npz": "a63ba8fb4282d775ef9de88c1d0ab2cec66d95a90549199ffc816f43a1d99b4d",
+    "calibration/fold1_seed42_A.json": "424c9483f9784e385eb3ddd809dd70634cf661219cce0d2bba31eb32605ed0cf",
+    "calibration/fold1_seed42_E1.json": "cc70e691601cdb460593d1f9b0ddc9ec08443e6324251ede2c8c52cc9cd2ab50",
+    "calibration/fold1_seed42_E2.json": "72807f3a4d08e71d177cff8316e48681de4adb1e9f66be40a8add53623f42910",
+    "calibration/fold1_seed42_E3.json": "5096d68f53107103866791954b1454047de3ccb854fdadc46cdfa9c0c095f840",
+    "calibration/fold1_seed42_E4.json": "efcdd914907e5c946fb6c1bd725cf8e4a7cd3159083ac68f030f0a583add07c3",
+    "calibration/fold1_seed42_F.json": "6a8d73d68883404e3272796b3adb34d8aa00344f816b662c7bc1723c2e899a64",
+    "calibration/fold1_seed42_K.json": "d871ccf2de77939f291344b8c5174001362d878e74be6d148176058520efba40",
+    "calibration/fold1_seed42_N.json": "2491dcaf357348fe9be7f4961b351ec72f38d8ae60a5609776074a619fcaf4f5",
+    "calibration/fold1_seed42_S.json": "0662e3487aa8ef0c30d6e866d6ff44fa55c107c7bff2e6edd51a2ebf8674998d",
+    "calibration/fold1_seed42_U.json": "618c72be3105db8a40d2033a641acc1510abcfada61f7336c588b221acb9771d",
+    "calibration/fold1_seed43_A.json": "25b22d3290221733d4d43e8638aa8e69a8db78a15bb9aa4d3fde89064b4804e5",
+    "calibration/fold1_seed43_E1.json": "31c863a8638b48fdcc0dbb1ef1ca3644f0b67ee4671c62237be3116337b0491f",
+    "calibration/fold1_seed43_E2.json": "2130e7731bd797fee5e14c0109379fc69fd8c08e74faeaedd1d307408e05071f",
+    "calibration/fold1_seed43_E3.json": "0bd669db0c85290c1e5f1f3910861d060dc64a36dc4e6d43cf600a8c27ee7177",
+    "calibration/fold1_seed43_E4.json": "012cf6906ac4e4feb9d0006bb6110adccf03eaed3c3ed20e1d575612b627a76e",
+    "calibration/fold1_seed43_F.json": "d6d24b8346231b1f73e575d234682fce40256559741a4ff66928c3401163c1af",
+    "calibration/fold1_seed43_K.json": "7b02257e1778368fa2ccb5f98758338cb1843e3b0b9a6e57be7de91049d87cdc",
+    "calibration/fold1_seed43_N.json": "58b613a65fe6ea4be525b1e9a066904ffa1456185d9ed8a94a845ac7a3e7140a",
+    "calibration/fold1_seed43_S.json": "5cd9f541a192d33a9e3fc569e99d9bc609f70009eac464602b0f40802e91d7ea",
+    "calibration/fold1_seed43_U.json": "760914ec74b503037f72cdfe540109d1ed58fe5b663d334f7e589d871d79e58f",
+    "calibration/fold1_seed44_A.json": "54614df3f1b3045c27ca714c48af44d8caa098e096a6ef17122b67e008aa9fe5",
+    "calibration/fold1_seed44_E1.json": "bb7ffed6ee105c6171e2df9b15ec24e34b420c37758fb403ce0d2156a0a27101",
+    "calibration/fold1_seed44_E2.json": "9012a579cdbeacf2411b2296694f200118cff0333fcce8a35a6fbea97d126a72",
+    "calibration/fold1_seed44_E3.json": "db8416c123e9dc53c9f4266aa16de660914f38dd7302ca7c6a4335299fb665a0",
+    "calibration/fold1_seed44_E4.json": "7feec6d0521fc371dba2f7189fed2005b8293ef9b2d25b1c7584cd27ca049782",
+    "calibration/fold1_seed44_F.json": "4e72e4cf739912c3c983c3cd361c9f7bd7543a3fe45304c6e8b5a9f8ae835c3c",
+    "calibration/fold1_seed44_K.json": "c361109c4ccde285708cb963f4a66aca4b48e7af14d49a2b1830290b42e9de29",
+    "calibration/fold1_seed44_N.json": "9301a8180b0471069c88519f3438a96d23c36cd4f754dc5061200b18412131c2",
+    "calibration/fold1_seed44_S.json": "282b5ac7dd50668b5b7268ad4929d9a35fb90615fb9515dee469b3b321b8f22c",
+    "calibration/fold1_seed44_U.json": "c1e79a96c8f748082ab3d0b59bf75b84d33dada86f4b8029eabce46590e99e5f",
+    "calibration/fold2_seed42_A.json": "ffa1313f702e2bd7e74a854859d61ab70805d1a6becf84e42a681c91d184a399",
+    "calibration/fold2_seed42_E1.json": "839e8be7151507c0b4dc0a148132ef799f7d2423b90acead5576e12d94167dd0",
+    "calibration/fold2_seed42_E2.json": "50e7ea933a40317d6875e9ff72495581106ce5d662a198eabcf6e9f4b9a2afc0",
+    "calibration/fold2_seed42_E3.json": "02fd5ab623f9b8cc14db15778d1e51238942a1d4cdf230f8eacec688d9a84055",
+    "calibration/fold2_seed42_E4.json": "de2238eaf6371bf910769743b3f669387023233644d4d491340dcde75cffc3de",
+    "calibration/fold2_seed42_F.json": "cfb9abc5a02f58a9816abfd7bca90349fc882c77194c6f4d69b74945de4fd8b4",
+    "calibration/fold2_seed42_K.json": "692c8377c66fc4b45d046aad06985cb2ea0d4d78a2b14b410971aad71d6f1e41",
+    "calibration/fold2_seed42_N.json": "bd3da686b9e444900279d501737f6fbe04f55a6b265a34a40996f8e6777eabac",
+    "calibration/fold2_seed42_S.json": "8f4a1a6bbd9922135b337487ac9e005c3acddac51a23e88f419b0543f827a649",
+    "calibration/fold2_seed42_U.json": "3b2f1dfae7ce31ebb0422833850493e7bc55d717ad2641a822b61e69ee6ae331",
+    "calibration/fold2_seed43_A.json": "bfb7ee6c6732a4bdcebc9d34a1be21cc4494c9d9ae7482ea6bf3b25da1b74d53",
+    "calibration/fold2_seed43_E1.json": "fc81165d9fc4fec31afc2d1dc417177f8780192fd21857d5e7f0aa9ad672ba82",
+    "calibration/fold2_seed43_E2.json": "b6c18c64b33126ae74243f5503bc0ced43d2e7b18b30e3aee7b3614b3928414a",
+    "calibration/fold2_seed43_E3.json": "a924caabd38f993b449353cc9443e4537a036776f06246eac49f75c7dbcd1d36",
+    "calibration/fold2_seed43_E4.json": "3cf9396fe4d7dc94983eae1461df531f9928fab3f53c6b83cc15e45797629018",
+    "calibration/fold2_seed43_F.json": "8cc7395a8ed3533f2aa38b303b1ebef2b92c9142fc494f5a13abf4ddbecdd157",
+    "calibration/fold2_seed43_K.json": "ba7f3ab18ae5d797df06bd6c8296a517017e55981df2af3e729859a4a5897ac3",
+    "calibration/fold2_seed43_N.json": "943d409b2b4a25491d632affe805804b5c86ea4e1ce85fcf8523a18dbbc23bae",
+    "calibration/fold2_seed43_S.json": "655d7dd67b36ba1eba8e7ea6eb7a310a9b8131e0dd8eae47d1c58a228af9f2fd",
+    "calibration/fold2_seed43_U.json": "987b87f23ee48ff148abe5553a454cfef36644dde5030803920364bc24ee3cef",
+    "calibration/fold2_seed44_A.json": "42f75d3d4c543b4f35dacbe6288d441d5ed79b230f3a23a3685af5ac3da01831",
+    "calibration/fold2_seed44_E1.json": "b3f3a26ad3dbcfea4e586935192690bd1303cecb35a4f95818951b03153056ea",
+    "calibration/fold2_seed44_E2.json": "7804a88f7fab34e75e8f43c67ba7a3d9e2e10bc585418776c8c16d3dae39c4f9",
+    "calibration/fold2_seed44_E3.json": "515b7aebfb1ee237ab0b25f2fffd6e45a083661535f4a75c946d767b56ba7153",
+    "calibration/fold2_seed44_E4.json": "91498370372c52d6338bf839cd165bddbf3812560fb096eb90ad6c4ba9e00a57",
+    "calibration/fold2_seed44_F.json": "5d1ca6aa2dcefcdf6b13b0c28c5404cbed552fa3bf7c66d1857c7f1f3d8ca417",
+    "calibration/fold2_seed44_K.json": "76ae949694f633db1a01785207ed306a975950779ead60ccf11aad49e4e77341",
+    "calibration/fold2_seed44_N.json": "a7ca3be6b3bcb6812cfce6c185e0dd180d0b756ea9a0bb56898b83afb373bbeb",
+    "calibration/fold2_seed44_S.json": "bdd5380199d40bad41011708567dd34892d64fd8ba061b965def247339c5784d",
+    "calibration/fold2_seed44_U.json": "8f66ac176d35011af9e3759f8dc51b141e394713146132793e126df176bb42dd",
+    "calibration/fold3_seed42_A.json": "a395289f93e86b5d107d3d5d3c1b7a4b216d6b735b71fcd84242e64ea92e5dab",
+    "calibration/fold3_seed42_E1.json": "c194e5159ceffab90b4d8fe4e99c67e11814b034a9c14dcdc7123c90596b401d",
+    "calibration/fold3_seed42_E2.json": "5faaa6ec87332d183350b8da4af2a4e08b771e69f387a9b5015f7e583b9d734b",
+    "calibration/fold3_seed42_E3.json": "dfe8e902c3d1b91ddb72cfa8bbd4b8cc6d5ef058a3c21e4500f59a6f4008d9b2",
+    "calibration/fold3_seed42_E4.json": "f59037b60bf445153d5e5afc0fffc202ce13aea5812bc01ce04b6f9b3089d950",
+    "calibration/fold3_seed42_F.json": "f34484b27182419bf977d9606ad5afa004127e6d543d4741862cfa8241d3e428",
+    "calibration/fold3_seed42_K.json": "c92eaf1a7d963147edae76bb0b8181b38873c34db4528636739e146da24f7263",
+    "calibration/fold3_seed42_N.json": "8f04b4b970b0bdaf9b97be976ff1a9156df6bc9e7f08ea02e171cda2d4c42b6d",
+    "calibration/fold3_seed42_S.json": "4f365e6c727f94d95d5e3ba7198c0f7e3608e3b2aada9e328ce257f28eaf59b7",
+    "calibration/fold3_seed42_U.json": "f14f172888fdc366a251dc02539d6df926222cdfcb685e85b627f7f179dbcdf3",
+    "calibration/fold3_seed43_A.json": "39571ad3cf28ccf6a58e8cf3183f3a20063c8646623a1b6bf488fb0fa20f0521",
+    "calibration/fold3_seed43_E1.json": "0dad0fde89ec1c88f4fc73ecbb890be429f45e93a6540adfc5556e1940c5677c",
+    "calibration/fold3_seed43_E2.json": "b84eaa46667df117c71e9418e33d0d87681f48ae4291947bc38f5b07cdced495",
+    "calibration/fold3_seed43_E3.json": "983379fdf838c91845184457e961bc47bdc8cc3111a4f8eaa83c277d8097f25c",
+    "calibration/fold3_seed43_E4.json": "b9c5f01e4a8dc516fbd64facea42a498a37e3aba48c730c7cf18cd679070c111",
+    "calibration/fold3_seed43_F.json": "51d71a9f6468ad6d4024f28a21df60eacca2c2d56592bb5be69232f9fbd8b9fd",
+    "calibration/fold3_seed43_K.json": "3802fd9598a261081e35c612433a01524f42f4ca52d8bc392706b6063f8674fe",
+    "calibration/fold3_seed43_N.json": "58228ba4d6a4087f1237028f0f92d710efbe6590b924d1acd5657ba8dffa5741",
+    "calibration/fold3_seed43_S.json": "59b95c5771697f462e1e11a7381f5a69167a0c8c6c526652f0683e9a3fb90d83",
+    "calibration/fold3_seed43_U.json": "45d0833b5ff30404eeb15514904c67bc3ba3492b2e6658a07e5a1be5df0e7dc5",
+    "calibration/fold3_seed44_A.json": "c936d2c0f30265db1ff7175f6eefd4f18aef6858225280b94f86c148b878b55d",
+    "calibration/fold3_seed44_E1.json": "475504cf663db64e6ba37694ba71cb3c19e27950798c94f50861963e1c1612b9",
+    "calibration/fold3_seed44_E2.json": "ce9614c02600c8ff3b46f819befc878bcc90312d05bec005e2ca7e50f5c55814",
+    "calibration/fold3_seed44_E3.json": "704d3aa75f19e6a9a9d6b7fbc8e445ade557b0264593dcdf96145bab59170da9",
+    "calibration/fold3_seed44_E4.json": "980d29a3339ef2d90719f6aa2f342e0e55584dcaee9ba5dc8f78d7da46016614",
+    "calibration/fold3_seed44_F.json": "5a52845c3b608d8d1d72204127761319842527ee08e6997660d13990e8c95e3a",
+    "calibration/fold3_seed44_K.json": "dde8f3d5252404f085a3dab3d63250a7dd4f9018b2f139a7b545753036ef6199",
+    "calibration/fold3_seed44_N.json": "53051e51ad7a1155894d946fb05077e6a62bec4049346de6e5d85a2767285a6a",
+    "calibration/fold3_seed44_S.json": "08083356c950abf257bd1d914c720422221ec63b8cfff6f8894f812ddd456b80",
+    "calibration/fold3_seed44_U.json": "3348c418b58e6ad28049f2b8b0e69a19217f31bb1e4cf5680cbffb0dd1e555c8",
+    "data/fold1_seed42_E.npz": "69da8c007fee7264e41c2908a1c8257c1ef383b26c9b15225c9b331e07dbcacf",
+    "data/fold1_seed42_E_COMMIT.json": "9eecf54c1af95a991a720b5a66a7de2f9c2aba5df13e5482a47a6675186d85f8",
+    "data/fold1_seed42_bank.npz": "3f1dd9696bd0b01be55343ee8ad84075deecb3bacb4c20d3d9bac70440fc2986",
+    "data/fold1_seed42_bank_COMMIT.json": "b5633b332906a4afad1b93e362d36294ab2de2b4cc6539bd461a367a38c0d11e",
+    "data/fold1_seed42_routed.npz": "d9172535c31889aac3a3aeb454f1a27242a1debf5ab0a0bd5a218d93fbab9790",
+    "data/fold1_seed42_routed_COMMIT.json": "1a368b57cb58de6232e42f8b9cd59314e4dcd810d1a2e30b2bd84a55abc0ed1e",
+    "data/fold1_seed43_E.npz": "31810a4b8df199cd08eba5647f5d8a43d83d403b51cf2b471350ce4ec3c8a34b",
+    "data/fold1_seed43_E_COMMIT.json": "2cfc3d28378ababf4734b31f213a38c3d0e6fc130b07a8bbdb937cf751814c45",
+    "data/fold1_seed43_bank.npz": "a0748a7cb8b906abd9350233204c68e322f303a6ac2a8023b3c9e69aacc37cd0",
+    "data/fold1_seed43_bank_COMMIT.json": "21d4f82ce3b585b8217dc5b2c50dd8d8d14d87cdddcf0cbb6606c394545b2d50",
+    "data/fold1_seed43_routed.npz": "d8a1d8a1f4ad5cf92b6a40be88c583858d22f4fc091695b455fb60eb01ce6624",
+    "data/fold1_seed43_routed_COMMIT.json": "746d60ff06eb6881925711dc15a9b52f1afaba633fba6e4fef70017171834ceb",
+    "data/fold1_seed44_E.npz": "169f352253b73bf81d3b304212913a6bc676b5eb50f18001db510038de5cbe4e",
+    "data/fold1_seed44_E_COMMIT.json": "393abcd20a6dd2f36ba76b6ef5fe86419ff575c3ab991be895ac16e37794e667",
+    "data/fold1_seed44_bank.npz": "2183877b90fcac0b8a292daee89642b4584407927d53a01cfcf3130b68b913c9",
+    "data/fold1_seed44_bank_COMMIT.json": "e6f1b8fb46b572a7a340b92a3f2ad9c7a03c37b0fd1abd9e0c4779a5d192c4b9",
+    "data/fold1_seed44_routed.npz": "b7c22cf7ef22fa67547f3b1184cd5ac37c3f785db3fc5ae116646d10fd234d2e",
+    "data/fold1_seed44_routed_COMMIT.json": "cb8e24ba4d3f31ae6beb2050b41fb7f942dce9240b31f6c67edb4bd17f712fd1",
+    "data/fold2_seed42_E.npz": "e419dde1e5aa2b1241e6256729712bcaedc4488da572fc404e57914d4d95d6f4",
+    "data/fold2_seed42_E_COMMIT.json": "3d8e61ce94f48113f545ef94926bf4ba5bea89f2dad7b1fa9e38a9d7797a8b97",
+    "data/fold2_seed42_bank.npz": "fced136f90c047834b11cfb46d51a8b28226199cb7512f577d213ad575dbe7d2",
+    "data/fold2_seed42_bank_COMMIT.json": "6596ddfb805df56a47809cebea84f74030f34477422e59ae5762780e936fac33",
+    "data/fold2_seed42_routed.npz": "ef2b44f23718a9ce376d3a47d253961ed1da2d64973ba65dd03640e773644a2f",
+    "data/fold2_seed42_routed_COMMIT.json": "96c09358317054bc9d6a57b2dde6e27f7eec618fe9468250836afd3abe7ebe04",
+    "data/fold2_seed43_E.npz": "3538755a982b439efbaedddc831378973821c4725bc902b3aabba5ea0ff4405d",
+    "data/fold2_seed43_E_COMMIT.json": "592d06a549c2da18122efed60daca70c75d0ba232a12329e95d5106c95caf9e7",
+    "data/fold2_seed43_bank.npz": "32c9257595573e2ce93d590e4837052ed21536b2d4cb6edb8d07a459efb3ff57",
+    "data/fold2_seed43_bank_COMMIT.json": "32536dcba3533bcdfbd3d1a651111df66e884c4ab18ce38f3d3c6e9ba9d0100e",
+    "data/fold2_seed43_routed.npz": "5443a30b4d9b7e682b7b74d0eec66d68d001907d337a10732884db46fa9bcbad",
+    "data/fold2_seed43_routed_COMMIT.json": "1d144c6fb395cfddda618c4f8252be433e51ac53d053a9dd1c0682c724f2e99f",
+    "data/fold2_seed44_E.npz": "abcbb02a7064fcbdcf67971f0f0b77c4a17c4373652fd5cc80c8bc695f00bf77",
+    "data/fold2_seed44_E_COMMIT.json": "ba445c05677bd8dad24ff695c7fdae3c1580d2811678a2878f7521b1e9ba186a",
+    "data/fold2_seed44_bank.npz": "89d69c6c89f0603b9adf257bd3a5b0ed41151c282ea64cb034eccc7adb7d5bb4",
+    "data/fold2_seed44_bank_COMMIT.json": "ae16c08d2a432a4b154c3345ea0a544d9d31de314f458d612dbd5b657ef4864b",
+    "data/fold2_seed44_routed.npz": "ca4efb380d75bb77dd5a019dded7ecaa9a55dfd54961280e3ec056a0261598f4",
+    "data/fold2_seed44_routed_COMMIT.json": "c15398a3db2eec6f3616cfa29a8108edc7f099bce7193f14f91bf9f47dfac3fb",
+    "data/fold3_seed42_E.npz": "e13219729fbc890e1e9b55bae2755f0659dd78144017b66a0dd44996bf990720",
+    "data/fold3_seed42_E_COMMIT.json": "9aefd59317c33fa5feef04ad061d79448ec6eb99e9c1b63a59f0f7e0c4fb6ac1",
+    "data/fold3_seed42_bank.npz": "89a7e2a607cd6fbfa38441ec17a7c2aea1da4e3c9d3feea28573757b1079e7ec",
+    "data/fold3_seed42_bank_COMMIT.json": "c089a6ff7dbf687480b513e88889851f88e2b109154b3318cf68e72105d04c00",
+    "data/fold3_seed42_routed.npz": "ba53f594faa7348cb9f273bee41ad1d641556e47412bc9d3911952ad69fb1476",
+    "data/fold3_seed42_routed_COMMIT.json": "02f9484985842d8b52d91bdf747f68e5b9f989d28bbe1dc23e7d41e5088530a1",
+    "data/fold3_seed43_E.npz": "a0698029f2f4dbe0a4d52c504f58b64106ee15b4e7ac2706544df01f01715cae",
+    "data/fold3_seed43_E_COMMIT.json": "1be83d0d0032dce7c14c01abac2f98cc5776b74de8a96462359f0bf5bd014e80",
+    "data/fold3_seed43_bank.npz": "330d2997de86b8b2086bb4d934a18e4a61d37512b8a622c339e0d742cee191c2",
+    "data/fold3_seed43_bank_COMMIT.json": "48e3bf98a56f3afc26b59d9fe78449a03e555183dd920c1dc2d16fe41559633b",
+    "data/fold3_seed43_routed.npz": "579de665ce7a8ed9a4ff0a693589bba85508d5fbd363e319747b5a2e893f4eb5",
+    "data/fold3_seed43_routed_COMMIT.json": "e50596bc551085e9848c2c5dea47805b9338bb8a8fbf4065eb773136fe3408eb",
+    "data/fold3_seed44_E.npz": "be497b292acc907dd1b33513d72fb42f0d2471358715b22220878f651ed0c61a",
+    "data/fold3_seed44_E_COMMIT.json": "6ce64cbde22bc5d8f1f9260e9a5f1d48f00e8da5d5a78932d69ba035c2dc1a7c",
+    "data/fold3_seed44_bank.npz": "e7f27020cfcbf10d6288eefd757d8b9f3b353e500b4f2e023d94e29e1c8319a3",
+    "data/fold3_seed44_bank_COMMIT.json": "fcb6a1ddec19778815c0833257f3458de36d00680fd09b3b700442ede3fb40ef",
+    "data/fold3_seed44_routed.npz": "45ba82bbdc45dd0d9ddc776635e663909f11d6ea884880d613d0a7e3ce141cde",
+    "data/fold3_seed44_routed_COMMIT.json": "8512b649c1414d0aae6ec2233924d3fd73991c8a05aaa25301af8f428c859900",
+    "models/fold1_scaler.json": "dbf7b2f0d6fe1265d7125e3e49e8b91c19199dfc283ee6d3f81ef01ce16c4089",
+    "models/fold1_seed42/E1/COMMIT.json": "e0dc4ef34c8a67c58935deeae37e5310dfa63104ec7d9624f1b3e9269b90785e",
+    "models/fold1_seed42/E1/selected.npz": "0bef0fe7a0469dabce09756e372cbc440f4df209ed3e7060a878c1689c54401e",
+    "models/fold1_seed42/E2/COMMIT.json": "af239226787cf82aad0e98ce94bd113a3cbcb0d349dc8125757c54ad3e9ebec7",
+    "models/fold1_seed42/E2/selected.npz": "7c4364919a8d9a58509ebc0d7121c8b5ba83abbd373df8da09008eece663caa8",
+    "models/fold1_seed42/E3/COMMIT.json": "3750b36eb97a54f94f03cb09c73958a8e47140f0723b52dfb22ca73b7d86f9ec",
+    "models/fold1_seed42/E3/selected.npz": "5fd3fa5bcfdf238bad5f3c2fedc6b1b363423336a5f775af1ec209c569a6b7c7",
+    "models/fold1_seed42/E4/COMMIT.json": "0389e919240fd61fbe254442df993fb8442edf44d25e2faa2f5f75d841fe23a9",
+    "models/fold1_seed42/E4/selected.npz": "ac2c752e23871bda0de64070463db8a218be9925134a14a5556f5d44745431b4",
+    "models/fold1_seed42/S/COMMIT.json": "8e6ea3402de4bacdc4a2cdce52066adad5188939511c1b07ce0ab0cabc09da3e",
+    "models/fold1_seed42/S/selected.npz": "1b204cd03574b0088ebe6e7b18240b8efa98ca3f763fa1b83943515c2315eeda",
+    "models/fold1_seed43/E1/COMMIT.json": "4ae84ecfc7b9f5c1aa7e3fb86297b98f0571f6bbc4e55bfa4793eb774cef5936",
+    "models/fold1_seed43/E1/selected.npz": "3436970b0cb79f0bd3607fcb7e32f891200979ae7ccfa1d4a730a4bb61096e71",
+    "models/fold1_seed43/E2/COMMIT.json": "0e990bcee3233e0df66a682a9eecb5e0cc4a8db20d5764be6af2b695683d564d",
+    "models/fold1_seed43/E2/selected.npz": "9aba74562295b7dc7ff50edce2f54a92d894a981ec663139c7101907b01c273f",
+    "models/fold1_seed43/E3/COMMIT.json": "9131cc4519357ff6b9190d9f83e002b04c5c264708cdd33213a6dfc1aa1f2fea",
+    "models/fold1_seed43/E3/selected.npz": "5bd0eb9f3112d417f00240720af7962e386c9465b9bf6d95d7b5d29bcb7066be",
+    "models/fold1_seed43/E4/COMMIT.json": "25e4ff317279ac7fc627a3d2d080f7d772f2d5ba03a9186cf6a16cff690b3d56",
+    "models/fold1_seed43/E4/selected.npz": "d45be1c8c612a70cc101212398f024f9a903c20c62d897c9d8454cbfc890fba9",
+    "models/fold1_seed43/S/COMMIT.json": "d37d2ad7af8fb46b33ffb2d4dc6818c59da7260aaa128c846e2249807d39e628",
+    "models/fold1_seed43/S/selected.npz": "a688037e84f05c0ae55011874eeaf981ab2470836e60909c228f5384dadbc5e2",
+    "models/fold1_seed44/E1/COMMIT.json": "23decf458ee8997dbaaecc65c7f41ce22337483ffd6664eaa9750d9d1673f853",
+    "models/fold1_seed44/E1/selected.npz": "4eac4f10adf58c84e39ae4a2c45f1f1deaae6b8574a3d277556ec34385d995ed",
+    "models/fold1_seed44/E2/COMMIT.json": "466ccc216292d55b384878ff5706019d0481d19f285a385396ddffd3b88ca437",
+    "models/fold1_seed44/E2/selected.npz": "814481b3bdcd4ea201fa8ac496cb9d9e95165213a9b6ab8393710b3ce8f8864e",
+    "models/fold1_seed44/E3/COMMIT.json": "5c5c47b8091d07629613a7a4dba8d74d8c2b302c101c4479711d458d37111120",
+    "models/fold1_seed44/E3/selected.npz": "2057b0671f2330e1ab742e45708488d8bcbd7d60767b0bbe67d0b841fc1f2957",
+    "models/fold1_seed44/E4/COMMIT.json": "3a1ab74aff4f6dd9c67cf852368503b2642fefbe8e814d0308479ea444eb5312",
+    "models/fold1_seed44/E4/selected.npz": "36a2c25d456325424a4e2c9a40eb16139ce58ea95756db0bb8d3cc808aea3e80",
+    "models/fold1_seed44/S/COMMIT.json": "db3ab7ffa4e259dc12e4f5f9884f9153ffd6bfa65ddc8df10de886358792e638",
+    "models/fold1_seed44/S/selected.npz": "ae6d09d4a9ee1e7b235694fe8a4c2cc2c1c2c50c7d71a74bb7045724b8c8b21a",
+    "models/fold2_scaler.json": "b49e9a2ee086c0cc87dff950df70a2c0cce1d7bf2f7230bce06088f0b932ac0c",
+    "models/fold2_seed42/E1/COMMIT.json": "60a034727145e38ced1e4f48df521b73a8a4fdec0a2ef0b0880fcd16cbbed2f5",
+    "models/fold2_seed42/E1/selected.npz": "43fce878b294913517f9eb6f94f738ca550b7dea2144482c387555f825013e81",
+    "models/fold2_seed42/E2/COMMIT.json": "7277abd5be2983cefe3d53e84586d667c5b60c70525454c612662f4bd9a7e8af",
+    "models/fold2_seed42/E2/selected.npz": "0aa0ab17501c39c0fc37482aca4b74e3ae6f41524f9d8b47956b67c1a59d9f1b",
+    "models/fold2_seed42/E3/COMMIT.json": "3d848115a998c3d01869fae8e8549ddf202c1f53bb84243239717f1afec4bbc6",
+    "models/fold2_seed42/E3/selected.npz": "7c22ddcde2a27be9196b122347f5eea3609d3c10089c8c1c91cdacea8b82b374",
+    "models/fold2_seed42/E4/COMMIT.json": "5f79c2df83044f711a3500a6dd552bf392e4e9c6579d2316749d80729cc0b1db",
+    "models/fold2_seed42/E4/selected.npz": "3dcc0bb5e2fe042b874f94f7a2eb248be01fe697a7940706a28c486fd4292963",
+    "models/fold2_seed42/S/COMMIT.json": "0f964ee5887d930dc07b9ff7f5d6ddfe7e8df1b38b89d47ce510bd0eb552d1bc",
+    "models/fold2_seed42/S/selected.npz": "491093b7d77f88df0f17647dcd2dd5103e27de4df201fb9da1cf4a3d8879df88",
+    "models/fold2_seed43/E1/COMMIT.json": "950b6ba88c90d7c4dcdd492cc8a0bd22c5de8ca710d147b2737cfa3afdfe494d",
+    "models/fold2_seed43/E1/selected.npz": "e4bf95bb5eef2dc3d2412d472e85f81b1a3375316e4085520eca5cc1c8338a74",
+    "models/fold2_seed43/E2/COMMIT.json": "07682be86843770d66d354a3507a7dc399654bc1f62cd8ce34c11964b8e6f3b0",
+    "models/fold2_seed43/E2/selected.npz": "e19ab3096d6f0ed84a3712eb26c53237e2c5788400bedd5df4f3df5562a067e2",
+    "models/fold2_seed43/E3/COMMIT.json": "847e98eea0a79cea47badd68da9f3ff4739103a74bcf25332b7b2a689a7f02f1",
+    "models/fold2_seed43/E3/selected.npz": "e573c95a10fdc59e201c32c024893e3229b896005a6ed90d6c7cdc2fef03cfee",
+    "models/fold2_seed43/E4/COMMIT.json": "8c9508b4bcbfdbc200968d128167eea034c3f2e9c89ef85e785f9d739247a5a6",
+    "models/fold2_seed43/E4/selected.npz": "556a87e33fcdb4beec2eaaa713a0e49714f97c04cc095fb7e9392afe42e56505",
+    "models/fold2_seed43/S/COMMIT.json": "dd8d79d3ad8d112daa5042d7294b30ee5db9c1323460e899b7314acc8b1d6765",
+    "models/fold2_seed43/S/selected.npz": "d4e396c99a79fbff107e699910c21f3d0c382688f7dc3e5e025092e5e3dcb4d7",
+    "models/fold2_seed44/E1/COMMIT.json": "6104728197a98e2f7350f7ab220bebf512fef8675f9fd3b64f62d29e92674d03",
+    "models/fold2_seed44/E1/selected.npz": "c17a4967e3f5bd0f063519f27bf8aff7b244b1c2bec7f4e7fec63b614f94f5e0",
+    "models/fold2_seed44/E2/COMMIT.json": "94ac82d847bdec8942cb861abd1a6160d507f8106d070d415df180f38c4d64e0",
+    "models/fold2_seed44/E2/selected.npz": "81b4a1656f4733c0defbdda1342c914364fd4bd2cf7f20550f566f563eff2e45",
+    "models/fold2_seed44/E3/COMMIT.json": "486c35938c70fbbd41e622d54dd1ddbff2bdd58c1300d113ef3cae326609bbd0",
+    "models/fold2_seed44/E3/selected.npz": "cd8c538daffa7617e5f1c94af37bc97f081f20348dc822471636c0712a876d02",
+    "models/fold2_seed44/E4/COMMIT.json": "ac1739f537db80fb8680ae198465c6120c92cec138a4c5b3197f74761bb0fe2c",
+    "models/fold2_seed44/E4/selected.npz": "1f032009429ea0b8a346e5042c7d6ec159b14f3856440f6393522d3da15135be",
+    "models/fold2_seed44/S/COMMIT.json": "a00f1ee1c0128792bb23b6e966d1c6be5adabca1b8fb5697a3978848a356ee21",
+    "models/fold2_seed44/S/selected.npz": "179da710d76757efd2c8ee9edac0b2b763d4972dc218fa8c4c349677514c7580",
+    "models/fold3_scaler.json": "794de3f8b78e211c84afa9a145068f57da7ba824470129a0c76c9665197582c4",
+    "models/fold3_seed42/E1/COMMIT.json": "bd4044d3ccb0e9cff1b1beb6489715f055b5d4e3c46aaa79f209cc4ecab3007e",
+    "models/fold3_seed42/E1/selected.npz": "f0d93d7efcfeab9a398400922c28931666801db7ddbdff053f60aa5539a17551",
+    "models/fold3_seed42/E2/COMMIT.json": "29ebb76894efe2ee5df96a7c7f412e8615913ba13780272373365d707b7227a2",
+    "models/fold3_seed42/E2/selected.npz": "81f7571df0809af3a885f71ef05c7bfa7ed577619319600c71c16deb9baea903",
+    "models/fold3_seed42/E3/COMMIT.json": "069fe4932e9d23ee23a8c84d253e788afad37911275c6b2c0472bf416a4918b7",
+    "models/fold3_seed42/E3/selected.npz": "3be01f4135d35b350ccd39ab5a86984d267906f7bdd4c01904503e73bfa5e3e5",
+    "models/fold3_seed42/E4/COMMIT.json": "a4d8bed3835e2fa59ef5bafff66d8b8cdfed6dea2d95ff2692bdbf6d761ceca6",
+    "models/fold3_seed42/E4/selected.npz": "d632174dd329cc5d9907f15f19691dd04b2be62705fda743d78b02a7541e34a9",
+    "models/fold3_seed42/S/COMMIT.json": "ba9bd54548fe882ec8f5151470885a1d2df5617dd5e34cde11a9989eb7b0ca0b",
+    "models/fold3_seed42/S/selected.npz": "2fbea1f09baa16517c618e268f7ec3c12315710d6a97bb476379385192066c78",
+    "models/fold3_seed43/E1/COMMIT.json": "1e031286429e47ad57eff9dd81afc6fcf1fe97cf756873692224c6ccea3c7b02",
+    "models/fold3_seed43/E1/selected.npz": "0ef0e2f3a74400e86f07d49ef23395f85d980e0eb37efef9dfeb29e2d26a26f7",
+    "models/fold3_seed43/E2/COMMIT.json": "8a4a46e8c41e42f4de67e601fc97827330e14001f3b1758d0b6296e4fe842925",
+    "models/fold3_seed43/E2/selected.npz": "7a3487701aa578452aaf9f6e79fb0a1a155bcd5d7a54a20fc812fbc70b321cc9",
+    "models/fold3_seed43/E3/COMMIT.json": "9e1a34d3942fa67713ac6ea2af4f1a1a624c5d26dfadf97272175ca394fefd8f",
+    "models/fold3_seed43/E3/selected.npz": "c6bf9a1fcd78c5875a56b36d74601773215f4c77b55216f590064aa7bb407ce0",
+    "models/fold3_seed43/E4/COMMIT.json": "e3610bc7431e7e28c0529f332ea67e5b32c070b05c3730fe3f4ffca8a04769c3",
+    "models/fold3_seed43/E4/selected.npz": "a80810aed98fdc838cea3d2ef94859cefaede23afb89d5055517d63da6e3ea22",
+    "models/fold3_seed43/S/COMMIT.json": "19f66e0d91ed6877cf0f9777db41bd282dbc350aa90a267eb4f30644d0baa5e6",
+    "models/fold3_seed43/S/selected.npz": "234044176293a62a13eb2a21c1cfd3ef6f4fd5bc016cc3be5b7e95adb032e604",
+    "models/fold3_seed44/E1/COMMIT.json": "5f3bcbbcfc5283cdf66ed25e1b893daf10689c9448bc0b2d17c6e5a81d89460c",
+    "models/fold3_seed44/E1/selected.npz": "897f97fc9040136a10f4fcd6d9d90691af3f36b770a7dea92c95c30c1a81592d",
+    "models/fold3_seed44/E2/COMMIT.json": "61938df2ce4d8dd4b30b207f09ee907205e652e4a38db2ffa315fc05d313e3f9",
+    "models/fold3_seed44/E2/selected.npz": "b121bc3626bceb7eb89a4b25df134cbd661e34eca8a37511bc94166afbc19fae",
+    "models/fold3_seed44/E3/COMMIT.json": "01db9c31b7c5499515d6016398245812d13bc1e2fa6aa1180b205051ddc3e9c2",
+    "models/fold3_seed44/E3/selected.npz": "7a630fe4599ed68e043c0ba074928c560997bc7aadd78eff5f6b4920b7038abf",
+    "models/fold3_seed44/E4/COMMIT.json": "5baf021a09337448e1f08ce3ecead04da52ec709aa0b07ee60046fb5dda8233f",
+    "models/fold3_seed44/E4/selected.npz": "5c7e81551fdbe1f226761cbdc805e833835866d410f3eee07347292bf7c1c7cc",
+    "models/fold3_seed44/S/COMMIT.json": "736c2b32b21f24ca04dc478c4eb988028db7dc07a74bdedafec620a6ab926e12",
+    "models/fold3_seed44/S/selected.npz": "196486e440657c30d81477ea8ba6992f63c9c73382b14cd1975709e5ebd7e308"
+  },
+  "design_sha256": "00149c3db5fbbddd4aca0fa54b24ff975a4e561eb5dc74ebb5d0b92c969698a9",
+  "expected_keys": [
+    [
+      1,
+      42,
+      "E1"
+    ],
+    [
+      1,
+      42,
+      "E2"
+    ],
+    [
+      1,
+      42,
+      "E3"
+    ],
+    [
+      1,
+      42,
+      "E4"
+    ],
+    [
+      1,
+      42,
+      "F"
+    ],
+    [
+      1,
+      42,
+      "K"
+    ],
+    [
+      1,
+      42,
+      "A"
+    ],
+    [
+      1,
+      42,
+      "N"
+    ],
+    [
+      1,
+      42,
+      "S"
+    ],
+    [
+      1,
+      42,
+      "U"
+    ],
+    [
+      1,
+      43,
+      "E1"
+    ],
+    [
+      1,
+      43,
+      "E2"
+    ],
+    [
+      1,
+      43,
+      "E3"
+    ],
+    [
+      1,
+      43,
+      "E4"
+    ],
+    [
+      1,
+      43,
+      "F"
+    ],
+    [
+      1,
+      43,
+      "K"
+    ],
+    [
+      1,
+      43,
+      "A"
+    ],
+    [
+      1,
+      43,
+      "N"
+    ],
+    [
+      1,
+      43,
+      "S"
+    ],
+    [
+      1,
+      43,
+      "U"
+    ],
+    [
+      1,
+      44,
+      "E1"
+    ],
+    [
+      1,
+      44,
+      "E2"
+    ],
+    [
+      1,
+      44,
+      "E3"
+    ],
+    [
+      1,
+      44,
+      "E4"
+    ],
+    [
+      1,
+      44,
+      "F"
+    ],
+    [
+      1,
+      44,
+      "K"
+    ],
+    [
+      1,
+      44,
+      "A"
+    ],
+    [
+      1,
+      44,
+      "N"
+    ],
+    [
+      1,
+      44,
+      "S"
+    ],
+    [
+      1,
+      44,
+      "U"
+    ],
+    [
+      2,
+      42,
+      "E1"
+    ],
+    [
+      2,
+      42,
+      "E2"
+    ],
+    [
+      2,
+      42,
+      "E3"
+    ],
+    [
+      2,
+      42,
+      "E4"
+    ],
+    [
+      2,
+      42,
+      "F"
+    ],
+    [
+      2,
+      42,
+      "K"
+    ],
+    [
+      2,
+      42,
+      "A"
+    ],
+    [
+      2,
+      42,
+      "N"
+    ],
+    [
+      2,
+      42,
+      "S"
+    ],
+    [
+      2,
+      42,
+      "U"
+    ],
+    [
+      2,
+      43,
+      "E1"
+    ],
+    [
+      2,
+      43,
+      "E2"
+    ],
+    [
+      2,
+      43,
+      "E3"
+    ],
+    [
+      2,
+      43,
+      "E4"
+    ],
+    [
+      2,
+      43,
+      "F"
+    ],
+    [
+      2,
+      43,
+      "K"
+    ],
+    [
+      2,
+      43,
+      "A"
+    ],
+    [
+      2,
+      43,
+      "N"
+    ],
+    [
+      2,
+      43,
+      "S"
+    ],
+    [
+      2,
+      43,
+      "U"
+    ],
+    [
+      2,
+      44,
+      "E1"
+    ],
+    [
+      2,
+      44,
+      "E2"
+    ],
+    [
+      2,
+      44,
+      "E3"
+    ],
+    [
+      2,
+      44,
+      "E4"
+    ],
+    [
+      2,
+      44,
+      "F"
+    ],
+    [
+      2,
+      44,
+      "K"
+    ],
+    [
+      2,
+      44,
+      "A"
+    ],
+    [
+      2,
+      44,
+      "N"
+    ],
+    [
+      2,
+      44,
+      "S"
+    ],
+    [
+      2,
+      44,
+      "U"
+    ],
+    [
+      3,
+      42,
+      "E1"
+    ],
+    [
+      3,
+      42,
+      "E2"
+    ],
+    [
+      3,
+      42,
+      "E3"
+    ],
+    [
+      3,
+      42,
+      "E4"
+    ],
+    [
+      3,
+      42,
+      "F"
+    ],
+    [
+      3,
+      42,
+      "K"
+    ],
+    [
+      3,
+      42,
+      "A"
+    ],
+    [
+      3,
+      42,
+      "N"
+    ],
+    [
+      3,
+      42,
+      "S"
+    ],
+    [
+      3,
+      42,
+      "U"
+    ],
+    [
+      3,
+      43,
+      "E1"
+    ],
+    [
+      3,
+      43,
+      "E2"
+    ],
+    [
+      3,
+      43,
+      "E3"
+    ],
+    [
+      3,
+      43,
+      "E4"
+    ],
+    [
+      3,
+      43,
+      "F"
+    ],
+    [
+      3,
+      43,
+      "K"
+    ],
+    [
+      3,
+      43,
+      "A"
+    ],
+    [
+      3,
+      43,
+      "N"
+    ],
+    [
+      3,
+      43,
+      "S"
+    ],
+    [
+      3,
+      43,
+      "U"
+    ],
+    [
+      3,
+      44,
+      "E1"
+    ],
+    [
+      3,
+      44,
+      "E2"
+    ],
+    [
+      3,
+      44,
+      "E3"
+    ],
+    [
+      3,
+      44,
+      "E4"
+    ],
+    [
+      3,
+      44,
+      "F"
+    ],
+    [
+      3,
+      44,
+      "K"
+    ],
+    [
+      3,
+      44,
+      "A"
+    ],
+    [
+      3,
+      44,
+      "N"
+    ],
+    [
+      3,
+      44,
+      "S"
+    ],
+    [
+      3,
+      44,
+      "U"
+    ]
+  ],
+  "pilot_sha256": "a6f7b30d3b18c0ac6fbcded94450a34c5e33fc701690a88937cde422f026e24b",
+  "status": "frozen_complete"
+}
