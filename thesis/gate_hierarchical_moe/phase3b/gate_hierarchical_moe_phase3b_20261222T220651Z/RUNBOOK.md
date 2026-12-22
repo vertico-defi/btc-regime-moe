@@ -1,9 +1,14 @@
 # Phase 3B runbook
 
-The Phase 3B experiment is under implementation. A complete launcher, source-bound end-to-end fixture, design freeze, real-data pilot, production and final verification are required before execution can be claimed. Do not invoke the copied Phase 3A launcher or its driver from this workspace.
-
-Historical verification can be reviewed in `review/preflight.json`, `review/phase3a_authentication.json`, `review/label_audit.json` and `review/start_predictions.json`. Phase 3B synthetic component tests can be run with the read-only Phase 2 interpreter:
+Run commands from this experiment directory. The active supervisor holds `phase3b.lock`; never start a second worker.
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 ../macrohft_benchmark/.venv311/bin/python -B -m unittest discover -s code -p 'test_phase3b*.py'
+./run_phase3b.sh --status
+tail -f run.log
 ```
+
+If the worker stops, inspect `status.json` and `run.log`, resolve the reported problem without bypassing checks, and use `./run_phase3b.sh --resume`. `./run_phase3b.sh --start` starts the same supervisor detached. Verification and publication without training or replay use `./run_phase3b.sh --verify-only` and `./run_phase3b.sh --publish-only` after their prerequisites exist. Do not invoke the copied Phase 3A launcher or its driver.
+
+Historical evidence is in `review/preflight.json`, `review/phase3a_authentication.json`, `review/label_audit.json` and `review/start_predictions.json`. Test and end-to-end fixture receipts are `review/integration_tests.json` and `review/integration_fixture.json`; the real-data pilot is `review/pilot_check.json`. The design was frozen before real fitting; a documented implementation repair and its validation are in `review/code_repair.json` and `AMENDMENTS.md`. The production configuration and artifact hashes are in `CONFIG_FROZEN.json`.
+
+The compact review archive is independently verified by the supplied offline verifier and the archive receipt. Private quotes, individual records, checkpoints and credentials must remain local.
