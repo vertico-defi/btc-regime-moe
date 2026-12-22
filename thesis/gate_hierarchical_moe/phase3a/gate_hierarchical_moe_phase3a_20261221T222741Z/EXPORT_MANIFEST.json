@@ -1,11 +1,18 @@
 {
-  "status": "incomplete implementation progress; no Phase 3A design freeze, real fits or pilot",
+  "status": "Phase 3A implementation",
   "files": [
     {
       "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/AMENDMENTS.md",
       "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/AMENDMENTS.md",
       "source_sha256": "61fd908683c92a5578069f7ba994d9a0a9be9555ec9e9b6a217c7dd1d63eb877",
       "export_sha256": "61fd908683c92a5578069f7ba994d9a0a9be9555ec9e9b6a217c7dd1d63eb877",
+      "treatment": "unchanged"
+    },
+    {
+      "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/CONTINUATION.md",
+      "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/CONTINUATION.md",
+      "source_sha256": "6114db50906813bd340990cca188aee8d5e525ee589c9390cd4cd10bc694088e",
+      "export_sha256": "6114db50906813bd340990cca188aee8d5e525ee589c9390cd4cd10bc694088e",
       "treatment": "unchanged"
     },
     {
@@ -18,8 +25,8 @@
     {
       "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/RUNBOOK.md",
       "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/RUNBOOK.md",
-      "source_sha256": "9ed133d3c1b852e6ae5b5e44d6b52885d07ac8705b56a7761da09dddb3299d80",
-      "export_sha256": "9ed133d3c1b852e6ae5b5e44d6b52885d07ac8705b56a7761da09dddb3299d80",
+      "source_sha256": "3a41e7f3b090bf610a8ba3132258da158a67b421bc450b3f77285a926597860f",
+      "export_sha256": "3a41e7f3b090bf610a8ba3132258da158a67b421bc450b3f77285a926597860f",
       "treatment": "unchanged"
     },
     {
@@ -72,10 +79,24 @@
       "treatment": "unchanged"
     },
     {
+      "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/code/diagnostics_phase3a.py",
+      "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/code/diagnostics_phase3a.py",
+      "source_sha256": "c152230770829576b1684897c6963bc5f3d1220b5ec87cc5b855039167d30799",
+      "export_sha256": "c152230770829576b1684897c6963bc5f3d1220b5ec87cc5b855039167d30799",
+      "treatment": "unchanged"
+    },
+    {
       "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/code/engine.py",
       "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/code/engine.py",
       "source_sha256": "86f4129fdc32c860896bca9a21f18f62e3a5ef58121ae26e44aad21ce5cc72f0",
       "export_sha256": "86f4129fdc32c860896bca9a21f18f62e3a5ef58121ae26e44aad21ce5cc72f0",
+      "treatment": "unchanged"
+    },
+    {
+      "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/code/evaluation_labels.py",
+      "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/code/evaluation_labels.py",
+      "source_sha256": "846f65985ce6c00faa015806c54204def1703cd4aac82e6f510f9346081ab16b",
+      "export_sha256": "846f65985ce6c00faa015806c54204def1703cd4aac82e6f510f9346081ab16b",
       "treatment": "unchanged"
     },
     {
@@ -107,6 +128,13 @@
       "treatment": "unchanged"
     },
     {
+      "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/code/match_phase3a.py",
+      "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/code/match_phase3a.py",
+      "source_sha256": "d930db527e6f2f6b67773b6f10a4871da2b70e6891e37b39398f8341067d4920",
+      "export_sha256": "d930db527e6f2f6b67773b6f10a4871da2b70e6891e37b39398f8341067d4920",
+      "treatment": "unchanged"
+    },
+    {
       "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/code/mixture.py",
       "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/code/mixture.py",
       "source_sha256": "2f05fb9c601c0bc5a635d989532eea6371bf0e92780e914db1fe0cbef1582b48",
@@ -135,10 +163,66 @@
       "treatment": "unchanged"
     },
     {
+      "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/code/phase3a_driver.py",
+      "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/code/phase3a_driver.py",
+      "source_sha256": "e6cbed09e01fb001567ff3294c64304eb89efb41b2b6c1a3df240b25a512bc9d",
+      "export_sha256": "e6cbed09e01fb001567ff3294c64304eb89efb41b2b6c1a3df240b25a512bc9d",
+      "treatment": "unchanged"
+    },
+    {
+      "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/code/phase3a_evaluate.py",
+      "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/code/phase3a_evaluate.py",
+      "source_sha256": "2730f2ccaa82437c4f91c4185698c49d7db57058474b6fbc9235fd86072f10ea",
+      "export_sha256": "2730f2ccaa82437c4f91c4185698c49d7db57058474b6fbc9235fd86072f10ea",
+      "treatment": "unchanged"
+    },
+    {
+      "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/code/phase3a_freeze.py",
+      "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/code/phase3a_freeze.py",
+      "source_sha256": "7db35229a488bd224999f217814bc80e9dc9c46617ad6e71e1939fc8cd119714",
+      "export_sha256": "7db35229a488bd224999f217814bc80e9dc9c46617ad6e71e1939fc8cd119714",
+      "treatment": "unchanged"
+    },
+    {
+      "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/code/phase3a_package.py",
+      "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/code/phase3a_package.py",
+      "source_sha256": "199130206b8ff716310e3df7771773b356c73cd9898c70c24c3c68e9b556b130",
+      "export_sha256": "199130206b8ff716310e3df7771773b356c73cd9898c70c24c3c68e9b556b130",
+      "treatment": "unchanged"
+    },
+    {
+      "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/code/phase3a_pilot_checks.py",
+      "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/code/phase3a_pilot_checks.py",
+      "source_sha256": "f392fd38e77e5f5f70404482950ee1128c5b9ed5e814b71780410811f49611e1",
+      "export_sha256": "f392fd38e77e5f5f70404482950ee1128c5b9ed5e814b71780410811f49611e1",
+      "treatment": "unchanged"
+    },
+    {
+      "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/code/phase3a_publish.py",
+      "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/code/phase3a_publish.py",
+      "source_sha256": "27b58691015de2782397b8ac7ddd4d17742840e384ad7d91e612a3c2b4865f6a",
+      "export_sha256": "27b58691015de2782397b8ac7ddd4d17742840e384ad7d91e612a3c2b4865f6a",
+      "treatment": "unchanged"
+    },
+    {
       "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/code/phase3a_reader.py",
       "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/code/phase3a_reader.py",
       "source_sha256": "96fec883f150be77d189023f28a9d3f6222ff5e1c6cfd61e349076e883372dbb",
       "export_sha256": "96fec883f150be77d189023f28a9d3f6222ff5e1c6cfd61e349076e883372dbb",
+      "treatment": "unchanged"
+    },
+    {
+      "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/code/phase3a_report.py",
+      "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/code/phase3a_report.py",
+      "source_sha256": "42a17210c7f6b62e9ca522e6c4fcd3c7cfe29034dbf1509d78d698246421d2a3",
+      "export_sha256": "42a17210c7f6b62e9ca522e6c4fcd3c7cfe29034dbf1509d78d698246421d2a3",
+      "treatment": "unchanged"
+    },
+    {
+      "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/code/phase3a_run_paths.py",
+      "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/code/phase3a_run_paths.py",
+      "source_sha256": "0be2530302f673fde6d6047489aa914b1ee26473de7e2c9cf0ed58b18e96b5cf",
+      "export_sha256": "0be2530302f673fde6d6047489aa914b1ee26473de7e2c9cf0ed58b18e96b5cf",
       "treatment": "unchanged"
     },
     {
@@ -209,6 +293,13 @@
       "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/code/test_constant_gate.py",
       "source_sha256": "fda50ff182eda71060559f161f588a8b9997ec9d1dd27205585b5ed369e43f1b",
       "export_sha256": "fda50ff182eda71060559f161f588a8b9997ec9d1dd27205585b5ed369e43f1b",
+      "treatment": "unchanged"
+    },
+    {
+      "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/code/test_diagnostics_phase3a.py",
+      "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/code/test_diagnostics_phase3a.py",
+      "source_sha256": "0f1ee805f0f311d1919a79a1bbbbae6736010a2b6b9e0dfc118b6aa5ec6b5ec1",
+      "export_sha256": "0f1ee805f0f311d1919a79a1bbbbae6736010a2b6b9e0dfc118b6aa5ec6b5ec1",
       "treatment": "unchanged"
     },
     {
@@ -303,6 +394,20 @@
       "treatment": "unchanged"
     },
     {
+      "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/code/verify_daily.py",
+      "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/code/verify_daily.py",
+      "source_sha256": "bfe7d08dc110766cf53beb9642e7ffbe1523955037d2840b371d97a62ef739d8",
+      "export_sha256": "bfe7d08dc110766cf53beb9642e7ffbe1523955037d2840b371d97a62ef739d8",
+      "treatment": "unchanged"
+    },
+    {
+      "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/code/verify_review.py",
+      "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/code/verify_review.py",
+      "source_sha256": "2a3a9da122fe1805a6b28aa4601289eb2cae4a0bab9f68307b46e6677a8d79af",
+      "export_sha256": "2a3a9da122fe1805a6b28aa4601289eb2cae4a0bab9f68307b46e6677a8d79af",
+      "treatment": "unchanged"
+    },
+    {
       "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/review/label_sample.json",
       "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/review/label_sample.json",
       "source_sha256": "4e75fdb93effdc6e231d3310f583566687d8775cf2d1b86f388a8070a0218711",
@@ -321,6 +426,13 @@
       "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/review/reused_code_hashes.json",
       "source_sha256": "e2b2fcf6e7037dbadbdabbb7d1f35b9d9c365472aab98edc0c1aec431983e86a",
       "export_sha256": "e2b2fcf6e7037dbadbdabbb7d1f35b9d9c365472aab98edc0c1aec431983e86a",
+      "treatment": "unchanged"
+    },
+    {
+      "source": "experiments/gate_hierarchical_moe_phase3a_20261221T222741Z/run_phase3a.sh",
+      "export": "thesis/gate_hierarchical_moe/phase3a/gate_hierarchical_moe_phase3a_20261221T222741Z/run_phase3a.sh",
+      "source_sha256": "dea7f5cf84f4ae911dac6743e68f1b3c34fe1f712e104faf505668e8d7658d20",
+      "export_sha256": "dea7f5cf84f4ae911dac6743e68f1b3c34fe1f712e104faf505668e8d7658d20",
       "treatment": "unchanged"
     }
   ],
