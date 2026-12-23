@@ -124,9 +124,9 @@
       "source_sha256": "1592f1616ee7ab307b69fc05e1b525d010eb602e832b9ad09360f987483f0478"
     },
     "verify_live.py": {
-      "export_sha256": "506da91b96a83d74fc07d3634eb153f624618e3a59730ef4c70c7e00583fd8f1",
+      "export_sha256": "1887c7911db9e3c6c61d19ec913827c83d8113a6f1260556f1e462577da2217a",
       "source": "verify_live.py",
-      "source_sha256": "506da91b96a83d74fc07d3634eb153f624618e3a59730ef4c70c7e00583fd8f1"
+      "source_sha256": "1887c7911db9e3c6c61d19ec913827c83d8113a6f1260556f1e462577da2217a"
     },
     "verify_pilot.py": {
       "export_sha256": "16f7d97a624824e6baaa65f015e6d296405e2165d2573754a86a3321c8b9b599",

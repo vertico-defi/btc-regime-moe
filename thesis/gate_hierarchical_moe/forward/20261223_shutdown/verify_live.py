@@ -120,9 +120,12 @@ def breakout(models, seed, raw):
     x = torch.tensor((raw - mean) / scale, dtype=torch.float32, device="cpu").reshape(1, 3)
     with torch.no_grad():
         prob = torch.addmm(bias, x, weight.T).sigmoid().item()
-    prob = min(1 - 1e-12, max(1e-12, prob))
-    z = cal["intercept"] + cal["slope"] * math.log(prob / (1. - prob))
-    return (1 + math.tanh(.5 * z)) / 2, cutoff
+    # The frozen model calibrates a float32 NumPy array; retain the same
+    # intermediate precision rather than promoting the scalar to float64.
+    from scipy.special import expit, logit
+    raw = np.array([prob], dtype=np.float32)
+    calibrated = expit(cal["slope"] * logit(np.clip(raw, 1e-12, 1-1e-12)) + cal["intercept"])
+    return float(calibrated[0]), cutoff
 
 
 def recompute(models, f):
