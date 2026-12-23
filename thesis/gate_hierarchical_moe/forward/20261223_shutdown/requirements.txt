@@ -1,0 +1,5 @@
+# Python 3.11+. Reuse the thesis environment for PyTorch and SciPy where possible.
+numpy>=1.26,<3
+scipy>=1.11,<2
+websockets>=14,<17
+torch>=2.6,<3

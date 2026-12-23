@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Local convenience wrapper. No network operations except the explicit feed or paper command.
+set -euo pipefail
+umask 077
+cd -- "$(dirname -- "$0")"
+python_bin="./.venv/bin/python"
+if [[ ! -x "$python_bin" ]]; then python_bin=python3; fi
+if [[ -f .python-path ]]; then IFS= read -r python_bin <.python-path; fi
+export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+case "${1:-view}" in
+  report) shift; exec "$python_bin" -B statement.py "$@" ;;
+  tests) shift; exec "$python_bin" -B -m unittest discover -v "$@" ;;
+  view|demo|check|paper|feed)
+    if [[ $# -eq 0 ]]; then set -- view; fi
+    exec "$python_bin" -Bu monitor.py "$@" ;;
+  *) echo "Use ./moe {view|report|demo|check|tests|feed|paper}" >&2; exit 2 ;;
+esac
