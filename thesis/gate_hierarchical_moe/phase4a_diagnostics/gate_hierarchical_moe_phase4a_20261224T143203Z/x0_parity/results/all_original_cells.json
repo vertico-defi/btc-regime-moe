@@ -1,0 +1,79 @@
+{
+  "records": [
+    {
+      "E_rows": 516535,
+      "checks": 15,
+      "clock_rows": 726821,
+      "failures": {},
+      "fold": 1,
+      "seed": 42
+    },
+    {
+      "E_rows": 516535,
+      "checks": 15,
+      "clock_rows": 726821,
+      "failures": {},
+      "fold": 1,
+      "seed": 43
+    },
+    {
+      "E_rows": 516535,
+      "checks": 15,
+      "clock_rows": 726821,
+      "failures": {},
+      "fold": 1,
+      "seed": 44
+    },
+    {
+      "E_rows": 506530,
+      "checks": 15,
+      "clock_rows": 720317,
+      "failures": {},
+      "fold": 2,
+      "seed": 42
+    },
+    {
+      "E_rows": 506530,
+      "checks": 15,
+      "clock_rows": 720317,
+      "failures": {},
+      "fold": 2,
+      "seed": 43
+    },
+    {
+      "E_rows": 506530,
+      "checks": 15,
+      "clock_rows": 720317,
+      "failures": {},
+      "fold": 2,
+      "seed": 44
+    },
+    {
+      "E_rows": 522725,
+      "checks": 15,
+      "clock_rows": 741464,
+      "failures": {},
+      "fold": 3,
+      "seed": 42
+    },
+    {
+      "E_rows": 522725,
+      "checks": 15,
+      "clock_rows": 741464,
+      "failures": {},
+      "fold": 3,
+      "seed": 43
+    },
+    {
+      "E_rows": 522725,
+      "checks": 15,
+      "clock_rows": 741464,
+      "failures": {},
+      "fold": 3,
+      "seed": 44
+    }
+  ],
+  "scope": "nine original full-clock predictions reconstructed from authenticated inputs; no E outcomes",
+  "status": "pass",
+  "utility_sha256": "ce6714e7d20fb4374682dad64682e5107a92da34b3c5f6146136005f26121616"
+}

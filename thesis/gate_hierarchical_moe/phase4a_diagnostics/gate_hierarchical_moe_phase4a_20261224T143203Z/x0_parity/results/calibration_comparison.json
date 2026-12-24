@@ -1,0 +1,48 @@
+{
+  "records": {
+    "A": {
+      "absolute_slope_difference": 1.4943005299805634e-07,
+      "exact": false,
+      "new": {
+        "fallback": null,
+        "intercept": 0.0,
+        "slope": 1.760930757010393
+      },
+      "old": {
+        "fallback": null,
+        "intercept": 0.0,
+        "slope": 1.760930906440446
+      }
+    },
+    "F": {
+      "absolute_slope_difference": 1.399032980575754e-07,
+      "exact": false,
+      "new": {
+        "fallback": null,
+        "intercept": 0.0,
+        "slope": 1.7466046320572486
+      },
+      "old": {
+        "fallback": null,
+        "intercept": 0.0,
+        "slope": 1.7466044921539505
+      }
+    },
+    "N": {
+      "absolute_slope_difference": 1.7233214233414174e-07,
+      "exact": false,
+      "new": {
+        "fallback": null,
+        "intercept": 0.0,
+        "slope": 1.7545313267822258
+      },
+      "old": {
+        "fallback": null,
+        "intercept": 0.0,
+        "slope": 1.7545311544500835
+      }
+    }
+  },
+  "scope": "authenticated C scoring only, no E labels",
+  "status": "diagnostic_only"
+}

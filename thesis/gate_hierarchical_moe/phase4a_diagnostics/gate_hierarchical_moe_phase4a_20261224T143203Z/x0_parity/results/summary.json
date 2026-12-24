@@ -1,0 +1,13 @@
+{
+  "actual_adoptions": 0,
+  "candidate_fits": 18,
+  "diagnostic_replay_days": 7,
+  "diagnostic_replay_policies": 6,
+  "exact_reference_traces": 54,
+  "full_clock_checks": 135,
+  "original_design_sha256": "76f57b20bad1ca89198bf0a65ff0089295923ae208a32a3f705cb0fe183343c3",
+  "reconstructed_reference_cells": 9,
+  "saved_fits_audited": 20,
+  "scope": "incomplete diagnostic progress; no amended design or production pilot",
+  "superseded_candidates": 2
+}
