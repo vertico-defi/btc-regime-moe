@@ -1,0 +1,30 @@
+{
+  "study": "gate_phase3d_entry_value_v1",
+  "seeds": [42, 43, 44],
+  "forecast_years": [2023, 2024, 2025],
+  "evaluation_years": [2024, 2025],
+  "arms": ["F", "A", "N"],
+  "screens": ["native", "p20", "value", "matched"],
+  "fit_reference": "F",
+  "count_reference": "N",
+  "ridge_mean_loss_penalty": 0.01,
+  "value_cutoff_bp_strict": 0.0,
+  "match_grid_denominator": 200,
+  "primary": "N@value-N@matched",
+  "thesis": "N@value-A@value",
+  "block_days": [7, 3, 14],
+  "rng_seed": 20261219,
+  "draws_per_width": 5000,
+  "expected": {
+    "frozen_model_updates": 0,
+    "payoff_fits": 6,
+    "count_matches": 6,
+    "baseline_keys": 36,
+    "new_keys": 36,
+    "annual": 72,
+    "linked": 36,
+    "daily_rows": 26316,
+    "contrasts": 21,
+    "intervals": 63
+  }
+}
