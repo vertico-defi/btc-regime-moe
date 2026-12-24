@@ -1,0 +1,33 @@
+{
+  "excluded": [
+    "raw data",
+    "individual trading records",
+    "checkpoints",
+    "credentials",
+    "archives",
+    "local file paths"
+  ],
+  "files": {
+    "README.md": {
+      "export_sha256": "aa45db18d7c219b00eccf66e5b17b0155b0d5ab543422d8daaed89a4d5b95709",
+      "source_sha256": "aa45db18d7c219b00eccf66e5b17b0155b0d5ab543422d8daaed89a4d5b95709"
+    },
+    "adoption_core.py": {
+      "export_sha256": "3b224e948a184ab9be2a83660549f75199bbd73bde406b5103c84002bc858ad2",
+      "source_sha256": "3b224e948a184ab9be2a83660549f75199bbd73bde406b5103c84002bc858ad2"
+    },
+    "amendment_validation.py": {
+      "export_sha256": "8c2bcb6bc877b62f147747843271574a80212b4680df49ce46498fee053ac124",
+      "source_sha256": "8c2bcb6bc877b62f147747843271574a80212b4680df49ce46498fee053ac124"
+    },
+    "test_adoption_core.py": {
+      "export_sha256": "cc129ece1ff0a3c7ef7150f589eaf36c3d0f8dd8144d2d11feb8ab0ad587fa62",
+      "source_sha256": "cc129ece1ff0a3c7ef7150f589eaf36c3d0f8dd8144d2d11feb8ab0ad587fa62"
+    },
+    "test_amendment_validation.py": {
+      "export_sha256": "d8ced01977155b0f10832c74190f6be8e10340c6ba2d1339d9052702d873b11f",
+      "source_sha256": "d8ced01977155b0f10832c74190f6be8e10340c6ba2d1339d9052702d873b11f"
+    }
+  },
+  "stage": "amendment_validator_prototype_incomplete"
+}
