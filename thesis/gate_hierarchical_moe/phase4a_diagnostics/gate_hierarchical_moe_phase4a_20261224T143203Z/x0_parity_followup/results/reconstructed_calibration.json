@@ -1,0 +1,22 @@
+{
+  "C_hits": 4893,
+  "calibrations": {
+    "A": {
+      "fallback": null,
+      "intercept": 0.0,
+      "slope": 1.760930906440446
+    },
+    "F": {
+      "fallback": null,
+      "intercept": 0.0,
+      "slope": 1.7466044921539505
+    },
+    "N": {
+      "fallback": null,
+      "intercept": 0.0,
+      "slope": 1.7545311544500835
+    }
+  },
+  "scope": "full-clock generated predictions, bounded pre-E C labels, no E outcomes",
+  "status": "pass_diagnostic_only"
+}

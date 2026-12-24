@@ -1,0 +1,9 @@
+{
+  "actual_adoptions": 0,
+  "candidate_count": 18,
+  "original_design_sha256": "76f57b20bad1ca89198bf0a65ff0089295923ae208a32a3f705cb0fe183343c3",
+  "scientific_definitions_equal": true,
+  "scope": "prototype validation only; no amended design or adoption",
+  "source_audit_sha256": "c39b238cf1a90a51b2aa46408a3ae08b8a446133cd58253cf45a59565a80957a",
+  "status": "dry_run_only"
+}

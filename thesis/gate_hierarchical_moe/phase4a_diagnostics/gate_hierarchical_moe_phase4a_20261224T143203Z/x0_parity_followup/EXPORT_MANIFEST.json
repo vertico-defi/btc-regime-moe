@@ -1,0 +1,37 @@
+{
+  "excluded": [
+    "raw data",
+    "individual trading records",
+    "checkpoints",
+    "credentials",
+    "archives",
+    "local file paths"
+  ],
+  "files": {
+    "README.md": {
+      "export_sha256": "af346a7ee427e18c93f1df8c7fdf2ed97232c5c340b1d6658cbb7ac2f352cf42",
+      "source_sha256": "af346a7ee427e18c93f1df8c7fdf2ed97232c5c340b1d6658cbb7ac2f352cf42"
+    },
+    "results/prototype_summary.json": {
+      "export_sha256": "1e9a3ea45eb6940beec4e86e86d1f735110ccc5a1baadf930c84d20531a5030f",
+      "source_sha256": "1e9a3ea45eb6940beec4e86e86d1f735110ccc5a1baadf930c84d20531a5030f"
+    },
+    "results/reconstructed_calibration.json": {
+      "export_sha256": "c5486e28ac9c54b36a3bde3356de346a0809360ad059c044423c07e2ab75ee6f",
+      "source_sha256": "c5486e28ac9c54b36a3bde3356de346a0809360ad059c044423c07e2ab75ee6f"
+    },
+    "src/adoption_core.py": {
+      "export_sha256": "764134302174ee742184d172fb3c7549ad97366baf00883692eb238a038a39ea",
+      "source_sha256": "764134302174ee742184d172fb3c7549ad97366baf00883692eb238a038a39ea"
+    },
+    "src/calibration_reconstruction.py": {
+      "export_sha256": "c68c8d67c890d8347c9968c527bc516cdea590ec822f286a6046b19dbaed7286",
+      "source_sha256": "256f258d6f80eac37bdef109f9260d572dd73a095cca4ec1e4b247a3d05175a4"
+    },
+    "src/test_adoption_core.py": {
+      "export_sha256": "312efdd6286c59727fbbd71d9a1f41e13403b638b033387c346a690910d4df15",
+      "source_sha256": "312efdd6286c59727fbbd71d9a1f41e13403b638b033387c346a690910d4df15"
+    }
+  },
+  "stage": "diagnostic_followup_incomplete"
+}
