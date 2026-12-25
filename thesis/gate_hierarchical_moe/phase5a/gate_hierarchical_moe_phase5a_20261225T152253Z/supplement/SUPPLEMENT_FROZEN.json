@@ -1,0 +1,23 @@
+{
+  "original_design_sha256": "54c2b5da917c6bd0b1be1d1ae61b229ebadfe2c595d1b8b99248bf7ffc402cd9",
+  "original_rehearsal_sha256": "a7294044e1462e677aeb5267e4ad82f9ed84e08ca9da1a908a7be63e18e2cfa5",
+  "scope": "additive archive verification only; original scientific design unchanged",
+  "source_sha256": {
+    "build_sufficient5a.py": "32bd713efa6469cbc800e1d6ccb2b8bb778d6ecaf063b8d78723ec19b2b58c93",
+    "bundle_supplement5a.py": "3eb3e6710ea2532ae0e481ac7a2c3d2b29a6fccb2945ec5a18008978d4d29c7e",
+    "launch_supplement.sh": "bbcabbbd91f24a823835e4a4057dedd075039e9d9860df3c708a1fe54afe0def",
+    "offline_aggregate5a.py": "9c4931315daa29cb25020fbfc26f867eef9a72d2edeaa39807d89c0017fc3823",
+    "publish_supplement5a.py": "62d64f13aadb35dad98598a70d2199385fc44a7d1a6423c971b9b07851617391",
+    "run_supplement5a.py": "e6473cb7f9e12b3928f944f51cef35398246b8ba9504ca49f87fe5ee03770f45",
+    "supervisor_supplement5a.py": "7fd45df683cd4bc655cc6737cb9a09b807c514a51fd1375679e3bdbeda689261",
+    "test_archive5a.py": "63c0010441a3be6862f75e103d811dcd10d83b020799291ee81e10aae088f47e",
+    "test_fixture5a.py": "f875cd477de0cf6bc239b9d77b4e09a41fd1a3f111e2f3032201f69ed4df4f27",
+    "test_sufficient5a.py": "93c6bd0e6ed19f0a50a09ab937a779d7c1fa537a3841608cba248f98dfbe1b51"
+  },
+  "status": "frozen_after_synthetic_checks",
+  "tests": {
+    "synthetic_archive_crc_manifest_and_isolated_offline": "pass",
+    "synthetic_full_inventory_54_108": "pass",
+    "synthetic_reducer_parity": "pass"
+  }
+}

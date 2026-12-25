@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "matching_comparisons": 108,
+    "room_comparisons": 54,
+    "status": "pass_independent_contingency_reduction"
+  },
+  "limitations": "Aggregate joint-category counts permit independent reduction; source records remain private.",
+  "network_isolated": true,
+  "original_archive_sha256": "87f56a28a6a940cafff094e5ef2ec8213328c94f3bb2935e62388cbfef1f7820",
+  "status": "pass",
+  "supplemental_archive_bytes": 1250170,
+  "supplemental_archive_sha256": "f4dc30ce0d71d635502159ba0c183522d4a2f2a81c4acd44ed05c296d0d2b079"
+}

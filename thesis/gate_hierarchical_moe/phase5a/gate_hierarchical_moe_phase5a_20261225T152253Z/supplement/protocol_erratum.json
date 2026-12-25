@@ -1,0 +1,19 @@
+{
+  "authenticated_upper_lower": [
+    255,
+    249
+  ],
+  "authorization": "User selected: Use the authenticated 255 upper / 249 lower counts",
+  "authorized_utc": "2026-12-25T16:27:06.558545+00:00",
+  "diagnostic_sha256": "24fc935508f3424db4357c03d06fcd8b027c0c30f9982fa6e0749b96f3d1bba9",
+  "labels_changed": false,
+  "location": "section 3, fold 3 B-validation upper/lower class support",
+  "protocol_sha256": "d371c6efd9e35d5f0f83e8b388fd958e020ab66fd6c5dd0bdf1bbd7b25feadf6",
+  "protocol_upper_lower": [
+    249,
+    255
+  ],
+  "scientific_design_changed": false,
+  "source_support_sha256": "263344f9c4c75dd19e9a0d49a11f9b4a491b91385f6b7126c64412f197f7216f",
+  "status": "authorized_protocol_table_erratum"
+}
