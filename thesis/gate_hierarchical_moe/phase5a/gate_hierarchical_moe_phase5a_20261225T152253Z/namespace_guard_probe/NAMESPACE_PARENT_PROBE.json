@@ -1,0 +1,16 @@
+{
+  "host_guard": "active with no alerts in all probe runs",
+  "independent_namespace_probe": {
+    "alerts": [
+      "paper_process_unconfirmed"
+    ],
+    "monitor_count": 0
+  },
+  "interpretation": "An unchanged independent live-process check cannot be verified in this user namespace; do not use this namespace for final verification.",
+  "original_design_sha256": "54c2b5da917c6bd0b1be1d1ae61b229ebadfe2c595d1b8b99248bf7ffc402cd9",
+  "original_manifest_all_files_match": true,
+  "original_science_modified": false,
+  "original_source_inventory_exact": true,
+  "same_process_namespace_context": "pass",
+  "status": "pass_documented_guard_namespace_probe"
+}
