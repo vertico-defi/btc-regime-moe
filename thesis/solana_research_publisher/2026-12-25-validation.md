@@ -1,0 +1,5 @@
+# Solana research publisher: preliminary validation
+
+This prototype is not yet a deployed or operational public dashboard. On 2026-12-25, eight Python snapshot, codec and export tests, two Rust unit tests, publisher wire and synthetic browser-decoder checks, and the static-site build passed. A point-in-time comparison of all 18 local portfolio equities with the matching checkpoint and grid midpoint agreed within 0.000001; no equity was unavailable. This check is local only and does not establish on-chain or public-page reconciliation.
+
+The Solana 2.1 SBF toolchain initially rejected newer transitive dependencies requiring a newer Cargo; compatible versions were pinned locally and the SBF build was in progress at this milestone. Validator integration, recovery and browser tests, finalized Devnet deployment, independent publisher operation, and public GitHub Pages verification remain outstanding. No research experiment was rerun for publication. Private source records, credentials, raw data, ledgers, build artifacts and local state are excluded.
