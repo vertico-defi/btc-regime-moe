@@ -1,0 +1,17 @@
+[Unit]
+Description=Solana Devnet research snapshot publisher
+After=network-online.target
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/solana-research-publisher.env
+WorkingDirectory=%h/TradingUni/experiments/solana_research_publisher/publisher
+ExecStart=/usr/bin/flock -n %h/TradingUni/experiments/solana_research_publisher/publisher.lock /usr/bin/node publish.mjs
+Restart=on-failure
+RestartSec=30
+Nice=19
+IOSchedulingClass=idle
+CPUQuota=10%
+MemoryMax=256M
+NoNewPrivileges=true
+[Install]
+WantedBy=default.target
