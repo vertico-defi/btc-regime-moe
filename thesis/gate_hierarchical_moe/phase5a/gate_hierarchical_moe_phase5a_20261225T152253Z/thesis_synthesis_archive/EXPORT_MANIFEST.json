@@ -1,0 +1,18 @@
+{
+  "archive_guard5a.py": {
+    "bytes": 837,
+    "sha256": "a47ad0440577740c40c1947cb97cfc34e1d52cd001c9a0691fd56513333582b7"
+  },
+  "archive_summary.json": {
+    "bytes": 474,
+    "sha256": "67bc483cb55e7b632c812b68f2a58224778a0b7cc09fd0d14981e03f032285c8"
+  },
+  "archive_worker5a.py": {
+    "bytes": 4885,
+    "sha256": "39fd5cc8cdc5bef5393b525a3c0b92c7ba05e6150d8417fe5effa41fe92a3ee8"
+  },
+  "offline_synthesis5a.py": {
+    "bytes": 1807,
+    "sha256": "367da321d938f14d95455f8658751de87cc29444dd128d27739dfac453528bbb"
+  }
+}

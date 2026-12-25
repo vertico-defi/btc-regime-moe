@@ -1,0 +1,13 @@
+{
+  "bytes": 1679300,
+  "crc": true,
+  "exact_manifest": true,
+  "limitation": "Private inputs, model checkpoints and individual accounts are not included.",
+  "members": 225,
+  "network_isolated": true,
+  "offline_verifiers": 9,
+  "prior_archive_sha256": "7f77fa26fcb8aef36765ee334302860128e85f74538c5484a3032c291e7860e8",
+  "sha256": "f2fbe7f7bf82e7f17dd4d17424a707d1bc316ef39f1b69c8932f5aa7ec1b05e6",
+  "status": "pass_thesis_synthesis_archive",
+  "under_10_MiB": true
+}
