@@ -1,0 +1,11 @@
+{
+  "checks": {
+    "fold2_inherited_crossed_blocked": "pass",
+    "fold3_inherited_diagonal_entry": "pass"
+  },
+  "design_sha256": "54c2b5da917c6bd0b1be1d1ae61b229ebadfe2c595d1b8b99248bf7ffc402cd9",
+  "inspector_verification_sha256": "1916a6c4b218f2345aa5b27e964b2f244925e382afd641f9a27b018a368c07fb",
+  "registered_command": "unavailable: frozen runner has no inspect5a module",
+  "scope": "pre-2026 historical inputs; individual decision rows retained locally",
+  "status": "pass_additional_guarded_checks"
+}
