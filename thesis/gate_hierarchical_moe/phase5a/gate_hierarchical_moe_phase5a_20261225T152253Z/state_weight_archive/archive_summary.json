@@ -1,0 +1,10 @@
+{
+  "archive_bytes": 1410845,
+  "archive_sha256": "07b12722034503174b0b3afe5cb84ae24e36b0299145c98e38e84bac05f8f546",
+  "crc": true,
+  "exact_manifest": true,
+  "limitations": "Posterior-weighted means cannot be independently recomputed without private historical inputs and forecasts.",
+  "network_isolated": true,
+  "state_weight_rows": 1944,
+  "status": "pass_state_weight_archive"
+}

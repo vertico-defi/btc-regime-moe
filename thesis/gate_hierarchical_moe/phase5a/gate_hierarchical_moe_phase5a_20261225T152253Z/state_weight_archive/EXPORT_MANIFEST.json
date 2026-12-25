@@ -1,0 +1,22 @@
+{
+  "archive.sh": {
+    "bytes": 412,
+    "sha256": "f4b1c71db5c61c2406d0cb46e8a46d9ed54ff8c7617165e4fc46fe7ed9601c46"
+  },
+  "archive_guard5a.py": {
+    "bytes": 1120,
+    "sha256": "32f26ae9cdeb4994ee4a2e471d2a99d44fbb5a7ff3b897604c30bca9d61949cf"
+  },
+  "archive_summary.json": {
+    "bytes": 387,
+    "sha256": "0f5c94759b971182aefd006bc8719b6f8aa67818fc4b730a6c34b64d877079d0"
+  },
+  "archive_worker5a.py": {
+    "bytes": 4473,
+    "sha256": "151a16c88d2c564595a635d051c73f82416e394631bd74abb1774c5945602cdb"
+  },
+  "offline_weight5a.py": {
+    "bytes": 2523,
+    "sha256": "6d2f5cb4202495148f19ffed0dfe981765af42db4d9f13aa0ed5135018488c4c"
+  }
+}
