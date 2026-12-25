@@ -1,0 +1,30 @@
+{
+  "README.md": {
+    "bytes": 2124,
+    "sha256": "a18a488408e0e493b9328d45beae9f24ca36790d13b9d196c382403ad1c12338"
+  },
+  "VERIFIED.json": {
+    "bytes": 483,
+    "sha256": "3b986946a0f4ed031c59bcd9479bc4f12d98e2cb831a00682cef41e43bd386dc"
+  },
+  "guard5a.py": {
+    "bytes": 1115,
+    "sha256": "f81569117b61eb54a63e6138686898c935bfbed343b7afc0a7aaa5b420869a93"
+  },
+  "run.sh": {
+    "bytes": 404,
+    "sha256": "42fdb46302bd1b0fe8981d2c1a05ab9f7dedcd6536746372f38f82eb4ad4c047"
+  },
+  "state_weights.json": {
+    "bytes": 937348,
+    "sha256": "83e607ce1a64310f3edbd87b0c121b7f1b394c6df5d071c360340e0a6bf80ffc"
+  },
+  "test_weights5a.py": {
+    "bytes": 718,
+    "sha256": "9791eb515e6e5c4935da9c302102aecbb4a749ba465da42c8883bd6f0ce9ac03"
+  },
+  "weights5a.py": {
+    "bytes": 5018,
+    "sha256": "3dbb8fb5ba5b238e847a5244621f6545ae6e8ace35da4a0ffe7fb1ee68bf310b"
+  }
+}
