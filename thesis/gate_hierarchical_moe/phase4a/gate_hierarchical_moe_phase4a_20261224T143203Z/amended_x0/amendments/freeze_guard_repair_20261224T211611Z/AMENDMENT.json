@@ -1,0 +1,26 @@
+{
+  "affected": "test isolation, code manifest, design evidence, synthetic and offline verification; no fitted models or replay results",
+  "code_changes": {
+    "freeze4a.py": {
+      "new_sha256": "552f44e290345cd92fa7af1b9c10067cd4e7e4f17b9c835d2fb684b195649d32",
+      "old_sha256": "41de7bbc5694891a5df30e36839de9b16d2526761584d44737ca90fb1e8d7f6a"
+    },
+    "publish4a.py": {
+      "new_sha256": "e0ac82005780f3a9371c742142e6d6e06d22ce76648f7c210873a72eeaf4a4cb",
+      "old_sha256": "7e0e1e5fc36128ddd47faf5f0ac8f4d574611b05322f7749701f2516d3d6ec13"
+    },
+    "test_freeze4a.py": {
+      "new_sha256": "a1c5539f1a2b8e85611358f20800ca67223b767287b860779555c721a11f97f7",
+      "old_sha256": "a1e7de32a50e07d30922bb04986f60395c970ac001f12e6e8914e6017fabdb69"
+    }
+  },
+  "new_test_sha256": "a1c5539f1a2b8e85611358f20800ca67223b767287b860779555c721a11f97f7",
+  "old_test_sha256": "a1e7de32a50e07d30922bb04986f60395c970ac001f12e6e8914e6017fabdb69",
+  "prior_code_manifest_sha256": "5b69f88c49d8be10be64b51bed0fb523a496f8f7e9d0f94cc8b7072e0b067777",
+  "prior_design_sha256": "65a72202e709c6c4ecaab9009c85e6208e2d73be6476f89f54cc004d1ca2cecb",
+  "reason": "Synthetic unit test invoked real design freeze after prerequisites became available; assertion failed after files were created. No Phase 4A model commits or production configuration exist.",
+  "required": "rerun full scheduler rehearsal and source-pinned tests; freeze the unchanged scientific design before any fit",
+  "scientific_definition_changed": false,
+  "status": "repair_pending_reverification",
+  "utc": "2026-12-24T21:16:11.873492+00:00"
+}

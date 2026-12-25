@@ -1,0 +1,41 @@
+{
+  "aliases": {
+    "X2|F|native": "X1|F|native",
+    "X2|F|p20": "X1|F|p20"
+  },
+  "canonical_accounts": 22,
+  "recovery": {
+    "account_replay": {
+      "account_sha256": "9776a92d8d51360810ca85bca740390cfff7aa4223aa4865520f25211c38e474",
+      "policy": "X0|A|native",
+      "status": "pass"
+    },
+    "expert_fit": {
+      "best_epoch": 3,
+      "final_epoch": 3,
+      "selected_sha256": "87d9f12a997ea5a46fe371293047b9dd1ae782c4c5be163b3de6d45ab8ea4f17",
+      "status": "pass"
+    },
+    "extraction": {
+      "counts": {
+        "candidate_rows": 1440,
+        "duplicate_times": 0,
+        "invalid": 0,
+        "midpoint_both_missing": 0,
+        "midpoint_equal": 1440,
+        "midpoint_mismatch": 0,
+        "previous_minute_features": 1439,
+        "valid": 1440
+      },
+      "projection_sha256": "6f8bdf7bb9918035b972272e857ba168a29be2520830de417c87a40d8cc939eb",
+      "status": "pass"
+    },
+    "neural_gate_fit": {
+      "best_epoch": 1,
+      "final_epoch": 3,
+      "selected_sha256": "53ccf2cfa9a0eac883eec8e3bc2fc2f215e8a88a1d5c707a436e187ecba7863a",
+      "status": "pass"
+    }
+  },
+  "status": "pass"
+}
