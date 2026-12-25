@@ -1,0 +1,10 @@
+{
+  "archive_bytes": 1376596,
+  "archive_sha256": "afa0af85016e44c07ae19a6ab91a91688396a8038d68225b67e7390f561fb92c",
+  "crc": true,
+  "exact_manifest": true,
+  "network_isolated": true,
+  "original_report_rebuilt": true,
+  "predictive_report_rebuilt": true,
+  "status": "pass_predictive_report_archive"
+}

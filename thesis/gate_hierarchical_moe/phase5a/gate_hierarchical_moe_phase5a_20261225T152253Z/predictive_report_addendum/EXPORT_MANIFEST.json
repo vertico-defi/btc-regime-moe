@@ -1,0 +1,38 @@
+{
+  "PREDICTIVE_REPORT.md": {
+    "bytes": 1217,
+    "sha256": "c7166005820c2f66700cecab65e0ceecf08dd6631a2cba645fa8664b0746b193"
+  },
+  "archive_report_worker5a.py": {
+    "bytes": 4066,
+    "sha256": "d08a3bc6bce28976bb56b6b8be8bf045168a3de035345641ef959691489120d6"
+  },
+  "archive_summary.json": {
+    "bytes": 306,
+    "sha256": "c7c8b7aa05dc7a4034e2d2dba247cf52c4929b088df3b8ec2a216a46f5c6324f"
+  },
+  "offline_report5a.py": {
+    "bytes": 1282,
+    "sha256": "0b1b534a4a8f84515b5319bcf0880ec12d2c1769f68c1a67623772b9ecc8dfd4"
+  },
+  "predictive_addendum.tex": {
+    "bytes": 1242,
+    "sha256": "121502fa43487d35dbf4e075c9186fd1780bcca8c2d6380aa7e7719500e7a9b4"
+  },
+  "predictive_standalone.tex": {
+    "bytes": 107,
+    "sha256": "464aaf15a463e7d0ea32898c56f3735abf65518057272abb86dcc04d72bd88f5"
+  },
+  "report5a.py": {
+    "bytes": 3983,
+    "sha256": "82b84f2306a2c94745312be76719d93cc825ccdb0f528fe23080b836c4861e29"
+  },
+  "report_archive.sh": {
+    "bytes": 419,
+    "sha256": "f6e04247ed3c34c0cd5b0040ae0f0ed3f34532f62028fe9e3790dd070a2e41bb"
+  },
+  "report_archive_guard5a.py": {
+    "bytes": 1132,
+    "sha256": "6320794b3f01140a224a0dfc15f446b581a945beec07358c1189841d519196d7"
+  }
+}
