@@ -1,0 +1,10 @@
+\section{State-weighted expert allocation}
+For validation- and evaluation-supported states, the table averages posterior-weighted allocations on observed evaluation hits. Each configuration has 45 repeated gate-seed rows representing 15 unique fold/upstream/state cells; shared dates and gate seeds are not independent. A positive log-loss difference means the validation-selected expert was worse than the equal mixture. State identifiers are local to a fold.
+\begin{table}[H]\centering\small\begin{tabular}{llrrr}\hline
+Condition & Gate & Mean weight & Loss difference & Stable rows \\ \hline
+X1 & A & 0.236027 & +0.000637 & 6/45 \\
+X1 & N & 0.253377 & +0.000637 & 6/45 \\
+X1H & A & 0.239331 & +0.000637 & 6/45 \\
+X1H & N & 0.254152 & +0.000637 & 6/45 \\
+\hline\end{tabular}\caption{State-weighted allocation to the validation-selected expert on evaluation hits.}\end{table}
+Unsupported states retain the equal-mixture fallback. This descriptive comparison does not imply a causal effect of state labels or gate weights.

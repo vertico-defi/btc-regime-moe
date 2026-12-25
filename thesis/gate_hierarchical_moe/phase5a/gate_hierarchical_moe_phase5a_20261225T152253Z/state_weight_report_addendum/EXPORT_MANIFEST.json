@@ -1,0 +1,38 @@
+{
+  "STATE_WEIGHT_REPORT.md": {
+    "bytes": 900,
+    "sha256": "7d51069e1a8e0e7fc4fe807bc44876fb4c2cbf07f36d8885d7450dd1958906b7"
+  },
+  "archive_report_worker5a.py": {
+    "bytes": 4348,
+    "sha256": "31e4434c2e5dfc34502bb87ce28e2a6f45f92fbcc87cd49182baadd8c9636c73"
+  },
+  "archive_summary.json": {
+    "bytes": 420,
+    "sha256": "8f1dd4f8f9e232c5632dba577f52169b203d1dae5c46997e200eaa757fdac103"
+  },
+  "offline_report5a.py": {
+    "bytes": 1296,
+    "sha256": "859bbd10f2b817684e7f562924460e1141c8d1527b352840efc9b1e260a9b83d"
+  },
+  "report5a.py": {
+    "bytes": 3819,
+    "sha256": "0759f2407adc8a2cf092c7c73f4e97aa2a3819150dbf068d73e9ebbe90172cc7"
+  },
+  "report_archive.sh": {
+    "bytes": 419,
+    "sha256": "f6e04247ed3c34c0cd5b0040ae0f0ed3f34532f62028fe9e3790dd070a2e41bb"
+  },
+  "report_archive_guard5a.py": {
+    "bytes": 1141,
+    "sha256": "6752d70a4a92285ea4f9efc41e94a4e73a7d261b8e420493796cc73e10d04a0a"
+  },
+  "state_weight_addendum.tex": {
+    "bytes": 1023,
+    "sha256": "c9f32a8e98d29d4395e73bbb49b6145e5fd5823bc28617a1e4f6b167405ae3a7"
+  },
+  "state_weight_standalone.tex": {
+    "bytes": 109,
+    "sha256": "7547e7371d90d1de79e4ef5a48789ec067c514066237e8c02544cc5c70cf2037"
+  }
+}
