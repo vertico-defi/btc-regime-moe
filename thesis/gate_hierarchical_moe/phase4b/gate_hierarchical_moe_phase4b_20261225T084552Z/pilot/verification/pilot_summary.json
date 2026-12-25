@@ -1,0 +1,8 @@
+{
+  "canonical_pilot_accounts": 8,
+  "recovery": {
+    "gate_checkpoint": "pass",
+    "pilot_account": "pass"
+  },
+  "status": "pass"
+}
