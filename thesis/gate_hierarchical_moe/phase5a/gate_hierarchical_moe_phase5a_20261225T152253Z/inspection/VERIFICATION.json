@@ -1,0 +1,22 @@
+{
+  "design_sha256": "54c2b5da917c6bd0b1be1d1ae61b229ebadfe2c595d1b8b99248bf7ffc402cd9",
+  "known_limitation": "Original frozen runner inspect command still refers to missing inspect5a module; use addendum command.",
+  "original_completion_sha256": "605a594e511b489d3f95ef4b0fa29f9fd418aa85afa5f6fdc37cd84eda417026",
+  "scope": "private read-only inspector; original frozen runner unchanged",
+  "source_sha256": {
+    "README.md": "8bfe41c3151d17b4d6d91d3c817dcd570511f58a5acf612142c50c7dc04d4274",
+    "inspect.sh": "bf48c528bfb7dad7e579ca988109aa42de3ad575e5b590d50383e7cf7986c7f4",
+    "inspect_guard5a.py": "da2bfab73dc474c7383c250ac6c97afc5837276c4274279bb42ac2859650a387",
+    "inspect_worker5a.py": "625a6085db5b600903308fd6e5fe7af8833adec19f21f788720570c5d6576e49",
+    "test_inspect5a.py": "b8ccf16c7bfdb3688daf747499cc3626eb4c146a054f94c1bc49661072367097"
+  },
+  "status": "pass_addendum_checks",
+  "tests": {
+    "exact_utc_round_trip": "pass",
+    "guarded_real_abstention": "pass",
+    "guarded_real_blocked": "pass",
+    "guarded_real_entry": "pass",
+    "reserved_2026_rejected": "pass",
+    "timestamp_parser": "pass"
+  }
+}

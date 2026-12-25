@@ -1,0 +1,9 @@
+{
+  "archive_bytes": 1259590,
+  "archive_sha256": "c71906235a67470281eb5698d419a6aa58cc51aee345b5651356f439221cb08b",
+  "crc": true,
+  "exact_manifest": true,
+  "network_isolated": true,
+  "original_command_limitation": "Original frozen runner inspect command still refers to missing inspect5a module; use addendum command.",
+  "status": "pass_addendum_archive"
+}
