@@ -1,0 +1,42 @@
+{
+  "audit_source_sha256": "119fe9e2aa488f3a6f644a95de19806c0ebcb030776d2451c497ff3b7fd6d07c",
+  "counts": {
+    "annual": 108,
+    "contrasts": 10,
+    "crossed_cells": 27,
+    "daily_return_observations": 39456,
+    "gates": 108,
+    "hmm_attempts": 9,
+    "hmm_selected": 3,
+    "inherited_annual": 54,
+    "intervals": 30,
+    "linked": 36,
+    "new_annual": 54,
+    "new_gates": 54,
+    "scoring_slopes": 108,
+    "upstream_packages": 9
+  },
+  "independent_review_limitations": "Private source prices, labels, fitted models and individual account ledgers are not included.",
+  "original_entrypoint_available": false,
+  "original_git_milestones": {
+    "final_results": "c8131666e7428e4a289374f02af5bf5879a0030c",
+    "implementation": "9b748fd48523bb00231000683cfaa5866755e395",
+    "pilot": "99ba69bd04a6e097ac777fde2717d800eb4d82cd"
+  },
+  "original_source_files_verified": 88,
+  "primary_7_day": {
+    "estimate": -0.06309004111647538,
+    "lower": -0.2139026190020325,
+    "undefined": 0,
+    "upper": 0.06965251118127991,
+    "valid": 5000
+  },
+  "report_files_verified": 51,
+  "required_figure_count": 27,
+  "review_archive_bytes": 1544061,
+  "review_archive_members": 215,
+  "review_archive_sha256": "7f77fa26fcb8aef36765ee334302860128e85f74538c5484a3032c291e7860e8",
+  "review_offline_checks": 8,
+  "scientific_receipt_files_verified": 402,
+  "status": "incomplete_required_inspection_entrypoint"
+}
