@@ -1,0 +1,10 @@
+{
+  "PUBLICATION_FIXTURE_VERIFIED.json": {
+    "bytes": 740,
+    "sha256": "8dd8c9dfefb17c0b8aa372f61d05cd6dc0b9df6e44aaa6175c56534cdae6256a"
+  },
+  "rehearsal_publication5a.py": {
+    "bytes": 3252,
+    "sha256": "48f798e857abbd5eb727c2344a290a7158909657322c75dc092c759be308da28"
+  }
+}

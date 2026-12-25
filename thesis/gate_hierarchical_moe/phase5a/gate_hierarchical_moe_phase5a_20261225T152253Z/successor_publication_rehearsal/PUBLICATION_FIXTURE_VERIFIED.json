@@ -1,0 +1,17 @@
+{
+  "byte_identical_before_and_after": true,
+  "candidate_rejects_tampered_snapshot": true,
+  "limitation": "This isolated rehearsal does not activate or verify the production successor.",
+  "network_used": false,
+  "original_design_sha256": "54c2b5da917c6bd0b1be1d1ae61b229ebadfe2c595d1b8b99248bf7ffc402cd9",
+  "original_launcher_untouched": true,
+  "original_rejects_successor_launcher": true,
+  "rehearsal_source_sha256": "48f798e857abbd5eb727c2344a290a7158909657322c75dc092c759be308da28",
+  "stage_file_counts": {
+    "final_results": 108,
+    "implementation": 92,
+    "pilot": 93
+  },
+  "status": "pass_disposable_publication_rehearsal",
+  "successor_seal_sha256": "7b5f5284d51eeb5360788ef58a9fe0a3b224fa20afc1d1f7edfd7101cf29d06c"
+}
