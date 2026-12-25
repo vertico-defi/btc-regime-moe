@@ -1,0 +1,9 @@
+# Phase 5A predictive scoring addendum
+
+`predictive_scores.json` aggregates the 108 already committed and verified post-lock score files. It adds the predictive and gate-stability tables missing from the original compact report without changing any fit, account, forecast, scientific receipt, or original report. The aggregate generator checks each score-stage receipt against the completed science commitment, the score artifact hash, the design identity and the annual lock. Its guard uses the existing Phase 5A singleton and live-service protections.
+
+Prediction and gate rows are grouped by fold, condition, gate arm and screen; prediction rows additionally distinguish raw from C-adjusted probabilities. Numerical metrics are means over nine crossed upstream/gate seed pairs with explicit valid and undefined counts. Reliability bins are weighted by their underlying hit counts and explicitly count repeated seed-pair observations; those repeated dates are not independent samples. Expert rows retain one copy per fold, upstream seed, expert and screen, with equality checked across gate seeds and conditions. C slopes are scoring-only and do not alter trading decisions.
+
+The data contain aggregate scores, class counts, calibration-bin counts and aggregate weights. They contain no individual decision, timestamp, market observation, ledger, or model weights. Results remain retrospective and gross; they do not establish live or net performance. The source receipts remain private in the experiment workspace.
+
+Regenerate only if the committed aggregate is missing, using `bash score_addendum/run.sh` from the run root. Existing output is immutable: a differing recomputation is rejected. Run synthetic reducer checks with the verified experiment interpreter and `score_addendum/test_aggregate5a.py`.
