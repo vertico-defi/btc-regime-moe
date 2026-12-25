@@ -1,0 +1,12 @@
+{
+  "candidate_verifier_sha256": "6dbb93ec93537a0614a439748d7001fe148e04dce34c9b66bac5d2f06d8b12f9",
+  "guard_alerts": [],
+  "lineage_verifier_sha256": "609c416eb257902ac7979d22a19e9ef5e6c30962d27bf8a4a63b8bbc69cd3248",
+  "original_design_sha256": "54c2b5da917c6bd0b1be1d1ae61b229ebadfe2c595d1b8b99248bf7ffc402cd9",
+  "original_launcher_sha256": "d3a5e612e79979c550022cc43a5a6f108bc17f7f6f3b9113825df7eed3ef3b82",
+  "original_verifier_sha256": "27816d38e144d71ec5b6fdbaa4d8ddd5f3e7de8de9272d46d836c6fe0e5ca463",
+  "scope": "Candidate check against unchanged original launcher only; not a successor launch or completion receipt.",
+  "source_change": "Replaced only original inventory comparison with explicit original-generation lineage validation; all remaining verifier statements unchanged.",
+  "status": "pass_pre_amendment_full_verification",
+  "worker_returncode": 0
+}

@@ -1,0 +1,18 @@
+{
+  "verification_summary.json": {
+    "bytes": 874,
+    "sha256": "1075a5325a3986eac5cd36a8364375dfa90b8ea127d79862db7a7517c8f77f40"
+  },
+  "verify_candidate5a.py": {
+    "bytes": 7613,
+    "sha256": "6dbb93ec93537a0614a439748d7001fe148e04dce34c9b66bac5d2f06d8b12f9"
+  },
+  "verify_guard5a.py": {
+    "bytes": 847,
+    "sha256": "3aa85c8fee01fb8bf6821754bfdbfc2f71c0f43de7b833e6bfb611384d55533e"
+  },
+  "verify_worker5a.py": {
+    "bytes": 498,
+    "sha256": "4f2fb0ccd682ee8456bfe82155dde9c7b70e71c14e88ea795e019207245bda9f"
+  }
+}
