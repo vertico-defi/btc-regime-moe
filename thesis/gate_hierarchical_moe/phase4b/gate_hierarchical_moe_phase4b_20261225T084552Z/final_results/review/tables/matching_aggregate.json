@@ -1,0 +1,102 @@
+[
+  {
+    "common_same": 112517,
+    "left": "X1|A",
+    "left_entries": 122949,
+    "left_only": 10415,
+    "left_only_other_state": {
+      "other_abstained": 3327,
+      "other_cancelled": 0,
+      "other_occupied": 7088,
+      "other_pending": 0,
+      "other_unavailable": 0
+    },
+    "opposite": 17,
+    "paired_annual_records": 27,
+    "right": "X1|N",
+    "right_entries": 123060,
+    "right_only": 10526,
+    "right_only_other_state": {
+      "other_abstained": 3894,
+      "other_cancelled": 0,
+      "other_occupied": 6630,
+      "other_pending": 0,
+      "other_unavailable": 2
+    }
+  },
+  {
+    "common_same": 117837,
+    "left": "X1|A",
+    "left_entries": 122949,
+    "left_only": 5109,
+    "left_only_other_state": {
+      "other_abstained": 1829,
+      "other_cancelled": 0,
+      "other_occupied": 3280,
+      "other_pending": 0,
+      "other_unavailable": 0
+    },
+    "opposite": 3,
+    "paired_annual_records": 27,
+    "right": "X2|A",
+    "right_entries": 122980,
+    "right_only": 5140,
+    "right_only_other_state": {
+      "other_abstained": 1688,
+      "other_cancelled": 0,
+      "other_occupied": 3452,
+      "other_pending": 0,
+      "other_unavailable": 0
+    }
+  },
+  {
+    "common_same": 114710,
+    "left": "X1|N",
+    "left_entries": 123060,
+    "left_only": 8350,
+    "left_only_other_state": {
+      "other_abstained": 2890,
+      "other_cancelled": 0,
+      "other_occupied": 5460,
+      "other_pending": 0,
+      "other_unavailable": 0
+    },
+    "opposite": 0,
+    "paired_annual_records": 27,
+    "right": "X2|N",
+    "right_entries": 123195,
+    "right_only": 8485,
+    "right_only_other_state": {
+      "other_abstained": 2881,
+      "other_cancelled": 0,
+      "other_occupied": 5603,
+      "other_pending": 0,
+      "other_unavailable": 1
+    }
+  },
+  {
+    "common_same": 112303,
+    "left": "X2|A",
+    "left_entries": 122980,
+    "left_only": 10660,
+    "left_only_other_state": {
+      "other_abstained": 3422,
+      "other_cancelled": 0,
+      "other_occupied": 7238,
+      "other_pending": 0,
+      "other_unavailable": 0
+    },
+    "opposite": 17,
+    "paired_annual_records": 27,
+    "right": "X2|N",
+    "right_entries": 123195,
+    "right_only": 10875,
+    "right_only_other_state": {
+      "other_abstained": 4117,
+      "other_cancelled": 0,
+      "other_occupied": 6755,
+      "other_pending": 0,
+      "other_unavailable": 3
+    }
+  }
+]

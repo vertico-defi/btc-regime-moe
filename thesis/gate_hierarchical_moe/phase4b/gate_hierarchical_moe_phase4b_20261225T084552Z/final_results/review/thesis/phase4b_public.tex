@@ -1,0 +1,57 @@
+\section{Crossed upstream and gate seeds}
+This retrospective diagnostic crosses three frozen upstream seeds with three gate-training seeds on the original 2023--2025 historical paths. The upstream seed includes its original breakout stream; gate training changes minibatch order and neural initialization. All trading uses the p20 screen and gross midpoint execution.
+The primary interaction is $T=(N_{X2}-A_{X2})-(N_{X1}-A_{X1})$, averaged across the six off-diagonal seed pairs.
+The estimate is 0.0959 with seven-day paired interval [-0.0547, 0.2584]; the outcome is inconclusive at the reported pointwise interval. The interval is conditional on the fitted paths and is not independent confirmation.
+\begin{longtable}{lllrrrr}
+\toprule Condition & Gate & Group & Return & Sharpe & Max DD & Turnover \\
+\midrule\endhead
+X1 & A & diagonal & 0.4047 & 0.5969 & 0.2321 & 27328.0 \\
+X1 & A & off diagonal & 0.3772 & 0.5761 & 0.2415 & 27319.0 \\
+X1 & A & all & 0.3864 & 0.5830 & 0.2384 & 27322.0 \\
+X1 & N & diagonal & 0.2258 & 0.3974 & 0.2630 & 27336.7 \\
+X1 & N & off diagonal & 0.2971 & 0.4763 & 0.2808 & 27351.7 \\
+X1 & N & all & 0.2734 & 0.4500 & 0.2748 & 27346.7 \\
+X2 & A & diagonal & 0.2417 & 0.4350 & 0.2648 & 27332.0 \\
+X2 & A & off diagonal & 0.2684 & 0.4627 & 0.2548 & 27327.3 \\
+X2 & A & all & 0.2595 & 0.4535 & 0.2582 & 27328.9 \\
+X2 & N & diagonal & 0.2719 & 0.4673 & 0.2703 & 27349.3 \\
+X2 & N & off diagonal & 0.2729 & 0.4589 & 0.2599 & 27390.3 \\
+X2 & N & all & 0.2726 & 0.4617 & 0.2634 & 27376.7 \\
+\bottomrule\end{longtable}
+The expert bank has 17 standardized inputs. The affine and nonlinear gates use 13 inputs in X1 and 21 in X2. The B block fits and validates each gate chronologically; C fits a positive zero-intercept scoring slope; only the raw conditional probability is traded. Frozen breakout forecasts follow the upstream seed and remain unchanged across gate seeds.
+B fit, B validation and C contain respectively 8,467/567/4,893, 2,213/1,286/2,321, and 8,729/504/7,237 observed directional hits in the three folds. Each slice uses the 600,200 ms purge. Gate optimization uses Adam, 512-observation batches, a maximum of 300 epochs and validation-based early stopping.
+Daily-return intervals resample paired dates in non-wrapping blocks within calendar years. Diagnostic and secondary contrasts are exploratory; no seed is treated as an independent market history.
+\begin{table}[ht]\centering\begin{tabular}{rrrrrr}
+\toprule Days & Estimate & Lower & Upper & Valid & Undefined \\
+\midrule
+7 & 0.0959 & -0.0547 & 0.2584 & 5000 & 0 \\
+3 & 0.0959 & -0.0690 & 0.2589 & 5000 & 0 \\
+14 & 0.0959 & -0.0449 & 0.2591 & 5000 & 0 \\
+\bottomrule\end{tabular}\caption{Primary off-diagonal interaction and paired intervals.}\end{table}
+\begin{longtable}{llrrr}
+\toprule Matrix & Upstream & Gate 42 & Gate 43 & Gate 44 \\
+\midrule\endhead
+T & 42 & 0.6953 & 0.3563 & 0.5386 \\
+T & 43 & -0.1848 & -0.0058 & -0.0221 \\
+T & 44 & 0.0458 & -0.1582 & 0.0060 \\
+N change & 42 & 0.2667 & 0.0561 & 0.2771 \\
+N change & 43 & -0.2484 & -0.0394 & -0.1180 \\
+N change & 44 & 0.0844 & -0.1560 & -0.0174 \\
+A change & 42 & -0.4287 & -0.3001 & -0.2615 \\
+A change & 43 & -0.0636 & -0.0337 & -0.0959 \\
+A change & 44 & 0.0386 & 0.0023 & -0.0234 \\
+D1 & 42 & -0.7848 & -0.7798 & -0.5537 \\
+D1 & 43 & 0.1348 & 0.0585 & 0.2731 \\
+D1 & 44 & 0.1090 & 0.2180 & 0.1277 \\
+D2 & 42 & -0.0894 & -0.4235 & -0.0151 \\
+D2 & 43 & -0.0500 & 0.0527 & 0.2509 \\
+D2 & 44 & 0.1548 & 0.0598 & 0.1336 \\
+\bottomrule\end{longtable}
+The six off-diagonal estimates have 3 positive, 0 zero, 3 negative and 0 undefined values. The present interval does not establish a positive interaction; a hierarchy should be treated as an open research question rather than a confirmed improvement.
+The inherited fixed-weight p20 benchmark is contextual and counted once per upstream seed, not once per gate seed. Full annual, subgroup, fitted-gate, predictive, matching and timeout diagnostics accompany the tables.
+\begin{figure}[p]\centering\includegraphics[width=.90\linewidth,height=.75\textheight,keepaspectratio]{../figures/T.pdf}\caption{T.}\end{figure}
+\begin{figure}[p]\centering\includegraphics[width=.90\linewidth,height=.75\textheight,keepaspectratio]{../figures/N_change.pdf}\caption{N change.}\end{figure}
+\begin{figure}[p]\centering\includegraphics[width=.90\linewidth,height=.75\textheight,keepaspectratio]{../figures/A_change.pdf}\caption{A change.}\end{figure}
+\begin{figure}[p]\centering\includegraphics[width=.90\linewidth,height=.75\textheight,keepaspectratio]{../figures/D1.pdf}\caption{D1.}\end{figure}
+\begin{figure}[p]\centering\includegraphics[width=.90\linewidth,height=.75\textheight,keepaspectratio]{../figures/D2.pdf}\caption{D2.}\end{figure}
+\begin{figure}[p]\centering\includegraphics[width=.90\linewidth,height=.75\textheight,keepaspectratio]{../figures/intervals.pdf}\caption{intervals.}\end{figure}

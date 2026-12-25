@@ -1,0 +1,13 @@
+[
+  {
+    "arm": "F",
+    "condition": "X1",
+    "mean_gross_return": 0.2445183589900036,
+    "mean_max_drawdown": 0.26797999894395846,
+    "mean_sharpe": 0.4374300631504113,
+    "mean_turnover": 27258.0,
+    "note": "One linked path per upstream seed; not repeated across gate seeds.",
+    "paths": 3,
+    "screen": "p20"
+  }
+]

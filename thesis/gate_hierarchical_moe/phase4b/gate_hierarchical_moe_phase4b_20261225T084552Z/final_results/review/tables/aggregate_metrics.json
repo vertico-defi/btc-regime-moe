@@ -1,0 +1,122 @@
+[
+  {
+    "arm": "A",
+    "condition": "X1",
+    "gross_return": 0.40473719141863995,
+    "group": "diagonal",
+    "max_drawdown": 0.2320911700522942,
+    "paths": 3,
+    "sharpe": 0.5969094892107601,
+    "turnover": 27328.0
+  },
+  {
+    "arm": "A",
+    "condition": "X1",
+    "gross_return": 0.37716081949306773,
+    "group": "off_diagonal",
+    "max_drawdown": 0.24151757530456944,
+    "paths": 6,
+    "sharpe": 0.5760968379991641,
+    "turnover": 27319.0
+  },
+  {
+    "arm": "A",
+    "condition": "X1",
+    "gross_return": 0.38635294346825844,
+    "group": "all",
+    "max_drawdown": 0.23837544022047766,
+    "paths": 9,
+    "sharpe": 0.5830343884030296,
+    "turnover": 27322.0
+  },
+  {
+    "arm": "N",
+    "condition": "X1",
+    "gross_return": 0.2258272945506847,
+    "group": "diagonal",
+    "max_drawdown": 0.2629685751958398,
+    "paths": 3,
+    "sharpe": 0.39737450182613915,
+    "turnover": 27336.666666666668
+  },
+  {
+    "arm": "N",
+    "condition": "X1",
+    "gross_return": 0.297143344995916,
+    "group": "off_diagonal",
+    "max_drawdown": 0.28076873926287377,
+    "paths": 6,
+    "sharpe": 0.4763349162241763,
+    "turnover": 27351.666666666668
+  },
+  {
+    "arm": "N",
+    "condition": "X1",
+    "gross_return": 0.27337132818083887,
+    "group": "all",
+    "max_drawdown": 0.27483535124052916,
+    "paths": 9,
+    "sharpe": 0.45001477809149726,
+    "turnover": 27346.666666666668
+  },
+  {
+    "arm": "A",
+    "condition": "X2",
+    "gross_return": 0.24171306140667773,
+    "group": "diagonal",
+    "max_drawdown": 0.2648237122968862,
+    "paths": 3,
+    "sharpe": 0.43500036754628785,
+    "turnover": 27332.0
+  },
+  {
+    "arm": "A",
+    "condition": "X2",
+    "gross_return": 0.2684051264846345,
+    "group": "off_diagonal",
+    "max_drawdown": 0.2548404015634695,
+    "paths": 6,
+    "sharpe": 0.46270833984818155,
+    "turnover": 27327.333333333332
+  },
+  {
+    "arm": "A",
+    "condition": "X2",
+    "gross_return": 0.2595077714586489,
+    "group": "all",
+    "max_drawdown": 0.2581681718079417,
+    "paths": 9,
+    "sharpe": 0.45347234908088363,
+    "turnover": 27328.88888888889
+  },
+  {
+    "arm": "N",
+    "condition": "X2",
+    "gross_return": 0.2719246544815392,
+    "group": "diagonal",
+    "max_drawdown": 0.27029795756173003,
+    "paths": 3,
+    "sharpe": 0.46731289919425434,
+    "turnover": 27349.333333333332
+  },
+  {
+    "arm": "N",
+    "condition": "X2",
+    "gross_return": 0.2728855447856016,
+    "group": "off_diagonal",
+    "max_drawdown": 0.25988850347848863,
+    "paths": 6,
+    "sharpe": 0.4588674963777657,
+    "turnover": 27390.333333333332
+  },
+  {
+    "arm": "N",
+    "condition": "X2",
+    "gross_return": 0.27256524801758075,
+    "group": "all",
+    "max_drawdown": 0.2633583215062358,
+    "paths": 9,
+    "sharpe": 0.46168263064992865,
+    "turnover": 27376.666666666668
+  }
+]

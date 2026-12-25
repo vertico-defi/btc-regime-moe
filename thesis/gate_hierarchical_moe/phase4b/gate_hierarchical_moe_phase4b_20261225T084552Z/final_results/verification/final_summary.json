@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "annual": 108,
+    "cells": 27,
+    "contrasts": 20,
+    "daily_return_observations": 39456,
+    "gates": 108,
+    "inherited_annual": 36,
+    "intervals": 60,
+    "linked": 36,
+    "new_annual": 72,
+    "slopes": 108,
+    "upstream_packages": 9
+  },
+  "limitations": "Source prices, labels, checkpoint fits, executions and account ledgers cannot be recreated from this archive.",
+  "status": "pass"
+}

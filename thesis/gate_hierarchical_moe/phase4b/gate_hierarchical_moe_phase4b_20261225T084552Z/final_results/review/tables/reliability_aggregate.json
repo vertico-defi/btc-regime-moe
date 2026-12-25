@@ -1,0 +1,1882 @@
+[
+  {
+    "arm": "A",
+    "bin": 0,
+    "condition": "X1",
+    "count": 237,
+    "mean_probability": 0.08871598307568236,
+    "observed_rate": 0.10126582278481013,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 1,
+    "condition": "X1",
+    "count": 11730,
+    "mean_probability": 0.1656172021808236,
+    "observed_rate": 0.18815004262574594,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 2,
+    "condition": "X1",
+    "count": 58801,
+    "mean_probability": 0.25962894590695923,
+    "observed_rate": 0.2534650771245387,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 3,
+    "condition": "X1",
+    "count": 136490,
+    "mean_probability": 0.3555371652280803,
+    "observed_rate": 0.3679536962414829,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 4,
+    "condition": "X1",
+    "count": 215447,
+    "mean_probability": 0.45083498601436106,
+    "observed_rate": 0.45800127177449673,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 5,
+    "condition": "X1",
+    "count": 159399,
+    "mean_probability": 0.5460072436084685,
+    "observed_rate": 0.5373308490015621,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 6,
+    "condition": "X1",
+    "count": 86981,
+    "mean_probability": 0.6450885619914225,
+    "observed_rate": 0.6067302054471666,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 7,
+    "condition": "X1",
+    "count": 55686,
+    "mean_probability": 0.7458263398889762,
+    "observed_rate": 0.7003376072980642,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 8,
+    "condition": "X1",
+    "count": 24411,
+    "mean_probability": 0.8391180021783362,
+    "observed_rate": 0.7913235836303306,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 9,
+    "condition": "X1",
+    "count": 1841,
+    "mean_probability": 0.916389891927301,
+    "observed_rate": 0.8799565453557849,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 1,
+    "condition": "X1",
+    "count": 5026,
+    "mean_probability": 0.17770145722213287,
+    "observed_rate": 0.1967767608436132,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 2,
+    "condition": "X1",
+    "count": 40347,
+    "mean_probability": 0.26142718217245187,
+    "observed_rate": 0.26274568121545594,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 3,
+    "condition": "X1",
+    "count": 138205,
+    "mean_probability": 0.35771978160719664,
+    "observed_rate": 0.3367823161245975,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 4,
+    "condition": "X1",
+    "count": 239127,
+    "mean_probability": 0.4492344585394141,
+    "observed_rate": 0.4512121174104137,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 5,
+    "condition": "X1",
+    "count": 176276,
+    "mean_probability": 0.5474890022653512,
+    "observed_rate": 0.5432390115500693,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 6,
+    "condition": "X1",
+    "count": 95133,
+    "mean_probability": 0.6458799419939244,
+    "observed_rate": 0.6347639620321024,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 7,
+    "condition": "X1",
+    "count": 46980,
+    "mean_probability": 0.7410137633567228,
+    "observed_rate": 0.7292890591741167,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 8,
+    "condition": "X1",
+    "count": 9811,
+    "mean_probability": 0.8306181078467054,
+    "observed_rate": 0.7999184588726939,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 9,
+    "condition": "X1",
+    "count": 118,
+    "mean_probability": 0.9069233588191689,
+    "observed_rate": 0.8728813559322034,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 1,
+    "condition": "X1",
+    "count": 7,
+    "mean_probability": 0.1376366492916661,
+    "observed_rate": 0.42857142857142855,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 2,
+    "condition": "X1",
+    "count": 2389,
+    "mean_probability": 0.2770112733261932,
+    "observed_rate": 0.3415655085809962,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 3,
+    "condition": "X1",
+    "count": 41554,
+    "mean_probability": 0.3650475531318122,
+    "observed_rate": 0.4206574577657987,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 4,
+    "condition": "X1",
+    "count": 134605,
+    "mean_probability": 0.45369878741747277,
+    "observed_rate": 0.473102782214628,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 5,
+    "condition": "X1",
+    "count": 98877,
+    "mean_probability": 0.5435838840045306,
+    "observed_rate": 0.5361408618789001,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 6,
+    "condition": "X1",
+    "count": 28392,
+    "mean_probability": 0.6368620530370964,
+    "observed_rate": 0.5829106790645252,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 7,
+    "condition": "X1",
+    "count": 3002,
+    "mean_probability": 0.7219681403322705,
+    "observed_rate": 0.6082611592271818,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 1,
+    "condition": "X1",
+    "count": 6,
+    "mean_probability": 0.19025889889695224,
+    "observed_rate": 0.5,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 2,
+    "condition": "X1",
+    "count": 176,
+    "mean_probability": 0.2873224641526022,
+    "observed_rate": 0.4034090909090909,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 3,
+    "condition": "X1",
+    "count": 29707,
+    "mean_probability": 0.3760685290354554,
+    "observed_rate": 0.39414952704749723,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 4,
+    "condition": "X1",
+    "count": 148666,
+    "mean_probability": 0.4508840755501132,
+    "observed_rate": 0.4721859739281342,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 5,
+    "condition": "X1",
+    "count": 109826,
+    "mean_probability": 0.5464196766888477,
+    "observed_rate": 0.5422941744213574,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 6,
+    "condition": "X1",
+    "count": 20287,
+    "mean_probability": 0.626762564022175,
+    "observed_rate": 0.5790900576724011,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 7,
+    "condition": "X1",
+    "count": 158,
+    "mean_probability": 0.7132258432173034,
+    "observed_rate": 0.5189873417721519,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 1,
+    "condition": "X1",
+    "count": 7,
+    "mean_probability": 0.1376366492916661,
+    "observed_rate": 0.42857142857142855,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 2,
+    "condition": "X1",
+    "count": 2559,
+    "mean_probability": 0.27662241373039914,
+    "observed_rate": 0.3376318874560375,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 3,
+    "condition": "X1",
+    "count": 42044,
+    "mean_probability": 0.3649358871437083,
+    "observed_rate": 0.4195366758633812,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 4,
+    "condition": "X1",
+    "count": 135049,
+    "mean_probability": 0.45366670020396394,
+    "observed_rate": 0.4729246421669172,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 5,
+    "condition": "X1",
+    "count": 99177,
+    "mean_probability": 0.5435935415330833,
+    "observed_rate": 0.5360617885195156,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 6,
+    "condition": "X1",
+    "count": 28753,
+    "mean_probability": 0.6369766648342409,
+    "observed_rate": 0.5839738462073523,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 7,
+    "condition": "X1",
+    "count": 3151,
+    "mean_probability": 0.722104214835627,
+    "observed_rate": 0.6077435734687401,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 1,
+    "condition": "X1",
+    "count": 6,
+    "mean_probability": 0.19025889889695224,
+    "observed_rate": 0.5,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 2,
+    "condition": "X1",
+    "count": 209,
+    "mean_probability": 0.2869979850918853,
+    "observed_rate": 0.3684210526315789,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 3,
+    "condition": "X1",
+    "count": 30291,
+    "mean_probability": 0.3756887594412297,
+    "observed_rate": 0.3921957016935724,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 4,
+    "condition": "X1",
+    "count": 149153,
+    "mean_probability": 0.45085894723864056,
+    "observed_rate": 0.4720924151709989,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 5,
+    "condition": "X1",
+    "count": 110192,
+    "mean_probability": 0.5464356325437396,
+    "observed_rate": 0.5423170466095543,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 6,
+    "condition": "X1",
+    "count": 20719,
+    "mean_probability": 0.6270687150757328,
+    "observed_rate": 0.5804816834789324,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 7,
+    "condition": "X1",
+    "count": 170,
+    "mean_probability": 0.7126984415590143,
+    "observed_rate": 0.5,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 0,
+    "condition": "X1",
+    "count": 308,
+    "mean_probability": 0.08923955937248196,
+    "observed_rate": 0.11688311688311688,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 1,
+    "condition": "X1",
+    "count": 11633,
+    "mean_probability": 0.16442969324328877,
+    "observed_rate": 0.1955643428178458,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 2,
+    "condition": "X1",
+    "count": 59215,
+    "mean_probability": 0.25956915237451605,
+    "observed_rate": 0.2562357510765853,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 3,
+    "condition": "X1",
+    "count": 136509,
+    "mean_probability": 0.35569335127967555,
+    "observed_rate": 0.36624691412287835,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 4,
+    "condition": "X1",
+    "count": 215195,
+    "mean_probability": 0.4509589953834908,
+    "observed_rate": 0.4586491321824392,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 5,
+    "condition": "X1",
+    "count": 159896,
+    "mean_probability": 0.545928878862547,
+    "observed_rate": 0.5372179416620804,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 6,
+    "condition": "X1",
+    "count": 87499,
+    "mean_probability": 0.6449348712213602,
+    "observed_rate": 0.6067497914261877,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 7,
+    "condition": "X1",
+    "count": 54701,
+    "mean_probability": 0.7459489385874548,
+    "observed_rate": 0.7009561068353413,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 8,
+    "condition": "X1",
+    "count": 24350,
+    "mean_probability": 0.8390200202077657,
+    "observed_rate": 0.7950718685831623,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 9,
+    "condition": "X1",
+    "count": 1717,
+    "mean_probability": 0.9163797233786525,
+    "observed_rate": 0.8858474082702388,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 1,
+    "condition": "X1",
+    "count": 5459,
+    "mean_probability": 0.17713609335046426,
+    "observed_rate": 0.1939915735482689,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 2,
+    "condition": "X1",
+    "count": 40961,
+    "mean_probability": 0.2616245150670312,
+    "observed_rate": 0.26464197651424526,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 3,
+    "condition": "X1",
+    "count": 138553,
+    "mean_probability": 0.3576576110317146,
+    "observed_rate": 0.33796453342764143,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 4,
+    "condition": "X1",
+    "count": 237887,
+    "mean_probability": 0.44920613511469454,
+    "observed_rate": 0.45170185844539634,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 5,
+    "condition": "X1",
+    "count": 176296,
+    "mean_probability": 0.5474774920502561,
+    "observed_rate": 0.5431376775423152,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 6,
+    "condition": "X1",
+    "count": 94445,
+    "mean_probability": 0.6457175943162483,
+    "observed_rate": 0.6329398062364339,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 7,
+    "condition": "X1",
+    "count": 47407,
+    "mean_probability": 0.7411734785179311,
+    "observed_rate": 0.7307359672622187,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 8,
+    "condition": "X1",
+    "count": 9892,
+    "mean_probability": 0.8303847265229611,
+    "observed_rate": 0.801961180752123,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 9,
+    "condition": "X1",
+    "count": 123,
+    "mean_probability": 0.9076688588002841,
+    "observed_rate": 0.8699186991869918,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 1,
+    "condition": "X1",
+    "count": 10,
+    "mean_probability": 0.157620308057231,
+    "observed_rate": 0.3,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 2,
+    "condition": "X1",
+    "count": 2331,
+    "mean_probability": 0.2774643801962876,
+    "observed_rate": 0.3432003432003432,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 3,
+    "condition": "X1",
+    "count": 42196,
+    "mean_probability": 0.36513848247342,
+    "observed_rate": 0.42013460991563184,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 4,
+    "condition": "X1",
+    "count": 134061,
+    "mean_probability": 0.4538681690908766,
+    "observed_rate": 0.4735530840438308,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 5,
+    "condition": "X1",
+    "count": 99087,
+    "mean_probability": 0.5434102710746214,
+    "observed_rate": 0.5364982288292107,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 6,
+    "condition": "X1",
+    "count": 28442,
+    "mean_probability": 0.6365184594865732,
+    "observed_rate": 0.5817101469657548,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 7,
+    "condition": "X1",
+    "count": 2699,
+    "mean_probability": 0.7218325817903121,
+    "observed_rate": 0.6105965172286032,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 1,
+    "condition": "X1",
+    "count": 5,
+    "mean_probability": 0.19317682148037257,
+    "observed_rate": 0.6,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 2,
+    "condition": "X1",
+    "count": 175,
+    "mean_probability": 0.28859774400154864,
+    "observed_rate": 0.4,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 3,
+    "condition": "X1",
+    "count": 30403,
+    "mean_probability": 0.3759270818633823,
+    "observed_rate": 0.39486234911028517,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 4,
+    "condition": "X1",
+    "count": 148015,
+    "mean_probability": 0.45073828928847415,
+    "observed_rate": 0.472506164915718,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 5,
+    "condition": "X1",
+    "count": 109867,
+    "mean_probability": 0.5463634468999747,
+    "observed_rate": 0.5425377956984354,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 6,
+    "condition": "X1",
+    "count": 20208,
+    "mean_probability": 0.6265520745813972,
+    "observed_rate": 0.5773456057007126,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 7,
+    "condition": "X1",
+    "count": 153,
+    "mean_probability": 0.7130851453031661,
+    "observed_rate": 0.5163398692810458,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 1,
+    "condition": "X1",
+    "count": 10,
+    "mean_probability": 0.157620308057231,
+    "observed_rate": 0.3,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 2,
+    "condition": "X1",
+    "count": 2502,
+    "mean_probability": 0.2771107101377037,
+    "observed_rate": 0.34012789768185453,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 3,
+    "condition": "X1",
+    "count": 42681,
+    "mean_probability": 0.3650432699661304,
+    "observed_rate": 0.4189686277266231,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 4,
+    "condition": "X1",
+    "count": 134514,
+    "mean_probability": 0.4538405655791097,
+    "observed_rate": 0.4733856698930966,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 5,
+    "condition": "X1",
+    "count": 99386,
+    "mean_probability": 0.5434234116349399,
+    "observed_rate": 0.536393455818727,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 6,
+    "condition": "X1",
+    "count": 28812,
+    "mean_probability": 0.6366573764038901,
+    "observed_rate": 0.5828127169235041,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 7,
+    "condition": "X1",
+    "count": 2835,
+    "mean_probability": 0.7219748878916744,
+    "observed_rate": 0.6102292768959435,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 1,
+    "condition": "X1",
+    "count": 5,
+    "mean_probability": 0.19317682148037257,
+    "observed_rate": 0.6,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 2,
+    "condition": "X1",
+    "count": 211,
+    "mean_probability": 0.28816061939829235,
+    "observed_rate": 0.3744075829383886,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 3,
+    "condition": "X1",
+    "count": 30980,
+    "mean_probability": 0.37556055939959937,
+    "observed_rate": 0.3929954809554551,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 4,
+    "condition": "X1",
+    "count": 148511,
+    "mean_probability": 0.4507180668604809,
+    "observed_rate": 0.47239598413585526,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 5,
+    "condition": "X1",
+    "count": 110228,
+    "mean_probability": 0.5463802898500855,
+    "observed_rate": 0.5425663170882171,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 6,
+    "condition": "X1",
+    "count": 20644,
+    "mean_probability": 0.6268777711536169,
+    "observed_rate": 0.5786184847897694,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 7,
+    "condition": "X1",
+    "count": 161,
+    "mean_probability": 0.7129080700272683,
+    "observed_rate": 0.5031055900621118,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 0,
+    "condition": "X2",
+    "count": 237,
+    "mean_probability": 0.08863569545646081,
+    "observed_rate": 0.10126582278481013,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 1,
+    "condition": "X2",
+    "count": 11644,
+    "mean_probability": 0.1654021355054473,
+    "observed_rate": 0.18833734111989006,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 2,
+    "condition": "X2",
+    "count": 58880,
+    "mean_probability": 0.2596224022626323,
+    "observed_rate": 0.25460258152173915,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 3,
+    "condition": "X2",
+    "count": 136109,
+    "mean_probability": 0.35558322574456186,
+    "observed_rate": 0.3672791659625741,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 4,
+    "condition": "X2",
+    "count": 216117,
+    "mean_probability": 0.4509536296194515,
+    "observed_rate": 0.45821476329950905,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 5,
+    "condition": "X2",
+    "count": 159653,
+    "mean_probability": 0.5459748748292147,
+    "observed_rate": 0.5373090389782842,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 6,
+    "condition": "X2",
+    "count": 86617,
+    "mean_probability": 0.6450906674282221,
+    "observed_rate": 0.6063243935947908,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 7,
+    "condition": "X2",
+    "count": 55308,
+    "mean_probability": 0.7459198890371826,
+    "observed_rate": 0.7006942937730527,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 8,
+    "condition": "X2",
+    "count": 24603,
+    "mean_probability": 0.8392188563895835,
+    "observed_rate": 0.7913262610250782,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 9,
+    "condition": "X2",
+    "count": 1855,
+    "mean_probability": 0.9165346737167293,
+    "observed_rate": 0.8851752021563343,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 1,
+    "condition": "X2",
+    "count": 5181,
+    "mean_probability": 0.17743095337591844,
+    "observed_rate": 0.1997683844817603,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 2,
+    "condition": "X2",
+    "count": 40567,
+    "mean_probability": 0.2614671868946862,
+    "observed_rate": 0.2631202701703355,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 3,
+    "condition": "X2",
+    "count": 137931,
+    "mean_probability": 0.357732067066518,
+    "observed_rate": 0.3367118341779585,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 4,
+    "condition": "X2",
+    "count": 239308,
+    "mean_probability": 0.4493542824758605,
+    "observed_rate": 0.45161047687498956,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 5,
+    "condition": "X2",
+    "count": 176250,
+    "mean_probability": 0.5474956906251424,
+    "observed_rate": 0.5432056737588652,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 6,
+    "condition": "X2",
+    "count": 94522,
+    "mean_probability": 0.6460355228524107,
+    "observed_rate": 0.6345295275174033,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 7,
+    "condition": "X2",
+    "count": 47204,
+    "mean_probability": 0.741323585086526,
+    "observed_rate": 0.7289212778578087,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 8,
+    "condition": "X2",
+    "count": 9934,
+    "mean_probability": 0.8308697986751589,
+    "observed_rate": 0.7983692369639621,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 9,
+    "condition": "X2",
+    "count": 126,
+    "mean_probability": 0.9080079475297443,
+    "observed_rate": 0.873015873015873,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 1,
+    "condition": "X2",
+    "count": 7,
+    "mean_probability": 0.13745235447750032,
+    "observed_rate": 0.42857142857142855,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 2,
+    "condition": "X2",
+    "count": 2424,
+    "mean_probability": 0.2765445654586288,
+    "observed_rate": 0.34405940594059403,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 3,
+    "condition": "X2",
+    "count": 41210,
+    "mean_probability": 0.36519460216282085,
+    "observed_rate": 0.42023780635768015,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 4,
+    "condition": "X2",
+    "count": 134886,
+    "mean_probability": 0.4538725880367213,
+    "observed_rate": 0.47348131014338035,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 5,
+    "condition": "X2",
+    "count": 99184,
+    "mean_probability": 0.5435133279722982,
+    "observed_rate": 0.5359130504920149,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 6,
+    "condition": "X2",
+    "count": 28178,
+    "mean_probability": 0.6367828139351662,
+    "observed_rate": 0.5819433600681383,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 7,
+    "condition": "X2",
+    "count": 2937,
+    "mean_probability": 0.7218946133606219,
+    "observed_rate": 0.6115083418454205,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 1,
+    "condition": "X2",
+    "count": 6,
+    "mean_probability": 0.1902599056777111,
+    "observed_rate": 0.5,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 2,
+    "condition": "X2",
+    "count": 187,
+    "mean_probability": 0.28691399426264724,
+    "observed_rate": 0.39572192513368987,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 3,
+    "condition": "X2",
+    "count": 29715,
+    "mean_probability": 0.3758917078331909,
+    "observed_rate": 0.3932693925626788,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 4,
+    "condition": "X2",
+    "count": 148619,
+    "mean_probability": 0.45105845657530297,
+    "observed_rate": 0.47273901721852524,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 5,
+    "condition": "X2",
+    "count": 109993,
+    "mean_probability": 0.546373608139453,
+    "observed_rate": 0.5420344931041067,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 6,
+    "condition": "X2",
+    "count": 20147,
+    "mean_probability": 0.6269048382555649,
+    "observed_rate": 0.5780513227775848,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 7,
+    "condition": "X2",
+    "count": 159,
+    "mean_probability": 0.7133392991417612,
+    "observed_rate": 0.5157232704402516,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 1,
+    "condition": "X2",
+    "count": 7,
+    "mean_probability": 0.13745235447750032,
+    "observed_rate": 0.42857142857142855,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 2,
+    "condition": "X2",
+    "count": 2595,
+    "mean_probability": 0.2761812889322026,
+    "observed_rate": 0.3421965317919075,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 3,
+    "condition": "X2",
+    "count": 41704,
+    "mean_probability": 0.365086520621525,
+    "observed_rate": 0.41895261845386533,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 4,
+    "condition": "X2",
+    "count": 135328,
+    "mean_probability": 0.45384337919968254,
+    "observed_rate": 0.4733240718846063,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 5,
+    "condition": "X2",
+    "count": 99481,
+    "mean_probability": 0.5435235965924352,
+    "observed_rate": 0.535820910525628,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 6,
+    "condition": "X2",
+    "count": 28540,
+    "mean_probability": 0.6368973512374757,
+    "observed_rate": 0.5829712683952347,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 7,
+    "condition": "X2",
+    "count": 3085,
+    "mean_probability": 0.7220359152979547,
+    "observed_rate": 0.6113452188006483,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "A",
+    "bin": 1,
+    "condition": "X2",
+    "count": 6,
+    "mean_probability": 0.1902599056777111,
+    "observed_rate": 0.5,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 2,
+    "condition": "X2",
+    "count": 220,
+    "mean_probability": 0.28657369765187496,
+    "observed_rate": 0.36363636363636365,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 3,
+    "condition": "X2",
+    "count": 30301,
+    "mean_probability": 0.3755067001427883,
+    "observed_rate": 0.3913732220058744,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 4,
+    "condition": "X2",
+    "count": 149107,
+    "mean_probability": 0.4510349033938434,
+    "observed_rate": 0.4726471594224282,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 5,
+    "condition": "X2",
+    "count": 110359,
+    "mean_probability": 0.5463921490082551,
+    "observed_rate": 0.5420853759095317,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 6,
+    "condition": "X2",
+    "count": 20576,
+    "mean_probability": 0.6272162943992164,
+    "observed_rate": 0.5792671073094868,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "A",
+    "bin": 7,
+    "condition": "X2",
+    "count": 171,
+    "mean_probability": 0.7128919478367914,
+    "observed_rate": 0.49707602339181284,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 0,
+    "condition": "X2",
+    "count": 296,
+    "mean_probability": 0.0890610050485321,
+    "observed_rate": 0.11824324324324324,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 1,
+    "condition": "X2",
+    "count": 11712,
+    "mean_probability": 0.164706793643611,
+    "observed_rate": 0.19228142076502733,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 2,
+    "condition": "X2",
+    "count": 59157,
+    "mean_probability": 0.2597609834402852,
+    "observed_rate": 0.2564700711665568,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 3,
+    "condition": "X2",
+    "count": 135952,
+    "mean_probability": 0.35551263689378537,
+    "observed_rate": 0.36709279745792633,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 4,
+    "condition": "X2",
+    "count": 215399,
+    "mean_probability": 0.45102893333593097,
+    "observed_rate": 0.4582704655081964,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 5,
+    "condition": "X2",
+    "count": 160548,
+    "mean_probability": 0.5458793167035404,
+    "observed_rate": 0.5368737075516357,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 6,
+    "condition": "X2",
+    "count": 87244,
+    "mean_probability": 0.6449836824514732,
+    "observed_rate": 0.6067580578607125,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 7,
+    "condition": "X2",
+    "count": 54957,
+    "mean_probability": 0.7458343831985298,
+    "observed_rate": 0.7021853449060175,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 8,
+    "condition": "X2",
+    "count": 23964,
+    "mean_probability": 0.838795278894485,
+    "observed_rate": 0.7931897846770155,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 9,
+    "condition": "X2",
+    "count": 1794,
+    "mean_probability": 0.9167705037373999,
+    "observed_rate": 0.8846153846153846,
+    "screen": "all",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 1,
+    "condition": "X2",
+    "count": 5515,
+    "mean_probability": 0.1768720232190794,
+    "observed_rate": 0.19492293744333636,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 2,
+    "condition": "X2",
+    "count": 41092,
+    "mean_probability": 0.2614425535120839,
+    "observed_rate": 0.2652827801031831,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 3,
+    "condition": "X2",
+    "count": 138190,
+    "mean_probability": 0.35778475002227095,
+    "observed_rate": 0.3381431362616687,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 4,
+    "condition": "X2",
+    "count": 237719,
+    "mean_probability": 0.4493204623978157,
+    "observed_rate": 0.451680345281614,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 5,
+    "condition": "X2",
+    "count": 176873,
+    "mean_probability": 0.5474032914534538,
+    "observed_rate": 0.5426153228587743,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 6,
+    "condition": "X2",
+    "count": 94700,
+    "mean_probability": 0.6458123339856802,
+    "observed_rate": 0.6343400211193242,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 7,
+    "condition": "X2",
+    "count": 46817,
+    "mean_probability": 0.7411176181920925,
+    "observed_rate": 0.7302902791720957,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 8,
+    "condition": "X2",
+    "count": 9988,
+    "mean_probability": 0.8309660727861468,
+    "observed_rate": 0.7975570684821787,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 9,
+    "condition": "X2",
+    "count": 129,
+    "mean_probability": 0.9079587176938443,
+    "observed_rate": 0.875968992248062,
+    "screen": "all",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 1,
+    "condition": "X2",
+    "count": 7,
+    "mean_probability": 0.14019770882815544,
+    "observed_rate": 0.42857142857142855,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 2,
+    "condition": "X2",
+    "count": 2377,
+    "mean_probability": 0.27763510624362037,
+    "observed_rate": 0.33992427429533023,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 3,
+    "condition": "X2",
+    "count": 42135,
+    "mean_probability": 0.3645330767505376,
+    "observed_rate": 0.42245164352675924,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 4,
+    "condition": "X2",
+    "count": 133867,
+    "mean_probability": 0.4540203464913417,
+    "observed_rate": 0.47352222728529064,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 5,
+    "condition": "X2",
+    "count": 99412,
+    "mean_probability": 0.5432999301504164,
+    "observed_rate": 0.5355289099907455,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 6,
+    "condition": "X2",
+    "count": 28218,
+    "mean_probability": 0.6364893107444003,
+    "observed_rate": 0.5814728187681621,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 7,
+    "condition": "X2",
+    "count": 2810,
+    "mean_probability": 0.7220252646155215,
+    "observed_rate": 0.6131672597864769,
+    "screen": "all_upstream_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 1,
+    "condition": "X2",
+    "count": 6,
+    "mean_probability": 0.19206960573379414,
+    "observed_rate": 0.5,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 2,
+    "condition": "X2",
+    "count": 190,
+    "mean_probability": 0.2890646866734876,
+    "observed_rate": 0.3894736842105263,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 3,
+    "condition": "X2",
+    "count": 30720,
+    "mean_probability": 0.37571450388123545,
+    "observed_rate": 0.39576822916666665,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 4,
+    "condition": "X2",
+    "count": 147470,
+    "mean_probability": 0.4509273307099504,
+    "observed_rate": 0.47307927036007325,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 5,
+    "condition": "X2",
+    "count": 110076,
+    "mean_probability": 0.5462468766332971,
+    "observed_rate": 0.5416621243504488,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 6,
+    "condition": "X2",
+    "count": 20211,
+    "mean_probability": 0.6265434447457271,
+    "observed_rate": 0.5773588639849587,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 7,
+    "condition": "X2",
+    "count": 153,
+    "mean_probability": 0.7146401654136199,
+    "observed_rate": 0.49673202614379086,
+    "screen": "all_upstream_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 1,
+    "condition": "X2",
+    "count": 7,
+    "mean_probability": 0.14019770882815544,
+    "observed_rate": 0.42857142857142855,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 2,
+    "condition": "X2",
+    "count": 2548,
+    "mean_probability": 0.2772984392481518,
+    "observed_rate": 0.33634222919937207,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 3,
+    "condition": "X2",
+    "count": 42619,
+    "mean_probability": 0.36443334735147637,
+    "observed_rate": 0.42133790093620216,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 4,
+    "condition": "X2",
+    "count": 134322,
+    "mean_probability": 0.45399341031881507,
+    "observed_rate": 0.4733625169369128,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 5,
+    "condition": "X2",
+    "count": 99718,
+    "mean_probability": 0.5433202532609497,
+    "observed_rate": 0.5354098557933372,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 6,
+    "condition": "X2",
+    "count": 28585,
+    "mean_probability": 0.63664268133204,
+    "observed_rate": 0.5825432919363303,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 7,
+    "condition": "X2",
+    "count": 2941,
+    "mean_probability": 0.722176352984465,
+    "observed_rate": 0.6130567834070044,
+    "screen": "own_p20",
+    "version": "C_adjusted"
+  },
+  {
+    "arm": "N",
+    "bin": 1,
+    "condition": "X2",
+    "count": 6,
+    "mean_probability": 0.19206960573379414,
+    "observed_rate": 0.5,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 2,
+    "condition": "X2",
+    "count": 223,
+    "mean_probability": 0.2884475746988316,
+    "observed_rate": 0.3632286995515695,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 3,
+    "condition": "X2",
+    "count": 31310,
+    "mean_probability": 0.37534165884556414,
+    "observed_rate": 0.39399552858511655,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 4,
+    "condition": "X2",
+    "count": 147957,
+    "mean_probability": 0.4509109229484024,
+    "observed_rate": 0.4729752563244726,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 5,
+    "condition": "X2",
+    "count": 110435,
+    "mean_probability": 0.5462649424432109,
+    "observed_rate": 0.5416670439625119,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 6,
+    "condition": "X2",
+    "count": 20645,
+    "mean_probability": 0.6268582985150852,
+    "observed_rate": 0.578687333494793,
+    "screen": "own_p20",
+    "version": "raw"
+  },
+  {
+    "arm": "N",
+    "bin": 7,
+    "condition": "X2",
+    "count": 164,
+    "mean_probability": 0.7142853083993056,
+    "observed_rate": 0.4817073170731707,
+    "screen": "own_p20",
+    "version": "raw"
+  }
+]

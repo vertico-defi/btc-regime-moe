@@ -1,0 +1,114 @@
+[
+  {
+    "annual_path_records": 27,
+    "arm": "A",
+    "blocked_nonzero_calls": 409670,
+    "cancelled": 9,
+    "condition": "X1",
+    "decision_count": 13912110,
+    "eligible_count": 13911840,
+    "exit_counts": {
+      "gap": 676,
+      "hit": 43000,
+      "timeout": 79273
+    },
+    "exit_log_wealth": {
+      "gap": 0.21289158205753303,
+      "hit": 28.76202663089328,
+      "timeout": -26.110648055371247
+    },
+    "fills": 122949,
+    "flat_position_observations": 12925961,
+    "holding_ms_sum": 60430876300,
+    "long_calls": 227708,
+    "long_position_observations": 440610,
+    "neutral_calls": 13379482,
+    "short_calls": 304920,
+    "short_position_observations": 545539,
+    "submitted": 122958
+  },
+  {
+    "annual_path_records": 27,
+    "arm": "N",
+    "blocked_nonzero_calls": 411338,
+    "cancelled": 9,
+    "condition": "X1",
+    "decision_count": 13912110,
+    "eligible_count": 13911840,
+    "exit_counts": {
+      "gap": 680,
+      "hit": 43041,
+      "timeout": 79339
+    },
+    "exit_log_wealth": {
+      "gap": 0.23020488071612794,
+      "hit": 28.142858902171376,
+      "timeout": -26.330414757726547
+    },
+    "fills": 123060,
+    "flat_position_observations": 12924695,
+    "holding_ms_sum": 60506010400,
+    "long_calls": 227722,
+    "long_position_observations": 441477,
+    "neutral_calls": 13377703,
+    "short_calls": 306685,
+    "short_position_observations": 545938,
+    "submitted": 123069
+  },
+  {
+    "annual_path_records": 27,
+    "arm": "A",
+    "blocked_nonzero_calls": 408126,
+    "cancelled": 9,
+    "condition": "X2",
+    "decision_count": 13912110,
+    "eligible_count": 13911840,
+    "exit_counts": {
+      "gap": 692,
+      "hit": 43087,
+      "timeout": 79201
+    },
+    "exit_log_wealth": {
+      "gap": 0.22933513977570447,
+      "hit": 27.918715311935156,
+      "timeout": -26.095154300431616
+    },
+    "fills": 122980,
+    "flat_position_observations": 12926166,
+    "holding_ms_sum": 60421177900,
+    "long_calls": 227252,
+    "long_position_observations": 440881,
+    "neutral_calls": 13380995,
+    "short_calls": 303863,
+    "short_position_observations": 545063,
+    "submitted": 122989
+  },
+  {
+    "annual_path_records": 27,
+    "arm": "N",
+    "blocked_nonzero_calls": 410436,
+    "cancelled": 9,
+    "condition": "X2",
+    "decision_count": 13912110,
+    "eligible_count": 13911840,
+    "exit_counts": {
+      "gap": 682,
+      "hit": 43017,
+      "timeout": 79496
+    },
+    "exit_log_wealth": {
+      "gap": 0.22525339729707605,
+      "hit": 28.21756693702631,
+      "timeout": -26.344391812027887
+    },
+    "fills": 123195,
+    "flat_position_observations": 12923393,
+    "holding_ms_sum": 60583953100,
+    "long_calls": 227892,
+    "long_position_observations": 443074,
+    "neutral_calls": 13378470,
+    "short_calls": 305748,
+    "short_position_observations": 545643,
+    "submitted": 123204
+  }
+]
