@@ -1,0 +1,95 @@
+\section{Causal regime context for frozen expert mixtures}
+\subsection{Question and walk-forward design}
+We ask whether causal latent-state context changes the relative performance of affine and nonlinear gates over four fixed directional experts. Three historical folds cover evaluation years 2023--2025. All 54 X1 price-only accounts are inherited; all 54 X1H gates are newly trained, including matching seeds. The three upstream seeds and three gate seeds are crossed within each fold. The breakout model, experts, historical support, execution policy and costs remain fixed. X1 uses 13 gate inputs, whereas X1H appends six probabilities, giving 19 inputs. These probabilities sum to one, so only five coordinates are independent. Shared dates recur across seed pairs; the 27 cells are not independent market histories.
+
+Each six-state diagonal Gaussian HMM uses log volatility and signed ten-minute displacement. Per fold, three initializations are fit on A-fit alone, with the highest valid penalized likelihood selected under the frozen convergence rules. Parameters are then held fixed. The forward update is
+\begin{equation}
+ q_t(k)=\frac{p(x_t\mid k)\sum_j q_{t-1}(j)P_{jk}}{\sum_\ell p(x_t\mid \ell)\sum_j q_{t-1}(j)P_{j\ell}},
+\end{equation}
+using the initial distribution after a genuine gap. No smoothing or future observations enter a gate. State indices are fold-specific statistical labels, not common market regimes. Gate selection uses B-validation, and C calibrates scoring probabilities only. Evaluation trades use raw directional probabilities with the inherited p20 screen, zero transaction costs, midpoint execution and the original accounting rules.
+
+\subsection{Trading results and inference}
+Table~\ref{tab:synmetrics} reports means over nine linked seed pairs. Returns and drawdown are fractions; turnover is the sum of the registered annual turnover across linked years. The primary contrast is the nonlinear-minus-affine linked Sharpe gap under X1H. Its estimate is -0.0631 with a paired seven-day block-bootstrap 95\% interval [-0.2139, +0.0697] (5,000 valid draws). The interaction, defined as the X1H gap minus the corresponding X1 gap, is +0.0699 with interval [-0.0415, +0.1875]. The interval includes zero; there is no clear evidence of a stable HMM interaction. The additive components matter: the HMM change in the nonlinear gate and the affine gate are reported separately in Table~\ref{tab:synci}.
+\begin{table}[htbp]\centering\small\begin{tabular}{llrrrr}\hline
+Condition & Gate & Return & Sharpe & Max drawdown & Turnover \\ \hline
+X1 & A & 0.3864 & 0.5830 & 0.2384 & 27322.0 \\
+X1 & N & 0.2734 & 0.4500 & 0.2748 & 27346.7 \\
+X1H & A & 0.3305 & 0.5334 & 0.2461 & 27369.3 \\
+X1H & N & 0.2833 & 0.4704 & 0.2699 & 27331.3 \\
+\hline\end{tabular}\caption{Mean linked-path outcomes across crossed seed pairs.}\label{tab:synmetrics}\end{table}
+\begin{table}[htbp]\centering\small\begin{tabular}{lrrr}\hline
+Contrast & Estimate & 95\% interval & Valid draws \\ \hline
+DH\_all & -0.0631 & [-0.2139, +0.0697] & 5000 \\
+DH\_off & -0.0645 & [-0.2270, +0.0747] & 5000 \\
+D0\_all & -0.1330 & [-0.3010, +0.0214] & 5000 \\
+D0\_off & -0.0998 & [-0.2700, +0.0606] & 5000 \\
+GN\_all & +0.0203 & [-0.0603, +0.0968] & 5000 \\
+GN\_off & -0.0015 & [-0.0920, +0.0852] & 5000 \\
+GA\_all & -0.0496 & [-0.1443, +0.0434] & 5000 \\
+GA\_off & -0.0367 & [-0.1347, +0.0624] & 5000 \\
+I\_all & +0.0699 & [-0.0415, +0.1875] & 5000 \\
+I\_off & +0.0352 & [-0.0856, +0.1524] & 5000 \\
+\hline\end{tabular}\caption{Paired seven-day bootstrap comparisons. Off denotes off-diagonal seed pairs. Three- and fourteen-day sensitivity intervals are retained in the accompanying table.}\label{tab:synci}\end{table}
+The leave-one-upstream-seed-out primary estimates range from -0.1803 to +0.1218; these are descriptive sensitivity checks, not independent replications. Annual results are retained in the accompanying table and should not be attributed causally to market regimes. In the 18 fold-specific E states, occupancy ranges from 0.037 to 0.549; E state labels cannot be compared directly across folds. The full state profiles, transition matrices, entropy and support flags accompany this section.
+
+\subsection{Trade outcomes and limits}
+Table~\ref{tab:syntrade} reports mean annual fill and exit counts over 27 annual accounts per configuration. Blocked calls occur when a nonzero model call cannot be executed under account state; they are not lost profits. The saved matching diagnostics distinguish common, unique and opposite-side fills and the other account's occupied or pending state. Entry and exit timing and timeout outcomes are path-dependent; trade-count differences alone do not measure gate skill.
+\begin{table}[htbp]\centering\small\begin{tabular}{llrrrr}\hline
+Condition & Gate & Fills & Barrier hits & Timeouts & Blocked calls \\ \hline
+X1 & A & 4553.7 & 1592.6 & 2936.0 & 15173.0 \\
+X1 & N & 4557.8 & 1594.1 & 2938.5 & 15234.7 \\
+X1H & A & 4561.6 & 1594.8 & 2941.8 & 15177.5 \\
+X1H & N & 4555.2 & 1590.1 & 2939.9 & 15221.7 \\
+\hline\end{tabular}\caption{Mean annual operational counts, across three folds and nine seed pairs.}\label{tab:syntrade}\end{table}
+
+\subsection{Supplementary predictive scores}
+The following descriptive metrics average the three fold means, each over nine crossed seed pairs. Shared dates are repeated across pairs. Direction metrics use observed hits; joint log loss also includes observed neither outcomes. The C-adjusted slope is used for scoring only and does not change trading decisions.
+\begin{table}[H]\centering\small\begin{tabular}{lllrrr}\hline
+Condition & Gate & Probability & Direction LL & Brier & Joint LL \\ \hline
+X1 & A & raw & 0.655292 & 0.231660 & 0.191576 \\
+X1 & A & C\_adjusted & 0.652386 & 0.230428 & 0.191515 \\
+X1 & N & raw & 0.655147 & 0.231599 & 0.191570 \\
+X1 & N & C\_adjusted & 0.652425 & 0.230445 & 0.191516 \\
+X1H & A & raw & 0.655281 & 0.231656 & 0.191576 \\
+X1H & A & C\_adjusted & 0.652417 & 0.230441 & 0.191516 \\
+X1H & N & raw & 0.655322 & 0.231676 & 0.191577 \\
+X1H & N & C\_adjusted & 0.652483 & 0.230472 & 0.191519 \\
+\hline\end{tabular}\caption{Descriptive predictive metrics; LL denotes log loss.}\end{table}
+Complete per-fold and per-screen tables, calibration bins, gate summaries and unique-bank expert scores are in the accompanying machine-readable addendum. These results are retrospective and conditional on the fitted models.
+
+\subsection{State-weighted expert allocation}
+For validation- and evaluation-supported states, the table averages posterior-weighted allocations on observed evaluation hits. Each configuration has 45 repeated gate-seed rows representing 15 unique fold/upstream/state cells; shared dates and gate seeds are not independent. A positive log-loss difference means the validation-selected expert was worse than the equal mixture. State identifiers are local to a fold.
+\begin{table}[H]\centering\small\begin{tabular}{llrrr}\hline
+Condition & Gate & Mean weight & Loss difference & Stable rows \\ \hline
+X1 & A & 0.236027 & +0.000637 & 6/45 \\
+X1 & N & 0.253377 & +0.000637 & 6/45 \\
+X1H & A & 0.239331 & +0.000637 & 6/45 \\
+X1H & N & 0.254152 & +0.000637 & 6/45 \\
+\hline\end{tabular}\caption{State-weighted allocation to the validation-selected expert on evaluation hits.}\end{table}
+Unsupported states retain the equal-mixture fallback. This descriptive comparison does not imply a causal effect of state labels or gate weights.
+
+\subsection{Unique-package routing reachability}
+Each row is one distinct fold and upstream package, not six repeated gate-seed and arm comparisons. A reachable origin is a p20 pass whose expert-probability convex hull permits at least two assumed-flat actions. The bound is not a bound on profit or later trade differences.
+\begin{table}[H]\centering\small\begin{tabular}{rrrrrrr}\hline
+Fold & Seed & Eligible & p20 & Reachable & Both & Threshold \\ \hline
+1 & 42 & 516525 & 27667 & 7309 & 43 & 0 \\
+1 & 43 & 516525 & 27682 & 10149 & 109 & 0 \\
+1 & 44 & 516525 & 27711 & 9524 & 326 & 0 \\
+2 & 42 & 506520 & 31946 & 9798 & 10 & 0 \\
+2 & 43 & 506520 & 31914 & 9352 & 11 & 0 \\
+2 & 44 & 506520 & 31958 & 11296 & 34 & 0 \\
+3 & 42 & 522715 & 34613 & 11192 & 8 & 0 \\
+3 & 43 & 522715 & 34586 & 12912 & 90 & 0 \\
+3 & 44 & 522715 & 34597 & 10329 & 20 & 0 \\
+\hline\end{tabular}\caption{Unique fold/upstream routing denominators.}\end{table}
+Expert forecast distributions and comparison-specific changed-call counts are provided in the accompanying machine-readable table. Repeated histories are not independent samples.
+
+
+\subsection{Interpretation}
+The convex hull of the four frozen expert probabilities bounds the actions any simplex gate can induce. The predictive, allocation and routing summaries are descriptive and share market observations across seeds. HMM representation, memory and gate capacity change together, so the results do not isolate a causal regime effect. The exercise reuses a development history, overlapping labels and only three market years; all performance is gross of transaction costs and funding. These results do not establish deployment readiness. A defensible next study would test genuinely complementary experts with a matched baseline and a previously untouched evaluation period.
+\clearpage
+\begin{figure}[htbp]\centering\includegraphics[width=.85\linewidth]{../review/figures/intervals.pdf}\caption{Paired seven-day bootstrap intervals for registered contrasts.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=.85\linewidth]{../review/figures/matrix_DH.pdf}\caption{Primary nonlinear-minus-affine Sharpe gap across crossed seed pairs.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=.85\linewidth]{../review/figures/decision_reachability.pdf}\caption{Decision reachability under the fixed expert convex hull.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=.85\linewidth]{../review/figures/state_profiles_fold1.pdf}\caption{Illustrative fold-one statistical-state emission profiles; labels do not transfer across folds.}\end{figure}
+

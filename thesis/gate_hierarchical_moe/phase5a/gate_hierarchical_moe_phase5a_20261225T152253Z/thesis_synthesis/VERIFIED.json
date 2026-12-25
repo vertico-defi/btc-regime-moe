@@ -1,0 +1,15 @@
+{
+  "files": {
+    "generate5a.py": "0d03df333de6d7b5c2b7fd7a9ebf7ce228acae610f3089f4340f635ba68b4130",
+    "phase5a_synthesis.tex": "a7cfd2a2ad1cc83a05a15d38924f437cc61239c43267b2106320074485e1d40e",
+    "standalone.pdf": "d6a0f523ed187497c6d1f14b847b4b68bf211a900d9cdb13bb69c5bcbf8778be",
+    "standalone.tex": "4144de4c6c9dce2b74dc3cbc8d39d4a922bbbc439b1574e773b393460dfba2b3"
+  },
+  "latex_runs": 2,
+  "limitations": "Supplementary report; original protocol inspection command remains unavailable.",
+  "no_overfull_or_undefined_references": true,
+  "no_shell_escape": true,
+  "pdf_bytes": 146476,
+  "scientific_design_unchanged": true,
+  "status": "pass_additive_thesis_synthesis"
+}
