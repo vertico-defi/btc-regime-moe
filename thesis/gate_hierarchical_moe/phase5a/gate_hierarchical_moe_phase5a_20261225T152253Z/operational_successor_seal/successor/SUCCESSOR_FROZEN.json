@@ -1,0 +1,28 @@
+{
+  "assets": {
+    "inspection/inspect.sh": "bf48c528bfb7dad7e579ca988109aa42de3ad575e5b590d50383e7cf7986c7f4",
+    "inspection/inspect_guard5a.py": "da2bfab73dc474c7383c250ac6c97afc5837276c4274279bb42ac2859650a387",
+    "inspection/inspect_worker5a.py": "625a6085db5b600903308fd6e5fe7af8833adec19f21f788720570c5d6576e49",
+    "inspection/successor/bootstrap5a.py": "76c22e2b252a7494d056dd5bedf7956a575eba8b3bf9d9ca1396fc52e1be3e69",
+    "inspection/successor/launcher_candidate.sh": "6a48237299c4bb14666d8b7b47076387f8ce7025d6e3eb80cadf5cba46d04e40",
+    "inspection/successor/lineage5a.py": "609c416eb257902ac7979d22a19e9ef5e6c30962d27bf8a4a63b8bbc69cd3248",
+    "inspection/successor/publish_candidate5a.py": "49db372bccb66e9c7c33820bc48fd65b4f71b21f9567d99e633ba253592ace15",
+    "inspection/successor/seal5a.py": "e2f05e7b37899b7fd7e1ec6c9d6ca1f0afffceeaeaae97bb60e6aef4675749ef",
+    "inspection/successor/snapshot5a.py": "2d1ddbbbcdccef242b068e2fa1ab3694ce357a8e6b355b92f728b96d51274fe0",
+    "inspection/successor/test_bootstrap5a.py": "b7a1c8d2fb42b3fbba718a24a628baef17a172d05172261f8e6e2661d01ce3c9",
+    "inspection/successor/test_diffs5a.py": "7a457cbe64525227e2bbda3e6cd5d19ce05782dd174d4bb1201cceb6fe1bd6f1",
+    "inspection/successor/test_launcher5a.py": "5097d8edf33741aa8acf85055d37d5434c0fc7917a8ee3948999a3515bd3d019",
+    "inspection/successor/test_lineage5a.py": "299c1f870d78e51ef85db5de6d6d4d644cc16efa875d3e4e3b973c27858e8136",
+    "inspection/successor/test_snapshot5a.py": "23c5b4a6eb14c6c13f1bccd7a918fe13095582c6d856123c132d58ec2fa19af4",
+    "inspection/successor/verify_candidate5a.py": "5e9ec71e6ebe1e7807b453b75f7316900b0963090e3fe07968a539a048022c13",
+    "inspection/successor/verify_guard5a.py": "f65347a960321e0e84b4285fef94a2661a260ee813b222866ed118f04c9017db",
+    "inspection/successor/verify_worker5a.py": "74d3c1abf8ceafd6aac4db0df22dc9688a9d0e008bb5a3d3b8316495f116be1e"
+  },
+  "launcher_sha256": "6a48237299c4bb14666d8b7b47076387f8ce7025d6e3eb80cadf5cba46d04e40",
+  "original_design_sha256": "54c2b5da917c6bd0b1be1d1ae61b229ebadfe2c595d1b8b99248bf7ffc402cd9",
+  "original_snapshot_receipt_sha256": "9000dccc36c03cff944f7d4f99fe2033a1d63bf50992ed2c84f3caaeade3b32f",
+  "reason": "Connect the missing read-only inspection command while preserving the original scientific generation and every original verification requirement.",
+  "schema": "phase5a-operational-successor-v1",
+  "scientific_design_changed": false,
+  "status": "sealed"
+}
