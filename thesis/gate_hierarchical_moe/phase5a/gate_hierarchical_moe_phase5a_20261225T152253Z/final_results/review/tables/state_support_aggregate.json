@@ -1,0 +1,938 @@
+[
+  {
+    "block": "A_fit",
+    "fold": 1,
+    "mean_effective_state_count": 1.1239441344120222,
+    "mean_entropy": 0.09900426020938163,
+    "occupancy": [
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.13054025538136896,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.13096059970547688,
+        "state": 0
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.1689845392086002,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.1688127241170339,
+        "state": 1
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.17662354925271456,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.17645895841427198,
+        "state": 2
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.18778921483106115,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.187665148966108,
+        "state": 3
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.176922629580706,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.176547145120503,
+        "state": 4
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.15913981174554911,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.15955542367660613,
+        "state": 5
+      }
+    ],
+    "reset_count": 264,
+    "rows": 240738
+  },
+  {
+    "block": "A_validation",
+    "fold": 1,
+    "mean_effective_state_count": 1.1392193761746363,
+    "mean_entropy": 0.11084704169885755,
+    "occupancy": [
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.05246679098464443,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.05241825580831868,
+        "state": 0
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.12353523493795612,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.1236828337845969,
+        "state": 1
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.18666114142321064,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.18696585613803213,
+        "state": 2
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.24875106476045766,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.24848877635367295,
+        "state": 3
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.24955682943113014,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.24837463598561996,
+        "state": 4
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.139028938462601,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.14006964192975946,
+        "state": 5
+      }
+    ],
+    "reset_count": 56,
+    "rows": 43437
+  },
+  {
+    "block": "B_fit",
+    "fold": 1,
+    "mean_effective_state_count": 1.1242442302820714,
+    "mean_entropy": 0.09930985910354666,
+    "occupancy": [
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.22542198229087826,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.22614752035629554,
+        "state": 0
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.2057249158771122,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.20512145921225938,
+        "state": 1
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.20169431247207303,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.20151815817343122,
+        "state": 2
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.1767355760024074,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.17663408999101854,
+        "state": 3
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.13194298793554682,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.1317939714414021,
+        "state": 4
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.05848022542198229,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.058784800825593266,
+        "state": 5
+      }
+    ],
+    "reset_count": 55,
+    "rows": 109661
+  },
+  {
+    "block": "B_validation",
+    "fold": 1,
+    "mean_effective_state_count": 1.0949775193026294,
+    "mean_entropy": 0.07557107284456543,
+    "occupancy": [
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.5167601027797244,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.5163772790650403,
+        "state": 0
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.20748656855874795,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.2082964877700679,
+        "state": 1
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.12205092268161645,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.12146955028946742,
+        "state": 2
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.08292455033870591,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.0825070624613885,
+        "state": 3
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.050689091333800514,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.051309526621560325,
+        "state": 4
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.020088764307404812,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.0200400937924756,
+        "state": 5
+      }
+    ],
+    "reset_count": 36,
+    "rows": 17124
+  },
+  {
+    "block": "C",
+    "fold": 1,
+    "mean_effective_state_count": 1.067357946509571,
+    "mean_entropy": 0.053671815689437644,
+    "occupancy": [
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.6142082130752925,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.6145151930102678,
+        "state": 0
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.1427767332127759,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.14228193458934746,
+        "state": 1
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.08059783715165088,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.08063136154677444,
+        "state": 2
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.05577178716422558,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.055805276274585786,
+        "state": 3
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.04650243709656172,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.04669132895770157,
+        "state": 4
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.06014299229949342,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.06007490562132295,
+        "state": 5
+      }
+    ],
+    "reset_count": 55,
+    "rows": 83501
+  },
+  {
+    "block": "E",
+    "fold": 1,
+    "mean_effective_state_count": 1.0816619491066184,
+    "mean_entropy": 0.06518062385394215,
+    "occupancy": [
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.548884393119537,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.5490669464539635,
+        "state": 0
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.1666857037761236,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.1665134668107822,
+        "state": 1
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.11437947089742224,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.11440453518269406,
+        "state": 2
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.08068959509036173,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.08051262367568005,
+        "state": 3
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.05239915978588092,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.05240378145743605,
+        "state": 4
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.03696167733067459,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.03709864641944415,
+        "state": 5
+      }
+    ],
+    "reset_count": 161,
+    "rows": 516535
+  },
+  {
+    "block": "A_fit",
+    "fold": 2,
+    "mean_effective_state_count": 1.1139193055979686,
+    "mean_entropy": 0.09119290189758038,
+    "occupancy": [
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.14353558243762196,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.14390378545619983,
+        "state": 0
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.16950106475555174,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.16943220408145393,
+        "state": 1
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.18527192104473755,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.18511373153415986,
+        "state": 2
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.18481602152677334,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.18463931396431027,
+        "state": 3
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.17857301965862482,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.17828743158241114,
+        "state": 4
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.1383023905766906,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.13862353338146502,
+        "state": 5
+      }
+    ],
+    "reset_count": 503,
+    "rows": 673394
+  },
+  {
+    "block": "A_validation",
+    "fold": 2,
+    "mean_effective_state_count": 1.0987945333999645,
+    "mean_entropy": 0.07902602129262246,
+    "occupancy": [
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.396817833057384,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.39728194616732615,
+        "state": 0
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.24848362476275088,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.24812152016344338,
+        "state": 1
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.15900335177482536,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.15854003876989312,
+        "state": 2
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.10141743730565764,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.1015731958941244,
+        "state": 3
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.06034809998788515,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.060329551816425894,
+        "state": 4
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.03392965311149699,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.03415374718878701,
+        "state": 5
+      }
+    ],
+    "reset_count": 12,
+    "rows": 123815
+  },
+  {
+    "block": "B_fit",
+    "fold": 2,
+    "mean_effective_state_count": 1.0770299191419856,
+    "mean_entropy": 0.061465699652687,
+    "occupancy": [
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.5576361233717784,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.557846626733814,
+        "state": 0
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.20113986749489846,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.2009046949891455,
+        "state": 1
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.1012396508481585,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.10136319367241314,
+        "state": 2
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.07698600336206975,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.07671704955163075,
+        "state": 3
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.040497658237520336,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.040470761495000826,
+        "state": 4
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.022500696685574563,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.022697673557995738,
+        "state": 5
+      }
+    ],
+    "reset_count": 21,
+    "rows": 111241
+  },
+  {
+    "block": "B_validation",
+    "fold": 2,
+    "mean_effective_state_count": 1.1189548748313658,
+    "mean_entropy": 0.09527198920593125,
+    "occupancy": [
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.19429347826086957,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.19503145701985464,
+        "state": 0
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.2348027375201288,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.23428071635534461,
+        "state": 1
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.18090780998389694,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.18138433303520718,
+        "state": 2
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.17134661835748793,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.17055948054280007,
+        "state": 3
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.13003220611916264,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.130269444192469,
+        "state": 4
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.08861714975845411,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.08847456885432448,
+        "state": 5
+      }
+    ],
+    "reset_count": 0,
+    "rows": 19872
+  },
+  {
+    "block": "C",
+    "fold": 2,
+    "mean_effective_state_count": 1.117449739569525,
+    "mean_entropy": 0.09430984744912359,
+    "occupancy": [
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.20217964535404118,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.20250215602143692,
+        "state": 0
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.26790768560853473,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.2679640709869488,
+        "state": 1
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.23383409536250815,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.23346911697704728,
+        "state": 2
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.17581101676464184,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.17558715223785387,
+        "state": 3
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.0959672932239882,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.09586044552892556,
+        "state": 4
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.024300263686285895,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.024617058247787545,
+        "state": 5
+      }
+    ],
+    "reset_count": 91,
+    "rows": 82674
+  },
+  {
+    "block": "E",
+    "fold": 2,
+    "mean_effective_state_count": 1.1207836359744758,
+    "mean_entropy": 0.0967170454675609,
+    "occupancy": [
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.12079639902868537,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.12132107009272258,
+        "state": 0
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.20413993248178786,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.20380069429417091,
+        "state": 1
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.21378990385564528,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.21361231496413152,
+        "state": 2
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.19869899117525122,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.19861330472737362,
+        "state": 3
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.16277022091485202,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.16258753898959072,
+        "state": 4
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.09980455254377825,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.1000650769320106,
+        "state": 5
+      }
+    ],
+    "reset_count": 295,
+    "rows": 506530
+  },
+  {
+    "block": "A_fit",
+    "fold": 3,
+    "mean_effective_state_count": 1.1618367766926536,
+    "mean_entropy": 0.12473347142305324,
+    "occupancy": [
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.15576767336687988,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.1562593409994942,
+        "state": 0
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.19655950571899142,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.19589672811208625,
+        "state": 1
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.13752968688863207,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.1379999743809105,
+        "state": 2
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.13809476145845656,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.1382925699619695,
+        "state": 3
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.2040519759411085,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.20326022373194683,
+        "state": 4
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.16799639662593155,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.16829116281359272,
+        "state": 5
+      }
+    ],
+    "reset_count": 867,
+    "rows": 1098970
+  },
+  {
+    "block": "A_validation",
+    "fold": 3,
+    "mean_effective_state_count": 1.1711638687571995,
+    "mean_entropy": 0.13206405684590042,
+    "occupancy": [
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.08005324872258116,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.08068905159476296,
+        "state": 0
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.1749450747433902,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.174198402536515,
+        "state": 1
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.155287087685232,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.15563835211561067,
+        "state": 2
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.15675342938788991,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.15715663383992573,
+        "state": 3
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.2533568214916649,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.25213183529088273,
+        "state": 4
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.17960433796924186,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.18018572462230276,
+        "state": 5
+      }
+    ],
+    "reset_count": 34,
+    "rows": 199817
+  },
+  {
+    "block": "B_fit",
+    "fold": 3,
+    "mean_effective_state_count": 1.1779715401910613,
+    "mean_entropy": 0.13686140814016515,
+    "occupancy": [
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.07695529730500499,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.0774194872149887,
+        "state": 0
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.1838728076429488,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.1834727298964719,
+        "state": 1
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.16632503921289035,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.1668945549175018,
+        "state": 2
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.1715118351632682,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.17110196758282828,
+        "state": 3
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.2155996007414801,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.21522291068349786,
+        "state": 4
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.18573541993440754,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.18588834970471152,
+        "state": 5
+      }
+    ],
+    "reset_count": 4,
+    "rows": 112208
+  },
+  {
+    "block": "B_validation",
+    "fold": 3,
+    "mean_effective_state_count": 1.1522548021691226,
+    "mean_entropy": 0.11811681078315657,
+    "occupancy": [
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.1953009530604964,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.19640915281563986,
+        "state": 0
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.29341012180826664,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.2918903924053114,
+        "state": 1
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.13837215228581623,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.13871995236387416,
+        "state": 2
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.1577391570256358,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.15755222426070245,
+        "state": 3
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.14887110748687632,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.14884459003969874,
+        "state": 4
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.06630650833290862,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.06658368811477344,
+        "state": 5
+      }
+    ],
+    "reset_count": 3,
+    "rows": 19621
+  },
+  {
+    "block": "C",
+    "fold": 3,
+    "mean_effective_state_count": 1.1691701463031756,
+    "mean_entropy": 0.13057253258759,
+    "occupancy": [
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.03783224024853297,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.03831571915243435,
+        "state": 0
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.1543895984351628,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.15385993626085498,
+        "state": 1
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.16057991025198481,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.16069173378896712,
+        "state": 2
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.1584167529628351,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.15931174038139606,
+        "state": 3
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.27458290185249107,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.27281392771597057,
+        "state": 4
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.2141985962489932,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.21500694270037696,
+        "state": 5
+      }
+    ],
+    "reset_count": 14,
+    "rows": 86910
+  },
+  {
+    "block": "E",
+    "fold": 3,
+    "mean_effective_state_count": 1.1668443992806192,
+    "mean_entropy": 0.12891834105515515,
+    "occupancy": [
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.15314170931177962,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.1537287851376609,
+        "state": 0
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.24901621311397007,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.24791159180197225,
+        "state": 1
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.1500999569563346,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.1505053101600655,
+        "state": 2
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.15557511119613562,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.15598567168021202,
+        "state": 3
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.17620163565928548,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.17559579840722137,
+        "state": 4
+      },
+      {
+        "absorbing_block": false,
+        "argmax_share": 0.11596537376249462,
+        "low_A_fit_mass": false,
+        "occupancy_share": 0.11627284281286801,
+        "state": 5
+      }
+    ],
+    "reset_count": 39,
+    "rows": 522725
+  }
+]

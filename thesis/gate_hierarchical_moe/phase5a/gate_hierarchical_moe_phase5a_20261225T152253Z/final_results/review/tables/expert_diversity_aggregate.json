@@ -1,0 +1,62 @@
+[
+  {
+    "action_disagreement_mean": 0.14110861497928015,
+    "banks": 9,
+    "direction_disagreement_mean": 0.06765543019745111,
+    "expert_i": 1,
+    "expert_j": 2,
+    "forecast_correlation_mean": 0.9712937095552804,
+    "mean_absolute_difference_mean": 0.022663220905647676,
+    "residual_correlation_mean": 0.9979940148482227
+  },
+  {
+    "action_disagreement_mean": 0.1391109214734016,
+    "banks": 9,
+    "direction_disagreement_mean": 0.0684041387628711,
+    "expert_i": 1,
+    "expert_j": 3,
+    "forecast_correlation_mean": 0.9718044159385347,
+    "mean_absolute_difference_mean": 0.0225449547691755,
+    "residual_correlation_mean": 0.9979526632188165
+  },
+  {
+    "action_disagreement_mean": 0.12731204055121087,
+    "banks": 9,
+    "direction_disagreement_mean": 0.06059608276700178,
+    "expert_i": 1,
+    "expert_j": 4,
+    "forecast_correlation_mean": 0.9756474298764637,
+    "mean_absolute_difference_mean": 0.02128102847910357,
+    "residual_correlation_mean": 0.9982409039635188
+  },
+  {
+    "action_disagreement_mean": 0.13385591292037663,
+    "banks": 9,
+    "direction_disagreement_mean": 0.060727052373148176,
+    "expert_i": 2,
+    "expert_j": 3,
+    "forecast_correlation_mean": 0.9755757104104759,
+    "mean_absolute_difference_mean": 0.02168402613925283,
+    "residual_correlation_mean": 0.9982040372129357
+  },
+  {
+    "action_disagreement_mean": 0.12757036640114902,
+    "banks": 9,
+    "direction_disagreement_mean": 0.058798148716634385,
+    "expert_i": 2,
+    "expert_j": 4,
+    "forecast_correlation_mean": 0.9787044641825828,
+    "mean_absolute_difference_mean": 0.020179738923017207,
+    "residual_correlation_mean": 0.9984561644890871
+  },
+  {
+    "action_disagreement_mean": 0.12178634031345921,
+    "banks": 9,
+    "direction_disagreement_mean": 0.05608400175316955,
+    "expert_i": 3,
+    "expert_j": 4,
+    "forecast_correlation_mean": 0.9794511228082734,
+    "mean_absolute_difference_mean": 0.019836130349609106,
+    "residual_correlation_mean": 0.9985245736977608
+  }
+]

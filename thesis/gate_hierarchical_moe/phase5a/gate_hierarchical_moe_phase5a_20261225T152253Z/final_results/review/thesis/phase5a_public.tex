@@ -1,0 +1,12 @@
+\section{Causal regime context and experts}
+The same four frozen experts were combined by affine and nonlinear gates, with and without six causally filtered HMM probabilities. The primary comparison is the linked Sharpe gap between the two HMM-informed gates. Three fixed HMM starts were fitted per fold on A-fit only; B-validation selected gates and C supplied scoring-only calibration. E trading used raw direction probabilities and the inherited p20 policy.
+The seven-day paired estimate was -0.0631, with 95\% interval [-0.2139, 0.0697] (5000 valid draws). All results are retrospective, gross and conditional on fixed models; the HMM is descriptive and its state numbers are not matched across folds.
+\begin{table}[htbp]\centering\small\begin{tabular}{llrrrr}\hline
+Condition & Gate & Return & Sharpe & Max DD & Turnover \\ \hline
+X1 & A & 0.3864 & 0.5830 & 0.2384 & 27322.0000 \\
+X1 & N & 0.2734 & 0.4500 & 0.2748 & 27346.6667 \\
+X1H & A & 0.3305 & 0.5334 & 0.2461 & 27369.3333 \\
+X1H & N & 0.2833 & 0.4704 & 0.2699 & 27331.3333 \\
+\hline\end{tabular}\caption{Mean linked-path metrics across nine crossed seed pairs. Returns and drawdown are fractions.}\end{table}
+\begin{figure}[htbp]\centering\includegraphics[width=.85\linewidth]{../figures/intervals.pdf}\caption{Pointwise seven-day paired block-bootstrap intervals.}\end{figure}
+The registered component changes and state-dependent expert diagnostics are reported separately. Gate weights lie in the simplex over four fixed experts; their ability to change a call is bounded by the expert-probability convex hull. Results do not isolate memory from latent-state representation or additional gate capacity, and do not establish deployment readiness.

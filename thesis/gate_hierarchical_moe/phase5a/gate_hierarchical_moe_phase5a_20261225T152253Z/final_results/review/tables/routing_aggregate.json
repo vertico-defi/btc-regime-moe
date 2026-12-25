@@ -1,0 +1,74 @@
+[
+  {
+    "actual_changed_sum": 6457,
+    "arm": "A",
+    "both_sides_sum": 1434,
+    "changed_over_reachable": 0.07976922886862847,
+    "eligible_sum": 4648725,
+    "fold": 1,
+    "matched_paths": 9,
+    "p20_sum": 249180,
+    "reachable_sum": 80946,
+    "threshold_only_sum": 0
+  },
+  {
+    "actual_changed_sum": 6387,
+    "arm": "N",
+    "both_sides_sum": 1434,
+    "changed_over_reachable": 0.07890445482173301,
+    "eligible_sum": 4648725,
+    "fold": 1,
+    "matched_paths": 9,
+    "p20_sum": 249180,
+    "reachable_sum": 80946,
+    "threshold_only_sum": 0
+  },
+  {
+    "actual_changed_sum": 1279,
+    "arm": "A",
+    "both_sides_sum": 165,
+    "changed_over_reachable": 0.01400293415664893,
+    "eligible_sum": 4558680,
+    "fold": 2,
+    "matched_paths": 9,
+    "p20_sum": 287454,
+    "reachable_sum": 91338,
+    "threshold_only_sum": 0
+  },
+  {
+    "actual_changed_sum": 4867,
+    "arm": "N",
+    "both_sides_sum": 165,
+    "changed_over_reachable": 0.05328559854605969,
+    "eligible_sum": 4558680,
+    "fold": 2,
+    "matched_paths": 9,
+    "p20_sum": 287454,
+    "reachable_sum": 91338,
+    "threshold_only_sum": 0
+  },
+  {
+    "actual_changed_sum": 1473,
+    "arm": "A",
+    "both_sides_sum": 354,
+    "changed_over_reachable": 0.014259576568989052,
+    "eligible_sum": 4704435,
+    "fold": 3,
+    "matched_paths": 9,
+    "p20_sum": 311388,
+    "reachable_sum": 103299,
+    "threshold_only_sum": 0
+  },
+  {
+    "actual_changed_sum": 1392,
+    "arm": "N",
+    "both_sides_sum": 354,
+    "changed_over_reachable": 0.013475445067232016,
+    "eligible_sum": 4704435,
+    "fold": 3,
+    "matched_paths": 9,
+    "p20_sum": 311388,
+    "reachable_sum": 103299,
+    "threshold_only_sum": 0
+  }
+]

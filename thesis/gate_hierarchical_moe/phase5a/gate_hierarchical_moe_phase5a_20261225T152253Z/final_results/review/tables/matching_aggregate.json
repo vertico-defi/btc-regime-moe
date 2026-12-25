@@ -1,0 +1,134 @@
+[
+  {
+    "common_same_sum": 32067,
+    "comparison": "X1H_N_minus_A",
+    "fold": 1,
+    "left_entries_sum": 35658,
+    "left_only_sum": 3589,
+    "matched_paths": 9,
+    "opposite_sum": 2,
+    "right_entries_sum": 35592,
+    "right_only_sum": 3523
+  },
+  {
+    "common_same_sum": 32737,
+    "comparison": "X1H_minus_X1_A",
+    "fold": 1,
+    "left_entries_sum": 35442,
+    "left_only_sum": 2699,
+    "matched_paths": 9,
+    "opposite_sum": 6,
+    "right_entries_sum": 35658,
+    "right_only_sum": 2915
+  },
+  {
+    "common_same_sum": 32662,
+    "comparison": "X1H_minus_X1_N",
+    "fold": 1,
+    "left_entries_sum": 35698,
+    "left_only_sum": 3036,
+    "matched_paths": 9,
+    "opposite_sum": 0,
+    "right_entries_sum": 35592,
+    "right_only_sum": 2930
+  },
+  {
+    "common_same_sum": 31306,
+    "comparison": "X1_N_minus_A",
+    "fold": 1,
+    "left_entries_sum": 35442,
+    "left_only_sum": 4119,
+    "matched_paths": 9,
+    "opposite_sum": 17,
+    "right_entries_sum": 35698,
+    "right_only_sum": 4375
+  },
+  {
+    "common_same_sum": 40470,
+    "comparison": "X1H_N_minus_A",
+    "fold": 2,
+    "left_entries_sum": 44962,
+    "left_only_sum": 4492,
+    "matched_paths": 9,
+    "opposite_sum": 0,
+    "right_entries_sum": 44928,
+    "right_only_sum": 4458
+  },
+  {
+    "common_same_sum": 44421,
+    "comparison": "X1H_minus_X1_A",
+    "fold": 2,
+    "left_entries_sum": 44946,
+    "left_only_sum": 525,
+    "matched_paths": 9,
+    "opposite_sum": 0,
+    "right_entries_sum": 44962,
+    "right_only_sum": 541
+  },
+  {
+    "common_same_sum": 43058,
+    "comparison": "X1H_minus_X1_N",
+    "fold": 2,
+    "left_entries_sum": 44900,
+    "left_only_sum": 1842,
+    "matched_paths": 9,
+    "opposite_sum": 0,
+    "right_entries_sum": 44928,
+    "right_only_sum": 1870
+  },
+  {
+    "common_same_sum": 40675,
+    "comparison": "X1_N_minus_A",
+    "fold": 2,
+    "left_entries_sum": 44946,
+    "left_only_sum": 4271,
+    "matched_paths": 9,
+    "opposite_sum": 0,
+    "right_entries_sum": 44900,
+    "right_only_sum": 4225
+  },
+  {
+    "common_same_sum": 41050,
+    "comparison": "X1H_N_minus_A",
+    "fold": 3,
+    "left_entries_sum": 42542,
+    "left_only_sum": 1492,
+    "matched_paths": 9,
+    "opposite_sum": 0,
+    "right_entries_sum": 42471,
+    "right_only_sum": 1421
+  },
+  {
+    "common_same_sum": 41871,
+    "comparison": "X1H_minus_X1_A",
+    "fold": 3,
+    "left_entries_sum": 42561,
+    "left_only_sum": 690,
+    "matched_paths": 9,
+    "opposite_sum": 0,
+    "right_entries_sum": 42542,
+    "right_only_sum": 671
+  },
+  {
+    "common_same_sum": 41838,
+    "comparison": "X1H_minus_X1_N",
+    "fold": 3,
+    "left_entries_sum": 42462,
+    "left_only_sum": 624,
+    "matched_paths": 9,
+    "opposite_sum": 0,
+    "right_entries_sum": 42471,
+    "right_only_sum": 633
+  },
+  {
+    "common_same_sum": 40536,
+    "comparison": "X1_N_minus_A",
+    "fold": 3,
+    "left_entries_sum": 42561,
+    "left_only_sum": 2025,
+    "matched_paths": 9,
+    "opposite_sum": 0,
+    "right_entries_sum": 42462,
+    "right_only_sum": 1926
+  }
+]
