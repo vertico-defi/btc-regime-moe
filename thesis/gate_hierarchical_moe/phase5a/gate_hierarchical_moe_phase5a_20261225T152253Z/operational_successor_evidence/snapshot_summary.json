@@ -1,0 +1,17 @@
+{
+  "design_sha256": "54c2b5da917c6bd0b1be1d1ae61b229ebadfe2c595d1b8b99248bf7ffc402cd9",
+  "evidence_sha256": {
+    "ARCHIVE_VERIFIED.json": "1a44aaba4896a0bbee6e6380e0315ce3e6f5fbf16c6a5199c69a4bb01820f763",
+    "CODE_MANIFEST.json": "0ceaa5b93788c13fcd874b9e94b9d04e5da9317be87a81020c38eedf51642e9f",
+    "CONFIG_FROZEN.json": "8e466b2621756779517df187919eab6a2ea76b53d3b7a95411194974338aa67e",
+    "DESIGN_FROZEN.json": "54c2b5da917c6bd0b1be1d1ae61b229ebadfe2c595d1b8b99248bf7ffc402cd9",
+    "GITHUB_VERIFIED.json": "ddcd995b29a4d19602283a3b64e28d317d5fa31014af6e95f45a7af3bc27a4c6",
+    "PHASE5A_COMPLETE.json": "605a594e511b489d3f95ef4b0fa29f9fd418aa85afa5f6fdc37cd84eda417026",
+    "PROTOCOL.md": "d371c6efd9e35d5f0f83e8b388fd958e020ab66fd6c5dd0bdf1bbd7b25feadf6",
+    "SCIENCE_COMPLETE.json": "7fc0213ebff3e5b5d4bb8cff36223ff8c6db486b97930e902433ea1e07164ba0"
+  },
+  "purpose": "Preserve original scientific generation before evaluating a separately sealed operational successor.",
+  "schema": "phase5a-original-generation-snapshot-v1",
+  "source_count": 88,
+  "status": "preserved"
+}
