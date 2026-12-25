@@ -1,0 +1,11 @@
+{
+  "host_verify": "pass; exit code 0",
+  "interpretation": "The isolated mount namespace cannot establish the unchanged live-process protection on this host. Do not use it to bypass the guard.",
+  "isolated_status_command": "pass",
+  "isolated_test_supervisor_stopped": true,
+  "isolated_verify": "not launched: resource guard reported paper_process_unconfirmed",
+  "live_service_host_metadata": "active; no guard alerts",
+  "original_design_sha256": "54c2b5da917c6bd0b1be1d1ae61b229ebadfe2c595d1b8b99248bf7ffc402cd9",
+  "original_runner_changed": false,
+  "status": "pass_documented_negative_test"
+}
