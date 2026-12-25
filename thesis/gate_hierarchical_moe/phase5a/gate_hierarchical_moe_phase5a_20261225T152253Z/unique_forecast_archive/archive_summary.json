@@ -1,0 +1,15 @@
+{
+  "bytes": 1544061,
+  "crc": true,
+  "exact_manifest": true,
+  "forecast_rows": 108,
+  "limitation": "Private inputs, model checkpoints and individual accounts are not included.",
+  "members": 215,
+  "network_isolated": true,
+  "offline_verifiers": 8,
+  "prior_archive_sha256": "faaadd06ff81e4e71d1e89025ad5583ec9a12500da3e597d41f425f0960143b6",
+  "sha256": "7f77fa26fcb8aef36765ee334302860128e85f74538c5484a3032c291e7860e8",
+  "status": "pass_unique_forecast_archive",
+  "under_10_MiB": true,
+  "unique_packages": 9
+}

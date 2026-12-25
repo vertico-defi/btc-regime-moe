@@ -1,0 +1,26 @@
+{
+  "archive.sh": {
+    "bytes": 412,
+    "sha256": "f4b1c71db5c61c2406d0cb46e8a46d9ed54ff8c7617165e4fc46fe7ed9601c46"
+  },
+  "archive_guard5a.py": {
+    "bytes": 1122,
+    "sha256": "3e32d2b116ef1ca7431f0177b67df72672d1151ddfa6f88d758dc2b81b1f6c7e"
+  },
+  "archive_summary.json": {
+    "bytes": 521,
+    "sha256": "b29213131485095fe66a5efbe6c5baf3c8b22120e3ad2daba70092046bceb167"
+  },
+  "archive_worker5a.py": {
+    "bytes": 4984,
+    "sha256": "4fb02b76e37cc564ed886b17648b563c0842038cd226a4e2342ca32198d11d04"
+  },
+  "offline_forecast5a.py": {
+    "bytes": 2903,
+    "sha256": "1e290f177ab20cc3206e8294576f89d5b50b7396acf9f67c4348d30deb45773d"
+  },
+  "offline_report5a.py": {
+    "bytes": 1262,
+    "sha256": "1ecbc9cb28c9e5c752454df90e5d33131031125d14fb0b5acf88fc56fc498624"
+  }
+}
