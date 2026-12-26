@@ -1,0 +1,13 @@
+[Unit]
+Description=Collect verified Solana research history
+After=network-online.target
+[Service]
+Type=oneshot
+WorkingDirectory=%h/TradingUni/experiments/solana_research_publisher
+ExecStart=/usr/bin/flock -n %h/TradingUni/experiments/solana_research_publisher/archive/private/collector.lock /usr/bin/python3 archive/collector.py --limit 16
+Nice=19
+IOSchedulingClass=idle
+CPUQuota=10%
+MemoryMax=128M
+TimeoutStartSec=240
+NoNewPrivileges=true

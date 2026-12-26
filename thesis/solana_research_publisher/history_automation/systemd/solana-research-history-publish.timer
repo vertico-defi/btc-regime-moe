@@ -1,0 +1,9 @@
+[Unit]
+Description=Publish verified research history hourly
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=30s
+Unit=solana-research-history-publish.service
+[Install]
+WantedBy=timers.target

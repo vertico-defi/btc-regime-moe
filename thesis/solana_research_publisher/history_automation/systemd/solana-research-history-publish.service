@@ -1,0 +1,13 @@
+[Unit]
+Description=Publish verified Solana research history
+After=network-online.target
+[Service]
+Type=oneshot
+WorkingDirectory=%h/TradingUni/experiments/solana_research_publisher
+ExecStart=/usr/bin/python3 archive/publish.py
+Nice=19
+IOSchedulingClass=idle
+CPUQuota=10%
+MemoryMax=256M
+TimeoutStartSec=240
+NoNewPrivileges=true
