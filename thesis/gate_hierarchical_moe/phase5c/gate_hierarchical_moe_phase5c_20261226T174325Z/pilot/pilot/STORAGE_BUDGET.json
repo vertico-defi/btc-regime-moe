@@ -1,0 +1,7 @@
+{
+  "estimated_remaining_peak_bytes": 2150850608,
+  "inherited_guard_overhead_bytes": 6442450944,
+  "protected_reserve_bytes": 15032385536,
+  "shortfall_bytes": 0,
+  "status": "pass_pilot_measured_storage_budget"
+}
