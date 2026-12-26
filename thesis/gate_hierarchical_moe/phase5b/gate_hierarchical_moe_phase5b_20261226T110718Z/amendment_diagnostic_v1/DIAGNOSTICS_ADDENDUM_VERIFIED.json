@@ -1,0 +1,8 @@
+{
+  "addendum_sha256": "57b52db8e091a6459a1c7627e9f80828ccfb6aee7b4379905e5961814b53b578",
+  "cells": 9,
+  "design_sha256": "d38fd35d64f9e1beaf01cb034f46d9623a766306d51098bb3b2966f9525a6e06",
+  "limits": "Does not establish all protocol acceptance, archive verification or publication.",
+  "status": "pass_independent_partial_diagnostics",
+  "subsets_per_cell": 3
+}
