@@ -1,0 +1,73 @@
+{
+  "design_sha256": "d38fd35d64f9e1beaf01cb034f46d9623a766306d51098bb3b2966f9525a6e06",
+  "excluded": [
+    "private inspection output",
+    "individual trades",
+    "market data",
+    "checkpoints",
+    "credentials",
+    "archives",
+    "PDFs",
+    "operational logs"
+  ],
+  "files": [
+    {
+      "bytes": 1167,
+      "export_sha256": "ebe7d1c8a54ffb44d887f7ab7ac62cca2baacd6bb628850bcc0c17290f3d16da",
+      "path": "PROGRESS_V3.md",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "ebe7d1c8a54ffb44d887f7ab7ac62cca2baacd6bb628850bcc0c17290f3d16da"
+    },
+    {
+      "bytes": 2156,
+      "export_sha256": "8541cc83d79e131642a8429e85c949ae613c470d51b2dd5d4234b2bc4ce194f5",
+      "path": "OPERATIONAL_AMENDMENT_PROPOSAL.md",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "8541cc83d79e131642a8429e85c949ae613c470d51b2dd5d4234b2bc4ce194f5"
+    },
+    {
+      "bytes": 3631,
+      "export_sha256": "f77e7006de21e44918536307bd71bdb0652ebee090cdddae15eb55fbb17e9f32",
+      "path": "match_evidence_worker.py",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "f77e7006de21e44918536307bd71bdb0652ebee090cdddae15eb55fbb17e9f32"
+    },
+    {
+      "bytes": 1986,
+      "export_sha256": "928b477cceb6cec41fa8c03f120709b1b060059b6b82acc829a53dff4ec372bc",
+      "path": "offline_match_verify.py",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "928b477cceb6cec41fa8c03f120709b1b060059b6b82acc829a53dff4ec372bc"
+    },
+    {
+      "bytes": 22695,
+      "export_sha256": "cfb5fd7ebd906b7cde56b6d9828c4fe6adbcf33c6ec9e51d907bc6a11f92f8ab",
+      "path": "match_sufficient.json",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "cfb5fd7ebd906b7cde56b6d9828c4fe6adbcf33c6ec9e51d907bc6a11f92f8ab"
+    },
+    {
+      "bytes": 6211,
+      "export_sha256": "0d081acb171daf2b0f9a2f64ebcf3755e3140b63061c36f7393f85270af53fe3",
+      "path": "archive_addendum_worker.py",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "0d081acb171daf2b0f9a2f64ebcf3755e3140b63061c36f7393f85270af53fe3"
+    },
+    {
+      "bytes": 1771,
+      "export_sha256": "2b8ff3157f25368f549d8f7a8ca6e1791c75134c0ff0fd1143ac2196fcbf46d4",
+      "path": "guarded.py",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "2b8ff3157f25368f549d8f7a8ca6e1791c75134c0ff0fd1143ac2196fcbf46d4"
+    },
+    {
+      "bytes": 1565,
+      "export_sha256": "fd5ed1ad1aff8ec65b4e9a96296e1fccb24d17e8335f91d2cab3ef5420d114c2",
+      "path": "ARCHIVE_ADDENDUM_V3_VERIFIED.json",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "fd5ed1ad1aff8ec65b4e9a96296e1fccb24d17e8335f91d2cab3ef5420d114c2"
+    }
+  ],
+  "manifest_counted_separately": true,
+  "status": "verified_progress_acceptance_pending"
+}

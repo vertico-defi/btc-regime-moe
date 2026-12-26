@@ -1,0 +1,873 @@
+{
+  "annual_lock_sha256": "0d898dcbbff3205ddbc74ebb58221fd69df4e59555f7dd37fa560ea5c481b78d",
+  "cells": [
+    {
+      "fold": 1,
+      "pairs": [
+        {
+          "common_same_side": 1670,
+          "contrast": "SH01",
+          "left_fills": 1670,
+          "left_only": 0,
+          "right_fills": 1670,
+          "right_only": 0,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 105,
+          "contrast": "SH02",
+          "left_fills": 106,
+          "left_only": 1,
+          "right_fills": 1670,
+          "right_only": 1565,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 105,
+          "contrast": "SH03",
+          "left_fills": 1670,
+          "left_only": 1565,
+          "right_fills": 106,
+          "right_only": 1,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 105,
+          "contrast": "SH04",
+          "left_fills": 1092,
+          "left_only": 987,
+          "right_fills": 106,
+          "right_only": 1,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 86,
+          "contrast": "SH05",
+          "left_fills": 106,
+          "left_only": 20,
+          "right_fills": 140,
+          "right_only": 54,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 139,
+          "contrast": "SH06",
+          "left_fills": 140,
+          "left_only": 1,
+          "right_fills": 757,
+          "right_only": 618,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 105,
+          "contrast": "SH07",
+          "left_fills": 106,
+          "left_only": 1,
+          "right_fills": 757,
+          "right_only": 652,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 1670,
+          "contrast": "SH08",
+          "left_fills": 1670,
+          "left_only": 0,
+          "right_fills": 1670,
+          "right_only": 0,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 465,
+          "contrast": "SH09",
+          "left_fills": 757,
+          "left_only": 274,
+          "right_fills": 3892,
+          "right_only": 3409,
+          "simultaneous_opposite": 18
+        },
+        {
+          "common_same_side": 65,
+          "contrast": "SH10",
+          "left_fills": 106,
+          "left_only": 36,
+          "right_fills": 3958,
+          "right_only": 3888,
+          "simultaneous_opposite": 5
+        }
+      ],
+      "seed": 42
+    },
+    {
+      "fold": 1,
+      "pairs": [
+        {
+          "common_same_side": 1741,
+          "contrast": "SH01",
+          "left_fills": 1741,
+          "left_only": 0,
+          "right_fills": 1741,
+          "right_only": 0,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 107,
+          "contrast": "SH02",
+          "left_fills": 108,
+          "left_only": 1,
+          "right_fills": 1741,
+          "right_only": 1634,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 107,
+          "contrast": "SH03",
+          "left_fills": 1741,
+          "left_only": 1634,
+          "right_fills": 108,
+          "right_only": 1,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 107,
+          "contrast": "SH04",
+          "left_fills": 1133,
+          "left_only": 1026,
+          "right_fills": 108,
+          "right_only": 1,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 86,
+          "contrast": "SH05",
+          "left_fills": 108,
+          "left_only": 22,
+          "right_fills": 145,
+          "right_only": 59,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 143,
+          "contrast": "SH06",
+          "left_fills": 145,
+          "left_only": 2,
+          "right_fills": 785,
+          "right_only": 642,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 107,
+          "contrast": "SH07",
+          "left_fills": 108,
+          "left_only": 1,
+          "right_fills": 785,
+          "right_only": 678,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 1741,
+          "contrast": "SH08",
+          "left_fills": 1741,
+          "left_only": 0,
+          "right_fills": 1741,
+          "right_only": 0,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 509,
+          "contrast": "SH09",
+          "left_fills": 785,
+          "left_only": 236,
+          "right_fills": 3984,
+          "right_only": 3435,
+          "simultaneous_opposite": 40
+        },
+        {
+          "common_same_side": 69,
+          "contrast": "SH10",
+          "left_fills": 108,
+          "left_only": 31,
+          "right_fills": 4090,
+          "right_only": 4013,
+          "simultaneous_opposite": 8
+        }
+      ],
+      "seed": 43
+    },
+    {
+      "fold": 1,
+      "pairs": [
+        {
+          "common_same_side": 1736,
+          "contrast": "SH01",
+          "left_fills": 1736,
+          "left_only": 0,
+          "right_fills": 1736,
+          "right_only": 0,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 107,
+          "contrast": "SH02",
+          "left_fills": 108,
+          "left_only": 1,
+          "right_fills": 1736,
+          "right_only": 1629,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 107,
+          "contrast": "SH03",
+          "left_fills": 1736,
+          "left_only": 1629,
+          "right_fills": 108,
+          "right_only": 1,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 107,
+          "contrast": "SH04",
+          "left_fills": 1129,
+          "left_only": 1022,
+          "right_fills": 108,
+          "right_only": 1,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 86,
+          "contrast": "SH05",
+          "left_fills": 108,
+          "left_only": 22,
+          "right_fills": 144,
+          "right_only": 58,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 142,
+          "contrast": "SH06",
+          "left_fills": 144,
+          "left_only": 2,
+          "right_fills": 782,
+          "right_only": 640,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 107,
+          "contrast": "SH07",
+          "left_fills": 108,
+          "left_only": 1,
+          "right_fills": 782,
+          "right_only": 675,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 1736,
+          "contrast": "SH08",
+          "left_fills": 1736,
+          "left_only": 0,
+          "right_fills": 1736,
+          "right_only": 0,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 472,
+          "contrast": "SH09",
+          "left_fills": 782,
+          "left_only": 281,
+          "right_fills": 3959,
+          "right_only": 3458,
+          "simultaneous_opposite": 29
+        },
+        {
+          "common_same_side": 48,
+          "contrast": "SH10",
+          "left_fills": 108,
+          "left_only": 55,
+          "right_fills": 4005,
+          "right_only": 3952,
+          "simultaneous_opposite": 5
+        }
+      ],
+      "seed": 44
+    },
+    {
+      "fold": 2,
+      "pairs": [
+        {
+          "common_same_side": 2749,
+          "contrast": "SH01",
+          "left_fills": 2749,
+          "left_only": 0,
+          "right_fills": 2749,
+          "right_only": 0,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 420,
+          "contrast": "SH02",
+          "left_fills": 475,
+          "left_only": 55,
+          "right_fills": 2749,
+          "right_only": 2329,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 420,
+          "contrast": "SH03",
+          "left_fills": 2749,
+          "left_only": 2329,
+          "right_fills": 475,
+          "right_only": 55,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 419,
+          "contrast": "SH04",
+          "left_fills": 1676,
+          "left_only": 1257,
+          "right_fills": 475,
+          "right_only": 56,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 422,
+          "contrast": "SH05",
+          "left_fills": 475,
+          "left_only": 53,
+          "right_fills": 469,
+          "right_only": 47,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 420,
+          "contrast": "SH06",
+          "left_fills": 469,
+          "left_only": 49,
+          "right_fills": 1117,
+          "right_only": 697,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 418,
+          "contrast": "SH07",
+          "left_fills": 475,
+          "left_only": 57,
+          "right_fills": 1117,
+          "right_only": 699,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 2749,
+          "contrast": "SH08",
+          "left_fills": 2749,
+          "left_only": 0,
+          "right_fills": 2749,
+          "right_only": 0,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 775,
+          "contrast": "SH09",
+          "left_fills": 1117,
+          "left_only": 336,
+          "right_fills": 5099,
+          "right_only": 4318,
+          "simultaneous_opposite": 6
+        },
+        {
+          "common_same_side": 353,
+          "contrast": "SH10",
+          "left_fills": 475,
+          "left_only": 120,
+          "right_fills": 5285,
+          "right_only": 4930,
+          "simultaneous_opposite": 2
+        }
+      ],
+      "seed": 42
+    },
+    {
+      "fold": 2,
+      "pairs": [
+        {
+          "common_same_side": 2794,
+          "contrast": "SH01",
+          "left_fills": 2794,
+          "left_only": 0,
+          "right_fills": 2794,
+          "right_only": 0,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 428,
+          "contrast": "SH02",
+          "left_fills": 484,
+          "left_only": 56,
+          "right_fills": 2794,
+          "right_only": 2366,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 428,
+          "contrast": "SH03",
+          "left_fills": 2794,
+          "left_only": 2366,
+          "right_fills": 484,
+          "right_only": 56,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 428,
+          "contrast": "SH04",
+          "left_fills": 1703,
+          "left_only": 1275,
+          "right_fills": 484,
+          "right_only": 56,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 430,
+          "contrast": "SH05",
+          "left_fills": 484,
+          "left_only": 54,
+          "right_fills": 477,
+          "right_only": 47,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 427,
+          "contrast": "SH06",
+          "left_fills": 477,
+          "left_only": 50,
+          "right_fills": 1133,
+          "right_only": 706,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 427,
+          "contrast": "SH07",
+          "left_fills": 484,
+          "left_only": 57,
+          "right_fills": 1133,
+          "right_only": 706,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 2794,
+          "contrast": "SH08",
+          "left_fills": 2794,
+          "left_only": 0,
+          "right_fills": 2794,
+          "right_only": 0,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 802,
+          "contrast": "SH09",
+          "left_fills": 1133,
+          "left_only": 319,
+          "right_fills": 4953,
+          "right_only": 4139,
+          "simultaneous_opposite": 12
+        },
+        {
+          "common_same_side": 348,
+          "contrast": "SH10",
+          "left_fills": 484,
+          "left_only": 133,
+          "right_fills": 4992,
+          "right_only": 4641,
+          "simultaneous_opposite": 3
+        }
+      ],
+      "seed": 43
+    },
+    {
+      "fold": 2,
+      "pairs": [
+        {
+          "common_same_side": 2708,
+          "contrast": "SH01",
+          "left_fills": 2708,
+          "left_only": 0,
+          "right_fills": 2708,
+          "right_only": 0,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 408,
+          "contrast": "SH02",
+          "left_fills": 461,
+          "left_only": 53,
+          "right_fills": 2708,
+          "right_only": 2300,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 408,
+          "contrast": "SH03",
+          "left_fills": 2708,
+          "left_only": 2300,
+          "right_fills": 461,
+          "right_only": 53,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 407,
+          "contrast": "SH04",
+          "left_fills": 1646,
+          "left_only": 1239,
+          "right_fills": 461,
+          "right_only": 54,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 409,
+          "contrast": "SH05",
+          "left_fills": 461,
+          "left_only": 52,
+          "right_fills": 455,
+          "right_only": 46,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 408,
+          "contrast": "SH06",
+          "left_fills": 455,
+          "left_only": 47,
+          "right_fills": 1093,
+          "right_only": 685,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 406,
+          "contrast": "SH07",
+          "left_fills": 461,
+          "left_only": 55,
+          "right_fills": 1093,
+          "right_only": 687,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 2708,
+          "contrast": "SH08",
+          "left_fills": 2708,
+          "left_only": 0,
+          "right_fills": 2708,
+          "right_only": 0,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 763,
+          "contrast": "SH09",
+          "left_fills": 1093,
+          "left_only": 322,
+          "right_fills": 4849,
+          "right_only": 4078,
+          "simultaneous_opposite": 8
+        },
+        {
+          "common_same_side": 340,
+          "contrast": "SH10",
+          "left_fills": 461,
+          "left_only": 120,
+          "right_fills": 5062,
+          "right_only": 4721,
+          "simultaneous_opposite": 1
+        }
+      ],
+      "seed": 44
+    },
+    {
+      "fold": 3,
+      "pairs": [
+        {
+          "common_same_side": 1676,
+          "contrast": "SH01",
+          "left_fills": 2013,
+          "left_only": 337,
+          "right_fills": 2319,
+          "right_only": 643,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 352,
+          "contrast": "SH02",
+          "left_fills": 431,
+          "left_only": 79,
+          "right_fills": 2319,
+          "right_only": 1967,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 351,
+          "contrast": "SH03",
+          "left_fills": 2013,
+          "left_only": 1662,
+          "right_fills": 431,
+          "right_only": 80,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 356,
+          "contrast": "SH04",
+          "left_fills": 1424,
+          "left_only": 1068,
+          "right_fills": 431,
+          "right_only": 75,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 377,
+          "contrast": "SH05",
+          "left_fills": 431,
+          "left_only": 54,
+          "right_fills": 421,
+          "right_only": 44,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 354,
+          "contrast": "SH06",
+          "left_fills": 421,
+          "left_only": 67,
+          "right_fills": 898,
+          "right_only": 544,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 358,
+          "contrast": "SH07",
+          "left_fills": 431,
+          "left_only": 73,
+          "right_fills": 898,
+          "right_only": 540,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 1832,
+          "contrast": "SH08",
+          "left_fills": 2013,
+          "left_only": 181,
+          "right_fills": 2086,
+          "right_only": 254,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 530,
+          "contrast": "SH09",
+          "left_fills": 898,
+          "left_only": 353,
+          "right_fills": 4679,
+          "right_only": 4134,
+          "simultaneous_opposite": 15
+        },
+        {
+          "common_same_side": 255,
+          "contrast": "SH10",
+          "left_fills": 431,
+          "left_only": 170,
+          "right_fills": 4900,
+          "right_only": 4639,
+          "simultaneous_opposite": 6
+        }
+      ],
+      "seed": 42
+    },
+    {
+      "fold": 3,
+      "pairs": [
+        {
+          "common_same_side": 1738,
+          "contrast": "SH01",
+          "left_fills": 2081,
+          "left_only": 343,
+          "right_fills": 2398,
+          "right_only": 660,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 366,
+          "contrast": "SH02",
+          "left_fills": 450,
+          "left_only": 84,
+          "right_fills": 2398,
+          "right_only": 2032,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 365,
+          "contrast": "SH03",
+          "left_fills": 2081,
+          "left_only": 1716,
+          "right_fills": 450,
+          "right_only": 85,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 371,
+          "contrast": "SH04",
+          "left_fills": 1477,
+          "left_only": 1106,
+          "right_fills": 450,
+          "right_only": 79,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 393,
+          "contrast": "SH05",
+          "left_fills": 450,
+          "left_only": 57,
+          "right_fills": 438,
+          "right_only": 45,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 371,
+          "contrast": "SH06",
+          "left_fills": 438,
+          "left_only": 67,
+          "right_fills": 939,
+          "right_only": 568,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 374,
+          "contrast": "SH07",
+          "left_fills": 450,
+          "left_only": 76,
+          "right_fills": 939,
+          "right_only": 565,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 1896,
+          "contrast": "SH08",
+          "left_fills": 2081,
+          "left_only": 185,
+          "right_fills": 2159,
+          "right_only": 263,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 597,
+          "contrast": "SH09",
+          "left_fills": 939,
+          "left_only": 332,
+          "right_fills": 4737,
+          "right_only": 4130,
+          "simultaneous_opposite": 10
+        },
+        {
+          "common_same_side": 296,
+          "contrast": "SH10",
+          "left_fills": 450,
+          "left_only": 151,
+          "right_fills": 4981,
+          "right_only": 4682,
+          "simultaneous_opposite": 3
+        }
+      ],
+      "seed": 43
+    },
+    {
+      "fold": 3,
+      "pairs": [
+        {
+          "common_same_side": 1733,
+          "contrast": "SH01",
+          "left_fills": 2076,
+          "left_only": 343,
+          "right_fills": 2393,
+          "right_only": 660,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 368,
+          "contrast": "SH02",
+          "left_fills": 451,
+          "left_only": 83,
+          "right_fills": 2393,
+          "right_only": 2025,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 367,
+          "contrast": "SH03",
+          "left_fills": 2076,
+          "left_only": 1709,
+          "right_fills": 451,
+          "right_only": 84,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 372,
+          "contrast": "SH04",
+          "left_fills": 1474,
+          "left_only": 1102,
+          "right_fills": 451,
+          "right_only": 79,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 394,
+          "contrast": "SH05",
+          "left_fills": 451,
+          "left_only": 57,
+          "right_fills": 439,
+          "right_only": 45,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 371,
+          "contrast": "SH06",
+          "left_fills": 439,
+          "left_only": 68,
+          "right_fills": 937,
+          "right_only": 566,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 376,
+          "contrast": "SH07",
+          "left_fills": 451,
+          "left_only": 75,
+          "right_fills": 937,
+          "right_only": 561,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 1891,
+          "contrast": "SH08",
+          "left_fills": 2076,
+          "left_only": 185,
+          "right_fills": 2154,
+          "right_only": 263,
+          "simultaneous_opposite": 0
+        },
+        {
+          "common_same_side": 559,
+          "contrast": "SH09",
+          "left_fills": 937,
+          "left_only": 363,
+          "right_fills": 4735,
+          "right_only": 4161,
+          "simultaneous_opposite": 15
+        },
+        {
+          "common_same_side": 267,
+          "contrast": "SH10",
+          "left_fills": 451,
+          "left_only": 177,
+          "right_fills": 4874,
+          "right_only": 4600,
+          "simultaneous_opposite": 7
+        }
+      ],
+      "seed": 44
+    }
+  ],
+  "design_sha256": "d38fd35d64f9e1beaf01cb034f46d9623a766306d51098bb3b2966f9525a6e06",
+  "diagnostics_sha256": "62b4e00e455b7d62c4ddc768a11f7b67c3f039e97ad40cc8af70a5e1c1414912",
+  "limits": "Counts only; entry times and individual trade records are not exported. Occupancy and replacement attribution remain based on the original verified state traces.",
+  "status": "pass_independent_match_counts"
+}
