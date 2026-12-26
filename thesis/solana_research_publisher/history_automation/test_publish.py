@@ -11,6 +11,9 @@ class PublishTest(unittest.TestCase):
  def tearDown(self):self.f.tearDown()
  def call(self):
   with patch('archive.exporter.shutil.disk_usage',return_value=type('Disk',(),{'free':50*1024**3})()):return publish.publish(self.repo,self.db,str(self.remote))
+ def test_disk_reserve_guard_before_git(self):
+  with patch('archive.publish.shutil.disk_usage',return_value=type('Disk',(),{'free':1})()):
+   with self.assertRaisesRegex(RuntimeError,'disk reserve'):publish.publish(self.repo,self.db,str(self.remote))
  def test_noop_after_publication(self):
   self.assertEqual(self.call()['status'],'published');self.assertEqual(self.call()['status'],'unchanged')
  def test_failed_push_retries_committed_work(self):

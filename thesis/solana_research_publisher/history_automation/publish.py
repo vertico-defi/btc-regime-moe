@@ -4,13 +4,14 @@ import argparse
 import fcntl
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
 try:
-    from .exporter import export
+    from .exporter import export, MIN_FREE
 except ImportError:
-    from exporter import export
+    from exporter import export, MIN_FREE
 ROOT=Path(__file__).resolve().parents[1]
 PREFIX='public/data/history/'
 REMOTE='https://github.com/vertico-defi/crypto-research-portfolio'
@@ -29,7 +30,9 @@ def changes(repo):
     return git(repo,'status','--porcelain=v1','--untracked-files=all').splitlines()
 
 def publish(repo,db,expected=REMOTE):
-    repo=Path(repo);verify_remote(repo,expected)
+    repo=Path(repo)
+    if shutil.disk_usage(repo).free<MIN_FREE:raise RuntimeError('disk reserve guard: less than 20 GiB available')
+    verify_remote(repo,expected)
     if git(repo,'branch','--show-current')!='main':raise ValueError('archive checkout must be on main')
     initial=changes(repo)
     if any(not x[3:].startswith(PREFIX) or ' -> ' in x for x in initial):raise ValueError('archive checkout has unrelated changes; preserve and inspect it')
