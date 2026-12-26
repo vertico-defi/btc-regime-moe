@@ -1,0 +1,37 @@
+{
+  "design_sha256": "d38fd35d64f9e1beaf01cb034f46d9623a766306d51098bb3b2966f9525a6e06",
+  "excluded": [
+    "private inspection output",
+    "data",
+    "checkpoints",
+    "credentials",
+    "archives",
+    "individual trading records",
+    "PDFs"
+  ],
+  "files": [
+    {
+      "bytes": 1394,
+      "export_sha256": "4a69361b3120bbe1150daedaa3b428813a04754cc2d51f8c1be2647812d4bf0e",
+      "path": "offline_thesis_verify.py",
+      "sanitization": "none; reviewed code or aggregate receipt",
+      "source_sha256": "4a69361b3120bbe1150daedaa3b428813a04754cc2d51f8c1be2647812d4bf0e"
+    },
+    {
+      "bytes": 6560,
+      "export_sha256": "5c4b9b7917dfa2d15efdf5c7a9b48bff0d901d84cfb81f55621b8090f6cbd475",
+      "path": "archive_addendum_worker.py",
+      "sanitization": "none; reviewed code or aggregate receipt",
+      "source_sha256": "5c4b9b7917dfa2d15efdf5c7a9b48bff0d901d84cfb81f55621b8090f6cbd475"
+    },
+    {
+      "bytes": 1717,
+      "export_sha256": "b0c7c5cc430dee53f13c6e1a6ab6a189286a6fe0e1116e8b82f2ec0847d5af41",
+      "path": "ARCHIVE_ADDENDUM_V4_VERIFIED.json",
+      "sanitization": "none; reviewed code or aggregate receipt",
+      "source_sha256": "b0c7c5cc430dee53f13c6e1a6ab6a189286a6fe0e1116e8b82f2ec0847d5af41"
+    }
+  ],
+  "manifest_counted_separately": true,
+  "status": "verified_progress_acceptance_pending"
+}
