@@ -1,0 +1,16 @@
+\section{Regime specialization of economic signals}
+This retrospective walk-forward experiment compares global, globally shrunk, hard-state-trained, soft-state-trained, and partially pooled directional experts using fixed equal allocation and causal six-state posteriors. All policies share inherited breakout probabilities and zero-cost midpoint execution. Seed histories overlap and do not provide independent market samples.
+\begin{table}[htbp]\centering\small\begin{tabular}{lrrrr}\hline Policy & Return & Sharpe & Max drawdown & Turnover \\\hline
+G & 0.1706 & 0.5313 & 0.1393 & 5316.6667 \\
+GC & 0.1706 & 0.5313 & 0.1393 & 5316.6667 \\
+H & 0.3003 & 1.2533 & 0.0755 & 2743.3333 \\
+S & 0.2896 & 1.2055 & 0.0833 & 2776.0000 \\
+P & 0.3065 & 0.9983 & 0.1305 & 3611.3333 \\
+\hline\end{tabular}\caption{Mean linked account metrics across three matched seeds.}\end{table}
+The primary pooled-minus-global Sharpe difference was 0.4670 with seven-day 95\% interval [-0.4127, 1.2850]. The pooled-minus-globally-shrunk comparison was 0.4670 [-0.4127, 1.2850]. Intervals are pointwise and conditional on the fitted models.
+\begin{figure}[htbp]\centering\includegraphics[width=.9\linewidth]{../figures/gains_fallback.pdf}\caption{Pooled gains by state and expert; crosses mark fallback.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=.9\linewidth]{../figures/calibration.pdf}\caption{Screened-hit calibration.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=.9\linewidth]{../figures/wealth.pdf}\caption{Linked gross wealth.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=.9\linewidth]{../figures/paired_intervals.pdf}\caption{Paired Sharpe effects and intervals.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=.9\linewidth]{../figures/calls_fills.pdf}\caption{Raw calls and actual fills.}\end{figure}
+Expert neutralization changes raw predictions and calls only; it is not a counterfactual portfolio-return estimate. Regime support, selective exposure, near-identical paths and temporal dependence limit mechanistic interpretation. No learned hierarchical gate is tested.

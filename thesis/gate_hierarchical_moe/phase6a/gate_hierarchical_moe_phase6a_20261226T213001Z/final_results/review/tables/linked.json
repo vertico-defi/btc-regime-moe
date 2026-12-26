@@ -1,0 +1,42 @@
+[
+  {
+    "gross_return": 0.1705597817136469,
+    "max_drawdown": 0.1393092814287812,
+    "policy": "G",
+    "seed_count": 3,
+    "sharpe": 0.5312851488984975,
+    "turnover": 5316.666666666667
+  },
+  {
+    "gross_return": 0.1705597817136469,
+    "max_drawdown": 0.1393092814287812,
+    "policy": "GC",
+    "seed_count": 3,
+    "sharpe": 0.5312851488984975,
+    "turnover": 5316.666666666667
+  },
+  {
+    "gross_return": 0.30028395390868295,
+    "max_drawdown": 0.07546425185427212,
+    "policy": "H",
+    "seed_count": 3,
+    "sharpe": 1.2533429756758945,
+    "turnover": 2743.3333333333335
+  },
+  {
+    "gross_return": 0.30648599192910725,
+    "max_drawdown": 0.13049339657571093,
+    "policy": "P",
+    "seed_count": 3,
+    "sharpe": 0.9983042109673699,
+    "turnover": 3611.3333333333335
+  },
+  {
+    "gross_return": 0.28959676483315033,
+    "max_drawdown": 0.08327255587133404,
+    "policy": "S",
+    "seed_count": 3,
+    "sharpe": 1.2055486623934524,
+    "turnover": 2776.0
+  }
+]

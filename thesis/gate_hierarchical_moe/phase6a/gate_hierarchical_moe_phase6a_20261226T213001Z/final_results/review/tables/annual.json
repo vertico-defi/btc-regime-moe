@@ -1,0 +1,137 @@
+[
+  {
+    "gross_return": 0.03525710583426226,
+    "max_drawdown": 0.08335931101648804,
+    "policy": "G",
+    "seed_count": 3,
+    "sharpe": 0.4150643709797144,
+    "turnover": 1662.6666666666667,
+    "year": 2023
+  },
+  {
+    "gross_return": 0.03525710583426226,
+    "max_drawdown": 0.08335931101648804,
+    "policy": "GC",
+    "seed_count": 3,
+    "sharpe": 0.4150643709797144,
+    "turnover": 1662.6666666666667,
+    "year": 2023
+  },
+  {
+    "gross_return": 0.1093108490854157,
+    "max_drawdown": 0.0551968655426552,
+    "policy": "H",
+    "seed_count": 3,
+    "sharpe": 1.3757241693872073,
+    "turnover": 1200.0,
+    "year": 2023
+  },
+  {
+    "gross_return": 0.19258512526153795,
+    "max_drawdown": 0.060252688545950374,
+    "policy": "P",
+    "seed_count": 3,
+    "sharpe": 1.99556783354915,
+    "turnover": 1369.3333333333333,
+    "year": 2023
+  },
+  {
+    "gross_return": 0.11716283780167551,
+    "max_drawdown": 0.05264939587402032,
+    "policy": "S",
+    "seed_count": 3,
+    "sharpe": 1.447292198705956,
+    "turnover": 1194.0,
+    "year": 2023
+  },
+  {
+    "gross_return": 0.1383432943068521,
+    "max_drawdown": 0.1393092814287812,
+    "policy": "G",
+    "seed_count": 3,
+    "sharpe": 0.9457607372206548,
+    "turnover": 2896.0,
+    "year": 2024
+  },
+  {
+    "gross_return": 0.1383432943068521,
+    "max_drawdown": 0.1393092814287812,
+    "policy": "GC",
+    "seed_count": 3,
+    "sharpe": 0.9457607372206548,
+    "turnover": 2896.0,
+    "year": 2024
+  },
+  {
+    "gross_return": 0.1521279529683687,
+    "max_drawdown": 0.05041939806636527,
+    "policy": "H",
+    "seed_count": 3,
+    "sharpe": 1.7889760666422234,
+    "turnover": 988.6666666666666,
+    "year": 2024
+  },
+  {
+    "gross_return": 0.06931824737631957,
+    "max_drawdown": 0.13049339657571093,
+    "policy": "P",
+    "seed_count": 3,
+    "sharpe": 0.6087972577274688,
+    "turnover": 1675.3333333333333,
+    "year": 2024
+  },
+  {
+    "gross_return": 0.13715391467474877,
+    "max_drawdown": 0.05245576164947415,
+    "policy": "S",
+    "seed_count": 3,
+    "sharpe": 1.6135007289838519,
+    "turnover": 1027.3333333333333,
+    "year": 2024
+  },
+  {
+    "gross_return": -0.006655775519458507,
+    "max_drawdown": 0.07995836038990851,
+    "policy": "G",
+    "seed_count": 3,
+    "sharpe": -0.053124716093838155,
+    "turnover": 758.0,
+    "year": 2025
+  },
+  {
+    "gross_return": -0.006655775519458507,
+    "max_drawdown": 0.07995836038990851,
+    "policy": "GC",
+    "seed_count": 3,
+    "sharpe": -0.053124716093838155,
+    "turnover": 758.0,
+    "year": 2025
+  },
+  {
+    "gross_return": 0.017461393372529537,
+    "max_drawdown": 0.04823901719479643,
+    "policy": "H",
+    "seed_count": 3,
+    "sharpe": 0.3459929360750887,
+    "turnover": 554.6666666666666,
+    "year": 2025
+  },
+  {
+    "gross_return": 0.024549737213183247,
+    "max_drawdown": 0.054318625336571356,
+    "policy": "P",
+    "seed_count": 3,
+    "sharpe": 0.4527578821049003,
+    "turnover": 566.6666666666666,
+    "year": 2025
+  },
+  {
+    "gross_return": 0.015217266396125195,
+    "max_drawdown": 0.05042101068563698,
+    "policy": "S",
+    "seed_count": 3,
+    "sharpe": 0.30626363139808344,
+    "turnover": 554.6666666666666,
+    "year": 2025
+  }
+]
