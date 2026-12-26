@@ -1,0 +1,23 @@
+{
+  "excluded": [
+    "private inspection output",
+    "data",
+    "checkpoints",
+    "credentials",
+    "archives",
+    "individual trading records",
+    "PDFs",
+    "operational logs"
+  ],
+  "files": [
+    {
+      "bytes": 556,
+      "export_sha256": "feaa7393fb1cd4bd2aff361d685e380f95652f039cb96716fe9a51fad1773c6b",
+      "path": "ACCEPTED_PUBLICATION_VERIFIED.json",
+      "sanitization": "none; aggregate verification receipt",
+      "source_sha256": "feaa7393fb1cd4bd2aff361d685e380f95652f039cb96716fe9a51fad1773c6b"
+    }
+  ],
+  "manifest_counted_separately": true,
+  "status": "independently_verified_acceptance_export"
+}

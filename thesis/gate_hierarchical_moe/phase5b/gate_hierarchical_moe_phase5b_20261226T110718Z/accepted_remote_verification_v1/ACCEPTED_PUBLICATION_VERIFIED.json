@@ -1,0 +1,12 @@
+{
+  "branch": "main",
+  "commit": "6ea4e83f9c6eb1faa4c900c4f15188f3ba6b2729",
+  "files": 20,
+  "manifest_entries": 19,
+  "parent": "2e8dacd372cd38f090bcc9b1f01fd33b7b2491c5",
+  "remote_blob_sha256": "all match",
+  "scope": "thesis/gate_hierarchical_moe/phase5b/gate_hierarchical_moe_phase5b_20261226T110718Z/accepted_operational_amendment_v1",
+  "status": "pass_independent_remote_export_verification",
+  "url": "https://github.com/vertico-defi/btc-regime-moe/commit/6ea4e83f9c6eb1faa4c900c4f15188f3ba6b2729",
+  "utc": "2026-12-26T16:49:30.397653+00:00"
+}
