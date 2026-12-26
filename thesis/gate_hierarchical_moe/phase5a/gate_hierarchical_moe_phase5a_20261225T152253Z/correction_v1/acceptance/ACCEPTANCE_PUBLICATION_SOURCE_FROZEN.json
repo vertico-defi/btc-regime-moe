@@ -1,0 +1,9 @@
+{
+  "acceptance_source_sha256": "08e49f822e249e7d0897c4463693dd00eb018e14f75c3188c337cd8e07c72313",
+  "files": {
+    "accept_publish.py": "064f1398058441ff24f322c648abed3f3da74d073799d59a4072d212d1d1aab4",
+    "accept_publish_guard.py": "5737585da6ce42afeec2b971fabb48f2d0590480c8235978e2bcd88675d7dfdd"
+  },
+  "status": "frozen_acceptance_publication_source",
+  "utc": "2026-12-26T10:34:53.027385+00:00"
+}

@@ -1,0 +1,38 @@
+{
+  "files": {
+    "ACCEPTANCE_PUBLICATION_SOURCE_FROZEN.json": {
+      "bytes": 407,
+      "sha256": "5a5a2ec564ec445ac467e3164f16f63146899c06d31837b494b6f59a84b2cc6e"
+    },
+    "ACCEPTANCE_SOURCE_FROZEN.json": {
+      "bytes": 491,
+      "sha256": "08e49f822e249e7d0897c4463693dd00eb018e14f75c3188c337cd8e07c72313"
+    },
+    "CORRECTION_ACCEPTED.json": {
+      "bytes": 1484,
+      "sha256": "c403da253840e83c09572add5242704223a373e36c1cf3ae3e618f352bf3b006"
+    },
+    "INSPECTION_ACCEPTED.json": {
+      "bytes": 1376,
+      "sha256": "50c25f8fb5b2e2cf5e63cb61d9afda53ff8163e2cfba511f9c42017cec8532dc"
+    },
+    "accept.py": {
+      "bytes": 7753,
+      "sha256": "493a4caf4f8eca2a4e5711d36cc711ac1a031ec9fbb587c9e04611ab328ecbf3"
+    },
+    "accept_guard.py": {
+      "bytes": 825,
+      "sha256": "704e5094cb7cfec35e075992c1d08e0e7c455f6911aa5339f90e9ef62883f34c"
+    },
+    "accept_publish.py": {
+      "bytes": 5588,
+      "sha256": "064f1398058441ff24f322c648abed3f3da74d073799d59a4072d212d1d1aab4"
+    },
+    "accept_publish_guard.py": {
+      "bytes": 859,
+      "sha256": "5737585da6ce42afeec2b971fabb48f2d0590480c8235978e2bcd88675d7dfdd"
+    }
+  },
+  "schema": "phase5a-amended-acceptance-export-v1",
+  "scope": "additive correction and inspection acceptance; original command remains unavailable"
+}

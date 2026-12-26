@@ -1,0 +1,10 @@
+{
+  "correction_source_freeze_sha256": "2409306e796fe2e9f628cabdf98e364ae53a26f7927e33bd3971090fe30d4e3e",
+  "files": {
+    "accept.py": "493a4caf4f8eca2a4e5711d36cc711ac1a031ec9fbb587c9e04611ab328ecbf3",
+    "accept_guard.py": "704e5094cb7cfec35e075992c1d08e0e7c455f6911aa5339f90e9ef62883f34c"
+  },
+  "publication_retry_freeze_sha256": "09fe0eb1eb8f05a315cefd2a478634bffd101c7fcdf570a21d64592070b21f3e",
+  "status": "frozen_acceptance_source",
+  "utc": "2026-12-26T10:33:52.510894+00:00"
+}

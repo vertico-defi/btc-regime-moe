@@ -1,0 +1,21 @@
+{
+  "archive_sha256": "144ded3011ab92ed9e6647396ba7f3e15fee5cf26a965a126b6c411e3125ec89",
+  "correction_protocol_sha256": "85b1780ce9410712d1240c912eaa537e71c0c871bd59874ba1acb859e21103d4",
+  "guard_alerts": [],
+  "individual_rows_published": false,
+  "inspection_receipt_sha256": "feb6b88bc0365c9b5ffc571cc0ec4e25fe781758a2d926d98daa3ecae03dfc27",
+  "live_data_inspected": false,
+  "live_process_identity_confirmed": true,
+  "original_command_status": "unavailable; amended by explicit user authorization",
+  "original_design_sha256": "54c2b5da917c6bd0b1be1d1ae61b229ebadfe2c595d1b8b99248bf7ffc402cd9",
+  "original_launcher_sha256": "d3a5e612e79979c550022cc43a5a6f108bc17f7f6f3b9113825df7eed3ef3b82",
+  "original_manifest_sha256": "0ceaa5b93788c13fcd874b9e94b9d04e5da9317be87a81020c38eedf51642e9f",
+  "original_science_sha256": "7fc0213ebff3e5b5d4bb8cff36223ff8c6db486b97930e902433ea1e07164ba0",
+  "publication_commit": "2d4c37bb8cd73363f8eaf8f702138a50538aadcc",
+  "publication_retry_freeze_sha256": "09fe0eb1eb8f05a315cefd2a478634bffd101c7fcdf570a21d64592070b21f3e",
+  "remote_head": "2d4c37bb8cd73363f8eaf8f702138a50538aadcc",
+  "source_freeze_sha256": "2409306e796fe2e9f628cabdf98e364ae53a26f7927e33bd3971090fe30d4e3e",
+  "status": "pass_inspection_amendment_acceptance",
+  "supported_command": "bash inspection/inspect.sh",
+  "utc": "2026-12-26T10:33:57.514489+00:00"
+}
