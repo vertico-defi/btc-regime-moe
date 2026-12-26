@@ -1,0 +1,31 @@
+{
+  "changed_calls": 997,
+  "neutral_E5_changed_calls": 0,
+  "pairs": {
+    "I": {
+      "common_same_side": 5663,
+      "left_fills": 6170,
+      "left_only": 507,
+      "right_fills": 6187,
+      "right_only": 524,
+      "simultaneous_opposite": 0
+    },
+    "M": {
+      "common_same_side": 5169,
+      "left_fills": 6187,
+      "left_only": 1018,
+      "right_fills": 7110,
+      "right_only": 1941,
+      "simultaneous_opposite": 0
+    },
+    "T": {
+      "common_same_side": 5147,
+      "left_fills": 6170,
+      "left_only": 1023,
+      "right_fills": 7110,
+      "right_only": 1963,
+      "simultaneous_opposite": 0
+    }
+  },
+  "seed_count": 3
+}

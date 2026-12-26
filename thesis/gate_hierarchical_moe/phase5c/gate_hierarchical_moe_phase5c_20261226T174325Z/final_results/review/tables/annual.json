@@ -1,0 +1,83 @@
+[
+  {
+    "gross_return": 0.0299310832397018,
+    "max_drawdown": 0.14608357384570136,
+    "policy": "E1",
+    "seed_count": 3,
+    "sharpe": 0.28287730475981243,
+    "turnover": 3431.3333333333335,
+    "year": 2023
+  },
+  {
+    "gross_return": 0.0299310832397018,
+    "max_drawdown": 0.14608357384570136,
+    "policy": "K6",
+    "seed_count": 3,
+    "sharpe": 0.28287730475981243,
+    "turnover": 3431.3333333333335,
+    "year": 2023
+  },
+  {
+    "gross_return": 0.0299310832397018,
+    "max_drawdown": 0.14608357384570136,
+    "policy": "K6N",
+    "seed_count": 3,
+    "sharpe": 0.28287730475981243,
+    "turnover": 3431.3333333333335,
+    "year": 2023
+  },
+  {
+    "gross_return": 0.02564066104203544,
+    "max_drawdown": 0.18137361463969962,
+    "policy": "E1",
+    "seed_count": 3,
+    "sharpe": 0.2260629684188944,
+    "turnover": 5500.666666666667,
+    "year": 2024
+  },
+  {
+    "gross_return": 0.02564066104203544,
+    "max_drawdown": 0.18137361463969962,
+    "policy": "K6",
+    "seed_count": 3,
+    "sharpe": 0.2260629684188944,
+    "turnover": 5500.666666666667,
+    "year": 2024
+  },
+  {
+    "gross_return": 0.02564066104203544,
+    "max_drawdown": 0.18137361463969962,
+    "policy": "K6N",
+    "seed_count": 3,
+    "sharpe": 0.2260629684188944,
+    "turnover": 5500.666666666667,
+    "year": 2024
+  },
+  {
+    "gross_return": -0.26474345143726047,
+    "max_drawdown": 0.36619579496972077,
+    "policy": "E1",
+    "seed_count": 3,
+    "sharpe": -1.7766606380558974,
+    "turnover": 4740.0,
+    "year": 2025
+  },
+  {
+    "gross_return": -0.19040163834846566,
+    "max_drawdown": 0.30695654993598626,
+    "policy": "K6",
+    "seed_count": 3,
+    "sharpe": -1.356406011699005,
+    "turnover": 4113.333333333333,
+    "year": 2025
+  },
+  {
+    "gross_return": -0.12740096770746875,
+    "max_drawdown": 0.270974282587307,
+    "policy": "K6N",
+    "seed_count": 3,
+    "sharpe": -0.8317844815319336,
+    "turnover": 4124.666666666667,
+    "year": 2025
+  }
+]

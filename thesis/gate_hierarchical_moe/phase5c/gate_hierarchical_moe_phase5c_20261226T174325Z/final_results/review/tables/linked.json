@@ -1,0 +1,26 @@
+[
+  {
+    "gross_return": -0.2233502373629177,
+    "max_drawdown": 0.4089834315181211,
+    "policy": "E1",
+    "seed_count": 3,
+    "sharpe": -0.4234105907429495,
+    "turnover": 13672.0
+  },
+  {
+    "gross_return": -0.14482576168230785,
+    "max_drawdown": 0.33938494372522926,
+    "policy": "K6",
+    "seed_count": 3,
+    "sharpe": -0.244806954433776,
+    "turnover": 13045.333333333334
+  },
+  {
+    "gross_return": -0.07828551620394608,
+    "max_drawdown": 0.3064059105693362,
+    "policy": "K6N",
+    "seed_count": 3,
+    "sharpe": -0.08837659405609173,
+    "turnover": 13056.666666666666
+  }
+]

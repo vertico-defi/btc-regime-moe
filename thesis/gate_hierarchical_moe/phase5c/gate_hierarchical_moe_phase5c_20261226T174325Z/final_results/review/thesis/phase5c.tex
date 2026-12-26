@@ -1,0 +1,11 @@
+\section{Fixed-weight order-book pressure and a neutral-slot control}
+The frozen 2025 allocation assigns weights $w_1=0.8077384700378316$ and $w_5=0.19226152996216828$. The control retains all weights and replaces only the order-book expert probability by $0.5$: $p_{K6N}=\sum_{j\ne5}w_jp_j+0.5w_5$. All arms retain the p20 screen and the same stateful, zero-cost midpoint accounting. This retrospective comparison was specified after examining Phase 5B.
+\begin{table}[htbp]\centering\small\begin{tabular}{lrrrr}\hline
+Policy & Gross return & Sharpe & Max drawdown & Turnover \\ \hline
+E1 & -0.2647 & -1.7767 & 0.3662 & 4740.0000 \\
+K6N & -0.1274 & -0.8318 & 0.2710 & 4124.6667 \\
+K6 & -0.1904 & -1.3564 & 0.3070 & 4113.3333 \\
+\hline\end{tabular}\caption{Equally weighted means of the three 2025 seed paths.}\label{tab:phase5c_economic}\end{table}
+The primary paired Sharpe contrast $K6-K6N$ is -0.5246, with seven-day 95\% interval [-1.1346, 0.0346]. The two supporting contrasts separate the neutral-slot effect and the total observed difference. The seeds share dates; intervals are pointwise and conditional on the frozen models.
+\begin{figure}[htbp]\centering\includegraphics[width=.9\linewidth]{../figures/paired_intervals.pdf}\caption{2025 paired Sharpe contrasts with seven-day intervals.}\label{fig:phase5c_intervals}\end{figure}
+This post hoc comparison does not establish after-cost profitability or resolve whether a single neural network can match a mixture.
