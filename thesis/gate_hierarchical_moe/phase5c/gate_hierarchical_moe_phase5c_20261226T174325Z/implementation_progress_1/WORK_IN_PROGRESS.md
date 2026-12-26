@@ -1,0 +1,7 @@
+# Phase 5C implementation progress
+
+The authenticated protocol is `PROTOCOL.md`, SHA-256 `ce805417aef7713e512efe5f5325245dc2be50f5e33c9469ecf6e1c213172e2c`. The separate workspace is the directory containing this file. No design has been frozen, no 2025 K6N real forecast or account has been generated, and no new replay has run.
+
+The parent metadata, nine forecast cells, 18 inherited account commitments, three bounded annual-grid validations, inherited statistical and trade positive controls, and preliminary actual-shell inspector checks have passed. The inspector receipt predates a subsequent numerical-source correction for exact constant-series Sharpe; the shell checks must be repeated against the final source before any freeze. The connected synthetic rehearsal, full supervisor, pilot, recovery, production, diagnostics, archive and publication remain incomplete. The real pilot and production functions are guarded by a fail-closed design verifier and must not run until all protocol prerequisites pass.
+
+An explicitly invoked `python -m py_compile` syntax check created transient bytecode files despite `-B`; these were confined to this new workspace and immediately removed. No previous experiment or environment was modified. Subsequent syntax checks must use in-memory compilation or `ast.parse`. Record this operational incident in the final design and reporting rather than claiming that no bytecode was ever written.
