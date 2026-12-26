@@ -1,0 +1,35 @@
+[
+  {
+    "broad_screen_mass_mean": 1.0,
+    "broad_supported": true,
+    "common_supported_states_all_seeds": [
+      4
+    ],
+    "fold": 1,
+    "highest_volatility_state": 5,
+    "short_screen_mass_mean": 0.2471579443990132,
+    "short_supported": false
+  },
+  {
+    "broad_screen_mass_mean": 1.0,
+    "broad_supported": true,
+    "common_supported_states_all_seeds": [
+      4
+    ],
+    "fold": 2,
+    "highest_volatility_state": 5,
+    "short_screen_mass_mean": 0.07515151640984645,
+    "short_supported": false
+  },
+  {
+    "broad_screen_mass_mean": 0.999807869157053,
+    "broad_supported": true,
+    "common_supported_states_all_seeds": [
+      4
+    ],
+    "fold": 3,
+    "highest_volatility_state": 5,
+    "short_screen_mass_mean": 0.02189392799734885,
+    "short_supported": false
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {
+      "case": "timestamp",
+      "rows": 1,
+      "status": "pass"
+    },
+    {
+      "case": "abstention",
+      "rows": 1,
+      "status": "pass"
+    },
+    {
+      "case": "blocked",
+      "rows": 1,
+      "status": "pass"
+    }
+  ],
+  "limits": "The frozen original launcher remains broken; operational acceptance is pending.",
+  "reserved_timestamp": "rejected before data access",
+  "status": "pass_additive_inspector_filters"
+}

@@ -1,0 +1,17 @@
+{
+  "addendum_sha256": "57b52db8e091a6459a1c7627e9f80828ccfb6aee7b4379905e5961814b53b578",
+  "design_sha256": "d38fd35d64f9e1beaf01cb034f46d9623a766306d51098bb3b2966f9525a6e06",
+  "independent": {
+    "cells": 9,
+    "injected_support_fault": "rejected",
+    "state_activation_support_records": 1134,
+    "status": "pass_independent_support_reconstruction",
+    "subsets_per_cell": 3
+  },
+  "limits": "Partial evidence only; not full Phase 5B acceptance.",
+  "network_isolation": "bwrap-unshare-all",
+  "project_mount": "absent",
+  "status": "pass_additive_offline_support",
+  "support_sha256": "a94a24a8b724dc38993bbecd92801e30763f8eea731ea0352cc9eb3de0312242",
+  "verifier_sha256": "7bfed2ac8461285fd35e3a4cee9087f5e4d9937e43899a5a6015bdcb323a6de6"
+}

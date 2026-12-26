@@ -1,0 +1,144 @@
+{
+  "design_sha256": "d38fd35d64f9e1beaf01cb034f46d9623a766306d51098bb3b2966f9525a6e06",
+  "excluded": [
+    "private inspection output",
+    "individual trades",
+    "market data",
+    "checkpoints",
+    "credentials",
+    "archives",
+    "PDFs",
+    "operational logs",
+    "dated numeric arrays"
+  ],
+  "files": [
+    {
+      "bytes": 1347,
+      "export_sha256": "15f390b57e2cbed4490ca65478d8ae25209cce5c9b2fe8e37289a585888fe362",
+      "path": "PROGRESS_V2.md",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "15f390b57e2cbed4490ca65478d8ae25209cce5c9b2fe8e37289a585888fe362"
+    },
+    {
+      "bytes": 1393,
+      "export_sha256": "80662feaa7ed5e0d08ab445053cada88717bc9b7652f9772b64848af16fd3ef2",
+      "path": "REPORT_ADDENDUM.md",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "80662feaa7ed5e0d08ab445053cada88717bc9b7652f9772b64848af16fd3ef2"
+    },
+    {
+      "bytes": 1024,
+      "export_sha256": "300d2cb0e9acd162a744cc904350b5bfa8e862350adbb8d86546e2d2d3a48863",
+      "path": "thesis_addendum.tex",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "300d2cb0e9acd162a744cc904350b5bfa8e862350adbb8d86546e2d2d3a48863"
+    },
+    {
+      "bytes": 799,
+      "export_sha256": "7bcae734e0571e23ce2dbc912b6eb5592725d21441109903486c20441a4e641f",
+      "path": "report_summary.json",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "7bcae734e0571e23ce2dbc912b6eb5592725d21441109903486c20441a4e641f"
+    },
+    {
+      "bytes": 5676,
+      "export_sha256": "d8b9629a901e514437f1072d91e837bc5dc26e7e8802cc73cd9209a383acacfb",
+      "path": "report_addendum_worker.py",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "d8b9629a901e514437f1072d91e837bc5dc26e7e8802cc73cd9209a383acacfb"
+    },
+    {
+      "bytes": 3662,
+      "export_sha256": "bd852bc3b15db6da7efef4706676d57de44f222670f73969b8ed7d1fb261f970",
+      "path": "support_evidence_worker.py",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "bd852bc3b15db6da7efef4706676d57de44f222670f73969b8ed7d1fb261f970"
+    },
+    {
+      "bytes": 2698,
+      "export_sha256": "7bfed2ac8461285fd35e3a4cee9087f5e4d9937e43899a5a6015bdcb323a6de6",
+      "path": "offline_support_verify.py",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "7bfed2ac8461285fd35e3a4cee9087f5e4d9937e43899a5a6015bdcb323a6de6"
+    },
+    {
+      "bytes": 2608,
+      "export_sha256": "a780344b2d0962fa0285d4177d6d05cdd4af9aabe0762e53762849f8773ed4d7",
+      "path": "support_offline_worker.py",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "a780344b2d0962fa0285d4177d6d05cdd4af9aabe0762e53762849f8773ed4d7"
+    },
+    {
+      "bytes": 753,
+      "export_sha256": "8fdcfb844bce03933c9a3af347947d4d146443b84d32242f71429aecc45986f8",
+      "path": "SUPPORT_OFFLINE_VERIFIED.json",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "8fdcfb844bce03933c9a3af347947d4d146443b84d32242f71429aecc45986f8"
+    },
+    {
+      "bytes": 456,
+      "export_sha256": "a7062d3651c366d13ed0050a1b4d95f341f9a518e98b4e11d5f63996501c23b4",
+      "path": "INSPECTION_FILTERS_VERIFIED.json",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "a7062d3651c366d13ed0050a1b4d95f341f9a518e98b4e11d5f63996501c23b4"
+    },
+    {
+      "bytes": 2146,
+      "export_sha256": "e0aa37bd2bf9455920cca9448dc9a1bb0d1b31264325b7e6bc6cb6a61fab4b02",
+      "path": "inspect_additional_tests.py",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "e0aa37bd2bf9455920cca9448dc9a1bb0d1b31264325b7e6bc6cb6a61fab4b02"
+    },
+    {
+      "bytes": 2973,
+      "export_sha256": "bae5b2ff316f89a78ce444506c7167ba8b406c1c6c2569bfaa300142ea5dce68",
+      "path": "inspection_verify_worker.py",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "bae5b2ff316f89a78ce444506c7167ba8b406c1c6c2569bfaa300142ea5dce68"
+    },
+    {
+      "bytes": 2888,
+      "export_sha256": "f2585526f0c40b020e0c4aec402f63d01fcdbcccc22c661f188f0ba5589074fe",
+      "path": "score_reasons_worker.py",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "f2585526f0c40b020e0c4aec402f63d01fcdbcccc22c661f188f0ba5589074fe"
+    },
+    {
+      "bytes": 1016,
+      "export_sha256": "3d8fdd8bbc9d1a466a1801a957651cca62b885ab1c31b24b5e436d574b4e8df6",
+      "path": "test_score_reasons.py",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "3d8fdd8bbc9d1a466a1801a957651cca62b885ab1c31b24b5e436d574b4e8df6"
+    },
+    {
+      "bytes": 877461,
+      "export_sha256": "3842b20c4b569d6b3931c58f5b2a7de0f58c45c2b08a84325b5bbaea874cc277",
+      "path": "missing_score_reasons.json",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "3842b20c4b569d6b3931c58f5b2a7de0f58c45c2b08a84325b5bbaea874cc277"
+    },
+    {
+      "bytes": 1722,
+      "export_sha256": "3c7c0d00a4a58f154e9516517f9bf1a89f185bb95d565115c5219ef7d779dc4f",
+      "path": "guarded.py",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "3c7c0d00a4a58f154e9516517f9bf1a89f185bb95d565115c5219ef7d779dc4f"
+    },
+    {
+      "bytes": 5827,
+      "export_sha256": "7b29c98c2d4db66511d3b540c1bee19ebae0f77e2f3d7069852d111b7d0fd211",
+      "path": "archive_addendum_worker.py",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "7b29c98c2d4db66511d3b540c1bee19ebae0f77e2f3d7069852d111b7d0fd211"
+    },
+    {
+      "bytes": 1317,
+      "export_sha256": "0202ce9c4652690d24a26df6737afc68e60b168e3bd745e654fa4b112edf0486",
+      "path": "ARCHIVE_ADDENDUM_V2_VERIFIED.json",
+      "sanitization": "none; reviewed aggregate or code",
+      "source_sha256": "0202ce9c4652690d24a26df6737afc68e60b168e3bd745e654fa4b112edf0486"
+    }
+  ],
+  "manifest_counted_separately": true,
+  "status": "verified_progress_acceptance_pending"
+}
