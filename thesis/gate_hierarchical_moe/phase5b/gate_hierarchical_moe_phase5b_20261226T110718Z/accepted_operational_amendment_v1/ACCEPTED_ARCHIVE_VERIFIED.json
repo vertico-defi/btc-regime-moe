@@ -1,0 +1,64 @@
+{
+  "amended_thesis": {
+    "overfull_boxes": "none",
+    "pdf_bytes": 77787,
+    "shell_escape": "disabled",
+    "status": "pass_amended_thesis_recompile"
+  },
+  "archive_sha256": "2391865201045ffaf57d8dc7888a600f411e3b45fcef396888158023aa664d31",
+  "baseline": {
+    "annual_accounts": 126,
+    "contrasts": 11,
+    "daily_returns": 46032,
+    "draws_per_interval": 5000,
+    "fault_injections": "rejected",
+    "intervals": 33,
+    "latex": "rebuilt",
+    "limits": "No raw quotes, models or individual ledgers are included; replay and feature generation cannot be independently reconstructed from this compact archive.",
+    "linked_accounts": 42,
+    "status": "pass_independent_offline_review"
+  },
+  "bytes": 3411187,
+  "crc": "pass",
+  "design_sha256": "d38fd35d64f9e1beaf01cb034f46d9623a766306d51098bb3b2966f9525a6e06",
+  "limits": "Original pre-freeze inspection requirement was not satisfied; inspection-only deviation expressly accepted. Archive excludes raw observations, models and individual records.",
+  "manifest": "pass",
+  "matches": {
+    "cells": 9,
+    "comparisons": 90,
+    "injected_match_fault": "rejected",
+    "limits": "Aggregate counts only; private entry times and occupancy traces are not portable.",
+    "status": "pass_independent_match_sufficient"
+  },
+  "members": 189,
+  "network_isolation": "bwrap-unshare-all",
+  "operational": {
+    "original_prefreeze_requirement": "not satisfied; deviation explicitly accepted",
+    "private_evidence_limit": "Individual account records are not included.",
+    "status": "pass_portable_operational_amendment",
+    "supported_entry_point": "bash amendments/diagnostic_v1/inspect.sh"
+  },
+  "original_archive_sha256": "85c17340c565ba71a1238bf7e882d97b6821f1800da9f00f6b68fcff6c6da791",
+  "project_mount": "absent",
+  "safe_paths": "pass",
+  "score_reasons": {
+    "annual_accounts": 126,
+    "injected_reason_fault": "rejected",
+    "scoring_records": 756,
+    "status": "pass_independent_missing_score_reasons"
+  },
+  "status": "pass_independent_accepted_archive",
+  "support": {
+    "cells": 9,
+    "injected_support_fault": "rejected",
+    "state_activation_support_records": 1134,
+    "status": "pass_independent_support_reconstruction",
+    "subsets_per_cell": 3
+  },
+  "thesis": {
+    "overfull_boxes": "none",
+    "pdf_bytes": 44464,
+    "shell_escape": "disabled",
+    "status": "pass_additive_thesis_recompile"
+  }
+}

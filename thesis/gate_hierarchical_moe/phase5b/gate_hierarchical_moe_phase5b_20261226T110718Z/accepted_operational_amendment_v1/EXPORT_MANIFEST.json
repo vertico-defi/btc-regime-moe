@@ -1,0 +1,150 @@
+{
+  "design_sha256": "d38fd35d64f9e1beaf01cb034f46d9623a766306d51098bb3b2966f9525a6e06",
+  "excluded": [
+    "private inspection output",
+    "data",
+    "checkpoints",
+    "credentials",
+    "archives",
+    "individual trading records",
+    "PDFs",
+    "operational logs"
+  ],
+  "files": [
+    {
+      "bytes": 2156,
+      "export_sha256": "8541cc83d79e131642a8429e85c949ae613c470d51b2dd5d4234b2bc4ce194f5",
+      "path": "OPERATIONAL_AMENDMENT_PROPOSAL.md",
+      "sanitization": "none; reviewed code, thesis source or aggregate receipt",
+      "source_sha256": "8541cc83d79e131642a8429e85c949ae613c470d51b2dd5d4234b2bc4ce194f5"
+    },
+    {
+      "bytes": 1366,
+      "export_sha256": "8c9567bde442950ab14ec263b7166cc0655e4e1deec056d739fd0dc09b9e09e7",
+      "path": "OPERATIONAL_AMENDMENT_ACCEPTED.json",
+      "sanitization": "none; reviewed code, thesis source or aggregate receipt",
+      "source_sha256": "8c9567bde442950ab14ec263b7166cc0655e4e1deec056d739fd0dc09b9e09e7"
+    },
+    {
+      "bytes": 564,
+      "export_sha256": "b86b565dfd92603f3b8527dfd9ffb3348b8402707a3e30ec5693a76d76d3658e",
+      "path": "INSPECTION_ADDENDUM_VERIFIED.json",
+      "sanitization": "none; reviewed code, thesis source or aggregate receipt",
+      "source_sha256": "b86b565dfd92603f3b8527dfd9ffb3348b8402707a3e30ec5693a76d76d3658e"
+    },
+    {
+      "bytes": 456,
+      "export_sha256": "a7062d3651c366d13ed0050a1b4d95f341f9a518e98b4e11d5f63996501c23b4",
+      "path": "INSPECTION_FILTERS_VERIFIED.json",
+      "sanitization": "none; reviewed code, thesis source or aggregate receipt",
+      "source_sha256": "a7062d3651c366d13ed0050a1b4d95f341f9a518e98b4e11d5f63996501c23b4"
+    },
+    {
+      "bytes": 1034,
+      "export_sha256": "1d3a0ae03a596fbaab593bb78905929ad49036cd90fb43f3a40346831d564d0c",
+      "path": "ACCEPTED_THESIS_VERIFIED.json",
+      "sanitization": "none; reviewed code, thesis source or aggregate receipt",
+      "source_sha256": "1d3a0ae03a596fbaab593bb78905929ad49036cd90fb43f3a40346831d564d0c"
+    },
+    {
+      "bytes": 2894,
+      "export_sha256": "ee7d5d22a4c06075daaa3bc3fc77114c935382f9d0882f33b5743241403d5194",
+      "path": "PREPUBLICATION_AUDIT.json",
+      "sanitization": "none; reviewed code, thesis source or aggregate receipt",
+      "source_sha256": "ee7d5d22a4c06075daaa3bc3fc77114c935382f9d0882f33b5743241403d5194"
+    },
+    {
+      "bytes": 2400,
+      "export_sha256": "347b0ef49e9c2ec6a39f9e41c076c7c5157924573292fc9fba5032ac53914572",
+      "path": "ACCEPTED_ARCHIVE_VERIFIED.json",
+      "sanitization": "none; reviewed code, thesis source or aggregate receipt",
+      "source_sha256": "347b0ef49e9c2ec6a39f9e41c076c7c5157924573292fc9fba5032ac53914572"
+    },
+    {
+      "bytes": 989,
+      "export_sha256": "9ce9bb30a6f40991ccd47aa253c6af5d9f0f08a6ddf52e29d52bb171c88958bf",
+      "path": "acceptance_guard.py",
+      "sanitization": "none; reviewed code, thesis source or aggregate receipt",
+      "source_sha256": "9ce9bb30a6f40991ccd47aa253c6af5d9f0f08a6ddf52e29d52bb171c88958bf"
+    },
+    {
+      "bytes": 1389,
+      "export_sha256": "5d72133377251e95813a929420d67ee09534b7c20912786e78edfeb05f52b4b8",
+      "path": "test_acceptance_guard.py",
+      "sanitization": "none; reviewed code, thesis source or aggregate receipt",
+      "source_sha256": "5d72133377251e95813a929420d67ee09534b7c20912786e78edfeb05f52b4b8"
+    },
+    {
+      "bytes": 5193,
+      "export_sha256": "cbaf5132ae34a6ce3a55e7a0f2a46e61159eda40309c93ca0322ad187d644443",
+      "path": "accepted_audit_worker.py",
+      "sanitization": "none; reviewed code, thesis source or aggregate receipt",
+      "source_sha256": "cbaf5132ae34a6ce3a55e7a0f2a46e61159eda40309c93ca0322ad187d644443"
+    },
+    {
+      "bytes": 4731,
+      "export_sha256": "09c62e43423dcf6b5e92cf5df4d6d59d55ff0919b0936d4ae6ab890313fd3bad",
+      "path": "prepare_accepted_worker.py",
+      "sanitization": "none; reviewed code, thesis source or aggregate receipt",
+      "source_sha256": "09c62e43423dcf6b5e92cf5df4d6d59d55ff0919b0936d4ae6ab890313fd3bad"
+    },
+    {
+      "bytes": 8049,
+      "export_sha256": "5e93b243fc647e255eea513573411bf7ff8de0685351be122353f68435cf15e2",
+      "path": "archive_accepted_worker.py",
+      "sanitization": "none; reviewed code, thesis source or aggregate receipt",
+      "source_sha256": "5e93b243fc647e255eea513573411bf7ff8de0685351be122353f68435cf15e2"
+    },
+    {
+      "bytes": 2474,
+      "export_sha256": "80713d8ee1c29a8037462fbe54888671c4682b8f8f7973036ca8f74da1312e6e",
+      "path": "offline_operational_verify.py",
+      "sanitization": "none; reviewed code, thesis source or aggregate receipt",
+      "source_sha256": "80713d8ee1c29a8037462fbe54888671c4682b8f8f7973036ca8f74da1312e6e"
+    },
+    {
+      "bytes": 1463,
+      "export_sha256": "bad0f07f3a584dd6b5c4cc75db9f7fa8523c603e86a39868020dc31220b7da9d",
+      "path": "offline_accepted_thesis_verify.py",
+      "sanitization": "none; reviewed code, thesis source or aggregate receipt",
+      "source_sha256": "bad0f07f3a584dd6b5c4cc75db9f7fa8523c603e86a39868020dc31220b7da9d"
+    },
+    {
+      "bytes": 621,
+      "export_sha256": "c3888b811ce216e4fd9de180889bb9305b63048c0c3cb70a208cfc87be566525",
+      "path": "accepted_thesis/OPERATIONAL_REPORT.md",
+      "sanitization": "none; reviewed code, thesis source or aggregate receipt",
+      "source_sha256": "c3888b811ce216e4fd9de180889bb9305b63048c0c3cb70a208cfc87be566525"
+    },
+    {
+      "bytes": 233,
+      "export_sha256": "b34e6d155effe289d2373bf4bf5f3a1c0fc7c8c713dd6cec3af27a0b7c3a42a1",
+      "path": "accepted_thesis/main.tex",
+      "sanitization": "none; reviewed code, thesis source or aggregate receipt",
+      "source_sha256": "b34e6d155effe289d2373bf4bf5f3a1c0fc7c8c713dd6cec3af27a0b7c3a42a1"
+    },
+    {
+      "bytes": 2104,
+      "export_sha256": "79a1c7fb931aaa656fe0176658c084d899b2c3c2c0d969681d3753c6157f71ee",
+      "path": "accepted_thesis/phase5b.tex",
+      "sanitization": "none; reviewed code, thesis source or aggregate receipt",
+      "source_sha256": "79a1c7fb931aaa656fe0176658c084d899b2c3c2c0d969681d3753c6157f71ee"
+    },
+    {
+      "bytes": 1024,
+      "export_sha256": "300d2cb0e9acd162a744cc904350b5bfa8e862350adbb8d86546e2d2d3a48863",
+      "path": "accepted_thesis/diagnostic_addendum.tex",
+      "sanitization": "none; reviewed code, thesis source or aggregate receipt",
+      "source_sha256": "300d2cb0e9acd162a744cc904350b5bfa8e862350adbb8d86546e2d2d3a48863"
+    },
+    {
+      "bytes": 735,
+      "export_sha256": "ed3daeadb03f6e63c1b5bf7de881db59121706d6022072b18b901d00c381642d",
+      "path": "accepted_thesis/operational_deviation.tex",
+      "sanitization": "none; reviewed code, thesis source or aggregate receipt",
+      "source_sha256": "ed3daeadb03f6e63c1b5bf7de881db59121706d6022072b18b901d00c381642d"
+    }
+  ],
+  "manifest_counted_separately": true,
+  "status": "inspection_deviation_accepted_final_verification_pending"
+}

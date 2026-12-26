@@ -1,0 +1,16 @@
+{
+  "approval_sha256": "8c9567bde442950ab14ec263b7166cc0655e4e1deec056d739fd0dc09b9e09e7",
+  "design_sha256": "d38fd35d64f9e1beaf01cb034f46d9623a766306d51098bb3b2966f9525a6e06",
+  "files": {
+    "OPERATIONAL_REPORT.md": "c3888b811ce216e4fd9de180889bb9305b63048c0c3cb70a208cfc87be566525",
+    "diagnostic_addendum.tex": "300d2cb0e9acd162a744cc904350b5bfa8e862350adbb8d86546e2d2d3a48863",
+    "main.tex": "b34e6d155effe289d2373bf4bf5f3a1c0fc7c8c713dd6cec3af27a0b7c3a42a1",
+    "operational_deviation.tex": "ed3daeadb03f6e63c1b5bf7de881db59121706d6022072b18b901d00c381642d",
+    "phase5b.tex": "79a1c7fb931aaa656fe0176658c084d899b2c3c2c0d969681d3753c6157f71ee",
+    "phase5b_amended.pdf": "7258f5dff90d06a1f1d67ce6e4ef0d05187b35dbf0e10f38b44b530525e88246"
+  },
+  "inspection_evidence_sha256": "b86b565dfd92603f3b8527dfd9ffb3348b8402707a3e30ec5693a76d76d3658e",
+  "original_prefreeze_requirement": "not satisfied; inspection-only deviation explicitly accepted",
+  "shell_escape": "disabled",
+  "status": "pass_additive_accepted_thesis"
+}

@@ -1,0 +1,41 @@
+{
+  "approval_sha256": "8c9567bde442950ab14ec263b7166cc0655e4e1deec056d739fd0dc09b9e09e7",
+  "counts": {
+    "allocation_fits": 6,
+    "annual_accounts": 126,
+    "calibrations": 36,
+    "contrasts": 11,
+    "daily_return_observations": 46032,
+    "expert_fits": 18,
+    "inherited_annual_accounts": 18,
+    "intervals": 33,
+    "linked_accounts": 42,
+    "new_annual_accounts": 108
+  },
+  "design_sha256": "d38fd35d64f9e1beaf01cb034f46d9623a766306d51098bb3b2966f9525a6e06",
+  "evidence_sha256": {
+    "GITHUB_VERIFIED.json": "70d95e10f8eb5fd476866be61ef74e97e4b03f948f3e78d3328ed6352d6532b7",
+    "SCIENCE_COMPLETE.json": "78931e3246308c839a6a459fdbf6bace842a9463be569210a87b121b9c319682",
+    "amendments/diagnostic_v1/ACCEPTED_THESIS_VERIFIED.json": "1d3a0ae03a596fbaab593bb78905929ad49036cd90fb43f3a40346831d564d0c",
+    "amendments/diagnostic_v1/ARCHIVE_ADDENDUM_V6_VERIFIED.json": "0e14e05e4470ebb1085c75285cef73c69248dcf691abadc1b63976a39b8a1fe8",
+    "amendments/diagnostic_v1/INSPECTION_ADDENDUM_VERIFIED.json": "b86b565dfd92603f3b8527dfd9ffb3348b8402707a3e30ec5693a76d76d3658e",
+    "amendments/diagnostic_v1/INSPECTION_FILTERS_VERIFIED.json": "a7062d3651c366d13ed0050a1b4d95f341f9a518e98b4e11d5f63996501c23b4",
+    "amendments/diagnostic_v1/SELECTION_ADDENDUM_V2_VERIFIED.json": "46113660f6aa0cdd8b6406267cfb9b45b84bc23e5f7c68d52db9258105263d29",
+    "amendments/diagnostic_v1/SUPPORT_OFFLINE_VERIFIED.json": "8fdcfb844bce03933c9a3af347947d4d146443b84d32242f71429aecc45986f8",
+    "pilot/INTEGRATED_VERIFIED.json": "cf89c207ac07cc69c5f36f07a69ff674123e04f2e577392dc4e18bcbde14bcea",
+    "pilot/RECOVERY_VERIFIED.json": "0f46dd889bdf36067cf1fde1f764e571b5714919565ab28c2696d29b645f739c",
+    "receipts/AUTHENTICATED.json": "3532c71e6a15cebb9bb225c2ff2e5beb640d6626db8a4939a948c349ce136d86",
+    "receipts/annual/ALL_VERIFIED.json": "0d898dcbbff3205ddbc74ebb58221fd69df4e59555f7dd37fa560ea5c481b78d",
+    "receipts/feature_audit.json": "9977ba0066811f94236d3920e3ee2c3c68b7222502a5d9d7165bbe7f0bd0b62a",
+    "receipts/label_audit.json": "c12ff24f9c5be3453093f64dc1f4615091b1589711bc706d72880eaedf24115c",
+    "receipts/legacy_accounts.json": "74b285f66b7437e5f4853c9696ba362b20ea6261e4c1fe8d1819e251356a1ce2",
+    "receipts/parent_preflight.json": "09a184418730d33c7ce35e5eae79ce057656c633e6483c87129b5b29e4d630d9",
+    "receipts/rehearsal.json": "759b5f684ae24de0a8230093e8f2dee9ee3ed4c628fb67e6f2bbf2c9c7f184b8",
+    "receipts/tests/RESULT.json": "29a5eac54de6ecfe5e1eb795b8b0dc2fe2c1af3961291705e986864bee0c6699"
+  },
+  "original_prefreeze_requirement": "not satisfied; inspection-only deviation accepted",
+  "original_reverification_log_sha256": "c8217fc5cff5b796f54a9e1913933d93b5562e525ab48f716568528cf18c4b31",
+  "remaining": "Final amended archive and remote publication verification",
+  "scientific_file_count": 361,
+  "status": "pass_prepublication_amended_evidence_audit"
+}

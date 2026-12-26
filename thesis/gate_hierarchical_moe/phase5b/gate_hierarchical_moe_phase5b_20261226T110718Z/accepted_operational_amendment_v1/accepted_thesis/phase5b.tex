@@ -1,0 +1,23 @@
+\section{Economically differentiated directional experts}
+The six experts represent trend continuation, mean reversion, momentum exhaustion, volatility breakout, book pressure and liquidity recovery. Each constrained gain is fitted chronologically; inactive signals retain probability $0.5$. Fixed mixtures, learned constant allocations, an active-only mixture, two inherited controls and an advance selected expert are evaluated under the original $p20$ trading screen and zero costs.
+\begin{table}[htbp]\centering\small\begin{tabular}{lrrrr}\hline
+Policy & Gross return & Sharpe & Max. drawdown & Turnover \\ \hline
+E1 & -0.2234 & -0.4234 & 0.4090 & 13672.0000 \\
+E2 & 0.0000 & undefined & 0.0000 & 0.0000 \\
+E3 & 0.0000 & undefined & 0.0000 & 0.0000 \\
+E4 & 0.2916 & 0.6578 & 0.1353 & 10048.6667 \\
+E5 & 0.0000 & undefined & 0.0000 & 0.0000 \\
+E6 & 0.0000 & undefined & 0.0000 & 0.0000 \\
+F4 & 0.0163 & 0.1032 & 0.1869 & 5627.3333 \\
+Z6 & 0.0164 & 0.1105 & 0.1322 & 2085.3333 \\
+F6 & 0.1291 & 0.5825 & 0.1184 & 2049.3333 \\
+K4 & -0.0528 & -0.0302 & 0.2901 & 13198.0000 \\
+K6 & -0.1448 & -0.2448 & 0.3394 & 13045.3333 \\
+ACT6 & 0.0662 & 0.2285 & 0.2117 & 8502.6667 \\
+OP & 0.2445 & 0.4374 & 0.2680 & 27258.0000 \\
+OL & 0.3595 & 0.5586 & 0.2186 & 28098.0000 \\
+S & -0.2234 & -0.4234 & 0.4090 & 13672.0000 \\
+\hline\end{tabular}\caption{Equally weighted means of the three linked seed paths. Undefined Sharpe values are not replaced by zero.}\end{table}
+The primary paired K6 minus S Sharpe contrast is 0.1786, with seven-day 95\% interval [-0.0821, 0.4413] based on 5000 finite draws out of 5000. The supplementary K6 minus S raw conditional log-loss contrast is -0.0012.
+\begin{figure}[htbp]\centering\includegraphics[width=.9\linewidth]{../figures/sharpe_intervals.pdf}\caption{Registered paired Sharpe contrasts with pointwise seven-day intervals.}\end{figure}
+The experiment is retrospective and conditional on fitted models and shared historical dates. Its gross midpoint results do not include fees, funding or slippage. Unsupported regimes, undefined ratios and neutral predictions are retained.

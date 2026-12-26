@@ -1,0 +1,15 @@
+{
+  "approval_scope": "Exclusively the documented Phase 5B historical inspection launcher and pre-freeze inspection-testing timing deviation. Accept the separately guarded inspection launcher as supported entry point.",
+  "approval_text": "I explicitly approve and accept the documented Phase 5B operational deviation concerning the historical inspection launcher and its pre-freeze testing requirement.",
+  "approved_by": "user in conversation",
+  "evidence_sha256": "b86b565dfd92603f3b8527dfd9ffb3348b8402707a3e30ec5693a76d76d3658e",
+  "filters_evidence_sha256": "a7062d3651c366d13ed0050a1b4d95f341f9a518e98b4e11d5f63996501c23b4",
+  "frozen_code_manifest_sha256": "f28363766603e538b4190d4641e9b09f15900ce9dae98cec5317e7943b97b3b5",
+  "frozen_design_sha256": "d38fd35d64f9e1beaf01cb034f46d9623a766306d51098bb3b2966f9525a6e06",
+  "original_launcher_sha256": "c8055fdfce01fea85f6643bbe2997b60bfe127cc82f3f544f1eb15a3263fad65",
+  "proposal_sha256": "8541cc83d79e131642a8429e85c949ae613c470d51b2dd5d4234b2bc4ce194f5",
+  "recorded_utc": "2026-12-26T16:42:46.051552+00:00",
+  "scope_limit": "No scientific design, data, model, trading, statistical or other protocol deviations are approved. The original pre-freeze test requirement was not satisfied.",
+  "status": "accepted_operational_deviation",
+  "supported_entry_point": "bash amendments/diagnostic_v1/inspect.sh"
+}
