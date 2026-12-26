@@ -1,0 +1,46 @@
+{
+  "archive_sha256": "aab76542eaef584558e41df0584a7b59c522a197c0c07f47daf2b298ed445d39",
+  "baseline": {
+    "annual_accounts": 126,
+    "contrasts": 11,
+    "daily_returns": 46032,
+    "draws_per_interval": 5000,
+    "fault_injections": "rejected",
+    "intervals": 33,
+    "latex": "rebuilt",
+    "limits": "No raw quotes, models or individual ledgers are included; replay and feature generation cannot be independently reconstructed from this compact archive.",
+    "linked_accounts": 42,
+    "status": "pass_independent_offline_review"
+  },
+  "bytes": 3316373,
+  "crc": "pass",
+  "design_sha256": "d38fd35d64f9e1beaf01cb034f46d9623a766306d51098bb3b2966f9525a6e06",
+  "limits": "The original production inspection launcher remains broken; operational amendment and full protocol acceptance remain pending.",
+  "manifest": "pass",
+  "matches": {
+    "cells": 9,
+    "comparisons": 90,
+    "injected_match_fault": "rejected",
+    "limits": "Aggregate counts only; private entry times and occupancy traces are not portable.",
+    "status": "pass_independent_match_sufficient"
+  },
+  "members": 174,
+  "network_isolation": "bwrap-unshare-all",
+  "original_archive_sha256": "85c17340c565ba71a1238bf7e882d97b6821f1800da9f00f6b68fcff6c6da791",
+  "project_mount": "absent",
+  "safe_paths": "pass",
+  "status": "pass_additive_archive_checks_acceptance_pending",
+  "support": {
+    "cells": 9,
+    "injected_support_fault": "rejected",
+    "state_activation_support_records": 1134,
+    "status": "pass_independent_support_reconstruction",
+    "subsets_per_cell": 3
+  },
+  "thesis": {
+    "overfull_boxes": "none",
+    "pdf_bytes": 44464,
+    "shell_escape": "disabled",
+    "status": "pass_additive_thesis_recompile"
+  }
+}
