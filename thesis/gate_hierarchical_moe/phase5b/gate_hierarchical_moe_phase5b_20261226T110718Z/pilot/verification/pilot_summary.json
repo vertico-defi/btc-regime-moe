@@ -1,0 +1,11 @@
+{
+  "corruption_rejected": true,
+  "interruption_recovery": {
+    "allocation": true,
+    "expert": true,
+    "replay": true
+  },
+  "pilot_days": 7,
+  "policies": 14,
+  "status": "verified_incomplete_experiment"
+}
