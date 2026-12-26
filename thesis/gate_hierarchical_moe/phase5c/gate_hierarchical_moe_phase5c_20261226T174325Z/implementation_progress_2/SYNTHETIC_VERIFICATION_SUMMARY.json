@@ -1,0 +1,11 @@
+{
+  "bytecode_incident_approval_pending": true,
+  "independent_archive_verified": true,
+  "network_isolated_git_verified": true,
+  "note": "Source-bound synthetic checks only; see local authenticated receipts. No scientific results are represented.",
+  "production_completed": false,
+  "real_pilot_completed": false,
+  "scope": "synthetic_only",
+  "stage_count": 13,
+  "unit_tests_passed": 15
+}
