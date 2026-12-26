@@ -1,0 +1,8 @@
+{
+  "cause": "offline verifier addressed review/numeric/canonical.npz; archived path is numeric/canonical.npz",
+  "failed_archive_sha256": "4014eaec97d204f74f99aa461cecd00635ed4e9fe73430b3394ce8706d70b69d",
+  "original_artifacts_preserved": true,
+  "original_source_freeze_sha256": "019cdd08c6f90965fbcc616d06672761f8fd3822dcdeb675e0cb74f525af7e06",
+  "scientific_definition_changed": false,
+  "status": "documented_archive_verification_failure"
+}

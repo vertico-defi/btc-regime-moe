@@ -1,0 +1,13 @@
+{
+  "bytes": 1801755,
+  "crc": true,
+  "exact_manifest": true,
+  "members": 260,
+  "network_isolated": true,
+  "offline_verifiers": 10,
+  "prior_archive_sha256": "f2fbe7f7bf82e7f17dd4d17424a707d1bc316ef39f1b69c8932f5aa7ec1b05e6",
+  "sha256": "144ded3011ab92ed9e6647396ba7f3e15fee5cf26a965a126b6c411e3125ec89",
+  "source_freeze_sha256": "2409306e796fe2e9f628cabdf98e364ae53a26f7927e33bd3971090fe30d4e3e",
+  "status": "pass_correction_archive",
+  "under_10_MiB": true
+}

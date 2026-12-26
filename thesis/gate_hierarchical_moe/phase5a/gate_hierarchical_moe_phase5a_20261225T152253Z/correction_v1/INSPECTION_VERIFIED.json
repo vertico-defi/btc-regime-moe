@@ -1,0 +1,19 @@
+{
+  "amendment_sha256": "9b6995e9fcd79764f1f2cb9d32611cd8562b37a5c65b8cf85383789fb29c6055",
+  "authorization_protocol_sha256": "85b1780ce9410712d1240c912eaa537e71c0c871bd59874ba1acb859e21103d4",
+  "cases_sha256": "718fea79ee01d51766ea6a7ac643019e16a18120faec76f2e1240409122f9bad",
+  "comparison_sha256": "2cd1003edb126b34c6157533d3f8c48f2836be64ee60f3e006aa1dc98ba9477e",
+  "fixture_guard_alerts": [],
+  "fixture_guard_exit": 0,
+  "original_command": "unavailable",
+  "original_design_sha256": "54c2b5da917c6bd0b1be1d1ae61b229ebadfe2c595d1b8b99248bf7ffc402cd9",
+  "original_launcher_sha256": "d3a5e612e79979c550022cc43a5a6f108bc17f7f6f3b9113825df7eed3ef3b82",
+  "original_science_files": 402,
+  "original_source_files": 88,
+  "publication": "pending",
+  "status": "pass_operational_inspection_amendment_local",
+  "supported_command": "bash inspection/inspect.sh",
+  "tamper_test_sha256": "5b9339cb69d4e4bbf6457565e31b1e51d4bc1446c229fb44ed846a5c6f51408a",
+  "timestamps_sha256": "167ea10639ff5c8ccb5debda1fa1052787645d2c4c6b4483e00648b0edb74129",
+  "utc": "2026-12-26T10:24:20.138342+00:00"
+}

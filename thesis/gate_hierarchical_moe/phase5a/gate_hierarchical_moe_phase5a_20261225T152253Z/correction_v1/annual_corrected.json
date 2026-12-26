@@ -1,0 +1,158 @@
+{
+  "ranking_changes": [
+    {
+      "condition": "X1H",
+      "corrected_higher": "N",
+      "published_higher": "A",
+      "year": 2023
+    },
+    {
+      "condition": "X1H",
+      "corrected_higher": "A",
+      "published_higher": "N",
+      "year": 2024
+    },
+    {
+      "condition": "X1",
+      "corrected_higher": "A",
+      "published_higher": "N",
+      "year": 2025
+    }
+  ],
+  "rows": [
+    {
+      "arm": "A",
+      "condition": "X1",
+      "delta_percentage_points": 2.0218461773075393,
+      "gross_return": 0.03204328161163396,
+      "max_drawdown": 0.16165355129202463,
+      "published_gross_return": 0.011824819838558561,
+      "sharpe": 0.23977484969877652,
+      "turnover": 7876.0,
+      "year": 2023
+    },
+    {
+      "arm": "N",
+      "condition": "X1",
+      "delta_percentage_points": 0.6153756505027647,
+      "gross_return": 0.01270837650738468,
+      "max_drawdown": 0.18356146053972747,
+      "published_gross_return": 0.006554620002357033,
+      "sharpe": 0.1546598699494427,
+      "turnover": 7932.888888888889,
+      "year": 2023
+    },
+    {
+      "arm": "A",
+      "condition": "X1H",
+      "delta_percentage_points": -1.4592899549879972,
+      "gross_return": 0.005276923181522298,
+      "max_drawdown": 0.1708993413113579,
+      "published_gross_return": 0.01986982273140227,
+      "sharpe": 0.10284228405173518,
+      "turnover": 7924.0,
+      "year": 2023
+    },
+    {
+      "arm": "N",
+      "condition": "X1H",
+      "delta_percentage_points": 1.642381605447464,
+      "gross_return": 0.01447798199529957,
+      "max_drawdown": 0.1698897440416406,
+      "published_gross_return": -0.0019458340591750705,
+      "sharpe": 0.16186790558746036,
+      "turnover": 7909.333333333333,
+      "year": 2023
+    },
+    {
+      "arm": "A",
+      "condition": "X1",
+      "delta_percentage_points": 0.16466593822599407,
+      "gross_return": 0.5259941685538602,
+      "max_drawdown": 0.15394255354871522,
+      "published_gross_return": 0.5243475091716002,
+      "sharpe": 1.8288795069845745,
+      "turnover": 9988.0,
+      "year": 2024
+    },
+    {
+      "arm": "N",
+      "condition": "X1",
+      "delta_percentage_points": 1.1309417219691253,
+      "gross_return": 0.5194473011077461,
+      "max_drawdown": 0.16133288614835317,
+      "published_gross_return": 0.5081378838880548,
+      "sharpe": 1.812171590829582,
+      "turnover": 9977.777777777777,
+      "year": 2024
+    },
+    {
+      "arm": "A",
+      "condition": "X1H",
+      "delta_percentage_points": 3.5253979551647108,
+      "gross_return": 0.5424002916703625,
+      "max_drawdown": 0.14681124442449978,
+      "published_gross_return": 0.5071463121187154,
+      "sharpe": 1.8637622858294047,
+      "turnover": 9991.555555555555,
+      "year": 2024
+    },
+    {
+      "arm": "N",
+      "condition": "X1H",
+      "delta_percentage_points": -0.9444758052622237,
+      "gross_return": 0.5204992680148661,
+      "max_drawdown": 0.16940805877810053,
+      "published_gross_return": 0.5299440260674884,
+      "sharpe": 1.8165103800711913,
+      "turnover": 9984.0,
+      "year": 2024
+    },
+    {
+      "arm": "A",
+      "condition": "X1",
+      "delta_percentage_points": 2.14968812663755,
+      "gross_return": -0.12026785104042384,
+      "max_drawdown": 0.23358236971970994,
+      "published_gross_return": -0.14176473230679934,
+      "sharpe": -0.4510729488056996,
+      "turnover": 9458.0,
+      "year": 2025
+    },
+    {
+      "arm": "N",
+      "condition": "X1",
+      "delta_percentage_points": -3.8815363779849927,
+      "gross_return": -0.17846462915048356,
+      "max_drawdown": 0.27039933792361254,
+      "published_gross_return": -0.13964926537063363,
+      "sharpe": -0.7377851680688546,
+      "turnover": 9436.0,
+      "year": 2025
+    },
+    {
+      "arm": "A",
+      "condition": "X1H",
+      "delta_percentage_points": 0.9600698922532069,
+      "gross_return": -0.13717594872970798,
+      "max_drawdown": 0.24166384162190402,
+      "published_gross_return": -0.14677664765224005,
+      "sharpe": -0.531947342931511,
+      "turnover": 9453.777777777777,
+      "year": 2025
+    },
+    {
+      "arm": "N",
+      "condition": "X1H",
+      "delta_percentage_points": -0.7294728813137974,
+      "gross_return": -0.17167363019449544,
+      "max_drawdown": 0.265455347959105,
+      "published_gross_return": -0.16437890138135747,
+      "sharpe": -0.7088932509176726,
+      "turnover": 9438.0,
+      "year": 2025
+    }
+  ],
+  "schema": "phase5a-annual-correction-v1",
+  "source_verification_sha256": "f8e3dcd0ab84d8d640cc281d297404c8e6459a526cc93a54ae6ec17f42cad9ab"
+}

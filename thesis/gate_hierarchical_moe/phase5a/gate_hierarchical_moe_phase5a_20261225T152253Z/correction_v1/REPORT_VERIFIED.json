@@ -1,0 +1,35 @@
+{
+  "files": {
+    "CORRECTION.md": "661246971e9b13bc9c9023c68dfde3d3d00c8f88976f45b5fda8bd6f0af00a71",
+    "annual_corrected.csv": "c30432aa39a9d03bce9fadfbe5e4299d98f46329c805a949f89479e8208b509f",
+    "annual_corrected.json": "cf0a44cb69486eb29d50ebb0bd2d31e66f0bc6102f548df8fe793fdb31516798",
+    "annual_correction.tex": "1205869ae434a299599ca661ea277228b9d7d07409a7a02994f1abab7f4eb354",
+    "standalone.pdf": "0c79e48311e5e138902e0ec6546eed17368f4b1a9286193464879d64c13391b2",
+    "standalone.tex": "93e9d38e325371ea8f378bdc74af0e49c470b706a068f8e421a28efd147c679e"
+  },
+  "layout_warnings": false,
+  "pdf_no_shell_escape": true,
+  "rank_changes": [
+    {
+      "condition": "X1H",
+      "corrected_higher": "N",
+      "published_higher": "A",
+      "year": 2023
+    },
+    {
+      "condition": "X1H",
+      "corrected_higher": "A",
+      "published_higher": "N",
+      "year": 2024
+    },
+    {
+      "condition": "X1",
+      "corrected_higher": "A",
+      "published_higher": "N",
+      "year": 2025
+    }
+  ],
+  "source_sha256": "f8e3dcd0ab84d8d640cc281d297404c8e6459a526cc93a54ae6ec17f42cad9ab",
+  "status": "pass_additive_correction_report",
+  "utc": "2026-12-26T10:17:45.996412+00:00"
+}

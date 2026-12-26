@@ -1,0 +1,23 @@
+{
+  "fields": [
+    "emissions",
+    "reset",
+    "posterior",
+    "expert_probabilities",
+    "breakout",
+    "matched_weights",
+    "matched_forecasts",
+    "account_state",
+    "decision",
+    "submitted_action",
+    "reachable_actions",
+    "fill_side",
+    "exit_reason",
+    "return"
+  ],
+  "original_launcher_modified": false,
+  "rows_checked": 15,
+  "scope": "authenticated pre-2026 saved artifacts; rows remain private",
+  "status": "pass_independent_inspection_record_comparison",
+  "unique_key_groups": 3
+}

@@ -1,0 +1,127 @@
+{
+  "annual_differences": [
+    {
+      "arm": "A",
+      "condition": "X1",
+      "corrected": 0.03204328161163396,
+      "delta_pp": 2.0218461773075393,
+      "published": 0.011824819838558561,
+      "year": 2023
+    },
+    {
+      "arm": "N",
+      "condition": "X1",
+      "corrected": 0.01270837650738468,
+      "delta_pp": 0.6153756505027647,
+      "published": 0.006554620002357033,
+      "year": 2023
+    },
+    {
+      "arm": "A",
+      "condition": "X1H",
+      "corrected": 0.005276923181522298,
+      "delta_pp": -1.4592899549879972,
+      "published": 0.01986982273140227,
+      "year": 2023
+    },
+    {
+      "arm": "N",
+      "condition": "X1H",
+      "corrected": 0.01447798199529957,
+      "delta_pp": 1.642381605447464,
+      "published": -0.0019458340591750705,
+      "year": 2023
+    },
+    {
+      "arm": "A",
+      "condition": "X1",
+      "corrected": 0.5259941685538602,
+      "delta_pp": 0.16466593822599407,
+      "published": 0.5243475091716002,
+      "year": 2024
+    },
+    {
+      "arm": "N",
+      "condition": "X1",
+      "corrected": 0.5194473011077461,
+      "delta_pp": 1.1309417219691253,
+      "published": 0.5081378838880548,
+      "year": 2024
+    },
+    {
+      "arm": "A",
+      "condition": "X1H",
+      "corrected": 0.5424002916703625,
+      "delta_pp": 3.5253979551647108,
+      "published": 0.5071463121187154,
+      "year": 2024
+    },
+    {
+      "arm": "N",
+      "condition": "X1H",
+      "corrected": 0.5204992680148661,
+      "delta_pp": -0.9444758052622237,
+      "published": 0.5299440260674884,
+      "year": 2024
+    },
+    {
+      "arm": "A",
+      "condition": "X1",
+      "corrected": -0.12026785104042384,
+      "delta_pp": 2.14968812663755,
+      "published": -0.14176473230679934,
+      "year": 2025
+    },
+    {
+      "arm": "N",
+      "condition": "X1",
+      "corrected": -0.17846462915048356,
+      "delta_pp": -3.8815363779849927,
+      "published": -0.13964926537063363,
+      "year": 2025
+    },
+    {
+      "arm": "A",
+      "condition": "X1H",
+      "corrected": -0.137175948729708,
+      "delta_pp": 0.9600698922532042,
+      "published": -0.14677664765224005,
+      "year": 2025
+    },
+    {
+      "arm": "N",
+      "condition": "X1H",
+      "corrected": -0.17167363019449544,
+      "delta_pp": -0.7294728813137974,
+      "published": -0.16437890138135747,
+      "year": 2025
+    }
+  ],
+  "canonical_bytes_identical_across_archives": true,
+  "correct_slice_shape": [
+    3,
+    3
+  ],
+  "faulty_slice_shape": [
+    3,
+    2
+  ],
+  "limitations": "Further independent accounting, bootstrap, inspection and publication checks are required.",
+  "max_terminal_abs_error": 7.993605777301127e-15,
+  "reproduced_faulty_annual_means": 12,
+  "source_hashes": {
+    "DESIGN_FROZEN.json": "54c2b5da917c6bd0b1be1d1ae61b229ebadfe2c595d1b8b99248bf7ffc402cd9",
+    "PROTOCOL_CORRECTION.md": "85b1780ce9410712d1240c912eaa537e71c0c871bd59874ba1acb859e21103d4",
+    "phase5a_regime_gate_review_small.zip": "87f56a28a6a940cafff094e5ef2ec8213328c94f3bb2935e62388cbfef1f7820",
+    "phase5a_runner/src/report5a.py": "bf20a439d16f8f7173dc4a013e038c7a41355838575331d4cafa0692bab40c06",
+    "review/numeric/canonical.npz": "766b4501c80f55a7fcaf4db4af9de496614ce5e9b1399c16320787498e2c7944",
+    "review/tables/annual_metrics.json": "efb2db929b399af20246e366d8e6c8707afca124d796f6691c2be91cf9cb3313",
+    "synthesis_v2/review/phase5a_regime_gate_review_small.zip": "f2fbe7f7bf82e7f17dd4d17424a707d1bc316ef39f1b69c8932f5aa7ec1b05e6"
+  },
+  "status": "pass_diagnosis_only",
+  "terminal_wealth_cells_checked": 108,
+  "zip_member_counts": [
+    145,
+    225
+  ]
+}

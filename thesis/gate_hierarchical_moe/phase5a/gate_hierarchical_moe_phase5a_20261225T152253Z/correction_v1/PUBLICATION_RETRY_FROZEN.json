@@ -1,0 +1,13 @@
+{
+  "archive_sha256": "144ded3011ab92ed9e6647396ba7f3e15fee5cf26a965a126b6c411e3125ec89",
+  "files": {
+    "publication_retry.py": "47757ce007dbd8c62df62aae497f79f4f106b25a0c83482fa78a698bb2f97936",
+    "publication_retry_guard.py": "41e091c0eb93cc1c4d005da7f5169ae604b730260ee44a10b8678f217f9697d4"
+  },
+  "previous_allowlist_sha256": "168747dd2898ce78aebb9f548805e6b50369bc6b64712376c9f03afd0d621c61",
+  "reason": "Repository ignores *.csv; retain CSV in private archive and publish corrected JSON and Markdown without bypassing ignore rules.",
+  "science_repeated": false,
+  "scientific_source_freeze_sha256": "2409306e796fe2e9f628cabdf98e364ae53a26f7927e33bd3971090fe30d4e3e",
+  "status": "frozen_publication_only_retry",
+  "utc": "2026-12-26T10:31:08.248650+00:00"
+}

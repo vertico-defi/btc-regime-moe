@@ -1,0 +1,19 @@
+{
+  "cases": {
+    "exact_utc_lookup": "pass",
+    "inherited_crossed_blocked": "pass",
+    "inherited_diagonal_entry": "pass",
+    "reserved_date_rejected": "pass",
+    "x1h_abstention": "pass",
+    "x1h_blocked": "pass",
+    "x1h_entry_10": "pass"
+  },
+  "inspector_source_sha256": "1916a6c4b218f2345aa5b27e964b2f244925e382afd641f9a27b018a368c07fb",
+  "original_command_status": "unavailable: missing frozen inspect5a module",
+  "original_launcher_modified": false,
+  "original_science_files": 402,
+  "original_source_files": 88,
+  "scope": "pre-2026 private saved artifacts; no individual rows disclosed",
+  "status": "pass_guarded_inspection_cases",
+  "utc": "2026-12-26T10:21:58.321940+00:00"
+}
