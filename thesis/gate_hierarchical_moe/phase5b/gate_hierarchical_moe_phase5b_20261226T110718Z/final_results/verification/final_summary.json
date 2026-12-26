@@ -1,0 +1,17 @@
+{
+  "archive_verification": "independent, isolated",
+  "counts": {
+    "allocation_fits": 6,
+    "annual_accounts": 126,
+    "calibrations": 36,
+    "contrasts": 11,
+    "daily_return_observations": 46032,
+    "expert_fits": 18,
+    "inherited_annual_accounts": 18,
+    "intervals": 33,
+    "linked_accounts": 42,
+    "new_annual_accounts": 108
+  },
+  "limitations": "No raw quotes, models or individual ledgers are included; replay and feature generation cannot be independently reconstructed from this compact archive.",
+  "status": "scientific_and_archive_verified"
+}

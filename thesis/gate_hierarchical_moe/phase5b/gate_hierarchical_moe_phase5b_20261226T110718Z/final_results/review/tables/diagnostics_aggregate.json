@@ -1,0 +1,1732 @@
+{
+  "folds": [
+    {
+      "expert_pairs": [
+        {
+          "action_disagreement": 0.2566199531541546,
+          "both_active": 4512,
+          "both_neutral": 7215,
+          "expert_i": 1,
+          "expert_j": 2,
+          "rows": 25189,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.2566199531541546,
+          "both_active": 2216,
+          "both_neutral": 9119,
+          "expert_i": 1,
+          "expert_j": 3,
+          "rows": 25189,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.20651871848822898,
+          "both_active": 4917,
+          "both_neutral": 8883,
+          "expert_i": 1,
+          "expert_j": 4,
+          "rows": 25189,
+          "simultaneous_errors": 1726
+        },
+        {
+          "action_disagreement": 0.2566199531541546,
+          "both_active": 15434,
+          "both_neutral": 54,
+          "expert_i": 1,
+          "expert_j": 5,
+          "rows": 25189,
+          "simultaneous_errors": 2986
+        },
+        {
+          "action_disagreement": 0.2566199531541546,
+          "both_active": 3115,
+          "both_neutral": 7530,
+          "expert_i": 1,
+          "expert_j": 6,
+          "rows": 25189,
+          "simultaneous_errors": 562
+        },
+        {
+          "action_disagreement": 0.0,
+          "both_active": 968,
+          "both_neutral": 16553,
+          "expert_i": 2,
+          "expert_j": 3,
+          "rows": 25189,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.09738377863353051,
+          "both_active": 957,
+          "both_neutral": 13605,
+          "expert_i": 2,
+          "expert_j": 4,
+          "rows": 25189,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.0,
+          "both_active": 6833,
+          "both_neutral": 135,
+          "expert_i": 2,
+          "expert_j": 5,
+          "rows": 25189,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.0,
+          "both_active": 1538,
+          "both_neutral": 14635,
+          "expert_i": 2,
+          "expert_j": 6,
+          "rows": 25189,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.09738377863353051,
+          "both_active": 499,
+          "both_neutral": 17347,
+          "expert_i": 3,
+          "expert_j": 4,
+          "rows": 25189,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.0,
+          "both_active": 2687,
+          "both_neutral": 189,
+          "expert_i": 3,
+          "expert_j": 5,
+          "rows": 25189,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.0,
+          "both_active": 577,
+          "both_neutral": 17874,
+          "expert_i": 3,
+          "expert_j": 6,
+          "rows": 25189,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.09738377863353051,
+          "both_active": 5594,
+          "both_neutral": 159,
+          "expert_i": 4,
+          "expert_j": 5,
+          "rows": 25189,
+          "simultaneous_errors": 1239
+        },
+        {
+          "action_disagreement": 0.09738377863353051,
+          "both_active": 1008,
+          "both_neutral": 15368,
+          "expert_i": 4,
+          "expert_j": 6,
+          "rows": 25189,
+          "simultaneous_errors": 216
+        },
+        {
+          "action_disagreement": 0.0,
+          "both_active": 5181,
+          "both_neutral": 195,
+          "expert_i": 5,
+          "expert_j": 6,
+          "rows": 25189,
+          "simultaneous_errors": 1640
+        }
+      ],
+      "fold": 1,
+      "matched_pairs": {
+        "SH01": {
+          "common_same_side": 5147,
+          "left_fills": 5147,
+          "left_only": 0,
+          "left_only_same_call_other_occupied": 0,
+          "right_fills": 5147,
+          "right_only": 0,
+          "right_only_same_call_other_occupied": 0,
+          "simultaneous_opposite": 0
+        },
+        "SH02": {
+          "common_same_side": 319,
+          "left_fills": 322,
+          "left_only": 3,
+          "left_only_same_call_other_occupied": 3,
+          "right_fills": 5147,
+          "right_only": 4828,
+          "right_only_same_call_other_occupied": 0,
+          "simultaneous_opposite": 0
+        },
+        "SH03": {
+          "common_same_side": 319,
+          "left_fills": 5147,
+          "left_only": 4828,
+          "left_only_same_call_other_occupied": 0,
+          "right_fills": 322,
+          "right_only": 3,
+          "right_only_same_call_other_occupied": 3,
+          "simultaneous_opposite": 0
+        },
+        "SH04": {
+          "common_same_side": 319,
+          "left_fills": 3354,
+          "left_only": 3035,
+          "left_only_same_call_other_occupied": 0,
+          "right_fills": 322,
+          "right_only": 3,
+          "right_only_same_call_other_occupied": 3,
+          "simultaneous_opposite": 0
+        },
+        "SH05": {
+          "common_same_side": 258,
+          "left_fills": 322,
+          "left_only": 64,
+          "left_only_same_call_other_occupied": 0,
+          "right_fills": 429,
+          "right_only": 171,
+          "right_only_same_call_other_occupied": 0,
+          "simultaneous_opposite": 0
+        },
+        "SH06": {
+          "common_same_side": 424,
+          "left_fills": 429,
+          "left_only": 5,
+          "left_only_same_call_other_occupied": 5,
+          "right_fills": 2324,
+          "right_only": 1900,
+          "right_only_same_call_other_occupied": 0,
+          "simultaneous_opposite": 0
+        },
+        "SH07": {
+          "common_same_side": 319,
+          "left_fills": 322,
+          "left_only": 3,
+          "left_only_same_call_other_occupied": 3,
+          "right_fills": 2324,
+          "right_only": 2005,
+          "right_only_same_call_other_occupied": 0,
+          "simultaneous_opposite": 0
+        },
+        "SH08": {
+          "common_same_side": 5147,
+          "left_fills": 5147,
+          "left_only": 0,
+          "left_only_same_call_other_occupied": 0,
+          "right_fills": 5147,
+          "right_only": 0,
+          "right_only_same_call_other_occupied": 0,
+          "simultaneous_opposite": 0
+        },
+        "SH09": {
+          "common_same_side": 1446,
+          "left_fills": 2324,
+          "left_only": 791,
+          "left_only_same_call_other_occupied": 96,
+          "right_fills": 11835,
+          "right_only": 10302,
+          "right_only_same_call_other_occupied": 17,
+          "simultaneous_opposite": 87
+        },
+        "SH10": {
+          "common_same_side": 182,
+          "left_fills": 322,
+          "left_only": 122,
+          "left_only_same_call_other_occupied": 0,
+          "right_fills": 12053,
+          "right_only": 11853,
+          "right_only_same_call_other_occupied": 1,
+          "simultaneous_opposite": 18
+        }
+      },
+      "reachability": {
+        "new_price4": {
+          "both_directions": 227,
+          "eligible": 1549575,
+          "p20": 83060,
+          "reachable": 16234,
+          "threshold_only": 0
+        },
+        "new_six": {
+          "both_directions": 227,
+          "eligible": 1549575,
+          "p20": 83060,
+          "reachable": 16234,
+          "threshold_only": 0
+        },
+        "old_B1": {
+          "both_directions": 478,
+          "eligible": 1549575,
+          "p20": 83060,
+          "reachable": 26982,
+          "threshold_only": 0
+        },
+        "old_B3": {
+          "both_directions": 428,
+          "eligible": 1549575,
+          "p20": 83060,
+          "reachable": 25176,
+          "threshold_only": 0
+        }
+      },
+      "seed_count": 3,
+      "support": {
+        "broad": {
+          "covered_posterior_share": 1.0,
+          "highest_volatility_supported_cells": 3,
+          "observed_hits": 25189
+        },
+        "short": {
+          "covered_posterior_share": 0.2471564620095507,
+          "highest_volatility_supported_cells": 0,
+          "observed_hits": 25189
+        }
+      },
+      "trade_summary": {
+        "ACT6": {
+          "blocked_nonzero_calls": 1772,
+          "cancelled": 0,
+          "eligible_count": 1549575,
+          "exit_counts": {
+            "gap": 32,
+            "hit": 1544,
+            "timeout": 1778
+          },
+          "fills": 3354,
+          "flat_position_observations": 1527415,
+          "holding_ms_sum": 1376336500,
+          "long_calls": 2462,
+          "long_position_observations": 10940,
+          "neutral_calls": 1544479,
+          "short_calls": 2664,
+          "short_position_observations": 11250,
+          "submitted": 3354
+        },
+        "E1": {
+          "blocked_nonzero_calls": 9735,
+          "cancelled": 3,
+          "eligible_count": 1549575,
+          "exit_counts": {
+            "gap": 35,
+            "hit": 2464,
+            "timeout": 2648
+          },
+          "fills": 5147,
+          "flat_position_observations": 1515515,
+          "holding_ms_sum": 2113417400,
+          "long_calls": 7770,
+          "long_position_observations": 17546,
+          "neutral_calls": 1534720,
+          "short_calls": 7115,
+          "short_position_observations": 16544,
+          "submitted": 5150
+        },
+        "E2": {
+          "blocked_nonzero_calls": 0,
+          "cancelled": 0,
+          "eligible_count": 1549575,
+          "exit_counts": {
+            "gap": 0,
+            "hit": 0,
+            "timeout": 0
+          },
+          "fills": 0,
+          "flat_position_observations": 1549605,
+          "holding_ms_sum": 0,
+          "long_calls": 0,
+          "long_position_observations": 0,
+          "neutral_calls": 1549605,
+          "short_calls": 0,
+          "short_position_observations": 0,
+          "submitted": 0
+        },
+        "E3": {
+          "blocked_nonzero_calls": 0,
+          "cancelled": 0,
+          "eligible_count": 1549575,
+          "exit_counts": {
+            "gap": 0,
+            "hit": 0,
+            "timeout": 0
+          },
+          "fills": 0,
+          "flat_position_observations": 1549605,
+          "holding_ms_sum": 0,
+          "long_calls": 0,
+          "long_position_observations": 0,
+          "neutral_calls": 1549605,
+          "short_calls": 0,
+          "short_position_observations": 0,
+          "submitted": 0
+        },
+        "E4": {
+          "blocked_nonzero_calls": 1426,
+          "cancelled": 0,
+          "eligible_count": 1549575,
+          "exit_counts": {
+            "gap": 21,
+            "hit": 1894,
+            "timeout": 2350
+          },
+          "fills": 4265,
+          "flat_position_observations": 1520353,
+          "holding_ms_sum": 1809218100,
+          "long_calls": 2736,
+          "long_position_observations": 13746,
+          "neutral_calls": 1543914,
+          "short_calls": 2955,
+          "short_position_observations": 15506,
+          "submitted": 4265
+        },
+        "E5": {
+          "blocked_nonzero_calls": 0,
+          "cancelled": 0,
+          "eligible_count": 1549575,
+          "exit_counts": {
+            "gap": 0,
+            "hit": 0,
+            "timeout": 0
+          },
+          "fills": 0,
+          "flat_position_observations": 1549605,
+          "holding_ms_sum": 0,
+          "long_calls": 0,
+          "long_position_observations": 0,
+          "neutral_calls": 1549605,
+          "short_calls": 0,
+          "short_position_observations": 0,
+          "submitted": 0
+        },
+        "E6": {
+          "blocked_nonzero_calls": 0,
+          "cancelled": 0,
+          "eligible_count": 1549575,
+          "exit_counts": {
+            "gap": 0,
+            "hit": 0,
+            "timeout": 0
+          },
+          "fills": 0,
+          "flat_position_observations": 1549605,
+          "holding_ms_sum": 0,
+          "long_calls": 0,
+          "long_position_observations": 0,
+          "neutral_calls": 1549605,
+          "short_calls": 0,
+          "short_position_observations": 0,
+          "submitted": 0
+        },
+        "F4": {
+          "blocked_nonzero_calls": 479,
+          "cancelled": 0,
+          "eligible_count": 1549575,
+          "exit_counts": {
+            "gap": 15,
+            "hit": 1066,
+            "timeout": 1243
+          },
+          "fills": 2324,
+          "flat_position_observations": 1534266,
+          "holding_ms_sum": 949983200,
+          "long_calls": 1375,
+          "long_position_observations": 7697,
+          "neutral_calls": 1546802,
+          "short_calls": 1428,
+          "short_position_observations": 7642,
+          "submitted": 2324
+        },
+        "F6": {
+          "blocked_nonzero_calls": 9,
+          "cancelled": 0,
+          "eligible_count": 1549575,
+          "exit_counts": {
+            "gap": 0,
+            "hit": 147,
+            "timeout": 175
+          },
+          "fills": 322,
+          "flat_position_observations": 1547579,
+          "holding_ms_sum": 125443900,
+          "long_calls": 148,
+          "long_position_observations": 919,
+          "neutral_calls": 1549274,
+          "short_calls": 183,
+          "short_position_observations": 1107,
+          "submitted": 322
+        },
+        "K4": {
+          "blocked_nonzero_calls": 9735,
+          "cancelled": 3,
+          "eligible_count": 1549575,
+          "exit_counts": {
+            "gap": 35,
+            "hit": 2464,
+            "timeout": 2648
+          },
+          "fills": 5147,
+          "flat_position_observations": 1515515,
+          "holding_ms_sum": 2113417400,
+          "long_calls": 7770,
+          "long_position_observations": 17546,
+          "neutral_calls": 1534720,
+          "short_calls": 7115,
+          "short_position_observations": 16544,
+          "submitted": 5150
+        },
+        "K6": {
+          "blocked_nonzero_calls": 9735,
+          "cancelled": 3,
+          "eligible_count": 1549575,
+          "exit_counts": {
+            "gap": 35,
+            "hit": 2464,
+            "timeout": 2648
+          },
+          "fills": 5147,
+          "flat_position_observations": 1515515,
+          "holding_ms_sum": 2113417400,
+          "long_calls": 7770,
+          "long_position_observations": 17546,
+          "neutral_calls": 1534720,
+          "short_calls": 7115,
+          "short_position_observations": 16544,
+          "submitted": 5150
+        },
+        "OL": {
+          "blocked_nonzero_calls": 47727,
+          "cancelled": 3,
+          "eligible_count": 1549575,
+          "exit_counts": {
+            "gap": 50,
+            "hit": 3900,
+            "timeout": 8103
+          },
+          "fills": 12053,
+          "flat_position_observations": 1452961,
+          "holding_ms_sum": 5913563200,
+          "long_calls": 22226,
+          "long_position_observations": 39471,
+          "neutral_calls": 1489822,
+          "short_calls": 37557,
+          "short_position_observations": 57173,
+          "submitted": 12056
+        },
+        "OP": {
+          "blocked_nonzero_calls": 45682,
+          "cancelled": 3,
+          "eligible_count": 1549575,
+          "exit_counts": {
+            "gap": 52,
+            "hit": 3766,
+            "timeout": 8017
+          },
+          "fills": 11835,
+          "flat_position_observations": 1454214,
+          "holding_ms_sum": 5833615400,
+          "long_calls": 22435,
+          "long_position_observations": 39706,
+          "neutral_calls": 1492085,
+          "short_calls": 35085,
+          "short_position_observations": 55685,
+          "submitted": 11838
+        },
+        "S": {
+          "blocked_nonzero_calls": 9735,
+          "cancelled": 3,
+          "eligible_count": 1549575,
+          "exit_counts": {
+            "gap": 35,
+            "hit": 2464,
+            "timeout": 2648
+          },
+          "fills": 5147,
+          "flat_position_observations": 1515515,
+          "holding_ms_sum": 2113417400,
+          "long_calls": 7770,
+          "long_position_observations": 17546,
+          "neutral_calls": 1534720,
+          "short_calls": 7115,
+          "short_position_observations": 16544,
+          "submitted": 5150
+        },
+        "Z6": {
+          "blocked_nonzero_calls": 12,
+          "cancelled": 0,
+          "eligible_count": 1549575,
+          "exit_counts": {
+            "gap": 6,
+            "hit": 175,
+            "timeout": 248
+          },
+          "fills": 429,
+          "flat_position_observations": 1546669,
+          "holding_ms_sum": 181010800,
+          "long_calls": 183,
+          "long_position_observations": 1263,
+          "neutral_calls": 1549164,
+          "short_calls": 258,
+          "short_position_observations": 1673,
+          "submitted": 429
+        }
+      }
+    },
+    {
+      "expert_pairs": [
+        {
+          "action_disagreement": 0.30123637096164985,
+          "both_active": 6941,
+          "both_neutral": 10515,
+          "expert_i": 1,
+          "expert_j": 2,
+          "rows": 39713,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.30123637096164985,
+          "both_active": 3825,
+          "both_neutral": 13362,
+          "expert_i": 1,
+          "expert_j": 3,
+          "rows": 39713,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.25822778435273086,
+          "both_active": 7667,
+          "both_neutral": 12304,
+          "expert_i": 1,
+          "expert_j": 4,
+          "rows": 39713,
+          "simultaneous_errors": 2868
+        },
+        {
+          "action_disagreement": 0.30123637096164985,
+          "both_active": 25629,
+          "both_neutral": 60,
+          "expert_i": 1,
+          "expert_j": 5,
+          "rows": 39713,
+          "simultaneous_errors": 5348
+        },
+        {
+          "action_disagreement": 0.30123637096164985,
+          "both_active": 5469,
+          "both_neutral": 10947,
+          "expert_i": 1,
+          "expert_j": 6,
+          "rows": 39713,
+          "simultaneous_errors": 1269
+        },
+        {
+          "action_disagreement": 0.0,
+          "both_active": 1581,
+          "both_neutral": 26345,
+          "expert_i": 2,
+          "expert_j": 3,
+          "rows": 39713,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.10026943318308866,
+          "both_active": 1704,
+          "both_neutral": 21568,
+          "expert_i": 2,
+          "expert_j": 4,
+          "rows": 39713,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.0,
+          "both_active": 10411,
+          "both_neutral": 69,
+          "expert_i": 2,
+          "expert_j": 5,
+          "rows": 39713,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.0,
+          "both_active": 2690,
+          "both_neutral": 23395,
+          "expert_i": 2,
+          "expert_j": 6,
+          "rows": 39713,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.10026943318308866,
+          "both_active": 775,
+          "both_neutral": 26602,
+          "expert_i": 3,
+          "expert_j": 4,
+          "rows": 39713,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.0,
+          "both_active": 4478,
+          "both_neutral": 99,
+          "expert_i": 3,
+          "expert_j": 5,
+          "rows": 39713,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.0,
+          "both_active": 1036,
+          "both_neutral": 27704,
+          "expert_i": 3,
+          "expert_j": 6,
+          "rows": 39713,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.10026943318308866,
+          "both_active": 9363,
+          "both_neutral": 84,
+          "expert_i": 4,
+          "expert_j": 5,
+          "rows": 39713,
+          "simultaneous_errors": 1960
+        },
+        {
+          "action_disagreement": 0.10026943318308866,
+          "both_active": 1632,
+          "both_neutral": 23400,
+          "expert_i": 4,
+          "expert_j": 6,
+          "rows": 39713,
+          "simultaneous_errors": 389
+        },
+        {
+          "action_disagreement": 0.0,
+          "both_active": 8543,
+          "both_neutral": 105,
+          "expert_i": 5,
+          "expert_j": 6,
+          "rows": 39713,
+          "simultaneous_errors": 2678
+        }
+      ],
+      "fold": 2,
+      "matched_pairs": {
+        "SH01": {
+          "common_same_side": 8251,
+          "left_fills": 8251,
+          "left_only": 0,
+          "left_only_same_call_other_occupied": 0,
+          "right_fills": 8251,
+          "right_only": 0,
+          "right_only_same_call_other_occupied": 0,
+          "simultaneous_opposite": 0
+        },
+        "SH02": {
+          "common_same_side": 1256,
+          "left_fills": 1420,
+          "left_only": 164,
+          "left_only_same_call_other_occupied": 164,
+          "right_fills": 8251,
+          "right_only": 6995,
+          "right_only_same_call_other_occupied": 22,
+          "simultaneous_opposite": 0
+        },
+        "SH03": {
+          "common_same_side": 1256,
+          "left_fills": 8251,
+          "left_only": 6995,
+          "left_only_same_call_other_occupied": 22,
+          "right_fills": 1420,
+          "right_only": 164,
+          "right_only_same_call_other_occupied": 164,
+          "simultaneous_opposite": 0
+        },
+        "SH04": {
+          "common_same_side": 1254,
+          "left_fills": 5025,
+          "left_only": 3771,
+          "left_only_same_call_other_occupied": 20,
+          "right_fills": 1420,
+          "right_only": 166,
+          "right_only_same_call_other_occupied": 166,
+          "simultaneous_opposite": 0
+        },
+        "SH05": {
+          "common_same_side": 1261,
+          "left_fills": 1420,
+          "left_only": 159,
+          "left_only_same_call_other_occupied": 18,
+          "right_fills": 1401,
+          "right_only": 140,
+          "right_only_same_call_other_occupied": 12,
+          "simultaneous_opposite": 0
+        },
+        "SH06": {
+          "common_same_side": 1255,
+          "left_fills": 1401,
+          "left_only": 146,
+          "left_only_same_call_other_occupied": 146,
+          "right_fills": 3343,
+          "right_only": 2088,
+          "right_only_same_call_other_occupied": 20,
+          "simultaneous_opposite": 0
+        },
+        "SH07": {
+          "common_same_side": 1251,
+          "left_fills": 1420,
+          "left_only": 169,
+          "left_only_same_call_other_occupied": 169,
+          "right_fills": 3343,
+          "right_only": 2092,
+          "right_only_same_call_other_occupied": 23,
+          "simultaneous_opposite": 0
+        },
+        "SH08": {
+          "common_same_side": 8251,
+          "left_fills": 8251,
+          "left_only": 0,
+          "left_only_same_call_other_occupied": 0,
+          "right_fills": 8251,
+          "right_only": 0,
+          "right_only_same_call_other_occupied": 0,
+          "simultaneous_opposite": 0
+        },
+        "SH09": {
+          "common_same_side": 2340,
+          "left_fills": 3343,
+          "left_only": 977,
+          "left_only_same_call_other_occupied": 375,
+          "right_fills": 14901,
+          "right_only": 12535,
+          "right_only_same_call_other_occupied": 136,
+          "simultaneous_opposite": 26
+        },
+        "SH10": {
+          "common_same_side": 1041,
+          "left_fills": 1420,
+          "left_only": 373,
+          "left_only_same_call_other_occupied": 140,
+          "right_fills": 15339,
+          "right_only": 14292,
+          "right_only_same_call_other_occupied": 23,
+          "simultaneous_opposite": 6
+        }
+      },
+      "reachability": {
+        "new_price4": {
+          "both_directions": 402,
+          "eligible": 1519560,
+          "p20": 95818,
+          "reachable": 26787,
+          "threshold_only": 0
+        },
+        "new_six": {
+          "both_directions": 402,
+          "eligible": 1519560,
+          "p20": 95818,
+          "reachable": 26787,
+          "threshold_only": 0
+        },
+        "old_B1": {
+          "both_directions": 55,
+          "eligible": 1519560,
+          "p20": 95818,
+          "reachable": 30446,
+          "threshold_only": 0
+        },
+        "old_B3": {
+          "both_directions": 207,
+          "eligible": 1519560,
+          "p20": 95818,
+          "reachable": 36528,
+          "threshold_only": 0
+        }
+      },
+      "seed_count": 3,
+      "support": {
+        "broad": {
+          "covered_posterior_share": 1.0,
+          "highest_volatility_supported_cells": 3,
+          "observed_hits": 39713
+        },
+        "short": {
+          "covered_posterior_share": 0.07514967407250285,
+          "highest_volatility_supported_cells": 0,
+          "observed_hits": 39713
+        }
+      },
+      "trade_summary": {
+        "ACT6": {
+          "blocked_nonzero_calls": 4555,
+          "cancelled": 0,
+          "eligible_count": 1519560,
+          "exit_counts": {
+            "gap": 23,
+            "hit": 2600,
+            "timeout": 2402
+          },
+          "fills": 5025,
+          "flat_position_observations": 1486523,
+          "holding_ms_sum": 2060094900,
+          "long_calls": 4217,
+          "long_position_observations": 15448,
+          "neutral_calls": 1510010,
+          "short_calls": 5363,
+          "short_position_observations": 17619,
+          "submitted": 5025
+        },
+        "E1": {
+          "blocked_nonzero_calls": 16105,
+          "cancelled": 0,
+          "eligible_count": 1519560,
+          "exit_counts": {
+            "gap": 68,
+            "hit": 3985,
+            "timeout": 4198
+          },
+          "fills": 8251,
+          "flat_position_observations": 1462520,
+          "holding_ms_sum": 3542546600,
+          "long_calls": 11237,
+          "long_position_observations": 27730,
+          "neutral_calls": 1495234,
+          "short_calls": 13119,
+          "short_position_observations": 29340,
+          "submitted": 8251
+        },
+        "E2": {
+          "blocked_nonzero_calls": 0,
+          "cancelled": 0,
+          "eligible_count": 1519560,
+          "exit_counts": {
+            "gap": 0,
+            "hit": 0,
+            "timeout": 0
+          },
+          "fills": 0,
+          "flat_position_observations": 1519590,
+          "holding_ms_sum": 0,
+          "long_calls": 0,
+          "long_position_observations": 0,
+          "neutral_calls": 1519590,
+          "short_calls": 0,
+          "short_position_observations": 0,
+          "submitted": 0
+        },
+        "E3": {
+          "blocked_nonzero_calls": 0,
+          "cancelled": 0,
+          "eligible_count": 1519560,
+          "exit_counts": {
+            "gap": 0,
+            "hit": 0,
+            "timeout": 0
+          },
+          "fills": 0,
+          "flat_position_observations": 1519590,
+          "holding_ms_sum": 0,
+          "long_calls": 0,
+          "long_position_observations": 0,
+          "neutral_calls": 1519590,
+          "short_calls": 0,
+          "short_position_observations": 0,
+          "submitted": 0
+        },
+        "E4": {
+          "blocked_nonzero_calls": 2629,
+          "cancelled": 0,
+          "eligible_count": 1519560,
+          "exit_counts": {
+            "gap": 47,
+            "hit": 2758,
+            "timeout": 3002
+          },
+          "fills": 5807,
+          "flat_position_observations": 1479342,
+          "holding_ms_sum": 2497392100,
+          "long_calls": 3988,
+          "long_position_observations": 19846,
+          "neutral_calls": 1511154,
+          "short_calls": 4448,
+          "short_position_observations": 20402,
+          "submitted": 5807
+        },
+        "E5": {
+          "blocked_nonzero_calls": 0,
+          "cancelled": 0,
+          "eligible_count": 1519560,
+          "exit_counts": {
+            "gap": 0,
+            "hit": 0,
+            "timeout": 0
+          },
+          "fills": 0,
+          "flat_position_observations": 1519590,
+          "holding_ms_sum": 0,
+          "long_calls": 0,
+          "long_position_observations": 0,
+          "neutral_calls": 1519590,
+          "short_calls": 0,
+          "short_position_observations": 0,
+          "submitted": 0
+        },
+        "E6": {
+          "blocked_nonzero_calls": 0,
+          "cancelled": 0,
+          "eligible_count": 1519560,
+          "exit_counts": {
+            "gap": 0,
+            "hit": 0,
+            "timeout": 0
+          },
+          "fills": 0,
+          "flat_position_observations": 1519590,
+          "holding_ms_sum": 0,
+          "long_calls": 0,
+          "long_position_observations": 0,
+          "neutral_calls": 1519590,
+          "short_calls": 0,
+          "short_position_observations": 0,
+          "submitted": 0
+        },
+        "F4": {
+          "blocked_nonzero_calls": 2500,
+          "cancelled": 0,
+          "eligible_count": 1519560,
+          "exit_counts": {
+            "gap": 11,
+            "hit": 1719,
+            "timeout": 1613
+          },
+          "fills": 3343,
+          "flat_position_observations": 1497666,
+          "holding_ms_sum": 1369381600,
+          "long_calls": 2679,
+          "long_position_observations": 10190,
+          "neutral_calls": 1513747,
+          "short_calls": 3164,
+          "short_position_observations": 11734,
+          "submitted": 3343
+        },
+        "F6": {
+          "blocked_nonzero_calls": 419,
+          "cancelled": 0,
+          "eligible_count": 1519560,
+          "exit_counts": {
+            "gap": 0,
+            "hit": 757,
+            "timeout": 663
+          },
+          "fills": 1420,
+          "flat_position_observations": 1510441,
+          "holding_ms_sum": 572048500,
+          "long_calls": 855,
+          "long_position_observations": 4791,
+          "neutral_calls": 1517751,
+          "short_calls": 984,
+          "short_position_observations": 4358,
+          "submitted": 1420
+        },
+        "K4": {
+          "blocked_nonzero_calls": 16105,
+          "cancelled": 0,
+          "eligible_count": 1519560,
+          "exit_counts": {
+            "gap": 68,
+            "hit": 3985,
+            "timeout": 4198
+          },
+          "fills": 8251,
+          "flat_position_observations": 1462520,
+          "holding_ms_sum": 3542546600,
+          "long_calls": 11237,
+          "long_position_observations": 27730,
+          "neutral_calls": 1495234,
+          "short_calls": 13119,
+          "short_position_observations": 29340,
+          "submitted": 8251
+        },
+        "K6": {
+          "blocked_nonzero_calls": 16105,
+          "cancelled": 0,
+          "eligible_count": 1519560,
+          "exit_counts": {
+            "gap": 68,
+            "hit": 3985,
+            "timeout": 4198
+          },
+          "fills": 8251,
+          "flat_position_observations": 1462520,
+          "holding_ms_sum": 3542546600,
+          "long_calls": 11237,
+          "long_position_observations": 27730,
+          "neutral_calls": 1495234,
+          "short_calls": 13119,
+          "short_position_observations": 29340,
+          "submitted": 8251
+        },
+        "OL": {
+          "blocked_nonzero_calls": 46851,
+          "cancelled": 0,
+          "eligible_count": 1519560,
+          "exit_counts": {
+            "gap": 142,
+            "hit": 5950,
+            "timeout": 9247
+          },
+          "fills": 15339,
+          "flat_position_observations": 1400094,
+          "holding_ms_sum": 7347010600,
+          "long_calls": 31784,
+          "long_position_observations": 59243,
+          "neutral_calls": 1457400,
+          "short_calls": 30406,
+          "short_position_observations": 60253,
+          "submitted": 15339
+        },
+        "OP": {
+          "blocked_nonzero_calls": 44273,
+          "cancelled": 0,
+          "eligible_count": 1519560,
+          "exit_counts": {
+            "gap": 134,
+            "hit": 5641,
+            "timeout": 9126
+          },
+          "fills": 14901,
+          "flat_position_observations": 1402525,
+          "holding_ms_sum": 7191691400,
+          "long_calls": 28343,
+          "long_position_observations": 56359,
+          "neutral_calls": 1460416,
+          "short_calls": 30831,
+          "short_position_observations": 60706,
+          "submitted": 14901
+        },
+        "S": {
+          "blocked_nonzero_calls": 16105,
+          "cancelled": 0,
+          "eligible_count": 1519560,
+          "exit_counts": {
+            "gap": 68,
+            "hit": 3985,
+            "timeout": 4198
+          },
+          "fills": 8251,
+          "flat_position_observations": 1462520,
+          "holding_ms_sum": 3542546600,
+          "long_calls": 11237,
+          "long_position_observations": 27730,
+          "neutral_calls": 1495234,
+          "short_calls": 13119,
+          "short_position_observations": 29340,
+          "submitted": 8251
+        },
+        "Z6": {
+          "blocked_nonzero_calls": 399,
+          "cancelled": 0,
+          "eligible_count": 1519560,
+          "exit_counts": {
+            "gap": 0,
+            "hit": 743,
+            "timeout": 658
+          },
+          "fills": 1401,
+          "flat_position_observations": 1510537,
+          "holding_ms_sum": 565252500,
+          "long_calls": 842,
+          "long_position_observations": 4808,
+          "neutral_calls": 1517790,
+          "short_calls": 958,
+          "short_position_observations": 4245,
+          "submitted": 1401
+        }
+      }
+    },
+    {
+      "expert_pairs": [
+        {
+          "action_disagreement": 0.2567092403950566,
+          "both_active": 6283,
+          "both_neutral": 12466,
+          "expert_i": 1,
+          "expert_j": 2,
+          "rows": 38678,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.2567092403950566,
+          "both_active": 3165,
+          "both_neutral": 15577,
+          "expert_i": 1,
+          "expert_j": 3,
+          "rows": 38678,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.23641346501887378,
+          "both_active": 6116,
+          "both_neutral": 14182,
+          "expert_i": 1,
+          "expert_j": 4,
+          "rows": 38678,
+          "simultaneous_errors": 2390
+        },
+        {
+          "action_disagreement": 0.2567092403950566,
+          "both_active": 22466,
+          "both_neutral": 12,
+          "expert_i": 1,
+          "expert_j": 5,
+          "rows": 38678,
+          "simultaneous_errors": 5024
+        },
+        {
+          "action_disagreement": 0.2567092403950566,
+          "both_active": 4855,
+          "both_neutral": 12509,
+          "expert_i": 1,
+          "expert_j": 6,
+          "rows": 38678,
+          "simultaneous_errors": 1052
+        },
+        {
+          "action_disagreement": 0.0,
+          "both_active": 1280,
+          "both_neutral": 26201,
+          "expert_i": 2,
+          "expert_j": 3,
+          "rows": 38678,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.08749159729044935,
+          "both_active": 1537,
+          "both_neutral": 22112,
+          "expert_i": 2,
+          "expert_j": 4,
+          "rows": 38678,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.0,
+          "both_active": 9981,
+          "both_neutral": 36,
+          "expert_i": 2,
+          "expert_j": 5,
+          "rows": 38678,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.0,
+          "both_active": 2562,
+          "both_neutral": 22725,
+          "expert_i": 2,
+          "expert_j": 6,
+          "rows": 38678,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.08749159729044935,
+          "both_active": 579,
+          "both_neutral": 27383,
+          "expert_i": 3,
+          "expert_j": 4,
+          "rows": 38678,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.0,
+          "both_active": 3761,
+          "both_neutral": 45,
+          "expert_i": 3,
+          "expert_j": 5,
+          "rows": 38678,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.0,
+          "both_active": 880,
+          "both_neutral": 27272,
+          "expert_i": 3,
+          "expert_j": 6,
+          "rows": 38678,
+          "simultaneous_errors": 0
+        },
+        {
+          "action_disagreement": 0.08749159729044935,
+          "both_active": 8092,
+          "both_neutral": 30,
+          "expert_i": 4,
+          "expert_j": 5,
+          "rows": 38678,
+          "simultaneous_errors": 1826
+        },
+        {
+          "action_disagreement": 0.08749159729044935,
+          "both_active": 1681,
+          "both_neutral": 23727,
+          "expert_i": 4,
+          "expert_j": 6,
+          "rows": 38678,
+          "simultaneous_errors": 382
+        },
+        {
+          "action_disagreement": 0.0,
+          "both_active": 8513,
+          "both_neutral": 39,
+          "expert_i": 5,
+          "expert_j": 6,
+          "rows": 38678,
+          "simultaneous_errors": 2535
+        }
+      ],
+      "fold": 3,
+      "matched_pairs": {
+        "SH01": {
+          "common_same_side": 5147,
+          "left_fills": 6170,
+          "left_only": 1023,
+          "left_only_same_call_other_occupied": 1023,
+          "right_fills": 7110,
+          "right_only": 1963,
+          "right_only_same_call_other_occupied": 263,
+          "simultaneous_opposite": 0
+        },
+        "SH02": {
+          "common_same_side": 1086,
+          "left_fills": 1332,
+          "left_only": 246,
+          "left_only_same_call_other_occupied": 246,
+          "right_fills": 7110,
+          "right_only": 6024,
+          "right_only_same_call_other_occupied": 48,
+          "simultaneous_opposite": 0
+        },
+        "SH03": {
+          "common_same_side": 1083,
+          "left_fills": 6170,
+          "left_only": 5087,
+          "left_only_same_call_other_occupied": 54,
+          "right_fills": 1332,
+          "right_only": 249,
+          "right_only_same_call_other_occupied": 243,
+          "simultaneous_opposite": 0
+        },
+        "SH04": {
+          "common_same_side": 1099,
+          "left_fills": 4375,
+          "left_only": 3276,
+          "left_only_same_call_other_occupied": 54,
+          "right_fills": 1332,
+          "right_only": 233,
+          "right_only_same_call_other_occupied": 233,
+          "simultaneous_opposite": 0
+        },
+        "SH05": {
+          "common_same_side": 1164,
+          "left_fills": 1332,
+          "left_only": 168,
+          "left_only_same_call_other_occupied": 38,
+          "right_fills": 1298,
+          "right_only": 134,
+          "right_only_same_call_other_occupied": 27,
+          "simultaneous_opposite": 0
+        },
+        "SH06": {
+          "common_same_side": 1096,
+          "left_fills": 1298,
+          "left_only": 202,
+          "left_only_same_call_other_occupied": 202,
+          "right_fills": 2774,
+          "right_only": 1678,
+          "right_only_same_call_other_occupied": 39,
+          "simultaneous_opposite": 0
+        },
+        "SH07": {
+          "common_same_side": 1108,
+          "left_fills": 1332,
+          "left_only": 224,
+          "left_only_same_call_other_occupied": 224,
+          "right_fills": 2774,
+          "right_only": 1666,
+          "right_only_same_call_other_occupied": 47,
+          "simultaneous_opposite": 0
+        },
+        "SH08": {
+          "common_same_side": 5619,
+          "left_fills": 6170,
+          "left_only": 551,
+          "left_only_same_call_other_occupied": 420,
+          "right_fills": 6399,
+          "right_only": 780,
+          "right_only_same_call_other_occupied": 181,
+          "simultaneous_opposite": 0
+        },
+        "SH09": {
+          "common_same_side": 1686,
+          "left_fills": 2774,
+          "left_only": 1048,
+          "left_only_same_call_other_occupied": 390,
+          "right_fills": 14151,
+          "right_only": 12425,
+          "right_only_same_call_other_occupied": 106,
+          "simultaneous_opposite": 40
+        },
+        "SH10": {
+          "common_same_side": 818,
+          "left_fills": 1332,
+          "left_only": 498,
+          "left_only_same_call_other_occupied": 194,
+          "right_fills": 14755,
+          "right_only": 13921,
+          "right_only_same_call_other_occupied": 44,
+          "simultaneous_opposite": 16
+        }
+      },
+      "reachability": {
+        "new_price4": {
+          "both_directions": 399,
+          "eligible": 1568145,
+          "p20": 103796,
+          "reachable": 24966,
+          "threshold_only": 0
+        },
+        "new_six": {
+          "both_directions": 399,
+          "eligible": 1568145,
+          "p20": 103796,
+          "reachable": 24966,
+          "threshold_only": 0
+        },
+        "old_B1": {
+          "both_directions": 118,
+          "eligible": 1568145,
+          "p20": 103796,
+          "reachable": 34433,
+          "threshold_only": 0
+        },
+        "old_B3": {
+          "both_directions": 139,
+          "eligible": 1568145,
+          "p20": 103796,
+          "reachable": 36517,
+          "threshold_only": 0
+        }
+      },
+      "seed_count": 3,
+      "support": {
+        "broad": {
+          "covered_posterior_share": 0.9998078692992549,
+          "highest_volatility_supported_cells": 3,
+          "observed_hits": 38678
+        },
+        "short": {
+          "covered_posterior_share": 0.02189336840099568,
+          "highest_volatility_supported_cells": 0,
+          "observed_hits": 38678
+        }
+      },
+      "trade_summary": {
+        "ACT6": {
+          "blocked_nonzero_calls": 4599,
+          "cancelled": 0,
+          "eligible_count": 1568145,
+          "exit_counts": {
+            "gap": 18,
+            "hit": 2178,
+            "timeout": 2179
+          },
+          "fills": 4375,
+          "flat_position_observations": 1538236,
+          "holding_ms_sum": 1858806700,
+          "long_calls": 4064,
+          "long_position_observations": 13960,
+          "neutral_calls": 1559201,
+          "short_calls": 4910,
+          "short_position_observations": 15979,
+          "submitted": 4375
+        },
+        "E1": {
+          "blocked_nonzero_calls": 15081,
+          "cancelled": 0,
+          "eligible_count": 1568145,
+          "exit_counts": {
+            "gap": 28,
+            "hit": 3246,
+            "timeout": 3836
+          },
+          "fills": 7110,
+          "flat_position_observations": 1517205,
+          "holding_ms_sum": 3149988800,
+          "long_calls": 10134,
+          "long_position_observations": 23873,
+          "neutral_calls": 1545984,
+          "short_calls": 12057,
+          "short_position_observations": 27097,
+          "submitted": 7110
+        },
+        "E2": {
+          "blocked_nonzero_calls": 0,
+          "cancelled": 0,
+          "eligible_count": 1568145,
+          "exit_counts": {
+            "gap": 0,
+            "hit": 0,
+            "timeout": 0
+          },
+          "fills": 0,
+          "flat_position_observations": 1568175,
+          "holding_ms_sum": 0,
+          "long_calls": 0,
+          "long_position_observations": 0,
+          "neutral_calls": 1568175,
+          "short_calls": 0,
+          "short_position_observations": 0,
+          "submitted": 0
+        },
+        "E3": {
+          "blocked_nonzero_calls": 0,
+          "cancelled": 0,
+          "eligible_count": 1568145,
+          "exit_counts": {
+            "gap": 0,
+            "hit": 0,
+            "timeout": 0
+          },
+          "fills": 0,
+          "flat_position_observations": 1568175,
+          "holding_ms_sum": 0,
+          "long_calls": 0,
+          "long_position_observations": 0,
+          "neutral_calls": 1568175,
+          "short_calls": 0,
+          "short_position_observations": 0,
+          "submitted": 0
+        },
+        "E4": {
+          "blocked_nonzero_calls": 2499,
+          "cancelled": 0,
+          "eligible_count": 1568145,
+          "exit_counts": {
+            "gap": 24,
+            "hit": 2301,
+            "timeout": 2676
+          },
+          "fills": 5001,
+          "flat_position_observations": 1533104,
+          "holding_ms_sum": 2169952800,
+          "long_calls": 3782,
+          "long_position_observations": 17840,
+          "neutral_calls": 1560675,
+          "short_calls": 3718,
+          "short_position_observations": 17231,
+          "submitted": 5001
+        },
+        "E5": {
+          "blocked_nonzero_calls": 0,
+          "cancelled": 0,
+          "eligible_count": 1568145,
+          "exit_counts": {
+            "gap": 0,
+            "hit": 0,
+            "timeout": 0
+          },
+          "fills": 0,
+          "flat_position_observations": 1568175,
+          "holding_ms_sum": 0,
+          "long_calls": 0,
+          "long_position_observations": 0,
+          "neutral_calls": 1568175,
+          "short_calls": 0,
+          "short_position_observations": 0,
+          "submitted": 0
+        },
+        "E6": {
+          "blocked_nonzero_calls": 0,
+          "cancelled": 0,
+          "eligible_count": 1568145,
+          "exit_counts": {
+            "gap": 0,
+            "hit": 0,
+            "timeout": 0
+          },
+          "fills": 0,
+          "flat_position_observations": 1568175,
+          "holding_ms_sum": 0,
+          "long_calls": 0,
+          "long_position_observations": 0,
+          "neutral_calls": 1568175,
+          "short_calls": 0,
+          "short_position_observations": 0,
+          "submitted": 0
+        },
+        "F4": {
+          "blocked_nonzero_calls": 2499,
+          "cancelled": 0,
+          "eligible_count": 1568145,
+          "exit_counts": {
+            "gap": 18,
+            "hit": 1458,
+            "timeout": 1298
+          },
+          "fills": 2774,
+          "flat_position_observations": 1550207,
+          "holding_ms_sum": 1119359300,
+          "long_calls": 2639,
+          "long_position_observations": 8981,
+          "neutral_calls": 1562902,
+          "short_calls": 2634,
+          "short_position_observations": 8987,
+          "submitted": 2774
+        },
+        "F6": {
+          "blocked_nonzero_calls": 548,
+          "cancelled": 0,
+          "eligible_count": 1568145,
+          "exit_counts": {
+            "gap": 12,
+            "hit": 700,
+            "timeout": 620
+          },
+          "fills": 1332,
+          "flat_position_observations": 1559801,
+          "holding_ms_sum": 521725900,
+          "long_calls": 931,
+          "long_position_observations": 4309,
+          "neutral_calls": 1566295,
+          "short_calls": 949,
+          "short_position_observations": 4065,
+          "submitted": 1332
+        },
+        "K4": {
+          "blocked_nonzero_calls": 12800,
+          "cancelled": 0,
+          "eligible_count": 1568145,
+          "exit_counts": {
+            "gap": 22,
+            "hit": 2975,
+            "timeout": 3402
+          },
+          "fills": 6399,
+          "flat_position_observations": 1523010,
+          "holding_ms_sum": 2794064800,
+          "long_calls": 8727,
+          "long_position_observations": 20854,
+          "neutral_calls": 1548976,
+          "short_calls": 10472,
+          "short_position_observations": 24311,
+          "submitted": 6399
+        },
+        "K6": {
+          "blocked_nonzero_calls": 12464,
+          "cancelled": 0,
+          "eligible_count": 1568145,
+          "exit_counts": {
+            "gap": 22,
+            "hit": 2875,
+            "timeout": 3273
+          },
+          "fills": 6170,
+          "flat_position_observations": 1524662,
+          "holding_ms_sum": 2692612900,
+          "long_calls": 8496,
+          "long_position_observations": 20329,
+          "neutral_calls": 1549541,
+          "short_calls": 10138,
+          "short_position_observations": 23184,
+          "submitted": 6170
+        },
+        "OL": {
+          "blocked_nonzero_calls": 50063,
+          "cancelled": 0,
+          "eligible_count": 1568145,
+          "exit_counts": {
+            "gap": 41,
+            "hit": 5115,
+            "timeout": 9599
+          },
+          "fills": 14755,
+          "flat_position_observations": 1447805,
+          "holding_ms_sum": 7368236400,
+          "long_calls": 27349,
+          "long_position_observations": 53187,
+          "neutral_calls": 1503357,
+          "short_calls": 37469,
+          "short_position_observations": 67183,
+          "submitted": 14755
+        },
+        "OP": {
+          "blocked_nonzero_calls": 46593,
+          "cancelled": 0,
+          "eligible_count": 1568145,
+          "exit_counts": {
+            "gap": 40,
+            "hit": 4784,
+            "timeout": 9327
+          },
+          "fills": 14151,
+          "flat_position_observations": 1451971,
+          "holding_ms_sum": 7110188300,
+          "long_calls": 24652,
+          "long_position_observations": 50309,
+          "neutral_calls": 1507431,
+          "short_calls": 36092,
+          "short_position_observations": 65895,
+          "submitted": 14151
+        },
+        "S": {
+          "blocked_nonzero_calls": 15081,
+          "cancelled": 0,
+          "eligible_count": 1568145,
+          "exit_counts": {
+            "gap": 28,
+            "hit": 3246,
+            "timeout": 3836
+          },
+          "fills": 7110,
+          "flat_position_observations": 1517205,
+          "holding_ms_sum": 3149988800,
+          "long_calls": 10134,
+          "long_position_observations": 23873,
+          "neutral_calls": 1545984,
+          "short_calls": 12057,
+          "short_position_observations": 27097,
+          "submitted": 7110
+        },
+        "Z6": {
+          "blocked_nonzero_calls": 522,
+          "cancelled": 0,
+          "eligible_count": 1568145,
+          "exit_counts": {
+            "gap": 12,
+            "hit": 680,
+            "timeout": 606
+          },
+          "fills": 1298,
+          "flat_position_observations": 1559946,
+          "holding_ms_sum": 513132900,
+          "long_calls": 932,
+          "long_position_observations": 4297,
+          "neutral_calls": 1566355,
+          "short_calls": 888,
+          "short_position_observations": 3932,
+          "submitted": 1298
+        }
+      }
+    }
+  ],
+  "limits": "Posterior mass is fractional and reachability is an assumed-flat upper bound; matched log wealth is not a Sharpe decomposition.",
+  "positive_controls": {
+    "bank1_both_directions": 651,
+    "bank1_reachable": 91861,
+    "highest_volatility_hit_mass": 92609.47473683339,
+    "highest_volatility_hit_mass_share": 0.8940864523733674,
+    "screened_bank_minutes": 282674,
+    "screened_observed_hit_rows": 103580,
+    "short_supported_hit_mass": 10056.83483101359,
+    "short_supported_hit_mass_share": 0.09709243899414549
+  },
+  "scope": "fold-level aggregates across three shared-date seeds; counts are not independent events"
+}
