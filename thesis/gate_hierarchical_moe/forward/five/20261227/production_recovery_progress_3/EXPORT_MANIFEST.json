@@ -1,0 +1,36 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 723,
+      "export_sha256": "96f72db952d674ebc76a93037b2541867119669d29f387e4c06f32395e0c840e",
+      "source_sha256": "96f72db952d674ebc76a93037b2541867119669d29f387e4c06f32395e0c840e"
+    },
+    "source/production_recovery.py": {
+      "bytes": 2611,
+      "export_sha256": "55edf7ee497ddb4dec4330defaf7ba7dbd41fb47371e5ff8a578853b15297b0a",
+      "source_sha256": "55edf7ee497ddb4dec4330defaf7ba7dbd41fb47371e5ff8a578853b15297b0a"
+    },
+    "source/test_production_integration.py": {
+      "bytes": 2825,
+      "export_sha256": "4016c52fff23d877f532331dc4b98961d1a3824c9a392f1e4b87e7beb68a7361",
+      "source_sha256": "4016c52fff23d877f532331dc4b98961d1a3824c9a392f1e4b87e7beb68a7361"
+    },
+    "source/test_production_recovery.py": {
+      "bytes": 3766,
+      "export_sha256": "763b52f0e735013292cec407b583f85d266294563aa3bcf1fdaf59c3a031b023",
+      "source_sha256": "763b52f0e735013292cec407b583f85d266294563aa3bcf1fdaf59c3a031b023"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
