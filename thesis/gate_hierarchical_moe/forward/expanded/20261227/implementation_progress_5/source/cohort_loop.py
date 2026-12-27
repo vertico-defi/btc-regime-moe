@@ -1,0 +1,56 @@
+"""One-clock cohort worker. Production remains gated by ScopedCohortJournal."""
+import asyncio,json,os,time
+from pathlib import Path
+from book import Tape
+from cohort_engine import CohortEngine
+from live_risk import LiveRisk
+from pilot_loop import append_event,operational_monitor,storage_sampling
+from public_client import collect,close_reader,now_ms
+from scoped_cohort_journal import ScopedCohortJournal
+
+def panel(folder,value):
+ path=Path(folder)/'panel.json';tmp=path.with_name('panel.'+str(os.getpid())+'.tmp');fd=os.open(tmp,os.O_CREAT|os.O_TRUNC|os.O_WRONLY|os.O_NOFOLLOW,0o600)
+ with os.fdopen(fd,'w') as f:json.dump(value,f,sort_keys=True,allow_nan=False);f.write('\n');f.flush();os.fsync(f.fileno())
+ os.replace(tmp,path)
+
+async def run_cohorts(folder,signature,scope,initial_plan,models,mean,std,probe,connect,stop,max_seconds=None):
+ if scope not in ('production','synthetic') or (scope=='production' and max_seconds is not None) or (scope=='synthetic' and (max_seconds is None or max_seconds<=0)):raise ValueError('invalid cohort worker scope')
+ folder=Path(folder);journal=ScopedCohortJournal(folder,signature,scope);tape=Tape();risk=LiveRisk();risk_state={'allow_new':False,'draining':False,'alerts':['initializing'],'updated_monotonic':time.monotonic()};collector_stop=asyncio.Event();monitor_stop=asyncio.Event();stats={'accepted':0,'reconnects':0};active={};reader=monitor=storage=None;engine=None;identity=None;normal=False
+ try:
+  engine=CohortEngine(models,mean,std,restored=journal.restored_cohorts);cid=initial_plan['cohort_id']
+  if journal.restored_cohorts is None:engine.arm(cid,initial_plan['roster']);journal.record_arm(engine.snapshot(),initial_plan)
+  elif cid not in engine.pending and cid not in engine.cohorts:raise ValueError('initial cohort missing from checkpoint')
+  session=journal.start_session();fields=Path('/proc/self/stat').read_text().rsplit(')',1)[1].split();identity={'pid':os.getpid(),'start_ticks':int(fields[19]),'session_id':session};append_event(folder,'process_events.jsonl',{'utc_ms':now_ms(),'event':'start','scope':scope,**identity})
+  reader=asyncio.create_task(collect(tape,connect,collector_stop,active,stats,lambda row:append_event(folder,'feed_events.jsonl',row)));monitor=asyncio.create_task(operational_monitor(probe,risk,risk_state,monitor_stop,folder));storage=asyncio.create_task(storage_sampling(folder,risk,risk_state,monitor_stop));deadline=None if max_seconds is None else time.monotonic()+max_seconds;target=(now_ms()//100+1)*100;drain_started=None
+  if engine.last is not None and target<=engine.last:raise ValueError('clock moved backward across restart')
+  while True:
+   await asyncio.sleep(max(0,(target-now_ms())/1000));t=now_ms()//100*100
+   if t<target-100:raise ValueError('clock moved backward')
+   if t<target:continue
+   if reader.done():reader.result();raise RuntimeError('public reader stopped unexpectedly')
+   if monitor.done():risk.draining=True;risk_state.update(allow_new=False,draining=True,alerts=['operational_monitor_stopped'])
+   if time.monotonic()-risk_state['updated_monotonic']>4:risk.draining=True;risk_state.update(allow_new=False,draining=True,alerts=['operational_monitor_stale'])
+   drain=stop.is_set() or (deadline is not None and time.monotonic()>=deadline) or risk_state['draining'] or engine.faulted
+   if drain and drain_started is None:drain_started=time.monotonic()
+   quote=tape.at(t);action,events=engine.tick(t,quote,now_ms,allow_new=risk_state['allow_new'] and not drain);flush=bool(action or events or t%500==0);journal.record_cohort(t,quote,action,events,engine.snapshot() if flush else None,flush)
+   if flush:
+    panel(folder,{'scope':'PRODUCTION PAPER' if scope=='production' else 'SYNTHETIC ONLY','writer_pid':os.getpid(),'running':True,'last_slot_ms':t,'cohorts':{k:{'t0':v['t0'],'accounts':len(v['accounts'])} for k,v in engine.cohorts.items()},'pending_cohorts':list(engine.pending),'missed':engine.missed,'decisions':engine.decisions,'faulted':engine.faulted,'accepted_messages':stats['accepted'],'reconnects':stats['reconnects'],'duplicates':tape.duplicates,'rejected':tape.rejected,'risk':risk_state})
+   if drain:
+    exposed=any(a.position or a.pending_side or a.pending_reason for c in engine.cohorts.values() for a in c['accounts'].values())
+    if not exposed:normal=True;break
+    if time.monotonic()-drain_started>660:break
+   target=t+100
+  if engine.last is not None:journal.flush_cohort(engine.snapshot())
+  journal.end_session(normal);stats.update(duplicates=tape.duplicates,rejected=tape.rejected)
+  panel(folder,{'scope':'PRODUCTION PAPER' if scope=='production' else 'SYNTHETIC ONLY','writer_pid':os.getpid(),'running':False,'last_slot_ms':engine.last,'missed':engine.missed,'decisions':engine.decisions,'faulted':engine.faulted,'risk':risk_state,'normal_drain':normal})
+  return {'status':scope+'_drained' if normal else scope+'_incomplete_open_or_gap','last_timestamp_ms':engine.last,'decisions':engine.decisions,'missed':engine.missed,'feed':stats,'faulted':engine.faulted}
+ finally:
+  monitor_stop.set()
+  try:
+   if reader is not None:await close_reader(reader,collector_stop,active)
+   if monitor is not None:await monitor
+   if storage is not None:await storage
+  finally:
+   try:
+    if identity is not None:append_event(folder,'process_events.jsonl',{'utc_ms':now_ms(),'event':'loop_exit','normal_drain':normal,'scope':scope,**identity})
+   finally:journal.close()
