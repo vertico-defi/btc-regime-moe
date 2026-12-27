@@ -1,0 +1,29 @@
+import asyncio,json,sys,tempfile,time,unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
+from cohort_loop import run_cohorts
+ROOT=Path(__file__).resolve().parents[1]
+
+class Socket:
+ def __init__(self):self.uid=0;self.closed=False
+ async def __aenter__(self):return self
+ async def __aexit__(self,*args):self.closed=True
+ async def send(self,value):pass
+ async def recv(self):
+  await asyncio.sleep(.02);self.uid+=1;t=time.time_ns()//1000000-1
+  return json.dumps({'channel':'spot.order_book','event':'update','result':{'s':'BTC_USDT','l':'5','t':t,'lastUpdateId':self.uid,'bids':[['100','1']],'asks':[['102','2']]}})
+class Probe:
+ def __init__(self,live):self.live=live
+ def read(self):return {'alerts':[],'warnings':[]}
+class Models:
+ def infer(self,row):raise AssertionError('short synthetic run must not become warm')
+
+class CohortLoopTest(unittest.IsolatedAsyncioTestCase):
+ async def test_mocked_worker_stays_synthetic_and_closes_reader(self):
+  base=ROOT/'tmp/synthetic';base.mkdir(parents=True,exist_ok=True)
+  with tempfile.TemporaryDirectory(dir=base) as d:
+   folder=Path(d)/'journal';fake=Path(d)/'fake';(fake/'paper_state').mkdir(parents=True);(fake/'paper_state/panel.json').write_text('{"missed":0,"reconnects":0}');sock=Socket();plan={'cohort_id':'one','roster':['a'],'recipe_sha256':'0'*64,'verification_sha256':'1'*64,'initial_wealth':10000}
+   result=await run_cohorts(folder,{'id':'synthetic-loop'},'synthetic',plan,Models(),[0]*3,[1]*3,Probe(fake),lambda *a,**kw:sock,asyncio.Event(),.4)
+   self.assertEqual(result['status'],'synthetic_drained');self.assertTrue(sock.closed);self.assertGreater(result['feed']['accepted'],0);self.assertEqual(json.loads((folder/'panel.json').read_text())['scope'],'SYNTHETIC ONLY')
+
+if __name__=='__main__':unittest.main()
