@@ -1,0 +1,31 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 455,
+      "export_sha256": "4d4f4a6d56bc7735a20a6ed58293b9c46b70eb05572dbc82ed67a15396d400ab",
+      "source_sha256": "4d4f4a6d56bc7735a20a6ed58293b9c46b70eb05572dbc82ed67a15396d400ab"
+    },
+    "source/standby_clock.py": {
+      "bytes": 1799,
+      "export_sha256": "71d12af4ac8d6d8391d35a6bb84e11726afa1e9e2bf9412db8ea8f225994384e",
+      "source_sha256": "71d12af4ac8d6d8391d35a6bb84e11726afa1e9e2bf9412db8ea8f225994384e"
+    },
+    "source/test_standby_clock.py": {
+      "bytes": 1563,
+      "export_sha256": "2505afcbb4d5b8b7147a80db2cbbd3c46e12e276b95a6d6bdfc8c3f5771ac633",
+      "source_sha256": "2505afcbb4d5b8b7147a80db2cbbd3c46e12e276b95a6d6bdfc8c3f5771ac633"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
