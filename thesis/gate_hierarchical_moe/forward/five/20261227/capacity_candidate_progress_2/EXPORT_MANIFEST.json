@@ -1,0 +1,46 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 544,
+      "export_sha256": "16242563d04469ac721d71cc00dc0d8c520ce8e7dfed89d3bf5257ef24abd1fb",
+      "source_sha256": "16242563d04469ac721d71cc00dc0d8c520ce8e7dfed89d3bf5257ef24abd1fb"
+    },
+    "source/audit_long_capacity.py": {
+      "bytes": 3465,
+      "export_sha256": "592e68034d55b512a98a0d743c9bdda44a598f3077b7b1fc882d85a4e177da74",
+      "source_sha256": "592e68034d55b512a98a0d743c9bdda44a598f3077b7b1fc882d85a4e177da74"
+    },
+    "source/capacity_policy_candidate.py": {
+      "bytes": 993,
+      "export_sha256": "91b8e64a1989879da1e5d4378996ce92ae0201331c477ed6abba4872b852591f",
+      "source_sha256": "91b8e64a1989879da1e5d4378996ce92ae0201331c477ed6abba4872b852591f"
+    },
+    "source/prepare_capacity_candidate.py": {
+      "bytes": 1863,
+      "export_sha256": "a59e79758eb3d3db4a69908d241b73d888b8177e5ef6f87841f35cbb1aabc321",
+      "source_sha256": "a59e79758eb3d3db4a69908d241b73d888b8177e5ef6f87841f35cbb1aabc321"
+    },
+    "source/recheck_capacity_independent.py": {
+      "bytes": 2525,
+      "export_sha256": "05fb96f4df72f829c797ed95a08f76024060ae039cad4ea5178d8107942cc628",
+      "source_sha256": "05fb96f4df72f829c797ed95a08f76024060ae039cad4ea5178d8107942cc628"
+    },
+    "source/test_capacity_policy_candidate.py": {
+      "bytes": 1191,
+      "export_sha256": "bd0d47522cc94ceccefd5f4be538453ccfa92255e166194077089eee0781c411",
+      "source_sha256": "bd0d47522cc94ceccefd5f4be538453ccfa92255e166194077089eee0781c411"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
