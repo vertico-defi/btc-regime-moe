@@ -1,0 +1,31 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 462,
+      "export_sha256": "3e54790080067307dc2458ce39cc5f955f7aba1db3449626ceb5d2d0a1fa277e",
+      "source_sha256": "3e54790080067307dc2458ce39cc5f955f7aba1db3449626ceb5d2d0a1fa277e"
+    },
+    "source/legacy_boundary_check.py": {
+      "bytes": 2564,
+      "export_sha256": "1eae81e49614b9acf0044487c49abbef805dc3782be83fb39553b7e2325aa40a",
+      "source_sha256": "1eae81e49614b9acf0044487c49abbef805dc3782be83fb39553b7e2325aa40a"
+    },
+    "source/test_legacy_boundary_check.py": {
+      "bytes": 1269,
+      "export_sha256": "f639c822a18cfa283d58ad539f3cd18b6425bd7d99b0e6df7e59d57ef3b6f1c5",
+      "source_sha256": "f639c822a18cfa283d58ad539f3cd18b6425bd7d99b0e6df7e59d57ef3b6f1c5"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
