@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+PY="$ROOT/../macrohft_benchmark/.venv311/bin/python"
+if [ "$#" -eq 0 ]; then set -- status; fi
+case "${1:-status}" in
+ status|inventory|verify) exec "$PY" -I -B "$ROOT/src/status.py" "$@" ;;
+ view|report|trace|compare) exec "$PY" -I -B "$ROOT/src/cohort_cli.py" "$@" ;;
+ *) echo "Expansion is not enrolled: command unavailable until implementation and all safety checks pass." >&2; exit 2 ;;
+esac
