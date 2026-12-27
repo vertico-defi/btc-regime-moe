@@ -1,0 +1,3 @@
+# Candidate production journal and read-only views
+
+This incomplete implementation milestone adds a separate five-policy production journal and candidate terminal views. It retains a durable generation binding and an exclusive writer lock; isolated fixtures test rejected duplicate writers, incompatible resumes, interruption recovery, generation mismatch and read-only display of five accounts. The actual CLI has been exercised against a clearly labelled, constrained synthetic fixture. It does not provide a production launcher, handover controller or authorization to switch services. A real feed, standby, live recovery, dashboard isolation against a real worker, resource and publisher checks still require independent verification before deployment.
