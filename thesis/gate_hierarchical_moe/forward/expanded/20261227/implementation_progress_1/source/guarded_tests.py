@@ -1,0 +1,27 @@
+"""Run synthetic tests only under the inherited process-identity guard."""
+import ctypes,fcntl,json,os,signal,subprocess,sys
+from pathlib import Path
+HERE=Path(__file__).resolve().parent;ROOT=HERE.parent;EX=ROOT.parent;sys.path.insert(0,str(HERE));import guard4b as g
+PY=EX/'macrohft_benchmark/.venv311/bin/python'
+if Path(sys.executable).resolve()!=PY.resolve():raise RuntimeError('wrong interpreter')
+if len(sys.argv)>2 or (len(sys.argv)==2 and sys.argv[1] not in ('parity6a','parity_hmm','parity_features','publish_progress')):raise ValueError('unsupported guarded task')
+task=sys.argv[1] if len(sys.argv)==2 else 'synthetic_tests'
+os.umask(0o077);g._prepare(ROOT)
+class StrictProbe(g.Probe):
+ def read(self):
+  x=super().read();x['alerts'].extend('telemetry_gap_'+w for w in x.get('warnings',[]));return x
+with g._open(ROOT/'guard.lock') as lock:
+ fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);stop=[]
+ def stopped(sig,frame):stop.append(sig)
+ signal.signal(signal.SIGTERM,stopped);signal.signal(signal.SIGINT,stopped);io=g._idle_io();parent=os.getpid()
+ def launch():
+  def child():
+   if ctypes.CDLL(None,use_errno=True).prctl(1,signal.SIGKILL,0,0,0)!=0 or os.getppid()!=parent:os._exit(125)
+   os.nice(max(0,15-os.getpriority(os.PRIO_PROCESS,0)))
+  env=dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1')
+  args=['-m','unittest','discover','-s',str(ROOT/'tests'),'-v'] if task=='synthetic_tests' else [str(HERE/(task+'.py'))]
+  p=subprocess.Popen([*io,str(PY),'-I','-B',*args],cwd=ROOT,env=env,stdin=subprocess.DEVNULL,start_new_session=True,preexec_fn=child)
+  info=g.identity(p.pid)
+  if not info:raise RuntimeError('worker identity missing')
+  p.birth=info['ticks'];return p
+ raise SystemExit(g.monitor(StrictProbe(ROOT,EX),g.Journal(ROOT,task,bool(io)),launch,lambda:bool(stop)))
