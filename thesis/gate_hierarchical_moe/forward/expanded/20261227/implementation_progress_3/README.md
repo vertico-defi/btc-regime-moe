@@ -1,0 +1,9 @@
+# Gate MoE expanded prospective paper trading — implementation in progress
+
+The existing paper-trading experiment is separate and must not be modified. This workspace has no running writer or enrolled expansion accounts. No order placement or exchange-account access is implemented.
+
+The authenticated protocol is `PROTOCOL.md`. `MODEL_INVENTORY.json` enumerates 621 protocol labels only; it is not an authenticated deployment registry. `SOURCE_INVENTORY.json` records predecessor receipt identities without asserting deployment eligibility. `ADDITIONAL_DISCOVERY.md` records preliminary metadata-only checks of other sources. Candidate aliases, source lineage, full historical parity, acceptance load testing, public-feed pilot, service and dashboard remain incomplete. Never use the partial verification receipts as enrollment approval.
+
+`./moe status`, `./moe inventory`, and `./moe verify --read-only` report the current partial state. Run synthetic tests through the separate inherited resource guard using `python -I -B src/guarded_tests.py` with the verified interpreter; tests use synthetic data. Historical partial checks explicitly identify their scope in `receipts/`. The guard must see the legacy worker and fresh heartbeat; it pauses its own worker when protection checks fail.
+
+A restricted journal and state machine are implemented for synthetic and pilot scopes only; they reject a production scope. A short synthetic stress exercised 621 candidate accounts and persistence. A longer synthetic rehearsal includes the 18 separate fixture references and remains separate from all production evidence. The preliminary public-feed pilot loop, risk controller and fixture viewer are not certified and are not production launchers. The supported production service, full dashboard, full inventory and recovery procedure are not yet implemented. Do not start a writer until the protocol's checks are complete.
