@@ -1,0 +1,41 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 943,
+      "export_sha256": "db659d95994baad92caedf7e969811184925b604043f64c1e1faf166fb6e0819",
+      "source_sha256": "db659d95994baad92caedf7e969811184925b604043f64c1e1faf166fb6e0819"
+    },
+    "source/heartbeat_instrumentation.py": {
+      "bytes": 1607,
+      "export_sha256": "24f1f8901e531cbd2beadcb7ad5a795a067167b430ced3d698b107ddf1ea17a7",
+      "source_sha256": "24f1f8901e531cbd2beadcb7ad5a795a067167b430ced3d698b107ddf1ea17a7"
+    },
+    "source/public_client_diagnostic_candidate.py": {
+      "bytes": 3023,
+      "export_sha256": "e00ae6782c0d12e6baa6c25f1e803f57da011c505e2837b56940f66607432dc8",
+      "source_sha256": "e00ae6782c0d12e6baa6c25f1e803f57da011c505e2837b56940f66607432dc8"
+    },
+    "source/public_feed_diagnostics.py": {
+      "bytes": 1465,
+      "export_sha256": "14b7baa8d711dd89ef71a2906ddf8d3c19879156ab222a8f4e6c097fa5134bcf",
+      "source_sha256": "14b7baa8d711dd89ef71a2906ddf8d3c19879156ab222a8f4e6c097fa5134bcf"
+    },
+    "source/test_public_feed_diagnostics.py": {
+      "bytes": 2977,
+      "export_sha256": "8641987a6bc39775ad4c9e709ce8768d09dbc4cc5f97590a907a27aed7a5c63d",
+      "source_sha256": "8641987a6bc39775ad4c9e709ce8768d09dbc4cc5f97590a907a27aed7a5c63d"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
