@@ -1,0 +1,20 @@
+{
+  "limitations": [
+    "No live retirement, original final capture, final report, fine-grid drawdown verification or final acceptance was verified.",
+    "Production supervisor integration and real report visual and coverage verification remain required."
+  ],
+  "source_sha256": {
+    "capture_final_snapshot.py": "f5372711348e68a9c8749122e58d9b6a845019cbbfc5db402e4682973ecbad15",
+    "final_report_metrics.py": "e3948736133e831d3a0ed29ccb711cc186c80bdce82a0e09ef597fcf70225389",
+    "final_report_render.py": "de5607efbb4e0a1e3926b0155f64a9628c33b89f6d8662c4a4a962cf247c8965",
+    "final_snapshot_reconcile.py": "1eb79fa11343db5be28d5bd6ff0b282f9447c8c2a57cb498cdc674f02d92ab33",
+    "test_capture_final_snapshot.py": "b90b48a95ff5aa540b2fd6907e3cc4a6e9886ed2f58625cd027773945395f2c1",
+    "test_final_report_metrics.py": "2ddbfaa58068f280a699f5d86051a10e9467fd5d66ea3b397822e5c4c09d48fd",
+    "test_final_report_render.py": "f28a81f6e2e682e8a733c8d1683dcb3629aee2eda011805359629b4a415d3e41",
+    "test_final_snapshot_reconcile.py": "a3fb360ed17343d888944214dd00e9e596a775bcaed67e40ed46a1a6cdad2bf7",
+    "test_verify_final_report.py": "98cc2b9bdc53e57f24f87c4f091c5c8dc558f94c9f1a3a74e60deebb37c8793c",
+    "verify_final_report.py": "cbcea379153c25db2d2dfac06f469bf1855b0826c5b670c17c1f68ffa879e7b1"
+  },
+  "status": "pass_synthetic_capture_through_independent_draft_checks_only",
+  "test_output": ".................\n----------------------------------------------------------------------\nRan 17 tests in 0.866s\n\nOK\n"
+}
