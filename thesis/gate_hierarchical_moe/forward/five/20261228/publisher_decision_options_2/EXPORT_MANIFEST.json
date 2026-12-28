@@ -1,0 +1,21 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 2495,
+      "export_sha256": "1b4c0c84b40a57f3640e47d43e4d7b7368df203ac379fbde768ca85481f0b4aa",
+      "source_sha256": "1b4c0c84b40a57f3640e47d43e4d7b7368df203ac379fbde768ca85481f0b4aa"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
