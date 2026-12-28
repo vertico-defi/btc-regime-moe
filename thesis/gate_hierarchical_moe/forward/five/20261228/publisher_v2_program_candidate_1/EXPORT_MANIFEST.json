@@ -1,0 +1,56 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "BUILD_VERIFICATION.json": {
+      "bytes": 12902,
+      "export_sha256": "c6eaa636b3851b0b38d5660de3ed4fd4cc326bd1456136c73cb8f803e2365f66",
+      "source_sha256": "c6eaa636b3851b0b38d5660de3ed4fd4cc326bd1456136c73cb8f803e2365f66"
+    },
+    "README.md": {
+      "bytes": 1277,
+      "export_sha256": "130af1b216098168a053d04d706d41d5cac4ca1d879cb934aeb51aa4b53e346e",
+      "source_sha256": "130af1b216098168a053d04d706d41d5cac4ca1d879cb934aeb51aa4b53e346e"
+    },
+    "RETEST_VERIFICATION.json": {
+      "bytes": 1193,
+      "export_sha256": "1abfb913af3e20bc0332804fc434aa22bfec7781b1db5dc3736d76e7f59a29c8",
+      "source_sha256": "1abfb913af3e20bc0332804fc434aa22bfec7781b1db5dc3736d76e7f59a29c8"
+    },
+    "source/Cargo.lock": {
+      "bytes": 39540,
+      "export_sha256": "755f31895b32a317b77842a21df57cf3ea5f0257ff368c17192264a3016dcaef",
+      "source_sha256": "755f31895b32a317b77842a21df57cf3ea5f0257ff368c17192264a3016dcaef"
+    },
+    "source/Cargo.toml": {
+      "bytes": 152,
+      "export_sha256": "cc778029e557d044422bef65c53efe0d39abba23e7cc6e7f55338ccb57e7f7f6",
+      "source_sha256": "cc778029e557d044422bef65c53efe0d39abba23e7cc6e7f55338ccb57e7f7f6"
+    },
+    "source/lib.rs": {
+      "bytes": 9329,
+      "export_sha256": "18d96dcaa8b3e490a512c86cf71698450713d3b465b68e1fb3fb101920fd9bfe",
+      "source_sha256": "18d96dcaa8b3e490a512c86cf71698450713d3b465b68e1fb3fb101920fd9bfe"
+    },
+    "source/verify_v2_candidate_build.py": {
+      "bytes": 2698,
+      "export_sha256": "a36cd1098fea3bf7d50ff8091e148b79c8f86c0ac78c01179109a12c41bf6b59",
+      "source_sha256": "a36cd1098fea3bf7d50ff8091e148b79c8f86c0ac78c01179109a12c41bf6b59"
+    },
+    "source/verify_v2_candidate_retest.py": {
+      "bytes": 3341,
+      "export_sha256": "f38cea04de7fce6550719788b1048839d72d6ca67208da1479932ea41b6fe144",
+      "source_sha256": "f38cea04de7fce6550719788b1048839d72d6ca67208da1479932ea41b6fe144"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
