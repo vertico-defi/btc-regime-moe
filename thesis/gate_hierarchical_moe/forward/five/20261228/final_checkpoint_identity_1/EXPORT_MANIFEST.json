@@ -1,0 +1,61 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 1021,
+      "export_sha256": "e3d1eaf4f1f82aec07ef9ff348b9dc147e5b71054aa652817c83db6a7d7a50ae",
+      "source_sha256": "e3d1eaf4f1f82aec07ef9ff348b9dc147e5b71054aa652817c83db6a7d7a50ae"
+    },
+    "SYNTHETIC_VERIFICATION.json": {
+      "bytes": 4419,
+      "export_sha256": "bcd57e5431777fe074824264097daabeb538ad3449750424dc83a8ed1ef9e764",
+      "source_sha256": "bcd57e5431777fe074824264097daabeb538ad3449750424dc83a8ed1ef9e764"
+    },
+    "source/final_checkpoint_identity.py": {
+      "bytes": 4906,
+      "export_sha256": "bca994403ad6cff1e94b2c61fbeea214cbbc92cfef207f55c7e10c1386274153",
+      "source_sha256": "bca994403ad6cff1e94b2c61fbeea214cbbc92cfef207f55c7e10c1386274153"
+    },
+    "source/handover_preflight.py": {
+      "bytes": 3899,
+      "export_sha256": "a02a674d61c7bbe5be6b1a9433a3a3df6743a0c5031fd8567bf1e174471f909c",
+      "source_sha256": "a02a674d61c7bbe5be6b1a9433a3a3df6743a0c5031fd8567bf1e174471f909c"
+    },
+    "source/legacy_boundary_check.py": {
+      "bytes": 2857,
+      "export_sha256": "7d563147a3c2b1e8ed120600add95741a6a1299496cf8956a438f1a42c8cf598",
+      "source_sha256": "7d563147a3c2b1e8ed120600add95741a6a1299496cf8956a438f1a42c8cf598"
+    },
+    "source/run_lifecycle_verification.py": {
+      "bytes": 2874,
+      "export_sha256": "69943f4c3e98d7d79ac26cf25c7a90df8f0a509b09dbe3bfc7ceb6a394dbf30d",
+      "source_sha256": "69943f4c3e98d7d79ac26cf25c7a90df8f0a509b09dbe3bfc7ceb6a394dbf30d"
+    },
+    "source/service_identity.py": {
+      "bytes": 7394,
+      "export_sha256": "5745488dd999062b3b7be42767921e26f902748939486bede52b8d2e2c5ab756",
+      "source_sha256": "5745488dd999062b3b7be42767921e26f902748939486bede52b8d2e2c5ab756"
+    },
+    "source/test_handover_preflight.py": {
+      "bytes": 1109,
+      "export_sha256": "192f2d6db88b0efab706c10ba8e22d519555f9c3f7203f1824244a2eb487019a",
+      "source_sha256": "192f2d6db88b0efab706c10ba8e22d519555f9c3f7203f1824244a2eb487019a"
+    },
+    "source/test_service_identity.py": {
+      "bytes": 6811,
+      "export_sha256": "cb464223f871b80b59ed1a1408f0b4f2a8d0e817260ffcee1cad695307cbd585",
+      "source_sha256": "cb464223f871b80b59ed1a1408f0b4f2a8d0e817260ffcee1cad695307cbd585"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
