@@ -1,0 +1,3 @@
+# Independent isolated-pilot recovery check
+
+This incomplete implementation milestone verifies two accepted, clean pilot sessions, checkpoint continuity, independent first-inference assessments and dashboard isolation. If an intervening attempt was rejected, it must independently exhibit a recorded public-feed reconnect, missing slots and an insufficient on-time batch streak; the attempt remains in the journal and is disclosed. The observer waits for the existing pilot rather than starting a second pilot. Tests use synthetic inputs only. No pilot evidence is included in this export, and this check does not authorize or implement a production transition.
