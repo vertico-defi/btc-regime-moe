@@ -1,0 +1,11 @@
+{
+  "limitations": [
+    "No final snapshot, retirement, live journal or final report was verified."
+  ],
+  "source_sha256": {
+    "final_snapshot_reconcile.py": "1eb79fa11343db5be28d5bd6ff0b282f9447c8c2a57cb498cdc674f02d92ab33",
+    "test_final_snapshot_reconcile.py": "a3fb360ed17343d888944214dd00e9e596a775bcaed67e40ed46a1a6cdad2bf7"
+  },
+  "status": "pass_synthetic_partial_reconciliation_only",
+  "test_output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.003s\n\nOK\n"
+}

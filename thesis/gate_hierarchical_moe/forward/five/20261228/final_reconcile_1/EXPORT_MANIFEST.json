@@ -1,0 +1,36 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 666,
+      "export_sha256": "0f8311fe1a99acf2a7d7aa263f811d1adccf07e44965e336337bc8ea6a8a0bb3",
+      "source_sha256": "0f8311fe1a99acf2a7d7aa263f811d1adccf07e44965e336337bc8ea6a8a0bb3"
+    },
+    "SYNTHETIC_VERIFICATION.json": {
+      "bytes": 529,
+      "export_sha256": "cf84fbc6123f770e127bb0aa3010b5ca5de420c3c121ed2ae798f0e04e4393ec",
+      "source_sha256": "cf84fbc6123f770e127bb0aa3010b5ca5de420c3c121ed2ae798f0e04e4393ec"
+    },
+    "source/final_snapshot_reconcile.py": {
+      "bytes": 4495,
+      "export_sha256": "1eb79fa11343db5be28d5bd6ff0b282f9447c8c2a57cb498cdc674f02d92ab33",
+      "source_sha256": "1eb79fa11343db5be28d5bd6ff0b282f9447c8c2a57cb498cdc674f02d92ab33"
+    },
+    "source/test_final_snapshot_reconcile.py": {
+      "bytes": 2680,
+      "export_sha256": "a3fb360ed17343d888944214dd00e9e596a775bcaed67e40ed46a1a6cdad2bf7",
+      "source_sha256": "a3fb360ed17343d888944214dd00e9e596a775bcaed67e40ed46a1a6cdad2bf7"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
