@@ -1,0 +1,96 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 2645,
+      "export_sha256": "5c9d2dad3bcc53a58949fce5c3b6ae2573e1024d1abb23df4d7a7bf4b996d227",
+      "source_sha256": "5c9d2dad3bcc53a58949fce5c3b6ae2573e1024d1abb23df4d7a7bf4b996d227"
+    },
+    "source/active_processor.py": {
+      "bytes": 2892,
+      "export_sha256": "5cd98589971ab1a5961e0fd59ccf49e3aa3ae8c5b08c27184c7a8a82dd9fdbed",
+      "source_sha256": "5cd98589971ab1a5961e0fd59ccf49e3aa3ae8c5b08c27184c7a8a82dd9fdbed"
+    },
+    "source/active_worker.py": {
+      "bytes": 5532,
+      "export_sha256": "4f2af8feb20e692c0bd670abdc9c1b39e87910e9ce8072d00bca183d8c37cd16",
+      "source_sha256": "4f2af8feb20e692c0bd670abdc9c1b39e87910e9ce8072d00bca183d8c37cd16"
+    },
+    "source/cooperative_lease_fixture.py": {
+      "bytes": 1965,
+      "export_sha256": "097ec91f98b9f52b9cc7cebdac70a1008d53fa9c30f9a8132bf974ce5500966a",
+      "source_sha256": "097ec91f98b9f52b9cc7cebdac70a1008d53fa9c30f9a8132bf974ce5500966a"
+    },
+    "source/lifecycle_fixture_runner.py": {
+      "bytes": 2805,
+      "export_sha256": "2ead957bcea30f0f495753153715ca3eb1579ea4822c3ec2305d77686a7d7ebf",
+      "source_sha256": "2ead957bcea30f0f495753153715ca3eb1579ea4822c3ec2305d77686a7d7ebf"
+    },
+    "source/lifecycle_provider_fixture.py": {
+      "bytes": 3116,
+      "export_sha256": "5d9974ca4e804284928bbc9886fc27e4e03d16badc983b7a0a2712d78064c3e0",
+      "source_sha256": "5d9974ca4e804284928bbc9886fc27e4e03d16badc983b7a0a2712d78064c3e0"
+    },
+    "source/ownership_lock_fixture.py": {
+      "bytes": 1043,
+      "export_sha256": "c773346bca245528cd8c5915d1137bc96a8ca941a496f65f21bc06a10f1b4f1d",
+      "source_sha256": "c773346bca245528cd8c5915d1137bc96a8ca941a496f65f21bc06a10f1b4f1d"
+    },
+    "source/successor_heartbeat.py": {
+      "bytes": 1248,
+      "export_sha256": "1e5adcb004b171439056c62c1930cc05dbf117526f160eef57501de0c32cecee",
+      "source_sha256": "1e5adcb004b171439056c62c1930cc05dbf117526f160eef57501de0c32cecee"
+    },
+    "source/successor_monitor.py": {
+      "bytes": 3506,
+      "export_sha256": "88293d5d164dc66eecdf1a191e86dd6cb79aeb1c2e9236c5b84b4849c5291aa7",
+      "source_sha256": "88293d5d164dc66eecdf1a191e86dd6cb79aeb1c2e9236c5b84b4849c5291aa7"
+    },
+    "source/test_active_processor.py": {
+      "bytes": 2894,
+      "export_sha256": "0494acfa6b05a81d709c480af1fc09fdecdacfd48af78ffd0db4f52b1c1ea293",
+      "source_sha256": "0494acfa6b05a81d709c480af1fc09fdecdacfd48af78ffd0db4f52b1c1ea293"
+    },
+    "source/test_active_worker.py": {
+      "bytes": 7093,
+      "export_sha256": "0531a9e8adf8db77dc1bdb976c60ece3cf482a59329d98eb6d6c4e77c193743e",
+      "source_sha256": "0531a9e8adf8db77dc1bdb976c60ece3cf482a59329d98eb6d6c4e77c193743e"
+    },
+    "source/test_cooperative_lease_fixture.py": {
+      "bytes": 1785,
+      "export_sha256": "a9e860e146ef80d200e073dfbb9185431d271edda10cc2949757630ba932ef23",
+      "source_sha256": "a9e860e146ef80d200e073dfbb9185431d271edda10cc2949757630ba932ef23"
+    },
+    "source/test_lifecycle_bootstrap.py": {
+      "bytes": 3769,
+      "export_sha256": "c939608cd55b7bd139457a16a41c8ebfba255d19c015437482bb8328587230f0",
+      "source_sha256": "c939608cd55b7bd139457a16a41c8ebfba255d19c015437482bb8328587230f0"
+    },
+    "source/test_production_integration.py": {
+      "bytes": 2825,
+      "export_sha256": "4016c52fff23d877f532331dc4b98961d1a3824c9a392f1e4b87e7beb68a7361",
+      "source_sha256": "4016c52fff23d877f532331dc4b98961d1a3824c9a392f1e4b87e7beb68a7361"
+    },
+    "source/test_successor_heartbeat.py": {
+      "bytes": 1086,
+      "export_sha256": "b16bda6c6c2f0330063226d14b4c0d2ce60f216ffd7bf5ae4250e9fec9ee2fd0",
+      "source_sha256": "b16bda6c6c2f0330063226d14b4c0d2ce60f216ffd7bf5ae4250e9fec9ee2fd0"
+    },
+    "source/test_successor_monitor.py": {
+      "bytes": 5676,
+      "export_sha256": "e43a9eebb7be0edb7c80cd949012b825437e15f7c7d90975737cbab762987870",
+      "source_sha256": "e43a9eebb7be0edb7c80cd949012b825437e15f7c7d90975737cbab762987870"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
