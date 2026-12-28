@@ -1,0 +1,61 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 1838,
+      "export_sha256": "6b10a82f2059aca9e02cb3860c8d2de3623c779d6dc8f8a70acc0fd5d1538fe6",
+      "source_sha256": "6b10a82f2059aca9e02cb3860c8d2de3623c779d6dc8f8a70acc0fd5d1538fe6"
+    },
+    "source/active_processor.py": {
+      "bytes": 2892,
+      "export_sha256": "5cd98589971ab1a5961e0fd59ccf49e3aa3ae8c5b08c27184c7a8a82dd9fdbed",
+      "source_sha256": "5cd98589971ab1a5961e0fd59ccf49e3aa3ae8c5b08c27184c7a8a82dd9fdbed"
+    },
+    "source/active_worker.py": {
+      "bytes": 5085,
+      "export_sha256": "2add68ba9f15a5039fb7f17ce668ee8a2c6f78b20dc06df1d53509361754aa02",
+      "source_sha256": "2add68ba9f15a5039fb7f17ce668ee8a2c6f78b20dc06df1d53509361754aa02"
+    },
+    "source/successor_heartbeat.py": {
+      "bytes": 1248,
+      "export_sha256": "1e5adcb004b171439056c62c1930cc05dbf117526f160eef57501de0c32cecee",
+      "source_sha256": "1e5adcb004b171439056c62c1930cc05dbf117526f160eef57501de0c32cecee"
+    },
+    "source/successor_monitor.py": {
+      "bytes": 3257,
+      "export_sha256": "5e66d99cb474f94f35305081afebea1926793558a6ec817d75757da7122f9f9f",
+      "source_sha256": "5e66d99cb474f94f35305081afebea1926793558a6ec817d75757da7122f9f9f"
+    },
+    "source/test_active_processor.py": {
+      "bytes": 2894,
+      "export_sha256": "0494acfa6b05a81d709c480af1fc09fdecdacfd48af78ffd0db4f52b1c1ea293",
+      "source_sha256": "0494acfa6b05a81d709c480af1fc09fdecdacfd48af78ffd0db4f52b1c1ea293"
+    },
+    "source/test_active_worker.py": {
+      "bytes": 5243,
+      "export_sha256": "5fa00acfdb3f10e0c90427d3639664eeae3ef5eaeefbdcbb30f8b87bafcba001",
+      "source_sha256": "5fa00acfdb3f10e0c90427d3639664eeae3ef5eaeefbdcbb30f8b87bafcba001"
+    },
+    "source/test_successor_heartbeat.py": {
+      "bytes": 1086,
+      "export_sha256": "b16bda6c6c2f0330063226d14b4c0d2ce60f216ffd7bf5ae4250e9fec9ee2fd0",
+      "source_sha256": "b16bda6c6c2f0330063226d14b4c0d2ce60f216ffd7bf5ae4250e9fec9ee2fd0"
+    },
+    "source/test_successor_monitor.py": {
+      "bytes": 5163,
+      "export_sha256": "b3e0ec650cf5e802b216872254c256bbd2b70343e4c14e83352961a0522421bc",
+      "source_sha256": "b3e0ec650cf5e802b216872254c256bbd2b70343e4c14e83352961a0522421bc"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
