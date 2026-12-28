@@ -1,0 +1,41 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 672,
+      "export_sha256": "ce7521c8fa9efdcd15b959a6682b9c18a610269b5f122aabeb1aa61027402b68",
+      "source_sha256": "ce7521c8fa9efdcd15b959a6682b9c18a610269b5f122aabeb1aa61027402b68"
+    },
+    "source/handover_controller_fixture.py": {
+      "bytes": 958,
+      "export_sha256": "aeb0f6d9bed1658804e9251b2860ad59dccc1cee00eb6e7053028a8125ba2f2a",
+      "source_sha256": "aeb0f6d9bed1658804e9251b2860ad59dccc1cee00eb6e7053028a8125ba2f2a"
+    },
+    "source/handover_decision.py": {
+      "bytes": 3631,
+      "export_sha256": "135a94f10342e8ed2296c1453842ad43ce2c7d2326a87eecb38514ffc041b6a8",
+      "source_sha256": "135a94f10342e8ed2296c1453842ad43ce2c7d2326a87eecb38514ffc041b6a8"
+    },
+    "source/handover_journal.py": {
+      "bytes": 2513,
+      "export_sha256": "5c45bead8370a4c03a095e9dcaa526a94046787c11515687a92e4c205ef57abb",
+      "source_sha256": "5c45bead8370a4c03a095e9dcaa526a94046787c11515687a92e4c205ef57abb"
+    },
+    "source/test_handover_controller_fixture.py": {
+      "bytes": 2646,
+      "export_sha256": "c8b2615e203f986cd8720b98db1c870ba32bdff8fa3ad02ea53cbdb421712650",
+      "source_sha256": "c8b2615e203f986cd8720b98db1c870ba32bdff8fa3ad02ea53cbdb421712650"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
