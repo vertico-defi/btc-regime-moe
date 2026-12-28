@@ -1,0 +1,17 @@
+{
+  "archived_stage_sha256": "15b91dbc26fa95f673d6345c5f13fb16050de5ad3d20ae00a87dd8958e08d256",
+  "client_sha256": "289faf52574a727fa36375dcacd72e5a0fd4046feacc1401db08eed011c0af1b",
+  "limitations": [
+    "Offline synthetic account states only; no chain, wallet, RPC, transaction or live publisher was accessed.",
+    "Observed state does not establish transaction attribution or chain finality.",
+    "The synthetic fixture process was not a deployed program."
+  ],
+  "observed_commit_sha256": "ae7bf5c4ceda70395be44893a37c1616b592eabcc733f092352daea19f48adf6",
+  "prior_commit_preserved": true,
+  "python_verification_sha256": "099e446a8333140c639114558bfd21adee94395f5280a5a3d8281d33de1cbde9",
+  "rejection_code": 1,
+  "rust_log_sha256": "5e99b790bb2be9c8b8e175baa0d5316d214f6ceb67eabba50101ddb31d909d8e",
+  "rust_manifest_sha256": "f19b1cb9052fb8c1bcfd17d9d11ca7bc9c8f82a692c6ff33a74103f8e6339009",
+  "status": "pass_synthetic_rust_python_state_interoperability_only",
+  "verifier_sha256": "07231d7991a596b6d7fffba120678ef375e532883ce2149b990aa6c7625260e8"
+}

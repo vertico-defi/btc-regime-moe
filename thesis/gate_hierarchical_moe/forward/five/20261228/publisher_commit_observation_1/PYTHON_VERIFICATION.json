@@ -1,0 +1,26 @@
+{
+  "limitations": [
+    "Synthetic account bytes and archived stages only; no chain, wallet, RPC, transaction or live publisher was accessed.",
+    "Observed state does not establish transaction attribution or chain finality.",
+    "Prior Rust test evidence is reused; no Rust rebuild was performed."
+  ],
+  "prior_rust_guard_sha256": "64b69fbd74cc77746eadcf11482ee176e2c5c63198183d2728435c3b2bf2394f",
+  "prior_rust_log_sha256": "ff63505b470d71fe08534509fb37d421b1eada1b64093b3b31c0e171e9ec4d7c",
+  "prior_rust_receipt_sha256": "b90471dbb17e4fb84558641ceaf7f45753bf12e2eb0209d011b72af67d86df2b",
+  "source_sha256": {
+    "publisher_migration_fixture.py": "15505c2454efc50397f7c2174828355832a30337055901b411c6d90bb5ebb3d1",
+    "publisher_staging_fixture.py": "874fffb06fdc5dbf0820569d6d413b832518ef7f66edcae2a99d24c09ba40d60",
+    "publisher_v2_client_candidate.py": "289faf52574a727fa36375dcacd72e5a0fd4046feacc1401db08eed011c0af1b",
+    "publisher_v2_codec_fixture.py": "e4292e7fc60e0d482630c3580cc38afd04407a0acbd932ed48f94c3e5347b78b",
+    "rust/Cargo.lock": "755f31895b32a317b77842a21df57cf3ea5f0257ff368c17192264a3016dcaef",
+    "rust/Cargo.toml": "cc778029e557d044422bef65c53efe0d39abba23e7cc6e7f55338ccb57e7f7f6",
+    "rust/client_fixture.hex": "2768542850bb82aa13da8d3620b08b08e2b5adde080888f76f3603b4e6aa7d6a",
+    "rust/lib.rs": "3894c9615dd966c7c3aab3649649a1ca361f21c1cbd4d67d8ff46aa9b34ce903",
+    "test_publisher_staging_fixture.py": "1b9fff0dfe29e07496d26f2683f72ce088bfe7ccf36be5bcc530c3d9d6bd210c",
+    "test_publisher_v2_client_candidate.py": "aada17b92889034c70892c397a976f4079de6043a97f856702c84ec1a929d21c",
+    "verify_v2_commit_observation.py": "e678cd87fa1792a0078129c2fbe57002bfcfd4278ecc6af21c2b551ee4c73b0c"
+  },
+  "status": "pass_synthetic_commit_observation_and_recovery_only",
+  "test_output": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.043s\n\nOK\n",
+  "tests_passed": 10
+}
