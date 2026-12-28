@@ -1,0 +1,51 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 812,
+      "export_sha256": "b93045178c8e1af85390bc3c48ed9dd5994b7380620f5e41fe00765acc1b3c0b",
+      "source_sha256": "b93045178c8e1af85390bc3c48ed9dd5994b7380620f5e41fe00765acc1b3c0b"
+    },
+    "source/duration_amendment.py": {
+      "bytes": 6320,
+      "export_sha256": "33000894d3bcec4e11bf226f5699d88f3818cd842808ac42425db3dee6645927",
+      "source_sha256": "33000894d3bcec4e11bf226f5699d88f3818cd842808ac42425db3dee6645927"
+    },
+    "source/pilot_entry_five_v2.py": {
+      "bytes": 5569,
+      "export_sha256": "a9ffb320c7697745e59115e658a26e40217b04ea8fa0974b3940480094c6f1ba",
+      "source_sha256": "a9ffb320c7697745e59115e658a26e40217b04ea8fa0974b3940480094c6f1ba"
+    },
+    "source/pilot_supervisor_five_v2.py": {
+      "bytes": 7080,
+      "export_sha256": "c5b67b47c5751c1ac7cdd664d50d412944eeaa7bd5a6e025f69d9d2cf77f9b4d",
+      "source_sha256": "c5b67b47c5751c1ac7cdd664d50d412944eeaa7bd5a6e025f69d9d2cf77f9b4d"
+    },
+    "source/run_duration_tests.py": {
+      "bytes": 1373,
+      "export_sha256": "565d89fe7f0554e88ce66015179fdec7ef7a8f443c79216905a0cd773b8c14c5",
+      "source_sha256": "565d89fe7f0554e88ce66015179fdec7ef7a8f443c79216905a0cd773b8c14c5"
+    },
+    "source/test_duration_amendment.py": {
+      "bytes": 5339,
+      "export_sha256": "3b1d74da3b109085efcb7679f117055bef026c1ce2dd992f424d7f6dedf954c4",
+      "source_sha256": "3b1d74da3b109085efcb7679f117055bef026c1ce2dd992f424d7f6dedf954c4"
+    },
+    "source/verify_pilot_recovery.py": {
+      "bytes": 6879,
+      "export_sha256": "783e62e4cbe9588685daba340a217374b86f37dfb85f484c9da5058a8269c332",
+      "source_sha256": "783e62e4cbe9588685daba340a217374b86f37dfb85f484c9da5058a8269c332"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
