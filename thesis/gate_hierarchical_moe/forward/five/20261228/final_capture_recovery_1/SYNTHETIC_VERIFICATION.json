@@ -1,0 +1,34 @@
+{
+  "limitations": [
+    "Temporary fixture service and synthetic account data only; enrollment was simulated.",
+    "No live retirement, original final capture, production worker transition, publisher migration or final acceptance was verified.",
+    "Real final report, fine-grid drawdown, provenance and visual checks remain required."
+  ],
+  "source_sha256": {
+    "capture_final_snapshot.py": "ee3e0786ece40cb470b18ba9a2bd34af820d8dbf5cf440220a20185d011d6cbc",
+    "cooperative_lease_fixture.py": "eff12132f71ba56cf00cc5429283eb93514a03ddf98efcb4e9ae5d9a4b5978de",
+    "final_coverage.py": "52764cb60f4094634f8db2db5026f4d226e5fbef72b17b798c3b15dae98967e8",
+    "final_report_metrics.py": "e3948736133e831d3a0ed29ccb711cc186c80bdce82a0e09ef597fcf70225389",
+    "final_report_render.py": "482e189583f57d306b353301babccb58f88a3654bd25a615940a250473f2508e",
+    "final_snapshot_reconcile.py": "1eb79fa11343db5be28d5bd6ff0b282f9447c8c2a57cb498cdc674f02d92ab33",
+    "flock_ownership.py": "fae108f95c7614659b16c4ddd94c9f20f9458ad17af1e2bf95220e6dbfe5933e",
+    "handover_controller_fixture.py": "aeb0f6d9bed1658804e9251b2860ad59dccc1cee00eb6e7053028a8125ba2f2a",
+    "handover_decision.py": "135a94f10342e8ed2296c1453842ad43ce2c7d2326a87eecb38514ffc041b6a8",
+    "handover_journal.py": "5c45bead8370a4c03a095e9dcaa526a94046787c11515687a92e4c205ef57abb",
+    "original_writer_lease.py": "711f5c671803b5398e3ac8ab2ecb744d0952636286378b54ebe03547ea691d7a",
+    "ownership_lock_fixture.py": "c773346bca245528cd8c5915d1137bc96a8ca941a496f65f21bc06a10f1b4f1d",
+    "systemd_service_fixture.py": "43bb9bbb02a0ba002273e8452e40366283fa4d89d822458c7be1404f927267f0",
+    "test_capture_final_snapshot.py": "1ce002e2372782845457c428d1e810584f5fc9c5dce5ab11a3736a962ff34bc5",
+    "test_final_coverage.py": "9c5c5e428e679761fbdacf697c77c2c57a87c85ca0e4e72d51f6014d4c79a71f",
+    "test_final_report_metrics.py": "2ddbfaa58068f280a699f5d86051a10e9467fd5d66ea3b397822e5c4c09d48fd",
+    "test_final_report_render.py": "f28a81f6e2e682e8a733c8d1683dcb3629aee2eda011805359629b4a415d3e41",
+    "test_final_snapshot_reconcile.py": "a3fb360ed17343d888944214dd00e9e596a775bcaed67e40ed46a1a6cdad2bf7",
+    "test_handover_controller_fixture.py": "32c2c030ef71201b1b7f2bffcd8b7a94149227c96b6c992ac1b20ff89c06fbdb",
+    "test_original_writer_lease.py": "419198fc18252fb4f7e1a2223b71b3088dad469ebfbe31334633e70c3c4a2549",
+    "test_service_capture_handover.py": "027c824cfbd7923f7719fd33427e0f20ca8fc2d5a357cb5424dafdad520c999d",
+    "test_verify_final_report.py": "f689af005b3172d3ef8a3f489667cf148355c23eea96ff335f336e43322cafe9",
+    "verify_final_report.py": "dd717418cdbc054b44f55f7038b2c838fec4f1a999487d4d498a1b20e2bc37bd"
+  },
+  "status": "pass_synthetic_final_coverage_and_handover_only",
+  "test_output": "..............................\n----------------------------------------------------------------------\nRan 30 tests in 1.879s\n\nOK\n"
+}
