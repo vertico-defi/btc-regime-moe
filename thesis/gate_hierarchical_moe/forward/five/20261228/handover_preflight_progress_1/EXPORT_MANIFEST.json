@@ -1,0 +1,31 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 469,
+      "export_sha256": "ca662ca7558e238c918fb96ba807a5edbf8c2565652982d57e367d432aa4da9c",
+      "source_sha256": "ca662ca7558e238c918fb96ba807a5edbf8c2565652982d57e367d432aa4da9c"
+    },
+    "source/handover_preflight.py": {
+      "bytes": 3835,
+      "export_sha256": "d943b87c38592e49b45409b88952b27fb848147c7914dca9bbe3be44ab99d4ef",
+      "source_sha256": "d943b87c38592e49b45409b88952b27fb848147c7914dca9bbe3be44ab99d4ef"
+    },
+    "source/test_handover_preflight.py": {
+      "bytes": 1109,
+      "export_sha256": "192f2d6db88b0efab706c10ba8e22d519555f9c3f7203f1824244a2eb487019a",
+      "source_sha256": "192f2d6db88b0efab706c10ba8e22d519555f9c3f7203f1824244a2eb487019a"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
