@@ -1,0 +1,41 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 498,
+      "export_sha256": "15ff539542a2a692f18ff5a6049348ac8498f31ac3ccbbcd77a13ad81e9c7d95",
+      "source_sha256": "15ff539542a2a692f18ff5a6049348ac8498f31ac3ccbbcd77a13ad81e9c7d95"
+    },
+    "source/legacy_boundary_check.py": {
+      "bytes": 2857,
+      "export_sha256": "7d563147a3c2b1e8ed120600add95741a6a1299496cf8956a438f1a42c8cf598",
+      "source_sha256": "7d563147a3c2b1e8ed120600add95741a6a1299496cf8956a438f1a42c8cf598"
+    },
+    "source/retirement_window.py": {
+      "bytes": 1349,
+      "export_sha256": "ee80e2d4c7bdcb1d85f03097ddcb0e3d8c273aed2c94cc6b65e99430f4e4f98a",
+      "source_sha256": "ee80e2d4c7bdcb1d85f03097ddcb0e3d8c273aed2c94cc6b65e99430f4e4f98a"
+    },
+    "source/test_legacy_boundary_check.py": {
+      "bytes": 1492,
+      "export_sha256": "a32ac7b7547a9697dc9f806247e5d2fea3ca5e5b9782f47dd4b6d6b471a32938",
+      "source_sha256": "a32ac7b7547a9697dc9f806247e5d2fea3ca5e5b9782f47dd4b6d6b471a32938"
+    },
+    "source/test_retirement_window.py": {
+      "bytes": 1070,
+      "export_sha256": "295359a52b5ec156d335078a8dca71e560bead632d37aa779f07f32d07858cca",
+      "source_sha256": "295359a52b5ec156d335078a8dca71e560bead632d37aa779f07f32d07858cca"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
