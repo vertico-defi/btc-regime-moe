@@ -1,0 +1,56 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 621,
+      "export_sha256": "e91ae2d71d6d80a1192020046f0aff6e4652d820e24082052ed8e4a61c7a5a83",
+      "source_sha256": "e91ae2d71d6d80a1192020046f0aff6e4652d820e24082052ed8e4a61c7a5a83"
+    },
+    "SYNTHETIC_VERIFICATION.json": {
+      "bytes": 1112,
+      "export_sha256": "34eab16765f277e013fa7015e27cf30accea42f4c5b9253490e0c522290d4d03",
+      "source_sha256": "34eab16765f277e013fa7015e27cf30accea42f4c5b9253490e0c522290d4d03"
+    },
+    "source/capture_final_snapshot.py": {
+      "bytes": 9053,
+      "export_sha256": "f5372711348e68a9c8749122e58d9b6a845019cbbfc5db402e4682973ecbad15",
+      "source_sha256": "f5372711348e68a9c8749122e58d9b6a845019cbbfc5db402e4682973ecbad15"
+    },
+    "source/final_report_metrics.py": {
+      "bytes": 5879,
+      "export_sha256": "e5f869bd60a19f5a6799f9047ae04c61207b33b1979f8cad4857fa6207c114a7",
+      "source_sha256": "e5f869bd60a19f5a6799f9047ae04c61207b33b1979f8cad4857fa6207c114a7"
+    },
+    "source/final_snapshot_reconcile.py": {
+      "bytes": 4495,
+      "export_sha256": "1eb79fa11343db5be28d5bd6ff0b282f9447c8c2a57cb498cdc674f02d92ab33",
+      "source_sha256": "1eb79fa11343db5be28d5bd6ff0b282f9447c8c2a57cb498cdc674f02d92ab33"
+    },
+    "source/test_capture_final_snapshot.py": {
+      "bytes": 7165,
+      "export_sha256": "8089b6f638464df548a2e5b925aa7e41d2e1a8484319679e40c82cbf54387228",
+      "source_sha256": "8089b6f638464df548a2e5b925aa7e41d2e1a8484319679e40c82cbf54387228"
+    },
+    "source/test_final_report_metrics.py": {
+      "bytes": 2977,
+      "export_sha256": "2ddbfaa58068f280a699f5d86051a10e9467fd5d66ea3b397822e5c4c09d48fd",
+      "source_sha256": "2ddbfaa58068f280a699f5d86051a10e9467fd5d66ea3b397822e5c4c09d48fd"
+    },
+    "source/test_final_snapshot_reconcile.py": {
+      "bytes": 2680,
+      "export_sha256": "a3fb360ed17343d888944214dd00e9e596a775bcaed67e40ed46a1a6cdad2bf7",
+      "source_sha256": "a3fb360ed17343d888944214dd00e9e596a775bcaed67e40ed46a1a6cdad2bf7"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
