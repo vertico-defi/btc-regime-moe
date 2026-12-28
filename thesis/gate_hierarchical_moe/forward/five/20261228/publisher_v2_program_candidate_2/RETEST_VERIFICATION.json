@@ -1,0 +1,21 @@
+{
+  "compiled_registry_crates_verified": 128,
+  "initial_build_receipt_sha256": "c6eaa636b3851b0b38d5660de3ed4fd4cc326bd1456136c73cb8f803e2365f66",
+  "limitations": [
+    "The candidate source changed to add the synthetic wire test after the first build; retest is bound to the current source.",
+    "No independent continuous source watcher was present during compilation.",
+    "No on-chain deployment, wallet, RPC, transaction or live publisher integration was tested."
+  ],
+  "retest_guard_sha256": "5e180c017b96eb636b122e107fff4adf7f5471f1e472ac4cbb2f75309473f820",
+  "retest_log_sha256": "c8992cf0ac82344c010a095afa2764d0821b3036e70fbe38bc8744f2ce4fdde6",
+  "source_sha256": {
+    "Cargo.lock": "755f31895b32a317b77842a21df57cf3ea5f0257ff368c17192264a3016dcaef",
+    "Cargo.toml": "cc778029e557d044422bef65c53efe0d39abba23e7cc6e7f55338ccb57e7f7f6",
+    "src/lib.rs": "18d96dcaa8b3e490a512c86cf71698450713d3b465b68e1fb3fb101920fd9bfe"
+  },
+  "status": "pass_local_candidate_retest_and_synthetic_wire_only",
+  "synthetic_wire_bytes": 372,
+  "synthetic_wire_sha256": "77d2df27190b109a14dcb012ccb77b55e589d23fd2e39ebdbb4b7510f80d5ecc",
+  "tests_passed": 3,
+  "utc_ns": 1798458561556628153
+}

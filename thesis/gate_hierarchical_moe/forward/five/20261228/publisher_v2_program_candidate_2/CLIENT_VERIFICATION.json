@@ -1,0 +1,25 @@
+{
+  "compiled_registry_crates_verified": 128,
+  "limitations": [
+    "The candidate source changed to add the client fixture test after the previous retest.",
+    "No independent continuous source watcher was present during compilation.",
+    "This is not an on-chain, wallet, RPC, transaction or live publisher test."
+  ],
+  "prior_receipt_sha256": "1abfb913af3e20bc0332804fc434aa22bfec7781b1db5dc3736d76e7f59a29c8",
+  "retest_guard_sha256": "c32160d9e9ac43ff90ef0c9bd36f3c17daca7da9ae1e2adf4958b4dc29a588a2",
+  "retest_log_sha256": "6225ff6937da74c1a55bbd8aa59838b4724a7b59fee43c2586a680adfda5e996",
+  "rust_tests_passed": 4,
+  "source_sha256": {
+    "Cargo.lock": "755f31895b32a317b77842a21df57cf3ea5f0257ff368c17192264a3016dcaef",
+    "Cargo.toml": "cc778029e557d044422bef65c53efe0d39abba23e7cc6e7f55338ccb57e7f7f6",
+    "client/publisher_v2_client_candidate.py": "951954a9f88c4b6200dcdd7b2158c9e5776e9d6d7d16f800d80114df3f2f972a",
+    "client/publisher_v2_codec_fixture.py": "e4292e7fc60e0d482630c3580cc38afd04407a0acbd932ed48f94c3e5347b78b",
+    "client/test_publisher_v2_client_candidate.py": "39c68d2aa9575f7843da3fa479a1f3e9c3823b69c04af000ca08ab54cde12d88",
+    "src/lib.rs": "250fc82dc518f7962d9d8262aa4ca4f06d6aa85300e947754e1aac1c94dac31f",
+    "tests/client_fixture.hex": "02ea084c369ac50f24ba2de23338c4c36c22cae3da369f9712d534a04827376c"
+  },
+  "status": "pass_synthetic_client_program_interoperability_only",
+  "synthetic_instruction_count": 4,
+  "synthetic_payload_sha256": "77d2df27190b109a14dcb012ccb77b55e589d23fd2e39ebdbb4b7510f80d5ecc",
+  "utc_ns": 1798458793101155744
+}
