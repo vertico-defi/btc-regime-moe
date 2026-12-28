@@ -1,0 +1,51 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 1241,
+      "export_sha256": "caa90b977437cca380d7657f6edd334e5a47bd106da7027142e5c7bb6338f02a",
+      "source_sha256": "caa90b977437cca380d7657f6edd334e5a47bd106da7027142e5c7bb6338f02a"
+    },
+    "source/publisher_migration_fixture.py": {
+      "bytes": 1348,
+      "export_sha256": "15505c2454efc50397f7c2174828355832a30337055901b411c6d90bb5ebb3d1",
+      "source_sha256": "15505c2454efc50397f7c2174828355832a30337055901b411c6d90bb5ebb3d1"
+    },
+    "source/publisher_staging_fixture.py": {
+      "bytes": 2579,
+      "export_sha256": "874fffb06fdc5dbf0820569d6d413b832518ef7f66edcae2a99d24c09ba40d60",
+      "source_sha256": "874fffb06fdc5dbf0820569d6d413b832518ef7f66edcae2a99d24c09ba40d60"
+    },
+    "source/publisher_staging_store_fixture.py": {
+      "bytes": 5313,
+      "export_sha256": "2c70ea0790439ecabb4ec90fb029576b68cc1f2d4927a801916b57a78b0f786c",
+      "source_sha256": "2c70ea0790439ecabb4ec90fb029576b68cc1f2d4927a801916b57a78b0f786c"
+    },
+    "source/publisher_v2_codec_fixture.py": {
+      "bytes": 3806,
+      "export_sha256": "e4292e7fc60e0d482630c3580cc38afd04407a0acbd932ed48f94c3e5347b78b",
+      "source_sha256": "e4292e7fc60e0d482630c3580cc38afd04407a0acbd932ed48f94c3e5347b78b"
+    },
+    "source/test_publisher_staging_fixture.py": {
+      "bytes": 2604,
+      "export_sha256": "89fc638c4ea4fd77e75e2a7cc10faed4f0994da0f49ed129ff6111b7b412f1cd",
+      "source_sha256": "89fc638c4ea4fd77e75e2a7cc10faed4f0994da0f49ed129ff6111b7b412f1cd"
+    },
+    "source/test_publisher_staging_store_fixture.py": {
+      "bytes": 3108,
+      "export_sha256": "1cbff5f2e3596d01bede1116680e9379478998c424db544365210c324eda2860",
+      "source_sha256": "1cbff5f2e3596d01bede1116680e9379478998c424db544365210c324eda2860"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
