@@ -1,0 +1,51 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 1589,
+      "export_sha256": "040179c3ca06e20a3a1d5cad64639b79cc024dfa1e11d253bf9eeb81c3f78dd2",
+      "source_sha256": "040179c3ca06e20a3a1d5cad64639b79cc024dfa1e11d253bf9eeb81c3f78dd2"
+    },
+    "SYNTHETIC_VERIFICATION.json": {
+      "bytes": 4214,
+      "export_sha256": "6ad2bdebb02c8e96bd438ea3c9ea3a53b8d3d6d47faa7382bbf4daed1d647d4a",
+      "source_sha256": "6ad2bdebb02c8e96bd438ea3c9ea3a53b8d3d6d47faa7382bbf4daed1d647d4a"
+    },
+    "source/handover_preflight.py": {
+      "bytes": 3899,
+      "export_sha256": "a02a674d61c7bbe5be6b1a9433a3a3df6743a0c5031fd8567bf1e174471f909c",
+      "source_sha256": "a02a674d61c7bbe5be6b1a9433a3a3df6743a0c5031fd8567bf1e174471f909c"
+    },
+    "source/run_lifecycle_verification.py": {
+      "bytes": 2816,
+      "export_sha256": "89c192c3463e3f70a3fb15d420a893b0f7e6e4748fcd27951f4b2473753b9aff",
+      "source_sha256": "89c192c3463e3f70a3fb15d420a893b0f7e6e4748fcd27951f4b2473753b9aff"
+    },
+    "source/service_identity.py": {
+      "bytes": 7394,
+      "export_sha256": "5745488dd999062b3b7be42767921e26f902748939486bede52b8d2e2c5ab756",
+      "source_sha256": "5745488dd999062b3b7be42767921e26f902748939486bede52b8d2e2c5ab756"
+    },
+    "source/test_handover_preflight.py": {
+      "bytes": 1109,
+      "export_sha256": "192f2d6db88b0efab706c10ba8e22d519555f9c3f7203f1824244a2eb487019a",
+      "source_sha256": "192f2d6db88b0efab706c10ba8e22d519555f9c3f7203f1824244a2eb487019a"
+    },
+    "source/test_service_identity.py": {
+      "bytes": 4628,
+      "export_sha256": "33ef21b7ca27738e97cdb351a2920aaade3d074cfd57d8a57c801a1a71261b81",
+      "source_sha256": "33ef21b7ca27738e97cdb351a2920aaade3d074cfd57d8a57c801a1a71261b81"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
