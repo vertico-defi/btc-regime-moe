@@ -1,0 +1,30 @@
+{
+  "clock_period_overruns": 0,
+  "fast_ms": {
+    "max": 0.634434,
+    "median": 0.316457,
+    "p95": 0.433863,
+    "p99": 0.537393
+  },
+  "fast_samples": 300,
+  "limitations": [
+    "Synthetic local fixture; no real service was stopped or production transition authorized.",
+    "Performance is workload-dependent and does not establish a production deadline.",
+    "Clock-period overruns include scheduling and synchronous guard-sampling delay."
+  ],
+  "slow_checks_overlapping_next_period": 0,
+  "slow_ms": {
+    "max": 47.458461,
+    "median": 43.76869
+  },
+  "slow_samples": 15,
+  "source_sha256": {
+    "benchmark_production_lifecycle.py": "c880246a610accfcf3c5c78e3361b7b23657054e7e2319fd142db15c4b13ff81",
+    "final_checkpoint_identity.py": "f42a761bbffdb7958ce5a8838a69aa7be446f6db17aae9d313404da7e98fcd5a",
+    "flock_ownership.py": "fae108f95c7614659b16c4ddd94c9f20f9458ad17af1e2bf95220e6dbfe5933e",
+    "production_lifecycle.py": "65519a6264f05a3677759f8f24b52b8da0f248c95011e8d0fe2c5c407bab6c63",
+    "service_identity.py": "5745488dd999062b3b7be42767921e26f902748939486bede52b8d2e2c5ab756",
+    "test_production_lifecycle.py": "fdf9dc42b562256371fb3d7dd59ecdab82957fa0e7103af82d7207e8878f6951"
+  },
+  "status": "synthetic_production_lifecycle_timing_only"
+}
