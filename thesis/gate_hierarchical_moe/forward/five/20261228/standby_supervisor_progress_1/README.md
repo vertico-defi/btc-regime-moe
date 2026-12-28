@@ -1,0 +1,3 @@
+# Data-only standby supervisor
+
+This incomplete supervisor waits for a source-bound synthetic suite, two independently verified pilot sessions, the unchanged capacity preflight, an active legacy publisher and a healthy live resource guard. It may then seal a source-bound plan and run one data-only standby worker. It never retires the legacy service, changes the publisher, arms accounts, places orders or authorizes production trading. Synthetic tests cover plan binding, duplicate supervisor locking, and fail-closed waiting. Live pilot completion, public-feed standby verification, publisher migration and a reversible handover controller remain outstanding.
