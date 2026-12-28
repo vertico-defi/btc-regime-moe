@@ -1,0 +1,13 @@
+{
+  "limitations": [
+    "Checks known declared bindings only, not all transitive dependencies.",
+    "No live transition, production authorization or handover was tested."
+  ],
+  "source_sha256": {
+    "AGENTS.md": "6d84063b6942e58419e6bf38e01637c14ac27cc11f2c19f0ca6df85800f0557d",
+    "src/standby_edit_guard.py": "5cf45adde0bfbf545630ad3044654f87bd149ec9061226aa92199e848541d4ec",
+    "src/test_standby_edit_guard.py": "cccc69fbfd53425eb1e599252569d4365a712bb6b80daff7fd4afd0464e4e260"
+  },
+  "status": "pass_synthetic_standby_edit_guard_only",
+  "test_output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.013s\n\nOK\n"
+}
