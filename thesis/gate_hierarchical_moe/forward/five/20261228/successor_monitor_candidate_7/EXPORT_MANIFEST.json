@@ -1,0 +1,131 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 3066,
+      "export_sha256": "df8294b7ef1545b6a607fb9e6fb85334fe387d7683130cd84d5ed5d73bd18509",
+      "source_sha256": "df8294b7ef1545b6a607fb9e6fb85334fe387d7683130cd84d5ed5d73bd18509"
+    },
+    "source/active_processor.py": {
+      "bytes": 2892,
+      "export_sha256": "5cd98589971ab1a5961e0fd59ccf49e3aa3ae8c5b08c27184c7a8a82dd9fdbed",
+      "source_sha256": "5cd98589971ab1a5961e0fd59ccf49e3aa3ae8c5b08c27184c7a8a82dd9fdbed"
+    },
+    "source/active_worker.py": {
+      "bytes": 5789,
+      "export_sha256": "3eaa8ec0edd32d4b1c73d3fbac942ace2f14aa80117f7b17e265d7d433004b35",
+      "source_sha256": "3eaa8ec0edd32d4b1c73d3fbac942ace2f14aa80117f7b17e265d7d433004b35"
+    },
+    "source/cooperative_lease_fixture.py": {
+      "bytes": 1965,
+      "export_sha256": "097ec91f98b9f52b9cc7cebdac70a1008d53fa9c30f9a8132bf974ce5500966a",
+      "source_sha256": "097ec91f98b9f52b9cc7cebdac70a1008d53fa9c30f9a8132bf974ce5500966a"
+    },
+    "source/handover_controller_fixture.py": {
+      "bytes": 958,
+      "export_sha256": "aeb0f6d9bed1658804e9251b2860ad59dccc1cee00eb6e7053028a8125ba2f2a",
+      "source_sha256": "aeb0f6d9bed1658804e9251b2860ad59dccc1cee00eb6e7053028a8125ba2f2a"
+    },
+    "source/handover_decision.py": {
+      "bytes": 3631,
+      "export_sha256": "135a94f10342e8ed2296c1453842ad43ce2c7d2326a87eecb38514ffc041b6a8",
+      "source_sha256": "135a94f10342e8ed2296c1453842ad43ce2c7d2326a87eecb38514ffc041b6a8"
+    },
+    "source/handover_journal.py": {
+      "bytes": 2513,
+      "export_sha256": "5c45bead8370a4c03a095e9dcaa526a94046787c11515687a92e4c205ef57abb",
+      "source_sha256": "5c45bead8370a4c03a095e9dcaa526a94046787c11515687a92e4c205ef57abb"
+    },
+    "source/lifecycle_fixture_runner.py": {
+      "bytes": 2805,
+      "export_sha256": "2ead957bcea30f0f495753153715ca3eb1579ea4822c3ec2305d77686a7d7ebf",
+      "source_sha256": "2ead957bcea30f0f495753153715ca3eb1579ea4822c3ec2305d77686a7d7ebf"
+    },
+    "source/lifecycle_provider_fixture.py": {
+      "bytes": 3148,
+      "export_sha256": "724b0925608d0286dced39fe6a8d0b54f5d3e06d4910357f9f6d86b5e9dedadf",
+      "source_sha256": "724b0925608d0286dced39fe6a8d0b54f5d3e06d4910357f9f6d86b5e9dedadf"
+    },
+    "source/ownership_lock_fixture.py": {
+      "bytes": 1043,
+      "export_sha256": "c773346bca245528cd8c5915d1137bc96a8ca941a496f65f21bc06a10f1b4f1d",
+      "source_sha256": "c773346bca245528cd8c5915d1137bc96a8ca941a496f65f21bc06a10f1b4f1d"
+    },
+    "source/successor_heartbeat.py": {
+      "bytes": 1248,
+      "export_sha256": "1e5adcb004b171439056c62c1930cc05dbf117526f160eef57501de0c32cecee",
+      "source_sha256": "1e5adcb004b171439056c62c1930cc05dbf117526f160eef57501de0c32cecee"
+    },
+    "source/successor_monitor.py": {
+      "bytes": 3506,
+      "export_sha256": "88293d5d164dc66eecdf1a191e86dd6cb79aeb1c2e9236c5b84b4849c5291aa7",
+      "source_sha256": "88293d5d164dc66eecdf1a191e86dd6cb79aeb1c2e9236c5b84b4849c5291aa7"
+    },
+    "source/systemd_service_fixture.py": {
+      "bytes": 1995,
+      "export_sha256": "43bb9bbb02a0ba002273e8452e40366283fa4d89d822458c7be1404f927267f0",
+      "source_sha256": "43bb9bbb02a0ba002273e8452e40366283fa4d89d822458c7be1404f927267f0"
+    },
+    "source/test_active_processor.py": {
+      "bytes": 2894,
+      "export_sha256": "0494acfa6b05a81d709c480af1fc09fdecdacfd48af78ffd0db4f52b1c1ea293",
+      "source_sha256": "0494acfa6b05a81d709c480af1fc09fdecdacfd48af78ffd0db4f52b1c1ea293"
+    },
+    "source/test_active_worker.py": {
+      "bytes": 7576,
+      "export_sha256": "632eff6956dc62ae1d4c8387df0726ef05d1e2d3ef3556fb91eaaed956816fe3",
+      "source_sha256": "632eff6956dc62ae1d4c8387df0726ef05d1e2d3ef3556fb91eaaed956816fe3"
+    },
+    "source/test_cooperative_lease_fixture.py": {
+      "bytes": 1785,
+      "export_sha256": "a9e860e146ef80d200e073dfbb9185431d271edda10cc2949757630ba932ef23",
+      "source_sha256": "a9e860e146ef80d200e073dfbb9185431d271edda10cc2949757630ba932ef23"
+    },
+    "source/test_handover_controller_fixture.py": {
+      "bytes": 4857,
+      "export_sha256": "32c2c030ef71201b1b7f2bffcd8b7a94149227c96b6c992ac1b20ff89c06fbdb",
+      "source_sha256": "32c2c030ef71201b1b7f2bffcd8b7a94149227c96b6c992ac1b20ff89c06fbdb"
+    },
+    "source/test_lifecycle_bootstrap.py": {
+      "bytes": 3769,
+      "export_sha256": "c939608cd55b7bd139457a16a41c8ebfba255d19c015437482bb8328587230f0",
+      "source_sha256": "c939608cd55b7bd139457a16a41c8ebfba255d19c015437482bb8328587230f0"
+    },
+    "source/test_production_integration.py": {
+      "bytes": 2825,
+      "export_sha256": "4016c52fff23d877f532331dc4b98961d1a3824c9a392f1e4b87e7beb68a7361",
+      "source_sha256": "4016c52fff23d877f532331dc4b98961d1a3824c9a392f1e4b87e7beb68a7361"
+    },
+    "source/test_service_handover_integration.py": {
+      "bytes": 3126,
+      "export_sha256": "eb06cc9a560ab98ebe713bc4d2d6e3d0e199aaed53cfd1a1dc5a6a63c7854faf",
+      "source_sha256": "eb06cc9a560ab98ebe713bc4d2d6e3d0e199aaed53cfd1a1dc5a6a63c7854faf"
+    },
+    "source/test_successor_heartbeat.py": {
+      "bytes": 1086,
+      "export_sha256": "b16bda6c6c2f0330063226d14b4c0d2ce60f216ffd7bf5ae4250e9fec9ee2fd0",
+      "source_sha256": "b16bda6c6c2f0330063226d14b4c0d2ce60f216ffd7bf5ae4250e9fec9ee2fd0"
+    },
+    "source/test_successor_monitor.py": {
+      "bytes": 5676,
+      "export_sha256": "e43a9eebb7be0edb7c80cd949012b825437e15f7c7d90975737cbab762987870",
+      "source_sha256": "e43a9eebb7be0edb7c80cd949012b825437e15f7c7d90975737cbab762987870"
+    },
+    "source/test_systemd_service_fixture.py": {
+      "bytes": 1063,
+      "export_sha256": "e5ea1fe57a6c76d7adc64d0856c3087ddbb9904d03da232910c37090ab148cb1",
+      "source_sha256": "e5ea1fe57a6c76d7adc64d0856c3087ddbb9904d03da232910c37090ab148cb1"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
