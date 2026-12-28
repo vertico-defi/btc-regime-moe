@@ -1,0 +1,26 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 728,
+      "export_sha256": "484f06aacfe0285e77d4188863a72c092c0bbf85f8dbde8ed2aacfd2d63c1097",
+      "source_sha256": "484f06aacfe0285e77d4188863a72c092c0bbf85f8dbde8ed2aacfd2d63c1097"
+    },
+    "test_legacy_stop_boundary.py": {
+      "bytes": 2376,
+      "export_sha256": "8295fa2f19850017021658fc378d74fa6321ed8c9acbabb8ea0c07f0e6201285",
+      "source_sha256": "8295fa2f19850017021658fc378d74fa6321ed8c9acbabb8ea0c07f0e6201285"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
