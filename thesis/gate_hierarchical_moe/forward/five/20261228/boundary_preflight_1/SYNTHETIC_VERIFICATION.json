@@ -1,0 +1,17 @@
+{
+  "limitations": [
+    "Aggregate flat checkpoint is not a safe retirement boundary or authorization.",
+    "No live retirement, publisher migration or production enrollment was tested."
+  ],
+  "source_sha256": {
+    "handover_preflight.py": "2d10d601e84f016113d9ff2379e320b8340c25dba5f8e8d2140a725d318c339d",
+    "legacy_boundary_check.py": "4150394b394bf4afecf3fee74d9edccf3fce55e29112d3b3168cea98cc0fc520",
+    "service_identity.py": "2cef9e0adf1dd29fc33718768917b1637495207ce314acaba9ce630b53818669",
+    "standby_journal_attestation.py": "2686362c46f86eff444ae08870e27480b42ec6f3c504f8b5b67f691667d22667",
+    "test_handover_preflight.py": "4d258d4c700aa8373cec05e5f5e10d1803ffc1859a3ba6b6c4adba5412e1d904",
+    "test_legacy_boundary_check.py": "018e3510bb1c6f5b291dce9aef28cd2e4d0db794a4d89e3d3cf0e38437689b37",
+    "test_standby_journal_attestation.py": "e413e93d75ef9199eda5d15cc26fdd1806e5cd51c0b46f0496898b27e337d59a"
+  },
+  "status": "pass_synthetic_aggregate_boundary_and_standby_attestation_only",
+  "test_output": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.087s\n\nOK\n"
+}
