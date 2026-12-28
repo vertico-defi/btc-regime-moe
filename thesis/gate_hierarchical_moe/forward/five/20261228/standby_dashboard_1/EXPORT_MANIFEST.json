@@ -1,0 +1,36 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 577,
+      "export_sha256": "87bb6a9caf57059365d2f8e20c041de3391d260e380864ee6433c0a8e2f5787a",
+      "source_sha256": "87bb6a9caf57059365d2f8e20c041de3391d260e380864ee6433c0a8e2f5787a"
+    },
+    "source/audit_standby_dashboard.py": {
+      "bytes": 3160,
+      "export_sha256": "d7902875e6a1c23c89ba52b6470dc36b248fcb8de3b6a3bf07f30f26b7fd3a4b",
+      "source_sha256": "d7902875e6a1c23c89ba52b6470dc36b248fcb8de3b6a3bf07f30f26b7fd3a4b"
+    },
+    "source/standby_dashboard.py": {
+      "bytes": 3190,
+      "export_sha256": "9c310f0208345651a8a97ae3913783cf287662c655a3e48598dede089cc54a77",
+      "source_sha256": "9c310f0208345651a8a97ae3913783cf287662c655a3e48598dede089cc54a77"
+    },
+    "source/test_standby_dashboard.py": {
+      "bytes": 1286,
+      "export_sha256": "cd50e087c10973a43d3f5c34b45e072396a9c3b4cda5f9249e9856e3212b3a4a",
+      "source_sha256": "cd50e087c10973a43d3f5c34b45e072396a9c3b4cda5f9249e9856e3212b3a4a"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
