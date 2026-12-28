@@ -1,0 +1,41 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 728,
+      "export_sha256": "05b84e3d88c39bf9a48644eccf50aad402db2c2218fc8fffbbdd1165f4624e99",
+      "source_sha256": "05b84e3d88c39bf9a48644eccf50aad402db2c2218fc8fffbbdd1165f4624e99"
+    },
+    "source/publisher_migration_fixture.py": {
+      "bytes": 1348,
+      "export_sha256": "15505c2454efc50397f7c2174828355832a30337055901b411c6d90bb5ebb3d1",
+      "source_sha256": "15505c2454efc50397f7c2174828355832a30337055901b411c6d90bb5ebb3d1"
+    },
+    "source/publisher_v2_codec_fixture.py": {
+      "bytes": 3542,
+      "export_sha256": "18712c4d8ed0c1c66520d2a61ff915d566b970c2b48a7fbfb9920dbc8f55e6e3",
+      "source_sha256": "18712c4d8ed0c1c66520d2a61ff915d566b970c2b48a7fbfb9920dbc8f55e6e3"
+    },
+    "source/test_publisher_migration_fixture.py": {
+      "bytes": 1941,
+      "export_sha256": "d72396c54df66dafe02c7107b0b4807314a81aad1fe414d64d1e019caf91b37c",
+      "source_sha256": "d72396c54df66dafe02c7107b0b4807314a81aad1fe414d64d1e019caf91b37c"
+    },
+    "source/test_publisher_v2_codec_fixture.py": {
+      "bytes": 2171,
+      "export_sha256": "3c892db93d3ef0f6707d875aa2959a70cd1f8f3f083741e6234b2b2fdb51becf",
+      "source_sha256": "3c892db93d3ef0f6707d875aa2959a70cd1f8f3f083741e6234b2b2fdb51becf"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
