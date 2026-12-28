@@ -1,0 +1,14 @@
+{
+  "limitations": [
+    "No live retirement, original final capture, final report or final acceptance was verified.",
+    "Production supervisor integration and independent accounting verification remain required."
+  ],
+  "source_sha256": {
+    "capture_final_snapshot.py": "f5372711348e68a9c8749122e58d9b6a845019cbbfc5db402e4682973ecbad15",
+    "final_snapshot_reconcile.py": "1eb79fa11343db5be28d5bd6ff0b282f9447c8c2a57cb498cdc674f02d92ab33",
+    "test_capture_final_snapshot.py": "0155e3f06bc848177ec92a89e20fea7937a614b0f925ac7c2b67a60cee915235",
+    "test_final_snapshot_reconcile.py": "a3fb360ed17343d888944214dd00e9e596a775bcaed67e40ed46a1a6cdad2bf7"
+  },
+  "status": "pass_synthetic_retirement_capture_and_partial_reconciliation_only",
+  "test_output": ".........\n----------------------------------------------------------------------\nRan 9 tests in 0.063s\n\nOK\n"
+}
