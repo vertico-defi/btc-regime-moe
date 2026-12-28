@@ -1,0 +1,24 @@
+{
+  "clock_period_ms": 100,
+  "clock_period_overruns": 0,
+  "duration_ms": {
+    "max": 0.569753,
+    "median": 0.364137,
+    "p95": 0.456603,
+    "p99": 0.521403
+  },
+  "limitations": [
+    "Measures only the existing synthetic lifecycle provider, not a production provider or the full trading loop.",
+    "Timing is workload-dependent and does not prove a future production deadline.",
+    "A clock-period overrun includes scheduling and guard-sampling delay; it is not solely ownership-check latency."
+  ],
+  "samples": 300,
+  "source_sha256": {
+    "benchmark_lifecycle_fixture.py": "525792cbe4e474d56cfb57de3e3267882fdf8237948b10d1a7bd8d245e51fae2",
+    "flock_ownership.py": "fae108f95c7614659b16c4ddd94c9f20f9458ad17af1e2bf95220e6dbfe5933e",
+    "lifecycle_provider_fixture.py": "477d7e805d9527186e1984a90b8a4d998f9e9ef9948d38297b1ff863f9925cdc",
+    "ownership_lock_fixture.py": "c773346bca245528cd8c5915d1137bc96a8ca941a496f65f21bc06a10f1b4f1d",
+    "successor_heartbeat.py": "1e5adcb004b171439056c62c1930cc05dbf117526f160eef57501de0c32cecee"
+  },
+  "status": "pass_synthetic_lifecycle_timing_only"
+}

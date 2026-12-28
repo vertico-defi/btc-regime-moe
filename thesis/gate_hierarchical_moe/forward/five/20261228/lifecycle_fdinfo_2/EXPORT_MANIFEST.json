@@ -1,0 +1,61 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 1280,
+      "export_sha256": "19d8c7bf80ed533d2dee2edf55eaeb245e9d3025e15088acf3f11ab59db198f6",
+      "source_sha256": "19d8c7bf80ed533d2dee2edf55eaeb245e9d3025e15088acf3f11ab59db198f6"
+    },
+    "SYNTHETIC_VERIFICATION.json": {
+      "bytes": 3817,
+      "export_sha256": "773295c6cf4d09c6fd9495f8d54cfb4ceca22ee10363397865c8b58eb35dd629",
+      "source_sha256": "773295c6cf4d09c6fd9495f8d54cfb4ceca22ee10363397865c8b58eb35dd629"
+    },
+    "TIMING.json": {
+      "bytes": 1110,
+      "export_sha256": "e1e433e6170c347e56953a588e1d5f5f6758d15da8cfa62998c21d24710a9f0e",
+      "source_sha256": "e1e433e6170c347e56953a588e1d5f5f6758d15da8cfa62998c21d24710a9f0e"
+    },
+    "source/benchmark_lifecycle_fixture.py": {
+      "bytes": 3500,
+      "export_sha256": "525792cbe4e474d56cfb57de3e3267882fdf8237948b10d1a7bd8d245e51fae2",
+      "source_sha256": "525792cbe4e474d56cfb57de3e3267882fdf8237948b10d1a7bd8d245e51fae2"
+    },
+    "source/cooperative_lease_fixture.py": {
+      "bytes": 1365,
+      "export_sha256": "eff12132f71ba56cf00cc5429283eb93514a03ddf98efcb4e9ae5d9a4b5978de",
+      "source_sha256": "eff12132f71ba56cf00cc5429283eb93514a03ddf98efcb4e9ae5d9a4b5978de"
+    },
+    "source/flock_ownership.py": {
+      "bytes": 1432,
+      "export_sha256": "fae108f95c7614659b16c4ddd94c9f20f9458ad17af1e2bf95220e6dbfe5933e",
+      "source_sha256": "fae108f95c7614659b16c4ddd94c9f20f9458ad17af1e2bf95220e6dbfe5933e"
+    },
+    "source/lifecycle_provider_fixture.py": {
+      "bytes": 2877,
+      "export_sha256": "477d7e805d9527186e1984a90b8a4d998f9e9ef9948d38297b1ff863f9925cdc",
+      "source_sha256": "477d7e805d9527186e1984a90b8a4d998f9e9ef9948d38297b1ff863f9925cdc"
+    },
+    "source/run_lifecycle_verification.py": {
+      "bytes": 2720,
+      "export_sha256": "0c77071cdebfb4e41de0a99c605b7de82da677fd03668e332376ba8f00005118",
+      "source_sha256": "0c77071cdebfb4e41de0a99c605b7de82da677fd03668e332376ba8f00005118"
+    },
+    "source/test_flock_ownership.py": {
+      "bytes": 2377,
+      "export_sha256": "46f5220d1748b693958e15af855a46552e5b0ba83cb8233c31ffcc2b759e61ca",
+      "source_sha256": "46f5220d1748b693958e15af855a46552e5b0ba83cb8233c31ffcc2b759e61ca"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
