@@ -1,0 +1,7 @@
+{
+  "scope": "isolated synthetic readiness checks only",
+  "readiness_tests": {"count": 4, "status": "passed"},
+  "disposable_service_signal": {"status": "passed", "elapsed_seconds": 2.132, "observation": "inactive and no running fixture observed over two seconds"},
+  "limitations": ["not a real-service stop", "no in-flight publication, reboot, actual rollback, production action authorization or complete handover verified", "transient service can unload before a restart counter is inspected"],
+  "production_ready": false
+}
