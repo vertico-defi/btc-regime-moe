@@ -1,0 +1,31 @@
+{
+  "excluded": [
+    "live records",
+    "accounts",
+    "results",
+    "datasets",
+    "checkpoints",
+    "archives",
+    "credentials",
+    "local paths",
+    "audit lists"
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 761,
+      "export_sha256": "ec23b991d9c5b4f058fcad4218b1216467ffcc776222683a5acc13477ac200cb",
+      "source_sha256": "ec23b991d9c5b4f058fcad4218b1216467ffcc776222683a5acc13477ac200cb"
+    },
+    "source/ownership_lock_fixture.py": {
+      "bytes": 1043,
+      "export_sha256": "c773346bca245528cd8c5915d1137bc96a8ca941a496f65f21bc06a10f1b4f1d",
+      "source_sha256": "c773346bca245528cd8c5915d1137bc96a8ca941a496f65f21bc06a10f1b4f1d"
+    },
+    "source/test_ownership_lock_fixture.py": {
+      "bytes": 2463,
+      "export_sha256": "a8d5e66bf4f3e2df39c6326ee834397b0d220a681428486b39941af7ed85ab97",
+      "source_sha256": "a8d5e66bf4f3e2df39c6326ee834397b0d220a681428486b39941af7ed85ab97"
+    }
+  },
+  "stage": "implementation_incomplete"
+}
