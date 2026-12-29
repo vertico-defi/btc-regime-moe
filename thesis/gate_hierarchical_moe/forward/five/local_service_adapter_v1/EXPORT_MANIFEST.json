@@ -1,0 +1,11 @@
+{
+  "export_sha256": {
+    "source/operation.py": "266c1e54834384e91ce15c4c925d29e4067492174e49e5e81c14b07f2f8919ab",
+    "source/unit_adapter.py": "6932dade6ebfac86249806b79b0d8dd966fb0029edd65f8435261dbcca494d45"
+  },
+  "scope": "reusable source",
+  "source_sha256": {
+    "source/operation.py": "266c1e54834384e91ce15c4c925d29e4067492174e49e5e81c14b07f2f8919ab",
+    "source/unit_adapter.py": "6932dade6ebfac86249806b79b0d8dd966fb0029edd65f8435261dbcca494d45"
+  }
+}
