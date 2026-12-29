@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+root=$(CDPATH= cd -- "$dir/../../.." && pwd -P)
+exec /usr/bin/python3 -I -B "$dir/journal_dashboard.py" --experiment "$root/experiments/gate_moe_forward_five" "$@"
