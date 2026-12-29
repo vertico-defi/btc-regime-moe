@@ -45,9 +45,12 @@ def read_frame(db, account_class, now_ms):
     decision = None
     if row:
         decision = unpack(row[1])
-        if (row[0] != decision["timestamp_ms"] or row[0] > t
-                or decision["features"]["timestamp_ms"] != row[0]
-                or set(decision["predictions"]) != set(POLICIES)):
+        if row[0] != decision["timestamp_ms"] or row[0] > t:
+            raise ValueError("Incomplete or mismatched decision batch")
+        if "error_type" in decision:
+            if decision["predictions"] or decision["on_time"] or decision["risk_allowed"]:
+                raise ValueError("Inconsistent inference error")
+        elif decision["features"]["timestamp_ms"] != row[0] or set(decision["predictions"]) != set(POLICIES):
             raise ValueError("Incomplete or mismatched decision batch")
     session = db.execute("SELECT first_slot, ended_ms FROM sessions ORDER BY rowid DESC LIMIT 1").fetchone()
     if not session:
@@ -94,8 +97,10 @@ def render(f):
     lines += ["", f"Latest inference  {stamp(d['timestamp_ms'])}  age {age(f['observed_ms'], d['timestamp_ms'])}",
               f"{'Latest session' if belongs else 'Earlier session'}    "
               f"Finished +{d['finished_ms'] - d['timestamp_ms']} ms    "
-              f"On time {d['on_time']}    Risk allowed {d['risk_allowed']}",
-              "Policy   P(breakout)    Threshold    Direction score    Raw call    Reason"]
+              f"On time {d['on_time']}    Risk allowed {d['risk_allowed']}"]
+    if "error_type" in d:
+        return "\n".join(lines + ["Inference error  " + ascii(d["error_type"])])
+    lines.append("Policy   P(breakout)    Threshold    Direction score    Raw call    Reason")
     for policy in POLICIES:
         p = d["predictions"][policy]
         lines.append(f"{policy:<8} {number(p['breakout'], 6):>11} {number(p['threshold'], 6):>12} "
@@ -107,6 +112,8 @@ def trace(frame, policy):
     d = frame["decision"]
     if d is None:
         raise ValueError("No committed inference batch")
+    if "error_type" in d:
+        return {key: d[key] for key in ("timestamp_ms", "finished_ms", "on_time", "risk_allowed", "error_type")}
     return dict(policy=policy, timestamp_ms=d["timestamp_ms"], finished_ms=d["finished_ms"],
                 on_time=d["on_time"], risk_allowed=d["risk_allowed"], features=d["features"],
                 state=d["state"], heads=d.get("heads"), economic_heads=d.get("economic_heads"),

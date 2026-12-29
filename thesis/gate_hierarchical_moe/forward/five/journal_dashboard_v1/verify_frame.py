@@ -74,6 +74,12 @@ def verify(db, account_class, now):
     require(normalized.pop(0) == f"Latest inference {utc(minute)} age {now-minute:,} ms", "decision clock")
     which = "Latest" if first is not None and first <= minute else "Earlier"
     require(normalized.pop(0) == f"{which} session Finished +{d['finished_ms']-minute} ms On time {d['on_time']} Risk allowed {d['risk_allowed']}", "decision status")
+    if "error_type" in d:
+        require(normalized == ["Inference error " + ascii(d["error_type"])], "inference error")
+        for policy in plan["roster"]:
+            require(dashboard.trace(frame, policy) == {k: d[k] for k in (
+                "timestamp_ms", "finished_ms", "on_time", "risk_allowed", "error_type")}, "error trace")
+        return
     require(normalized.pop(0) == "Policy P(breakout) Threshold Direction score Raw call Reason", "prediction labels")
     for policy in plan["roster"]:
         p = d["predictions"][policy]

@@ -90,6 +90,13 @@ class Dashboard(unittest.TestCase):
         self.assertEqual(f["accounts"]["REG"]["equity"], 10000)
         verify(self.db, Account, 100080)
 
+    def test_committed_error_preserves_accounts(self):
+        self.d = dict(timestamp_ms=60000, finished_ms=60010, risk_allowed=False, on_time=False,
+                      error_type="ValueError", predictions={}, enrolled=[])
+        self.decision()
+        verify(self.db, Account, 100080)
+        self.assertIn("Inference error", dashboard.render(self.read()))
+
     def test_inconsistent_rows_refused(self):
         self.d["features"]["timestamp_ms"] += 60000
         self.decision()

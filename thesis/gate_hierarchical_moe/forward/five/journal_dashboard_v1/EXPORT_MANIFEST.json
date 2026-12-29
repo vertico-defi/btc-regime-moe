@@ -5,25 +5,53 @@
       "export_sha256": "39c33ddca7ae17403caee3c968313a019bf717617087e68290bb82b297b12a33"
     },
     "journal_dashboard.py": {
-      "source_sha256": "2262f012deff83d0fa1d9c02dc4405ee37ad9f447911e3d74477182f438ce63e",
-      "export_sha256": "2262f012deff83d0fa1d9c02dc4405ee37ad9f447911e3d74477182f438ce63e"
+      "source_sha256": "09b2dbf884bc4025ffb22922420b5cfd8e184cfdef0ad5ed606bc37019424688",
+      "export_sha256": "09b2dbf884bc4025ffb22922420b5cfd8e184cfdef0ad5ed606bc37019424688"
     },
     "five-dashboard": {
       "source_sha256": "61d546da660962bed33a9712dd18162b5158aace92bedddf2970f0faa39b9116",
       "export_sha256": "61d546da660962bed33a9712dd18162b5158aace92bedddf2970f0faa39b9116"
     },
     "verify_frame.py": {
-      "source_sha256": "5e577cbea29400c205591c1a3367c44eca93755e0ddfa2e48b05b2ef4d24cab9",
-      "export_sha256": "5e577cbea29400c205591c1a3367c44eca93755e0ddfa2e48b05b2ef4d24cab9"
+      "source_sha256": "c9441d9e0653c67ca9310d0d538ab272a948084dadc5c9d90c92e25afbcb1b23",
+      "export_sha256": "c9441d9e0653c67ca9310d0d538ab272a948084dadc5c9d90c92e25afbcb1b23"
     },
     "test_journal_dashboard.py": {
-      "source_sha256": "34d8f28f3c2060b347c547ccd233a79750b4c8d9573c26071ff5ce1a7a8a5bee",
-      "export_sha256": "34d8f28f3c2060b347c547ccd233a79750b4c8d9573c26071ff5ce1a7a8a5bee"
+      "source_sha256": "01b261af7c9cf96dc556616db33334ff28e787bed0668ce8b828e48f9042bcd8",
+      "export_sha256": "01b261af7c9cf96dc556616db33334ff28e787bed0668ce8b828e48f9042bcd8"
+    },
+    "vqr-five": {
+      "source_sha256": "a052ca4e8b4e22a85dab7a83362b915ddfd81c28766edf0a73d49ab0432071a9",
+      "export_sha256": "a052ca4e8b4e22a85dab7a83362b915ddfd81c28766edf0a73d49ab0432071a9"
+    },
+    "vqr_five.py": {
+      "source_sha256": "92c14d577240946703516cf2870c38dc9c3298d1c39e169a245c61fdc5c081a6",
+      "export_sha256": "92c14d577240946703516cf2870c38dc9c3298d1c39e169a245c61fdc5c081a6"
+    },
+    "test_vqr_five.py": {
+      "source_sha256": "75f4f91f63ea686d4292ba710f7167734507490e32c9a8be252e1e19c7de32ea",
+      "export_sha256": "75f4f91f63ea686d4292ba710f7167734507490e32c9a8be252e1e19c7de32ea"
+    },
+    "verify_vqr.py": {
+      "source_sha256": "a4894b0acbf7c7ea301d8e18608bcdb75648253d8a4e5e111acb0d01e982ea3c",
+      "export_sha256": "a4894b0acbf7c7ea301d8e18608bcdb75648253d8a4e5e111acb0d01e982ea3c"
+    },
+    "VQR.md": {
+      "source_sha256": "81e8a10fd699317b1f6642a1f38c311e93ce61c1ac17bd48093e9c03d355359d",
+      "export_sha256": "81e8a10fd699317b1f6642a1f38c311e93ce61c1ac17bd48093e9c03d355359d"
     }
   },
   "exclusions": [
     "Host unit definitions and private runtime paths",
     "Operational records and receipts",
     "Market data, trading ledgers, checkpoints and model artifacts"
+  ],
+  "vqr_download_sha256": "77cd3ac47305979aa200ebe905bdd0b1d046c95debee3801af6b1ec4deec98c2",
+  "vqr_export_changes": [
+    "Validate the committed feature and prediction shapes",
+    "Identify earlier-session decisions and show journal session times",
+    "Correct the Phase 6A H posterior-weighting explanation",
+    "Display the existing full-height filtered-state panel",
+    "Use independent synthetic example counters"
   ]
 }
