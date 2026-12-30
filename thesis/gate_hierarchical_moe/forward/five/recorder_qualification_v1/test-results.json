@@ -1,0 +1,52 @@
+{
+  "dependency_tests": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.337s\n\nOK",
+  "virtual_all_counts_exact": true,
+  "review_files": 9,
+  "checked_sources": 48,
+  "checked_parameters": 32,
+  "tests": {
+    "no_stall": {
+      "valid_slots": 19201,
+      "exact_full_batches": 3,
+      "exact_policy_records": 15,
+      "accounting_events": 6,
+      "identical_checkpoint": true,
+      "identical_capture_rows": true
+    },
+    "faults": {
+      "overflow": true,
+      "invalidation": true,
+      "clock_regression": true,
+      "producer_loss": true,
+      "consumer_reopen": true,
+      "pending_late_canceled": true,
+      "exposed_gap_exit_once": true,
+      "failed_durable_commit_rolled_back": true,
+      "durable_replay_idempotent": true,
+      "changed_duplicate_rejected": true,
+      "loss_explicit": true,
+      "pending_veto_canceled": true
+    }
+  },
+  "process_crashes": {
+    "process_exits": [
+      73,
+      74
+    ],
+    "observed_acks": 1,
+    "recovered_cursor_seq": 1,
+    "missing_sequences": 2,
+    "committed_once": [
+      0,
+      1,
+      4
+    ],
+    "producer_failure_detected": true
+  },
+  "virtual_reference": {
+    "minutes": 110,
+    "coupled_eligible": 20,
+    "eight_slot_eligible": 80,
+    "eight_slot_late_under_assumed_5ms": 1
+  }
+}

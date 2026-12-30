@@ -1,0 +1,150 @@
+{
+  "A": {
+    "status": "complete",
+    "source_arrivals": 27000,
+    "source_emitted": 27000,
+    "source_unreceived": 0,
+    "valid_slots": 26998,
+    "null_slots": 0,
+    "observed_prefix_slots": 27000,
+    "committed_slots": 26998,
+    "slot_omissions": 2,
+    "out_of_interval_unobserved": 0,
+    "longest_valid_streak": 20456,
+    "warmup_resets": 2,
+    "missing_minute_endpoints": 1,
+    "absent_minute_endpoints": 1,
+    "null_minute_endpoints": 0,
+    "late_batches": 0,
+    "eligible": 5,
+    "timely": 5,
+    "risk_permitted": 5,
+    "risk_and_timely": 5,
+    "risk_vetoed": 0,
+    "abstaining_policy_calls": 12,
+    "nonzero_intents": 3,
+    "signals": 3,
+    "entries": 3,
+    "exits": 3,
+    "open_positions_at_cutoff": 0,
+    "pending_entries_at_cutoff": 0,
+    "overflow": 0,
+    "capture_misses": 2,
+    "fifo_producer_observed_highwater": 0,
+    "max_dequeue_age_since_capture_ms": 0.273921,
+    "max_process_age_since_slot_ms": 53.258756,
+    "pressure_stop": [],
+    "utc_start_ms": 1798655280000,
+    "stalls": [
+      {
+        "after_seq": 20455,
+        "start_offset_ms": 2045502.666172,
+        "actual_pause_ms": 245.065725,
+        "next_committed_seq": 20457,
+        "omitted_next_three": 1,
+        "nearby_forecast": []
+      },
+      {
+        "after_seq": 23999,
+        "start_offset_ms": 2399900.811802,
+        "actual_pause_ms": 245.064588,
+        "next_committed_seq": 24001,
+        "omitted_next_three": 1,
+        "nearby_forecast": []
+      }
+    ],
+    "timing_ms": {
+      "slot_lateness": {
+        "n": 26998,
+        "median": 0.588497,
+        "p99": 0.70391,
+        "max": 53.252026
+      },
+      "consumer_lag": {
+        "n": 26998,
+        "median": 0.01203,
+        "p99": 0.0281,
+        "max": 0.273921
+      },
+      "model_inference": {
+        "n": 5,
+        "median": 1.178146,
+        "p99": 2.803005,
+        "max": 2.803005
+      },
+      "checkpoint_commit": {
+        "n": 5401,
+        "median": 0.934375,
+        "p99": 2.007182,
+        "max": 151.416914
+      },
+      "panel": {
+        "n": 5399,
+        "median": 0.967765,
+        "p99": 1.618759,
+        "max": 61.770486
+      },
+      "origin_to_forecast_finish": {
+        "n": 5,
+        "median": 2.0,
+        "p99": 4.0,
+        "max": 4.0
+      }
+    },
+    "memory_cpu": {
+      "source": {
+        "cpu_s": 3.1353050000000002,
+        "peak_rss_kib": 231784
+      },
+      "consumer": {
+        "cpu_s": 17.944218,
+        "peak_rss_kib": 410116
+      }
+    },
+    "bytes_end": 11018653,
+    "journal_final_bytes": 4415488,
+    "scheduled_minutes_full": 45,
+    "scheduled_minutes_post_warmup": 15,
+    "timely_post_warmup": 5,
+    "eligible_post_warmup": 5,
+    "recorded_minute_endpoints": 44,
+    "monitor": {
+      "samples": 1365,
+      "alerts": 0,
+      "min_available_kib": 5695024,
+      "min_free_bytes": 34420064256,
+      "max_memory_psi_avg10": [
+        0.0,
+        0.0
+      ],
+      "max_io_psi_avg10": [
+        1.67,
+        1.43
+      ],
+      "swap_page_delta": [
+        0,
+        0
+      ],
+      "production_missed_delta": 0,
+      "max_heartbeat_age_ms": 503
+    },
+    "omission_causes": {
+      "fifo_full": 0,
+      "slot_entirely_inside_control_pause": 2,
+      "other_capture_or_scheduler": 0,
+      "present_but_no_valid_quote": 0
+    },
+    "late_execution_slots": 0,
+    "late_origin_signals": 0,
+    "unique_accepted_sequences": 26998,
+    "checkpoint_reconciled": true,
+    "clean_close": true,
+    "uncommitted_timing_rows": 0,
+    "hmm_resets": 1,
+    "utc_stop_ms": 1798657980003,
+    "missing_injections": []
+  },
+  "D": {
+    "status": "pending"
+  }
+}

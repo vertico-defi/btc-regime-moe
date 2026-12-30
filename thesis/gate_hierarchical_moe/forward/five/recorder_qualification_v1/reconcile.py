@@ -141,8 +141,12 @@ def summarize(folder,models):
         exits+=sum(x['event']=='exit' for x in expected)
         caplate.append(cap-t*arm.MS);lag.append(began-cap)
         infer.append(model_ns);commit.append(commit_ns);panel.append(panel_ns)
+    assert set(decisions)=={start+i*100 for i in eligible} and not set(ev).difference(start+i*100 for i in seqs)
     assert len(seqs)==len(set(seqs))==db.execute('select count(*) from captures').fetchone()[0]
     if cp:
+        assert cp['cohort_index']=={'five':{'roster':list(arm.ROSTER),'t0':start}}
+        assert cp['decisions']==len(eligible) and not cp['faulted'] and cp['pending_cohorts']=={}
+        assert cp['missed']==(seqs[-1]-seqs[0]+1-valid)
         assert cp['timestamp_ms']==last and all(accounts[k].to_dict()==cp['accounts'][account_id('five',k)] for k in accounts)
     if outcome['status']=='complete':
         assert len(source)==arm.COUNT and len(timings)==len(seqs)
@@ -194,7 +198,35 @@ def summarize(folder,models):
         path=folder/(role+'_usage.json')
         if path.exists():info['memory_cpu'][role]=json.loads(path.read_text())
     info['memory_cpu']['consumer']=outcome['usage']
+    if history:
+        info['monitor']={
+            'samples':len(history),'alerts':sum(bool(h['alerts']) for h in history),
+            'min_available_kib':min(h['mem_kib'] for h in history),
+            'min_free_bytes':min(h['free'] for h in history),
+            'max_memory_psi_avg10':[max(h['memory_psi'][j] for h in history) for j in (0,1)],
+            'max_io_psi_avg10':[max(h['io_psi'][j] for h in history) for j in (0,1)],
+            'swap_page_delta':[history[-1]['swap'][j]-history[0]['swap'][j] for j in (0,1)],
+            'production_missed_delta':history[-1]['production_missed']-history[0]['production_missed'],
+            'max_heartbeat_age_ms':max(h['utc_ms']-h['production_slot'] for h in history)}
     ss=set(seqs)
+    absent=set(range(observed))-ss
+    injected=set()
+    for i,begin,end in stalls:
+        if name=='A':
+            injected.update(j for j in absent if begin<=(start+j*100)*arm.MS and (start+(j+1)*100)*arm.MS<=end)
+    info['omission_causes']={'fifo_full':sum(j in absent for j in dropped),
+                             'slot_entirely_inside_control_pause':len(injected),
+                             'other_capture_or_scheduler':len(absent-injected-set(dropped)),
+                             'present_but_no_valid_quote':len(seqs)-valid}
+    info['late_execution_slots']=sum(any(v>=(start+r[0]*100+100)*arm.MS for v in r[6]) for r in timings)
+    info['late_origin_signals']=sum(x['event']=='signal' for t,events in ev.items() if t in decisions and not decisions[t]['on_time'] for x in events)
+    assert info['late_origin_signals']==0
+    info['unique_accepted_sequences']=len(ss)
+    info['checkpoint_reconciled']=bool(cp)
+    info['clean_close']=outcome['status']=='complete'
+    info['uncommitted_timing_rows']=len(timings)-len(seqs)
+    info['hmm_resets']=sum(a['state_reset'] for a in decisions.values())
+    info['utc_stop_ms']=outcome['utc_ms']
     for i,b,e in stalls:
         after=next((v for v in seqs if v>i),None)
         nearby=[j for j in eligible if i<=j<=i+3]
@@ -240,6 +272,8 @@ def paired(a,b,models):
         ax=dict(fa);bx=dict(fb)
         ax.pop('timestamp_ms');bx.pop('timestamp_ms')
         if not same(ax,bx):continue
+        if group_key=='equal_effective_prior':
+            assert state_exact and same(aa['predictions'],bb['predictions'])
         equal_input+=1
         if state_exact:equal_natural_state+=1
         maxq=max(maxq,qdiff)

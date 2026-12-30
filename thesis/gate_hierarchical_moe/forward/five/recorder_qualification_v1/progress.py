@@ -25,9 +25,10 @@ def show(root):
         if not run:
             print(name,done.get('status','waiting'));continue
         p=read(folder/'progress.json');guard=last(folder/'health.jsonl')
-        print(name,done.get('status','scheduled' if time.time()*1000<run['start'] else 'running'),
-              utc(run['start']),'to',utc(run['end']), '| sampled',p.get('processed',0),'of 27000',
-              '| eligible',p.get('eligible',0),'| valid streak',p.get('streak',0),'of 18001')
+        status=done.get('status','scheduled' if time.time()*1000<run['start'] else 'running')
+        print(name,status,utc(run['start']),'to',utc(run['end']),
+              '| processed',done.get('processed',p.get('processed',0)),'of 27000',
+              '| last sampled eligible',p.get('eligible',0),'| last sampled warm-up streak',p.get('streak',0),'of 18001')
         print('  guard',guard.get('alerts'), '| free GiB',round(guard.get('free',0)/1024**3,2),
               '| production heartbeat',utc(guard['production_slot']) if guard else 'unknown')
         if (folder/'failure.json').exists():print('  stop reason',read(folder/'failure.json').get('error'))
