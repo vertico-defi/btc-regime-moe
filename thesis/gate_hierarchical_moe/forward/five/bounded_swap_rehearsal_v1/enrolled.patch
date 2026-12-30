@@ -1,0 +1,180 @@
+--- old/cold_start.py
++++ new/cold_start.py
+@@ -68,7 +68,7 @@
+ 
+ 
+ async def run_successor(*, folder, signature, plan, models, mean, std, probe, connect,
+-                        stop, drain_bytes, window, interim_dir, prior_binding, host):
++                        stop, drain_bytes, window, interim_dir, prior_binding, host, serve=_serve):
+     """Call from the authenticated child AFTER both legacy units and standby exit.
+ 
+     host.require_action(action) must revalidate the sealed private transition
+@@ -133,7 +133,7 @@
+                     "reclassify before any further action")
+             await ownership_preflight(probe, lifecycle)
+             require(not stop.is_set(), "stop requested")
+-            return await _serve(journal, models, mean, std, probe, connect, stop, drain_bytes,
++            return await serve(journal, models, mean, std, probe, connect, stop, drain_bytes,
+                                 lifecycle, panel_dir, state)
+         finally:
+             journal.close()
+--- old/cutover.py
++++ new/cutover.py
+@@ -118,7 +118,28 @@
+         require(label in p['actions'] and p['issued'] <= time.time() <= end and
+                 self.read() == self.envelope and digest(p)==self.fingerprint, 'expired or changed grant: '+label)
+         if not self.fixture:
+-            require(sources() == p['sources'], 'authorized code or evidence changed')
++            current = sources()
++            if current != p['sources']:
++                require(ongoing, "amended service is enrolled-recovery only")
++                path = STATE/'bounded-swap-active.cred'
++                require(path.resolve()==path and path.stat().st_uid==os.getuid() and
++                        not path.stat().st_mode & 0o077, "unsafe amendment credential")
++                envelope = path.read_bytes()
++                if getattr(self,'amendment_envelope',None) != envelope:
++                    plain = subprocess.run(['/usr/bin/systemd-creds','--user','--name=gate-five-bounded-swap-active',
++                        'decrypt','-','-'],input=envelope,capture_output=True,check=True,timeout=5).stdout
++                    self.amendment = json.loads(plain)
++                    self.amendment_envelope = envelope
++                amendment = self.amendment
++                require(amendment['purpose']=='approved-enrolled-recovery' and
++                        amendment['predecessor']==self.fingerprint and amendment['uid']==os.getuid() and
++                        amendment['issued']<=time.time()<=min(p['operate_until'],amendment['operate_until']),
++                        "invalid amendment identity or expiry")
++                names = ('successor.py','cold_start.py','cutover.py','guarded_loop.py','shadow_swap.py','veto.py')
++                require(set(amendment['files'])==set(names) and all((HERE/n).resolve()==HERE/n and
++                        sha(HERE/n)==amendment['files'][n] for n in names), "amendment source binding differs")
++                approved = {**p['sources'],**{str(HERE/n):amendment['files'][n] for n in names[:3]}}
++                require(current==approved, "unrelated authorized source changed")
+             if action in ('launch','open_first','open_recovery','arm','recover'):
+                 require(parameter_hashes()==p['frozen_parameters'],'frozen model binding changed')
+         return True
+--- old/successor.py
++++ new/successor.py
+@@ -11,6 +11,13 @@
+ import subprocess
+ import time
+ import uuid
++
++from contextlib import closing
++from functools import partial
++import sqlite3
++import tempfile
++from veto import Parent, ResourceDrain
++from guarded_loop import _serve
+ 
+ from cutover import (AUTH, EVIDENCE, FOLDER, HERE, INTERIM, LEGACY, PILOT, PY, ROOT,
+                      STATE, Grant, canonical, locked, require, sha)
+@@ -41,11 +48,12 @@
+             expected['binding'],'final capture binding changed')
+     args=host.worker_command()
+     # Acquire the fence before fork. Its open description survives parent loss.
+-    with locked(STATE/'child.lock',True) as fence, _channels() as channels:
++    with locked(STATE/'child.lock',True) as fence, _channels() as channels, tempfile.TemporaryFile(dir=STATE) as fence_stream:
+         parent,child=channels
+-        env={**os.environ,'FIVE_CONTROL_FD':str(child.fileno()),'FIVE_FENCE_FD':str(fence.fileno())}
++        gate=fence_stream.fileno()
++        env={**os.environ,'FIVE_ADMISSION_FD':str(gate),'FIVE_CONTROL_FD':str(child.fileno()),'FIVE_FENCE_FD':str(fence.fileno())}
+         proc=subprocess.Popen(args,stdin=subprocess.DEVNULL,env=env,cwd=ROOT,
+-                              pass_fds=(child.fileno(),fence.fileno()))
++                              pass_fds=(child.fileno(),fence.fileno(),gate))
+         child.close()
+         try:
+             parent.settimeout(90)
+@@ -73,10 +81,24 @@
+             host.grant.allow('bind_child')
+             log.put('child:'+uuid.uuid4().hex,facts)
+             send(parent,{'ack':facts['digest']})
++            def session():
++                with closing(sqlite3.connect((FOLDER/'paper.sqlite3').as_uri()+'?mode=ro', uri=True,
++                                             timeout=.1)) as db:
++                    row = db.execute('select id,ended_ms from sessions order by rowid desc limit 1').fetchone()
++                require(row and row[1] is None, 'no open worker session')
++                return row[0]
++            admission = Parent(parent,pid,identity['ticks'],session,gate)
+             while proc.poll() is None:
+                 sample,fatal=guard.observe(probe.read())
+-                if fatal or sample['warnings'] or any(a!='successor_bootstrap_pending' for a in sample['alerts']):
++                try:
++                    admission.observe(sample,fatal,time.monotonic(),guard.seen)
++                    if admission.receipt is not None:
++                        log.put('admission:'+str(pid)+':'+str(identity['ticks'])+':'+str(admission.seq),admission.receipt)
++                        admission.recorded()
++                except ResourceDrain:
+                     raise RuntimeError('supervisor requested a guarded drain: '+str(sample['alerts']))
++                except (RuntimeError, ValueError, OSError, TypeError, KeyError) as exc:
++                    raise RuntimeError('admission or lifecycle evidence unavailable: '+str(exc)) from exc
+                 host.frozen()
+                 host.grant.allow('supervise')
+                 try:
+@@ -134,6 +156,7 @@
+         require(os.path.samestat(os.fstat(fence.fileno()),(STATE/'child.lock').stat(follow_symlinks=False)),
+                 'wrong inherited launch fence')
+         fcntl.flock(fence,fcntl.LOCK_EX|fcntl.LOCK_NB)
++        gate=int(os.environ.pop('FIVE_ADMISSION_FD'))
+         channel.settimeout(90)
+         msg=receive(channel)
+         startup=json.loads((FOLDER/'standby_plan.json').read_bytes())
+@@ -157,17 +180,10 @@
+             host=ChildAuthority(grant,channel,msg['expected'])
+             # A socket becomes readable on parent death. Register after the synchronous
+             # handshake, which has to consume its acknowledgement first.
+-            def parent_loss():
+-                loop.remove_reader(channel.fileno())
+-                stop.set()
+-            def bind_child(**facts):
+-                ok=ChildAuthority.bind_child(host,**facts)
+-                loop.add_reader(channel.fileno(),parent_loss)
+-                return ok
+-            host.bind_child=bind_child
++            # The worker consumes authenticated commands and EOF at its tick boundary.
+             return await cold_start.run_successor(folder=FOLDER,signature=signature,plan=plan,
+                     models=models,mean=mean,std=std,probe=StrictProbe(ROOT,ROOT.parent),connect=connector or connect,
+                     stop=stop,drain_bytes=startup['drain_bytes'],window=decode_window(msg['window']),
+                     interim_dir=INTERIM,prior_binding=msg['expected']['binding'] if msg['recovery'] else None,
+-                    host=host)
++                    host=host,serve=partial(_serve,channel=channel,gate=gate))
+         print(json.dumps(asyncio.run(run())),flush=True)
+--- old/guarded_loop.py
++++ new/guarded_loop.py
+@@ -1,5 +1,8 @@
++from five_worker import (asyncio, os, time, shutil, Tape, LiveRisk, ActiveProcessor,
++    append_event, collect, operational_monitor, now_ms, require, protected_reserve, panel, close_reader)
++from veto import Worker, counters
+ async def _serve(journal, models, mean, std, probe, connect, stop, drain_bytes,
+-                 lifecycle, panel_dir, state):
++                 lifecycle, panel_dir, state, *, channel, gate, counter_reader=counters):
+     """Cold public reader and guarded active loop based on upstream active_worker.py."""
+     folder = journal.folder
+     collector_stop, monitor_stop = asyncio.Event(), asyncio.Event()
+@@ -11,6 +14,8 @@
+     clean = False
+     try:
+         processor = ActiveProcessor(journal, models, mean, std)
++        graceful_requested = False
++        admission = Worker(channel, processor, gate, counter_reader)
+         ident = dict(pid=os.getpid(), start_ticks=lifecycle.ticks, session_id=journal.session_id)
+         append_event(folder, "process_events.jsonl", dict(
+             utc_ms=now_ms(), event="start", scope="active", prior_state=state, **ident))
+@@ -41,7 +46,10 @@
+                 draining = time.monotonic()
+                 processor.begin_drain()
+             require(lifecycle.assert_owner() is True, "lost original writer lease")
+-            processor.tick(t, tape.at(t), now_ms, allow_new=health["allow_new"] and draining is None)
++            graceful_requested |= stop.is_set() and not admission.failed
++            admission.tick(t, tape.at(t), now_ms, allow_new=admission.startup_ready(health) and health["allow_new"] and draining is None)
++            if admission.failed:
++                stop.set()
+             if t % 500 == 0:
+                 e = processor.engine
+                 panel(panel_dir, dict(scope="PAPER ACTIVE", writer_pid=os.getpid(), running=True,
+@@ -57,6 +65,8 @@
+                     clean = True
+                     panel(panel_dir, dict(scope="PAPER ACTIVE", writer_pid=os.getpid(), running=False,
+                           last_slot_ms=t, risk=health, normal_drain=True))
++                    if admission.failed and not admission.disconnected and not graceful_requested:
++                        raise RuntimeError("guard channel failed after clean accounting drain")
+                     return dict(status="active_paper_clean_drain", last_timestamp_ms=t, feed=stats)
+                 require(time.monotonic()-draining <= 660, "drain incomplete, preserve for recovery")
+             target = t+100

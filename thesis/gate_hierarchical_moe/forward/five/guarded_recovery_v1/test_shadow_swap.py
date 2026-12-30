@@ -20,11 +20,11 @@ class Shadow(unittest.TestCase):
     def test_isolated_pulse_requires_three_clean_observations(self):
         guard = self.start()
         self.assertEqual(guard.observe(PULSE),"collect with entries blocked")
-        for t in (4,6):
+        for t in (4,6,8,9.999):
             self.assertEqual(guard.observe(replace(QUIET,seconds=t)),"collect with entries blocked")
-        self.assertEqual(guard.observe(replace(QUIET,seconds=8)),"existing admission checks")
-        self.assertEqual(guard.observe(replace(PULSE,seconds=10)),"drain")
-        self.assertEqual(guard.observe(replace(QUIET,seconds=12)),"drain")
+        self.assertEqual(guard.observe(replace(QUIET,seconds=10)),"existing admission checks")
+        self.assertEqual(guard.observe(replace(PULSE,seconds=12)),"drain")
+        self.assertEqual(guard.observe(replace(QUIET,seconds=14)),"drain")
 
     def test_untolerated_conditions_drain_on_first_observation(self):
         for changes in (dict(matching_child_veto=False),dict(swap_in_bytes=32769),

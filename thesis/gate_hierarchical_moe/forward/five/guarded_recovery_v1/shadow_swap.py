@@ -23,7 +23,9 @@ class ShadowGuard:
     def __init__(self):
         self.previous_time = None
         self.last_pulse = None
-        self.quiet_samples = 3
+        self.first_healthy = None
+        self.probation = False
+        self.quiet_samples = 0
         self.drained = False
 
     def observe(self, obs):
@@ -47,7 +49,7 @@ class ShadowGuard:
             if (type(psi) is not tuple or len(psi) != 2 or any(type(v) not in (int,float) or not math.isfinite(v) or v < 0 for v in psi)
                     or psi[0] >= some or psi[1] >= full):
                 return "drain"
-        if obs.available_kib < (4 if self.quiet_samples < 3 else 2) * 1024**2:
+        if obs.available_kib < (4 if self.probation else 2) * 1024**2:
             return "drain"
         if obs.alerts or obs.swap_in_bytes or obs.swap_out_bytes:
             if (self.previous_time is None or obs.alerts != ("swap_activity",) or obs.matching_child_veto is not True
@@ -56,9 +58,15 @@ class ShadowGuard:
                     or self.last_pulse is not None and obs.seconds - self.last_pulse <= 10):
                 return "drain"
             self.last_pulse = obs.seconds
+            self.first_healthy = None
+            self.probation = True
             self.quiet_samples = 0
             return "collect with entries blocked"
-        self.quiet_samples = min(3, self.quiet_samples + 1)
-        if self.last_pulse is not None and obs.seconds - self.last_pulse < 6:
-            self.quiet_samples = min(self.quiet_samples, 2)
-        return "existing admission checks" if self.quiet_samples == 3 else "collect with entries blocked"
+        if self.probation:
+            if self.first_healthy is None:
+                self.first_healthy = obs.seconds
+            self.quiet_samples += 1
+            if self.quiet_samples < 3 or obs.seconds - self.first_healthy < 6:
+                return "collect with entries blocked"
+            self.probation = False
+        return "existing admission checks"

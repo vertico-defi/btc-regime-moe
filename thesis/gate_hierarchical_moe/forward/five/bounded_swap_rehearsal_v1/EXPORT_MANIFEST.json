@@ -1,0 +1,85 @@
+{
+  "files": {
+    "FINDINGS.md": {
+      "source_sha256": "e91353cf54f53566f21438d122657e9accbd873af27f740dbb1e538160e4cedf",
+      "export_sha256": "e91353cf54f53566f21438d122657e9accbd873af27f740dbb1e538160e4cedf"
+    },
+    "README.md": {
+      "source_sha256": "5d01eb4532b95f3de7d106f740f35d2c37498ba1b75bf0e0d578dfc7d93cbc9a",
+      "export_sha256": "5d01eb4532b95f3de7d106f740f35d2c37498ba1b75bf0e0d578dfc7d93cbc9a"
+    },
+    "availability.py": {
+      "source_sha256": "e54fb8737e2d23303755f37c2c997fb9cd136ac601cf634a179e5f69701bb357",
+      "export_sha256": "e54fb8737e2d23303755f37c2c997fb9cd136ac601cf634a179e5f69701bb357"
+    },
+    "enrolled.patch": {
+      "source_sha256": "08a5f44e25a37372647126d06bf9413bc71db109e0bdd48d22695d19d2e21337",
+      "export_sha256": "08a5f44e25a37372647126d06bf9413bc71db109e0bdd48d22695d19d2e21337"
+    },
+    "proposal.py": {
+      "source_sha256": "50a8d2387d268224412ff29962af2b824aa7758cda606aa503ed852969ba96bc",
+      "export_sha256": "50a8d2387d268224412ff29962af2b824aa7758cda606aa503ed852969ba96bc"
+    },
+    "qualify.py": {
+      "source_sha256": "b258fd57d5700104b1aff45cb341a2357f396155aca1c93dcc1ac97ac14a78fa",
+      "export_sha256": "b258fd57d5700104b1aff45cb341a2357f396155aca1c93dcc1ac97ac14a78fa"
+    },
+    "rehearsal.py": {
+      "source_sha256": "a0182938b62507db58a217dae11b2e6bc4de68787a0abf21b080167454cfd788",
+      "export_sha256": "a0182938b62507db58a217dae11b2e6bc4de68787a0abf21b080167454cfd788"
+    },
+    "release_pair.py": {
+      "source_sha256": "ffbbcf7c58d18a55db007c013052208494947eb11a59b8041bbe7138c8e5bf03",
+      "export_sha256": "ffbbcf7c58d18a55db007c013052208494947eb11a59b8041bbe7138c8e5bf03"
+    },
+    "shadow_swap.py": {
+      "source_sha256": "16b8afc90397d8606caeefeb2971868a4d222fe8c61919d4fe859fea0d4251e4",
+      "export_sha256": "16b8afc90397d8606caeefeb2971868a4d222fe8c61919d4fe859fea0d4251e4"
+    },
+    "stage.py": {
+      "source_sha256": "30cd6630abf7c0ad9a2b9cf28596fdc98dcab2f5764dfa42c97f24b5edeeb067",
+      "export_sha256": "30cd6630abf7c0ad9a2b9cf28596fdc98dcab2f5764dfa42c97f24b5edeeb067"
+    },
+    "test_addendum.py": {
+      "source_sha256": "5aa4a6a1d5f3ea92f882b69b7e650d78efcc7189ef1551ddb6fc73d92bb6bde2",
+      "export_sha256": "5aa4a6a1d5f3ea92f882b69b7e650d78efcc7189ef1551ddb6fc73d92bb6bde2"
+    },
+    "test_release_pair.py": {
+      "source_sha256": "5734efd2d4fe3c0c8f522acd7dcfbb80e24e46d796cbb58d24338f6a75aa8bcf",
+      "export_sha256": "5734efd2d4fe3c0c8f522acd7dcfbb80e24e46d796cbb58d24338f6a75aa8bcf"
+    },
+    "test_shadow_swap.py": {
+      "source_sha256": "aa0276c68961c1e458b8bfb045ad8041d8933800b762e0361a49f64730e671a0",
+      "export_sha256": "aa0276c68961c1e458b8bfb045ad8041d8933800b762e0361a49f64730e671a0"
+    },
+    "test_veto.py": {
+      "source_sha256": "673d34c29c56e213bce0f88a83ddabefa06bb0021531e99c77996e518a6ff87e",
+      "export_sha256": "673d34c29c56e213bce0f88a83ddabefa06bb0021531e99c77996e518a6ff87e"
+    },
+    "timing_rehearsal.py": {
+      "source_sha256": "d5b91f3886dba4767bb5d0a08c1e64c5c3b8a00eb8a3ffdc5c36360dcf77af7c",
+      "export_sha256": "d5b91f3886dba4767bb5d0a08c1e64c5c3b8a00eb8a3ffdc5c36360dcf77af7c"
+    },
+    "veto.py": {
+      "source_sha256": "2a498cf1a597f9e3661e33e522c21c6723838185f18dd0801216c9ef1a596b7c",
+      "export_sha256": "2a498cf1a597f9e3661e33e522c21c6723838185f18dd0801216c9ef1a596b7c"
+    }
+  },
+  "release_files": {
+    "cold_start.py": "758ff3325de2e07a02b33290aa634f2e7a572cc5a0f68d3527f43820ffea018d",
+    "cutover.py": "5708f56cfc6b012d3c279706fa20e4cfb3725ca66f7aa77a6c40f11105b9c0cb",
+    "guarded_loop.py": "2824ebfb44f2689a5f87ef7bf7e5528f0462a35adc0c482b4a9950ca4120365e",
+    "shadow_swap.py": "16b8afc90397d8606caeefeb2971868a4d222fe8c61919d4fe859fea0d4251e4",
+    "successor.py": "4d22323279a074607df4f415471cbe8a2b70ed79de7861207c0314d0be3c0c68",
+    "veto.py": "2a498cf1a597f9e3661e33e522c21c6723838185f18dd0801216c9ef1a596b7c"
+  },
+  "excluded": [
+    "authorization material",
+    "host paths and unit identities",
+    "journals",
+    "model parameters",
+    "raw market observations",
+    "account and session records",
+    "disposable databases"
+  ]
+}
