@@ -1,0 +1,32 @@
+{
+  "review_commit": "17aedd55fe9e2c4d17a5306882779884fd995575",
+  "required_free_bytes": 32914573422,
+  "additional_budget_bytes": 134217728,
+  "duration_minutes": 45,
+  "slot_ms": 100,
+  "warmup_slots": 18001,
+  "seed": 42,
+  "source_lead_ms": 55,
+  "source_formula": "message(i, actual_exchange_ms)",
+  "arms": [
+    "A",
+    "D"
+  ],
+  "fifo_slots": 8,
+  "stall_after_slot_index": [
+    20455,
+    23999
+  ],
+  "stall_ms": 245,
+  "half_open": true,
+  "policy": "single attempt per arm; retain interruptions",
+  "enrollment": "matched five synthetic flat accounts at aligned start",
+  "python": "3.11.13 (main, Jun  5 2025, 13:12:00) [GCC 11.2.0]",
+  "interpreter_sha256": "90c706490ae10ab895f4769401328744fb01694b7928c50063fdf1ff8f398465",
+  "source_sha256": {
+    "arm.py": "5c11cee18dd77a27e8cdf9e9f42c76b2530c15fe280c3d7d41350f0bc7d9bd68",
+    "host_health.py": "76d69696346dc028e8880a74568fc811d1295b7852b615516f18900fb009ce6d",
+    "qualify_tests.py": "561d051394124516210112d08181655013f926afb58a15f3299020d7e52893c0",
+    "PROTOCOL.md": "c04fd629ab066c74fd04e4b75851911c21d28eb1820f20e8b8375abda3c4992e"
+  }
+}
