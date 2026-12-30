@@ -2,6 +2,8 @@
 
 The control and candidate use fresh, private synthetic journals. Both use the same 18,001-slot feature clock and the fold-3 VOL, NET, FIX, GATE and REG models. See the [experiment protocol](PROTOCOL.md). The decision criterion is the number of complete five-policy forecasts finished within 100 ms of the original UTC boundary. Resource stops and a late eligibility result remain visible.
 
+The [final report](REPORT.md) gives the measured paired result, stall timelines and production health check.
+
 ## Workload
 
 One independent local source emits a deterministic Gate-format full snapshot per scheduled grid slot, targeting 55 ms before its boundary. Instrument, update ID, best prices, sizes and seed-42 index formula match across arms. The exchange timestamp is sampled when the source emits. The local receipt timestamp is sampled after the pipe read. For the frozen millisecond parser, ceiling-rounding the local receipt prevents sub-millisecond lookahead. Both finer times remain in the private evidence. The source sends no subsequent book until its delivery time. An operating-system pipe replaces the WebSocket. The public parser and its order, freshness and invalidation behavior are reused.
@@ -32,6 +34,8 @@ The operator commands take PROJECT (the experiment checkout root) and RUN (this 
 
 ```sh
 "$PYTHON" -I -B "$RUN/preflight.py" "$PROJECT"
+mkdir -p "$RUN/private/crash-fixture"
+"$PYTHON" -I -B "$RUN/process_faults.py" "$PROJECT" "$RUN/private/crash-fixture"
 "$PYTHON" -I -B "$RUN/arm.py" "$PROJECT" "$RUN" A
 "$PYTHON" -I -B "$RUN/arm.py" "$PROJECT" "$RUN" D
 "$PYTHON" -I -B "$RUN/reconcile.py" "$PROJECT" "$RUN" A D
