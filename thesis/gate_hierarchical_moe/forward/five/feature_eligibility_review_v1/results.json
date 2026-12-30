@@ -1,0 +1,464 @@
+{
+  "all_endpoint_price_without_book": 0,
+  "enrolled": {
+    "C_exact_A": {
+      "FIX": 566,
+      "GATE": 566,
+      "NET": 566,
+      "REG": 477,
+      "VOL": 566
+    },
+    "C_exact_B": {
+      "FIX": 895,
+      "GATE": 895,
+      "NET": 895,
+      "REG": 895,
+      "VOL": 895
+    },
+    "C_filter_initializations": 14,
+    "C_q_equals_B": 895,
+    "all_31_full_books": 895,
+    "alternative_filter_initializations": 14,
+    "common": 566,
+    "complete_features_strictly_excluded": 329,
+    "equal_calls": {
+      "FIX": 566,
+      "GATE": 566,
+      "NET": 566,
+      "REG": 566,
+      "VOL": 566
+    },
+    "exact_alternative": {
+      "FIX": 566,
+      "GATE": 566,
+      "NET": 566,
+      "REG": 477,
+      "VOL": 566
+    },
+    "missing": {
+      "current_L1_missing": 464,
+      "current_mid_missing": 464,
+      "mid_window_missing": 1028,
+      "previous_L1_missing": 464,
+      "writer_boundary_only": 89
+    },
+    "missing_feature_groups": {
+      "31_price_features_and_breakout": 1028,
+      "REG_full_inputs": 1028,
+      "current_book_channels": 464,
+      "one_minute_book_changes": 487
+    },
+    "policies": {
+      "A": {
+        "additional": 0,
+        "availability_pct": 29.4332,
+        "eligible": 566,
+        "max_interruption_min": 467,
+        "median_interruption_min": 57,
+        "observed_streak_breaks": 64,
+        "scheduled": 1923,
+        "unavailable": 1357,
+        "unavailable_runs": 13
+      },
+      "B": {
+        "additional": 329,
+        "availability_pct": 46.5419,
+        "eligible": 895,
+        "max_interruption_min": 284,
+        "median_interruption_min": 54,
+        "observed_streak_breaks": 23,
+        "scheduled": 1923,
+        "unavailable": 1028,
+        "unavailable_runs": 13
+      },
+      "C_REG": {
+        "additional": 329,
+        "availability_pct": 46.5419,
+        "eligible": 895,
+        "max_interruption_min": 284,
+        "median_interruption_min": 54,
+        "observed_streak_breaks": 23,
+        "scheduled": 1923,
+        "unavailable": 1028,
+        "unavailable_runs": 13
+      },
+      "C_joint": {
+        "additional": 329,
+        "availability_pct": 46.5419,
+        "eligible": 895,
+        "max_interruption_min": 284,
+        "median_interruption_min": 54,
+        "observed_streak_breaks": 23,
+        "scheduled": 1923,
+        "unavailable": 1028,
+        "unavailable_runs": 13
+      },
+      "C_price": {
+        "additional": 329,
+        "availability_pct": 46.5419,
+        "eligible": 895,
+        "max_interruption_min": 284,
+        "median_interruption_min": 54,
+        "observed_streak_breaks": 23,
+        "scheduled": 1923,
+        "unavailable": 1028,
+        "unavailable_runs": 13
+      }
+    },
+    "q_exact": 450,
+    "q_max_change": 0.5751232156214295,
+    "reg_max_change": 0.0017859428216331352,
+    "strict_equals_saved": 566,
+    "strict_filter_initializations": 14,
+    "timely_and_risk_allowed": 566,
+    "with_writer_fence": {
+      "alternative_filter_initializations": 15,
+      "equal_calls": {
+        "FIX": 566,
+        "GATE": 566,
+        "NET": 566,
+        "REG": 566,
+        "VOL": 566
+      },
+      "exact_alternative": {
+        "FIX": 566,
+        "GATE": 566,
+        "NET": 566,
+        "REG": 540,
+        "VOL": 566
+      },
+      "policy": {
+        "additional": 240,
+        "availability_pct": 41.9137,
+        "eligible": 806,
+        "max_interruption_min": 284,
+        "median_interruption_min": 58.0,
+        "observed_streak_breaks": 29,
+        "scheduled": 1923,
+        "unavailable": 1117,
+        "unavailable_runs": 14
+      },
+      "q_exact": 536,
+      "q_max_change": 0.24825237409765277,
+      "reg_max_change": 0.001204128779713931
+    }
+  },
+  "focus": {
+    "C_exact_A": {
+      "FIX": 0,
+      "GATE": 0,
+      "NET": 0,
+      "REG": 0,
+      "VOL": 0
+    },
+    "C_exact_B": {
+      "FIX": 5,
+      "GATE": 5,
+      "NET": 5,
+      "REG": 5,
+      "VOL": 5
+    },
+    "C_filter_initializations": 1,
+    "C_q_equals_B": 5,
+    "all_31_full_books": 5,
+    "alternative_filter_initializations": 1,
+    "common": 0,
+    "complete_features_strictly_excluded": 5,
+    "equal_calls": {
+      "FIX": 0,
+      "GATE": 0,
+      "NET": 0,
+      "REG": 0,
+      "VOL": 0
+    },
+    "exact_alternative": {
+      "FIX": 0,
+      "GATE": 0,
+      "NET": 0,
+      "REG": 0,
+      "VOL": 0
+    },
+    "missing": {
+      "current_L1_missing": 0,
+      "current_mid_missing": 0,
+      "mid_window_missing": 30,
+      "previous_L1_missing": 1,
+      "writer_boundary_only": 0
+    },
+    "missing_feature_groups": {
+      "31_price_features_and_breakout": 30,
+      "REG_full_inputs": 30,
+      "current_book_channels": 0,
+      "one_minute_book_changes": 1
+    },
+    "policies": {
+      "A": {
+        "additional": 0,
+        "availability_pct": 0.0,
+        "eligible": 0,
+        "max_interruption_min": 35,
+        "median_interruption_min": 35,
+        "observed_streak_breaks": 3,
+        "scheduled": 35,
+        "unavailable": 35,
+        "unavailable_runs": 1
+      },
+      "B": {
+        "additional": 5,
+        "availability_pct": 14.2857,
+        "eligible": 5,
+        "max_interruption_min": 30,
+        "median_interruption_min": 30,
+        "observed_streak_breaks": 0,
+        "scheduled": 35,
+        "unavailable": 30,
+        "unavailable_runs": 1
+      },
+      "C_REG": {
+        "additional": 5,
+        "availability_pct": 14.2857,
+        "eligible": 5,
+        "max_interruption_min": 30,
+        "median_interruption_min": 30,
+        "observed_streak_breaks": 0,
+        "scheduled": 35,
+        "unavailable": 30,
+        "unavailable_runs": 1
+      },
+      "C_joint": {
+        "additional": 5,
+        "availability_pct": 14.2857,
+        "eligible": 5,
+        "max_interruption_min": 30,
+        "median_interruption_min": 30,
+        "observed_streak_breaks": 0,
+        "scheduled": 35,
+        "unavailable": 30,
+        "unavailable_runs": 1
+      },
+      "C_price": {
+        "additional": 5,
+        "availability_pct": 14.2857,
+        "eligible": 5,
+        "max_interruption_min": 30,
+        "median_interruption_min": 30,
+        "observed_streak_breaks": 0,
+        "scheduled": 35,
+        "unavailable": 30,
+        "unavailable_runs": 1
+      }
+    },
+    "q_exact": 0,
+    "q_max_change": null,
+    "reg_max_change": null,
+    "strict_equals_saved": 0,
+    "strict_filter_initializations": 0,
+    "timely_and_risk_allowed": 0,
+    "with_writer_fence": {
+      "alternative_filter_initializations": 1,
+      "equal_calls": {
+        "FIX": 0,
+        "GATE": 0,
+        "NET": 0,
+        "REG": 0,
+        "VOL": 0
+      },
+      "exact_alternative": {
+        "FIX": 0,
+        "GATE": 0,
+        "NET": 0,
+        "REG": 0,
+        "VOL": 0
+      },
+      "policy": {
+        "additional": 5,
+        "availability_pct": 14.2857,
+        "eligible": 5,
+        "max_interruption_min": 30,
+        "median_interruption_min": 30,
+        "observed_streak_breaks": 0,
+        "scheduled": 35,
+        "unavailable": 30,
+        "unavailable_runs": 1
+      },
+      "q_exact": 0,
+      "q_max_change": null,
+      "reg_max_change": null
+    }
+  },
+  "last_committed": 1798653173000,
+  "paced_synthetic": {
+    "captured": 48,
+    "latest_slot_valid": 44,
+    "observed_capture_lateness_max_ms": 1,
+    "retained_slots": 4,
+    "scheduled": 48
+  },
+  "virtual_synthetic": {
+    "coupled": {
+      "additional": 0,
+      "availability_pct": 18.1818,
+      "calls_equal": {
+        "FIX": 20,
+        "GATE": 20,
+        "NET": 20,
+        "REG": 20,
+        "VOL": 20
+      },
+      "captured": 65994,
+      "common": 20,
+      "eligible": 20,
+      "forecast_exact": {
+        "FIX": 20,
+        "GATE": 20,
+        "NET": 20,
+        "REG": 20,
+        "VOL": 20
+      },
+      "invalid": 0,
+      "late": 0,
+      "max_interruption_min": 60,
+      "median_interruption_min": 45.0,
+      "missing_endpoint_window": 61,
+      "observed_streak_breaks": 2,
+      "overflow": 0,
+      "q_exact": 20,
+      "rows": 65994,
+      "scheduled": 110,
+      "unavailable": 90,
+      "unavailable_runs": 2
+    },
+    "recorder_2": {
+      "additional": 1,
+      "availability_pct": 19.0909,
+      "calls_equal": {
+        "FIX": 20,
+        "GATE": 20,
+        "NET": 20,
+        "REG": 20,
+        "VOL": 20
+      },
+      "captured": 66000,
+      "common": 20,
+      "eligible": 21,
+      "forecast_exact": {
+        "FIX": 20,
+        "GATE": 20,
+        "NET": 20,
+        "REG": 20,
+        "VOL": 20
+      },
+      "invalid": 0,
+      "late": 1,
+      "max_interruption_min": 59,
+      "median_interruption_min": 44.5,
+      "missing_endpoint_window": 30,
+      "observed_streak_breaks": 2,
+      "overflow": 4,
+      "q_exact": 20,
+      "rows": 65996,
+      "scheduled": 110,
+      "unavailable": 89,
+      "unavailable_runs": 2
+    },
+    "recorder_8": {
+      "additional": 60,
+      "availability_pct": 72.7273,
+      "calls_equal": {
+        "FIX": 20,
+        "GATE": 20,
+        "NET": 20,
+        "REG": 20,
+        "VOL": 20
+      },
+      "captured": 66000,
+      "common": 20,
+      "eligible": 80,
+      "forecast_exact": {
+        "FIX": 20,
+        "GATE": 20,
+        "NET": 20,
+        "REG": 18,
+        "VOL": 20
+      },
+      "invalid": 0,
+      "late": 1,
+      "max_interruption_min": 30,
+      "median_interruption_min": 30,
+      "missing_endpoint_window": 30,
+      "observed_streak_breaks": 0,
+      "overflow": 0,
+      "q_exact": 15,
+      "rows": 66000,
+      "scheduled": 110,
+      "unavailable": 30,
+      "unavailable_runs": 1
+    },
+    "recorder_stalls": {
+      "additional": 30,
+      "availability_pct": 45.4545,
+      "calls_equal": {
+        "FIX": 20,
+        "GATE": 20,
+        "NET": 20,
+        "REG": 20,
+        "VOL": 20
+      },
+      "captured": 65998,
+      "common": 20,
+      "eligible": 50,
+      "forecast_exact": {
+        "FIX": 20,
+        "GATE": 20,
+        "NET": 20,
+        "REG": 18,
+        "VOL": 20
+      },
+      "invalid": 0,
+      "late": 1,
+      "max_interruption_min": 30,
+      "median_interruption_min": 30.0,
+      "missing_endpoint_window": 30,
+      "observed_streak_breaks": 1,
+      "overflow": 0,
+      "q_exact": 15,
+      "rows": 65998,
+      "scheduled": 110,
+      "unavailable": 60,
+      "unavailable_runs": 2
+    },
+    "source_unavailable": {
+      "additional": 29,
+      "availability_pct": 44.5455,
+      "calls_equal": {
+        "FIX": 20,
+        "GATE": 20,
+        "NET": 20,
+        "REG": 20,
+        "VOL": 20
+      },
+      "captured": 66000,
+      "common": 20,
+      "eligible": 49,
+      "forecast_exact": {
+        "FIX": 20,
+        "GATE": 20,
+        "NET": 20,
+        "REG": 18,
+        "VOL": 20
+      },
+      "invalid": 24,
+      "late": 1,
+      "max_interruption_min": 31,
+      "median_interruption_min": 30.5,
+      "missing_endpoint_window": 61,
+      "observed_streak_breaks": 1,
+      "overflow": 0,
+      "q_exact": 15,
+      "rows": 66000,
+      "scheduled": 110,
+      "unavailable": 61,
+      "unavailable_runs": 2
+    }
+  }
+}
