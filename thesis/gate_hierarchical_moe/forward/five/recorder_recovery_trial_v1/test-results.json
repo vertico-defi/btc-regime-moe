@@ -1,0 +1,156 @@
+{
+  "authentication": {
+    "source_count": 53,
+    "parameters": 32,
+    "baseline_blobs": {
+      "PROTOCOL.md": "0462ebd7a66e9e77ca0fe967b9914953f9c3885bf242d0bc28970fcf4cad7973",
+      "README.md": "65f94b355f030ef9a69954d9e7c03f87d6164078e7e4ffd9d9fa50e6d1ec2090",
+      "REPORT.md": "213efe57d55ce14bf2c609e2ff8fce054d69d0ea40fa853507bc99d044ce1d80",
+      "arm.py": "5c11cee18dd77a27e8cdf9e9f42c76b2530c15fe280c3d7d41350f0bc7d9bd68",
+      "config.json": "077a9c0f2629b18a3166ade548fcb8093dd43046055108fb4763a19a76637a7a",
+      "host_health.py": "76d69696346dc028e8880a74568fc811d1295b7852b615516f18900fb009ce6d",
+      "preflight.py": "608e20c88fd869cd6fa2001fca201ab973fb4f71bdb88cecd8497ff6f01835de",
+      "process_faults.py": "abc8dabbfc6e9fbe8be2c11f7625075860360b118e869601d51f2c52d1637c78",
+      "progress.py": "ca43532ad6c0dba011bef858c8a6eadcd9398ebf41ecc24263a00cfc2fb7e547",
+      "qualify_tests.py": "561d051394124516210112d08181655013f926afb58a15f3299020d7e52893c0",
+      "reconcile.py": "3f0342f87312143c910f282bb714dfa508b2d1927e99e8918a0da0a1a95bd470",
+      "results.json": "27b4b6c5f0783f39e5f8c9d1888cb6c18795720086d4fd1fce4a5d8ebb1ef76b",
+      "test-results.json": "f0509f437de474a28663f8631678c1912cfc7dec4cc7f41079598eff519eade5",
+      "versions.json": "4feb5d0391713192f9ea21fac9c31f47b0b58143d9569d938b9ff5aff357f485"
+    },
+    "private_protocol": "c04fd629ab066c74fd04e4b75851911c21d28eb1820f20e8b8375abda3c4992e",
+    "runtime": {
+      "python": "3.11.13",
+      "sqlite": "3.45.3",
+      "nice": 19,
+      "io": "idle",
+      "pools": [
+        [
+          "openblas",
+          1
+        ]
+      ]
+    },
+    "parameters_manifest_sha256": "b10abc551bbc4f0b65352947865abb4154fe51a52d13e3716b750b6927d7aab0",
+    "interpreter_sha256": "90c706490ae10ab895f4769401328744fb01694b7928c50063fdf1ff8f398465"
+  },
+  "prior_tests": {
+    "no_stall": {
+      "valid_slots": 19201,
+      "exact_full_batches": 3,
+      "exact_policy_records": 15,
+      "accounting_events": 6,
+      "identical_checkpoint": true,
+      "identical_capture_rows": true
+    },
+    "faults": {
+      "overflow": true,
+      "invalidation": true,
+      "clock_regression": true,
+      "producer_loss": true,
+      "consumer_reopen": true,
+      "pending_late_canceled": true,
+      "exposed_gap_exit_once": true,
+      "failed_durable_commit_rolled_back": true,
+      "durable_replay_idempotent": true,
+      "changed_duplicate_rejected": true,
+      "loss_explicit": true,
+      "pending_veto_canceled": true
+    }
+  },
+  "process_faults": {
+    "process_exits": [
+      73,
+      74
+    ],
+    "observed_acks": 1,
+    "recovered_cursor_seq": 1,
+    "missing_sequences": 2,
+    "committed_once": [
+      0,
+      1,
+      4
+    ],
+    "producer_failure_detected": true
+  },
+  "deadline": {
+    "on_time": {
+      "finish_ms": 99,
+      "raw_nonzero": 3,
+      "prepared_nonzero": 3,
+      "signals": 3,
+      "fills": 3,
+      "cancellations": 0,
+      "gap_exits": 0,
+      "pending_at_close": 0
+    },
+    "cutoff": {
+      "finish_ms": 100,
+      "raw_nonzero": 3,
+      "prepared_nonzero": 3,
+      "signals": 0,
+      "fills": 0,
+      "cancellations": 0,
+      "gap_exits": 0,
+      "pending_at_close": 0
+    },
+    "backlog": {
+      "finish_ms": 147,
+      "raw_nonzero": 3,
+      "prepared_nonzero": 3,
+      "signals": 0,
+      "fills": 0,
+      "cancellations": 0,
+      "gap_exits": 0,
+      "pending_at_close": 0
+    },
+    "execution_crossing": {
+      "finish_ms": 99,
+      "raw_nonzero": 3,
+      "prepared_nonzero": 3,
+      "signals": 1,
+      "fills": 1,
+      "cancellations": 0,
+      "gap_exits": 0,
+      "pending_at_close": 0
+    },
+    "next_slot_late": {
+      "finish_ms": 5,
+      "raw_nonzero": 3,
+      "prepared_nonzero": 3,
+      "signals": 3,
+      "fills": 0,
+      "cancellations": 3,
+      "gap_exits": 0,
+      "pending_at_close": 0
+    },
+    "risk_veto": {
+      "finish_ms": 5,
+      "raw_nonzero": 3,
+      "prepared_nonzero": 3,
+      "signals": 3,
+      "fills": 0,
+      "cancellations": 3,
+      "gap_exits": 0,
+      "pending_at_close": 0
+    },
+    "exposed_stale": {
+      "finish_ms": 5,
+      "raw_nonzero": 3,
+      "prepared_nonzero": 3,
+      "signals": 3,
+      "fills": 3,
+      "cancellations": 0,
+      "gap_exits": 3,
+      "pending_at_close": 0
+    }
+  },
+  "smoke": {
+    "slots_per_arm": 601,
+    "final_boundary_included": true,
+    "fixed_post_warmup": 90,
+    "independent_replay": true,
+    "report": true,
+    "corruption_rejected": true
+  }
+}

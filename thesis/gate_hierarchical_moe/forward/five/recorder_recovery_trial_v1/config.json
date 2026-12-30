@@ -1,0 +1,10 @@
+{
+  "prior_commit": "0de1c666012e12425a3318e53b088e44aa147cb0",
+  "duration_minutes": 120, "slot_ms": 100, "warmup_slots": 18001,
+  "seed": 42, "source_lead_ms": 55, "fifo_slots": 8, "arms": ["D","A"],
+  "pauses_ms": {"23399":135,"27055":245,"47999":450},
+  "account_start_usdt":10000,"protected_bytes":21474836480,
+  "required_free_bytes":32914573422,"additional_budget_bytes":268435456,
+  "budget_basis":"Two scaled paced journals and traces below 96 MiB, deterministic and restart fixtures below 96 MiB, WAL, checks and export below 64 MiB.",
+  "criterion":"Two complete arms and all injections, more timely D batches, exact conditional parity, complete causal replay, durable accounting, zero unsafe fills, candidate unexplained losses or overflows, and three consecutive verified common decisions after the last actual A reset."
+}
