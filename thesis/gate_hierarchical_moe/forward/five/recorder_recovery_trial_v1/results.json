@@ -1,0 +1,416 @@
+{
+  "D": {
+    "status": "interrupted",
+    "source_arrivals": 24816,
+    "source_emitted": 24816,
+    "source_unreceived": 0,
+    "valid_slots": 24816,
+    "null_slots": 0,
+    "observed_prefix_slots": 24816,
+    "committed_slots": 24816,
+    "slot_omissions": 0,
+    "out_of_interval_unobserved": 47184,
+    "longest_valid_streak": 24816,
+    "warmup_resets": 0,
+    "missing_minute_endpoints": 0,
+    "absent_minute_endpoints": 0,
+    "null_minute_endpoints": 0,
+    "late_batches": 0,
+    "eligible": 12,
+    "timely": 12,
+    "risk_permitted": 12,
+    "risk_and_timely": 12,
+    "risk_vetoed": 0,
+    "abstaining_policy_calls": 32,
+    "nonzero_intents": 6,
+    "signals": 6,
+    "entries": 6,
+    "exits": 3,
+    "open_positions_at_cutoff": 3,
+    "pending_entries_at_cutoff": 0,
+    "overflow": 0,
+    "capture_misses": 0,
+    "fifo_producer_observed_highwater": 1,
+    "max_dequeue_age_since_capture_ms": 36.040354,
+    "max_process_age_since_slot_ms": 36.678676,
+    "pressure_stop": [],
+    "utc_start_ms": 1798666260000,
+    "stalls": [
+      {
+        "after_seq": 23399,
+        "start_offset_ms": 2339901.167266,
+        "requested_ms": 135,
+        "monotonic_ms": 135.073577,
+        "actual_pause_ms": 135.073237,
+        "next_committed_seq": 23400,
+        "omitted_next_three": 0,
+        "nearby_forecast": [
+          {
+            "seq": 23400,
+            "finish_ms": 38,
+            "timely": true
+          }
+        ]
+      }
+    ],
+    "timing_ms": {
+      "slot_lateness": {
+        "n": 24816,
+        "median": 0.606087,
+        "p99": 0.694998,
+        "max": 2.356018
+      },
+      "consumer_lag": {
+        "n": 24816,
+        "median": 0.2152615,
+        "p99": 0.397693,
+        "max": 36.040354
+      },
+      "model_inference": {
+        "n": 12,
+        "median": 1.737061,
+        "p99": 2.9584,
+        "max": 2.9584
+      },
+      "checkpoint_commit": {
+        "n": 4968,
+        "median": 0.9630815,
+        "p99": 2.243225,
+        "max": 62.317735
+      },
+      "panel": {
+        "n": 4964,
+        "median": 1.0334215,
+        "p99": 1.679832,
+        "max": 77.817929
+      },
+      "origin_to_forecast_finish": {
+        "n": 12,
+        "median": 3.0,
+        "p99": 38.0,
+        "max": 38.0
+      }
+    },
+    "memory_cpu": {
+      "source": {
+        "cpu_s": 3.0339679999999998,
+        "peak_rss_kib": 231904
+      },
+      "recorder": {
+        "cpu_s": 8.733986999999999,
+        "peak_rss_kib": 232440
+      },
+      "consumer": {
+        "cpu_s": 19.815544,
+        "peak_rss_kib": 410476
+      }
+    },
+    "bytes_end": 12170357,
+    "fifo_highwater_upper_bound": 8,
+    "journal_final_bytes": 4067328,
+    "scheduled_minutes_full": 120,
+    "scheduled_minutes_post_warmup": 90,
+    "timely_post_warmup": 12,
+    "eligible_post_warmup": 12,
+    "recorded_minute_endpoints": 42,
+    "monitor": {
+      "samples": 1253,
+      "alerts": 0,
+      "min_available_kib": 5221168,
+      "min_free_bytes": 34017329152,
+      "max_memory_psi_avg10": [
+        0.0,
+        0.0
+      ],
+      "max_io_psi_avg10": [
+        0.81,
+        0.59
+      ],
+      "swap_page_delta": [
+        0,
+        0
+      ],
+      "production_missed_delta": 0,
+      "max_heartbeat_age_ms": 510
+    },
+    "omission_causes": {
+      "fifo_full": 0,
+      "slot_entirely_inside_control_pause": 0,
+      "other_capture_or_scheduler": 0,
+      "present_but_no_valid_quote": 0
+    },
+    "late_execution_slots": 0,
+    "late_origin_signals": 0,
+    "unique_accepted_sequences": 24816,
+    "checkpoint_reconciled": true,
+    "clean_close": false,
+    "uncommitted_timing_rows": 0,
+    "hmm_resets": 1,
+    "utc_stop_ms": 1798668741619,
+    "missing_injections": [
+      27055,
+      47999
+    ],
+    "reset_indices": [],
+    "cancel_entries": 0,
+    "gap_exits": 0,
+    "risk_eligible_minutes": 12,
+    "initial_warmup_minutes": 30,
+    "peak_disposable_bytes": 45461504
+  },
+  "A": {
+    "status": "interrupted",
+    "source_arrivals": 2479,
+    "source_emitted": 2479,
+    "source_unreceived": 0,
+    "valid_slots": 2476,
+    "null_slots": 0,
+    "observed_prefix_slots": 2476,
+    "committed_slots": 2476,
+    "slot_omissions": 0,
+    "out_of_interval_unobserved": 69524,
+    "longest_valid_streak": 2476,
+    "warmup_resets": 0,
+    "missing_minute_endpoints": 0,
+    "absent_minute_endpoints": 0,
+    "null_minute_endpoints": 0,
+    "late_batches": 0,
+    "eligible": 0,
+    "timely": 0,
+    "risk_permitted": 0,
+    "risk_and_timely": 0,
+    "risk_vetoed": 0,
+    "abstaining_policy_calls": 0,
+    "nonzero_intents": 0,
+    "signals": 0,
+    "entries": 0,
+    "exits": 0,
+    "open_positions_at_cutoff": 0,
+    "pending_entries_at_cutoff": 0,
+    "overflow": 0,
+    "capture_misses": 0,
+    "fifo_producer_observed_highwater": 0,
+    "max_dequeue_age_since_capture_ms": 0.158471,
+    "max_process_age_since_slot_ms": 1.038217,
+    "pressure_stop": [
+      [
+        "swap"
+      ]
+    ],
+    "utc_start_ms": 1798668780000,
+    "stalls": [],
+    "timing_ms": {
+      "slot_lateness": {
+        "n": 2476,
+        "median": 0.6136775000000001,
+        "p99": 0.720721,
+        "max": 1.026777
+      },
+      "consumer_lag": {
+        "n": 2476,
+        "median": 0.0129255,
+        "p99": 0.02607,
+        "max": 0.158471
+      },
+      "model_inference": {
+        "n": 0,
+        "median": null,
+        "p99": null,
+        "max": null
+      },
+      "checkpoint_commit": {
+        "n": 496,
+        "median": 1.0205864999999998,
+        "p99": 2.489786,
+        "max": 94.491396
+      },
+      "panel": {
+        "n": 496,
+        "median": 1.001156,
+        "p99": 1.800051,
+        "max": 4.438148
+      },
+      "origin_to_forecast_finish": {
+        "n": 0,
+        "median": null,
+        "p99": null,
+        "max": null
+      }
+    },
+    "memory_cpu": {
+      "source": {
+        "cpu_s": 0.30200099999999996,
+        "peak_rss_kib": 231800
+      },
+      "consumer": {
+        "cpu_s": 3.4992469999999996,
+        "peak_rss_kib": 408020
+      }
+    },
+    "bytes_end": 1102948,
+    "journal_final_bytes": 458752,
+    "scheduled_minutes_full": 120,
+    "scheduled_minutes_post_warmup": 90,
+    "timely_post_warmup": 0,
+    "eligible_post_warmup": 0,
+    "recorded_minute_endpoints": 5,
+    "monitor": {
+      "samples": 134,
+      "alerts": 1,
+      "min_available_kib": 5564408,
+      "min_free_bytes": 34212196352,
+      "max_memory_psi_avg10": [
+        0.72,
+        0.72
+      ],
+      "max_io_psi_avg10": [
+        0.0,
+        0.0
+      ],
+      "swap_page_delta": [
+        3,
+        0
+      ],
+      "production_missed_delta": 0,
+      "max_heartbeat_age_ms": 500
+    },
+    "omission_causes": {
+      "fifo_full": 0,
+      "slot_entirely_inside_control_pause": 0,
+      "other_capture_or_scheduler": 0,
+      "present_but_no_valid_quote": 0
+    },
+    "late_execution_slots": 0,
+    "late_origin_signals": 0,
+    "unique_accepted_sequences": 2476,
+    "checkpoint_reconciled": true,
+    "clean_close": false,
+    "uncommitted_timing_rows": 3,
+    "hmm_resets": 0,
+    "utc_stop_ms": 1798669027853,
+    "missing_injections": [
+      23399,
+      27055,
+      47999
+    ],
+    "reset_indices": [],
+    "cancel_entries": 0,
+    "gap_exits": 0,
+    "risk_eligible_minutes": 0,
+    "initial_warmup_minutes": 30,
+    "peak_disposable_bytes": 46563328
+  },
+  "paired": {
+    "natural_all_common_by_prior": {
+      "all": {
+        "n": 0,
+        "state_exact": 0,
+        "predictions_exact": 0,
+        "calls_exact": 0,
+        "max_state_abs": null,
+        "max_REG_abs": null
+      },
+      "equal_effective_prior": {
+        "n": 0,
+        "state_exact": 0,
+        "predictions_exact": 0,
+        "calls_exact": 0,
+        "max_state_abs": null,
+        "max_REG_abs": null
+      },
+      "different_effective_prior": {
+        "n": 0,
+        "state_exact": 0,
+        "predictions_exact": 0,
+        "calls_exact": 0,
+        "max_state_abs": null,
+        "max_REG_abs": null
+      }
+    },
+    "common_origins": 0,
+    "same_input": 0,
+    "equal_prior_full_exact": 0,
+    "natural_state_exact": 0,
+    "natural_predictions_exact": {
+      "VOL": 0,
+      "NET": 0,
+      "FIX": 0,
+      "GATE": 0,
+      "REG": 0
+    },
+    "natural_calls_exact": {
+      "VOL": 0,
+      "NET": 0,
+      "FIX": 0,
+      "GATE": 0,
+      "REG": 0
+    },
+    "max_state_abs": null,
+    "max_REG_abs": null,
+    "unpaired": {
+      "A": 0,
+      "D": 12
+    },
+    "recovery_windows": [],
+    "after_joint_recovery": {
+      "scheduled": 0,
+      "both_timely": 0,
+      "only_A_timely": 0,
+      "only_D_timely": 0,
+      "neither_timely": 0
+    },
+    "observed_books": {
+      "common": 2476,
+      "different": 0,
+      "only_A": 0,
+      "only_D": 22340
+    },
+    "planned_grid_tabulations": {
+      "full": {
+        "scheduled": 120,
+        "both_timely": 0,
+        "only_A_timely": 0,
+        "only_D_timely": 12,
+        "neither_timely": 108
+      },
+      "after_initial_warmup": {
+        "scheduled": 90,
+        "both_timely": 0,
+        "only_A_timely": 0,
+        "only_D_timely": 12,
+        "neither_timely": 78
+      },
+      "clean_before_injection": {
+        "scheduled": 39,
+        "both_timely": 0,
+        "only_A_timely": 0,
+        "only_D_timely": 9,
+        "neither_timely": 30
+      }
+    },
+    "planned_grid_note": "These count recorded timely decisions on the planned grid. Missing observation after a stop is censored. See observation support before interpreting any difference.",
+    "full_pair_difference": null
+  },
+  "criteria": {
+    "complete": false,
+    "all_challenges": false,
+    "positive_gain": null,
+    "candidate_captures_every_slot": null,
+    "no_overflow": true,
+    "recovery_common": false,
+    "replay_and_durability": false
+  },
+  "assessment": "Withhold promotion",
+  "production_driver_close": {
+    "utc_ms": 1798669048347,
+    "heartbeat_age_ms": 347,
+    "production_missed_delta_during_D": 0,
+    "production_missed_delta_during_A": 0
+  },
+  "primary": {
+    "complete_pair_observed": false,
+    "arithmetic_difference_in_partial_counts": 12,
+    "full_pair_timely_gain": null,
+    "common_eligible_origins": 0
+  }
+}
