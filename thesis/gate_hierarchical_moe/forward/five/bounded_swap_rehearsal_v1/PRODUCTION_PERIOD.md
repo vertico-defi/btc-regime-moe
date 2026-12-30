@@ -30,3 +30,8 @@ Both amended workers drained accounting cleanly and exited with a guard-channel 
 There were 28 scheduled UTC minute boundaries between the first and last amended slots. A writer recorded a slot at 27 boundaries. The remaining boundary fell between sessions. All 28 lacked an eligible five-policy decision. Within the two sessions, two gaps omitted 5 slots. The longest uninterrupted valid run was 7,219 observations against the required 18,001.
 
 After the existing one-hour cooldown and a verified two-minute quiet period, the restored supervisor started its sole writer from the amended worker's final checkpoint. Two samples from that writer advanced by 2,500 ms. Their exchange quote ages were 594 and 177 ms. The dashboard independently observed advancing commits for all five accounts. Checks confirmed the active recovery timer, journal integrity, original source manifest and all 32 frozen parameter hashes.
+
+The 35-minute post-rollback observation ended at 2026-12-30 16:02:51.327 UTC. Three consecutive five-policy decisions had not been verified by that time.
+The latest committed slot was 2026-12-30 16:02:51.000 UTC with a current uninterrupted run of 2,451 valid slots.
+
+During the 35-minute follow-up, the restored writer recorded 20,990 observation rows. Across 3 gaps it omitted 8 scheduled slots. Its longest uninterrupted valid run was 6,422 slots and it committed 0 decision batches. The final live dashboard check showed five accounts, an advancing journal and an active writer under the original guard.
