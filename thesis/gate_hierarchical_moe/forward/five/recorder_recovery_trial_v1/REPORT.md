@@ -44,6 +44,8 @@ In the separate late-next-slot and risk-veto fixtures, all three pending entries
 
 Independent replay validated committed source identities, timing, features, all natural predictions in the recorded prefix, each accounting event and the final durable state of all five accounts in each arm. D had 12 natural batches, one HMM initialization, zero FIFO overflow, zero stale execution slots and zero gap exits. A had zero eligible batches. Its final three processed rows belonged to an uncommitted transaction at interruption. They produced no durable fills. No missing observations were reconstructed. No unauthorized or duplicate fills were found in either committed prefix.
 
+The cutoff audit independently rehashed both evidence directories. Every D producer acknowledgement was monotonic and referred to a checkpoint already durable when sampled. The last acknowledgement observed by the producer was sequence 24,810. The last durable sequence was 24,815. All offered D records were committed exactly once. A's last durable sequence was 2,475. Its three later rows had no durable checkpoint. Both interrupted prefixes passed SQLite integrity checks.
+
 ## Timing and resource measurements
 
 Values are measured on the committed prefixes. Each cell gives sample count followed by median / nearest-rank p99 / maximum milliseconds.
@@ -63,5 +65,7 @@ Both arms used an isolated synthetic feed pipe, fresh synthetic accounts at 10,0
 ## Production health
 
 The production missed-slot counter increased by zero during each timed arm. At the end of reconciliation, 22:17:28.347 UTC, the production panel was 347 ms old, with 723 cumulative decisions and no alerts. Later, at 22:22:00 UTC, the production supervisor requested its own guarded drain for swap activity. The service exited at 22:22:01 UTC and systemd reported its start-rate limit at 22:22:31 UTC. At 22:30 UTC the existing recovery timer was active and reported a cooldown until approximately 23:22:31 UTC. The trial driver had already finished. All production observations were passive.
+
+The existing timer began its 120-second quiet check at 23:25:02 UTC and requested a normal start of the enrolled cohort at 23:27:03 UTC. At 23:27:25.523 UTC, the committed production slot was 23:27:25.500 UTC, 23 ms old. Two read-only samples showed a 2,000 ms journal advance and no guard alerts. The latest committed decision remained at 22:22:00.000 UTC, before the restart. The service was running and the timer was waiting. No manual service action was taken.
 
 [Aggregate measurements](results.json) · [Test receipt](test-results.json)

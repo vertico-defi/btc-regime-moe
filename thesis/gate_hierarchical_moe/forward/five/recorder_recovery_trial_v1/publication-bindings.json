@@ -1,0 +1,14 @@
+{
+  "implementation_commit": "5e0f9426302179d5683d23f094c68be7aefb672e",
+  "sanitized_files_with_distinct_digests": {
+    "PROTOCOL.md": {
+      "executed_or_supplied_sha256": "eb9f05535fda99a19e5c2d4cea1dc5cc7a63717c7b678610c75533b48e57f745",
+      "export_sha256": "83a95759e5f62c94cdef0d9bc33bd673e71258006c96b6ab7b173c8222dbaa00"
+    },
+    "verify.py": {
+      "executed_or_supplied_sha256": "d80295c81093256d5da30482ad71585f7a60cc38e889a292145ae9ac9caa8a4d",
+      "export_sha256": "d52868b194ae7bd255d8994bd8819ac1760bdc95b48b07715fc812952c154b57"
+    }
+  },
+  "cutoff_audit_sha256": "378ec2d1290a1b54afb9282f682704be175e506ce7a8dfc7be793ea30a4f6448"
+}
