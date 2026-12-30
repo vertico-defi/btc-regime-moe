@@ -32,3 +32,5 @@ python3 -I -B verify_vqr.py --experiment "$FIVE_EXPERIMENT"
 ```
 
 Set `FIVE_EXPERIMENT` to the trusted five-portfolio experiment directory. Tests use synthetic SQLite WAL files and the existing accounting class. The production verifier prints a pass message and stores no records. Live reading requires the original private directory permissions and the writer's existing WAL sidecars. It will report an unavailable journal if these checks fail.
+
+When the writer has exited and its WAL sidecars are absent, the live viewer reports that it cannot open a live snapshot. Use `dashboard/vqr-five --check` to see the user service, timer schedule and latest recovery decision for the current failed invocation. The message reports the remaining cooldown at the time of that timer poll. This check can run while the journal is closed.

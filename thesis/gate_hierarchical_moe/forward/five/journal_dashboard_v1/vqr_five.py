@@ -728,7 +728,7 @@ def display(s,w,h,key,page,now,prior=None,demo=False,error=None):
         c.put(5,2,"Check the service, production folder, journal version and WAL availability.",TEXT)
         c.put(6,2,"systemctl --user status gate-five-local.service --no-pager",CYAN)
         c.put(7,2,"journalctl --user -u gate-five-local.service -n 60 --no-pager",CYAN)
-        c.put(9,2,"The viewer never creates a database or restarts services.",MUTED)
+        c.put(9,2,"Run vqr-five --check for the writer and its latest recovery decision.",MUTED)
     else:
         status_row(c,s,now,prior)
         if page=="desk":
@@ -810,7 +810,7 @@ def error_hint(exc):
 def service_status():
     # Query only the named user unit and only non-secret properties. No mutations.
     import subprocess
-    fields=("LoadState","ActiveState","SubState","MainPID","NRestarts","Result","ExecMainStatus")
+    fields=("LoadState","ActiveState","SubState","MainPID","NRestarts","Result","ExecMainStatus","InvocationID")
     try:
         proc=subprocess.run(["/usr/bin/systemctl","--user","show","gate-five-local.service",
             "--no-pager","--property="+",".join(fields)], capture_output=True,timeout=3,
@@ -823,10 +823,33 @@ def service_status():
         pass
     return {}
 
+def recovery_status(service):
+    """Report the bound failed invocation and timer from the local user manager."""
+    import subprocess
+    invocation=service.get("InvocationID","")
+    if service.get("ActiveState")!="failed" or not re.fullmatch(r"[a-f0-9]{32}",invocation):
+        return []
+    def query(args):
+        try:
+            result=subprocess.run(args,capture_output=True,timeout=3,text=True,errors="replace",
+                                  stdin=subprocess.DEVNULL)
+            return clean(result.stdout.strip().replace("\n","  "))[:512] if result.returncode==0 else ""
+        except (OSError,subprocess.TimeoutExpired):
+            return ""
+    timer=query(["/usr/bin/systemctl","--user","show","gate-five-recovery.timer","--no-pager",
+                 "--property=ActiveState,SubState,UnitFileState,NextElapseUSecRealtime"])
+    report=query(["/usr/bin/journalctl","--user","-b","-u","gate-five-recovery.service","--no-pager",
+                  "-n","1","-o","cat","--grep",r"^Five recovery \["+invocation+r"\] "])
+    return ["Recovery timer  "+(timer or "unavailable"),
+            report or "No recovery decision recorded for this failed invocation."]
+
+
 def check_host(reader):
     print("VQR  /  gate-five-local.service  /  read-only check")
     service=service_status()
     print("  ".join(k+"="+v for k,v in service.items()) if service else "User service manager unavailable")
+    for line in recovery_status(service):
+        print(line)
     first=None
     for i in range(2):
         if i:

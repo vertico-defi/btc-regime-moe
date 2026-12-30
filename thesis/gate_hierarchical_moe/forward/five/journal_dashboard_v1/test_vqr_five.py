@@ -113,6 +113,20 @@ class Viewer(unittest.TestCase):
         self.assertIn("HISTORICAL",screen)
         self.assertIn("weights the state-specific responses",screen)
 
+    def test_outage_reason_is_bound_to_failed_invocation(self):
+        inv="1"*32
+        from types import SimpleNamespace
+        def completed(text):
+            return SimpleNamespace(returncode=0,stdout=text)
+        with patch("subprocess.run", side_effect=[completed("ActiveState=active"),completed("Five recovery ["+inv+"] cooldown")]) as run:
+            self.assertEqual(v.recovery_status({"ActiveState":"active","InvocationID":inv}),[])
+            self.assertEqual(v.recovery_status({"ActiveState":"failed","InvocationID":"?"}),[])
+            result=v.recovery_status({"ActiveState":"failed","InvocationID":inv})
+            self.assertIn("cooldown",result[1])
+            self.assertIn(inv,run.call_args.args[0][-1])
+            self.assertIn("-b",run.call_args.args[0])
+            self.assertEqual(run.call_count,2)
+
     def test_feature_clock_and_schema(self):
         d=self.add_batch(120000)
         for key,value in (("X0",[0.]*8),("L1",[]),("timestamp_ms",60000)):

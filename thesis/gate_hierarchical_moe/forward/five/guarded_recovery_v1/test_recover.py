@@ -40,6 +40,21 @@ class Recovery(unittest.TestCase):
         rows[-1]["_COMM"] = "python"
         self.assertIsNone(recover.clean_limited_incident(rows, INV, now))
 
+    def test_cooldown_is_observable_and_cannot_dispatch_early(self):
+        rows = incident(["swap_activity"])
+        now = 3600000002
+        verdict = recover.assess_incident(rows, INV, now)
+        self.assertEqual((verdict.reason, verdict.checkpoint, verdict.remaining_us), ("cooldown", None, 1))
+        self.assertEqual(recover.assess_incident(rows[:-1], INV, now).reason, "incident evidence unmatched")
+        with patch.object(recover.c, "show", return_value={"InvocationID": INV}), \
+                patch.object(recover, "eligible", return_value=True), patch.object(recover, "read_log", return_value=rows), \
+                patch.object(recover.time, "monotonic_ns", return_value=now*1000), \
+                patch.object(recover, "report") as report, patch.object(recover.c, "ctl") as start:
+            recover.run()
+            self.assertIn("1s remaining",report.call_args.args[1])
+            self.assertEqual(report.call_args.args[0],INV)
+            start.assert_not_called()
+
     def test_healthy_or_manual_stop_never_dispatch(self):
         for state in ("active", "inactive", "activating", "deactivating"):
             with patch.object(recover.c, "show", return_value={"Id": UNIT, "ActiveState": state}), patch.object(recover, "read_log") as logs, patch.object(recover.c, "ctl") as start:

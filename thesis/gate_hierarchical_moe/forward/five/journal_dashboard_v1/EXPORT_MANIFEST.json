@@ -25,20 +25,20 @@
       "export_sha256": "a052ca4e8b4e22a85dab7a83362b915ddfd81c28766edf0a73d49ab0432071a9"
     },
     "vqr_five.py": {
-      "source_sha256": "92c14d577240946703516cf2870c38dc9c3298d1c39e169a245c61fdc5c081a6",
-      "export_sha256": "92c14d577240946703516cf2870c38dc9c3298d1c39e169a245c61fdc5c081a6"
+      "source_sha256": "966bbab2d66e0dd03b7215422344174e179bdb67df23def5a4897f15d3fa1bdc",
+      "export_sha256": "966bbab2d66e0dd03b7215422344174e179bdb67df23def5a4897f15d3fa1bdc"
     },
     "test_vqr_five.py": {
-      "source_sha256": "75f4f91f63ea686d4292ba710f7167734507490e32c9a8be252e1e19c7de32ea",
-      "export_sha256": "75f4f91f63ea686d4292ba710f7167734507490e32c9a8be252e1e19c7de32ea"
+      "source_sha256": "0d7891a818ee04f1ae03781326e5f5278b1e779f743540f905fb7c59b820406c",
+      "export_sha256": "0d7891a818ee04f1ae03781326e5f5278b1e779f743540f905fb7c59b820406c"
     },
     "verify_vqr.py": {
       "source_sha256": "a4894b0acbf7c7ea301d8e18608bcdb75648253d8a4e5e111acb0d01e982ea3c",
       "export_sha256": "a4894b0acbf7c7ea301d8e18608bcdb75648253d8a4e5e111acb0d01e982ea3c"
     },
     "VQR.md": {
-      "source_sha256": "81e8a10fd699317b1f6642a1f38c311e93ce61c1ac17bd48093e9c03d355359d",
-      "export_sha256": "81e8a10fd699317b1f6642a1f38c311e93ce61c1ac17bd48093e9c03d355359d"
+      "source_sha256": "ad6063dfc9ee6d5946e01316948114a31fad18f180241ef7ece328d67232268e",
+      "export_sha256": "ad6063dfc9ee6d5946e01316948114a31fad18f180241ef7ece328d67232268e"
     }
   },
   "exclusions": [
@@ -52,6 +52,7 @@
     "Identify earlier-session decisions and show journal session times",
     "Correct the Phase 6A H posterior-weighting explanation",
     "Display the existing full-height filtered-state panel",
-    "Use independent synthetic example counters"
+    "Use independent synthetic example counters",
+    "Report the recovery timer and decision for the current failed invocation"
   ]
 }

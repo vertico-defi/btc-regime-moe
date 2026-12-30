@@ -2,6 +2,7 @@
 import ast
 from contextlib import closing
 import json
+from dataclasses import dataclass
 import os
 from pathlib import Path
 import re
@@ -29,7 +30,14 @@ def eligible(state):
             and re.fullmatch(r"[a-f0-9]{32}", state["InvocationID"]) is not None)
 
 
-def clean_limited_incident(rows, invocation, now_us):
+@dataclass(frozen=True)
+class Assessment:
+    reason: str
+    checkpoint: int | None = None
+    remaining_us: int = 0
+
+
+def assess_incident(rows, invocation, now_us):
     """Match the worker's clean checkpoint, guard exit and manager denial in one invocation."""
     checkpoint = None
     clean_at = guard_at = denied_at = None
@@ -52,10 +60,20 @@ def clean_limited_incident(rows, invocation, now_us):
             if isinstance(alerts, list) and alerts and (set(alerts) <= RESOURCE or set(alerts) == HEARTBEAT):
                 guard_at = stamp
     if (type(checkpoint) is int and clean_at is not None and guard_at is not None
-            and denied_at is not None and clean_at <= guard_at < denied_at
-            and now_us - denied_at >= 3600 * 1000000):
-        return checkpoint
-    return None
+            and denied_at is not None and clean_at <= guard_at < denied_at <= now_us):
+        remaining = max(0, denied_at + 3600 * 1000000 - now_us)
+        if remaining:
+            return Assessment("cooldown", remaining_us=remaining)
+        return Assessment("eligible", checkpoint)
+    return Assessment("incident evidence unmatched")
+
+
+def clean_limited_incident(rows, invocation, now_us):
+    return assess_incident(rows, invocation, now_us).checkpoint
+
+
+def report(invocation, reason):
+    print(f"Five recovery [{invocation}] {reason}", flush=True)
 
 
 def read_log():
@@ -123,11 +141,20 @@ def validate_cohort(db, state):
 def run():
     state = c.show(c.UNIT)
     if not eligible(state):
+        if state.get("ActiveState") == "failed":
+            report(state.get("InvocationID", "unknown"), "failed unit does not meet eligibility checks")
         return
     invocation = state["InvocationID"]
-    checkpoint = clean_limited_incident(read_log(), invocation, time.monotonic_ns() // 1000)
-    if checkpoint is None:
+    decision = assess_incident(read_log(), invocation, time.monotonic_ns() // 1000)
+    if decision.reason == "cooldown":
+        seconds = (decision.remaining_us + 999999) // 1000000
+        deadline = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(time.time() + seconds))
+        report(invocation, f"cooldown until approximately {deadline}; {seconds}s remaining at this check")
         return
+    if decision.checkpoint is None:
+        report(invocation, decision.reason)
+        return
+    checkpoint = decision.checkpoint
     from lifecycle_readiness import Readiness
     ready = Readiness()
     grant = c.Grant(c.AUTH)
@@ -138,25 +165,31 @@ def run():
     receipts.mkdir(mode=0o700, exist_ok=True)
     receipt = receipts / invocation
     if receipt.exists():
+        report(invocation, "dispatch already reserved; inspect receipt and manager history")
         return
     validate_recovery(grant, ready, checkpoint)
     # The previously retired original has no process or advancing panel. The existing
     # host checks independently establish its retirement. Every resource alert stays binding.
+    report(invocation, "checking 120 seconds of quiet guards")
     for i in range(25):
         sample = ready.probe.read()
         if (sample["service_state"] != "inactive" or sample["monitor_count"] != 0
                 or sample["warnings"] or set(sample["alerts"]) - {"paper_process_unconfirmed", "missing_or_stale_panel_stat"}):
+            report(invocation, "deferred during quiet window " + json.dumps({
+                "service_state": sample["service_state"], "monitor_count": sample["monitor_count"],
+                "alerts": sample["alerts"], "warnings": sample["warnings"]}, sort_keys=True))
             return
         if i < 24:
             time.sleep(5)
     validate_recovery(grant, ready, checkpoint)
     current = c.show(c.UNIT)
     if not eligible(current) or current["InvocationID"] != invocation:
+        report(invocation, "unit changed during observation")
         return
     c.require(c.sha(fragment) == grant.plan["supervisor_sha256"], "unit changed during observation")
     c.create(receipt, c.canonical(dict(invocation=invocation, checkpoint_ms=checkpoint, plan=grant.fingerprint)))
     c.ctl("--job-mode=fail", "start", c.UNIT)
-    print("Requested normal recovery of the enrolled cohort.", flush=True)
+    report(invocation, "requested normal start of enrolled cohort")
 
 
 if __name__ == "__main__":
