@@ -1,0 +1,241 @@
+{
+  "production": {
+    "deployment": "2026-12-31T10:31:04.624+00:00",
+    "asof": "2026-12-31T15:42:31.000+00:00",
+    "scheduled": 311,
+    "timely": 218,
+    "availability": 0.7009646302250804,
+    "stages": {
+      "initial_warmup": 62,
+      "timely_permitted": 217,
+      "broken_lookback": 30,
+      "timely_veto": 1,
+      "between_writers": 1
+    },
+    "ranges": [
+      {
+        "reason": "cold_start",
+        "first": "2026-12-31T10:32:00.000+00:00",
+        "last": "2026-12-31T11:01:00.000+00:00",
+        "minutes": 30
+      },
+      {
+        "reason": "timely_permitted",
+        "first": "2026-12-31T11:02:00.000+00:00",
+        "last": "2026-12-31T11:18:00.000+00:00",
+        "minutes": 17
+      },
+      {
+        "reason": "invalid_or_missing_quote_in_lookback",
+        "first": "2026-12-31T11:19:00.000+00:00",
+        "last": "2026-12-31T11:48:00.000+00:00",
+        "minutes": 30
+      },
+      {
+        "reason": "timely_permitted",
+        "first": "2026-12-31T11:49:00.000+00:00",
+        "last": "2026-12-31T15:05:00.000+00:00",
+        "minutes": 197
+      },
+      {
+        "reason": "swapping_guard_draining",
+        "first": "2026-12-31T15:06:00.000+00:00",
+        "last": "2026-12-31T15:06:00.000+00:00",
+        "minutes": 1
+      },
+      {
+        "reason": "restart_warmup",
+        "first": "2026-12-31T15:07:00.000+00:00",
+        "last": "2026-12-31T15:08:00.000+00:00",
+        "minutes": 2
+      },
+      {
+        "reason": "between_writers",
+        "first": "2026-12-31T15:09:00.000+00:00",
+        "last": "2026-12-31T15:09:00.000+00:00",
+        "minutes": 1
+      },
+      {
+        "reason": "restart_warmup",
+        "first": "2026-12-31T15:10:00.000+00:00",
+        "last": "2026-12-31T15:39:00.000+00:00",
+        "minutes": 30
+      },
+      {
+        "reason": "timely_permitted",
+        "first": "2026-12-31T15:40:00.000+00:00",
+        "last": "2026-12-31T15:42:00.000+00:00",
+        "minutes": 3
+      }
+    ],
+    "sessions": [
+      {
+        "first": "2026-12-31T10:31:08.900+00:00",
+        "last": "2026-12-31T15:06:07.500+00:00",
+        "clean": true
+      },
+      {
+        "first": "2026-12-31T15:06:42.900+00:00",
+        "last": "2026-12-31T15:08:04.700+00:00",
+        "clean": true
+      },
+      {
+        "first": "2026-12-31T15:08:40.300+00:00",
+        "last": "2026-12-31T15:08:59.300+00:00",
+        "clean": true
+      },
+      {
+        "first": "2026-12-31T15:09:34.800+00:00",
+        "last": null,
+        "clean": null
+      }
+    ],
+    "invalid_slots": [
+      [
+        "2026-12-31T10:31:08.900+00:00",
+        "2026-12-31T10:31:10.200+00:00",
+        14
+      ],
+      [
+        "2026-12-31T11:18:21.700+00:00",
+        "2026-12-31T11:18:24.600+00:00",
+        30
+      ],
+      [
+        "2026-12-31T15:06:42.900+00:00",
+        "2026-12-31T15:06:44.100+00:00",
+        13
+      ],
+      [
+        "2026-12-31T15:08:40.300+00:00",
+        "2026-12-31T15:08:41.500+00:00",
+        13
+      ],
+      [
+        "2026-12-31T15:09:34.800+00:00",
+        "2026-12-31T15:09:36.000+00:00",
+        13
+      ]
+    ],
+    "unrecorded_within_session": [],
+    "recovery_timer_completions": 62,
+    "feed": [
+      [
+        "2026-12-31T10:31:09.886+00:00",
+        "subscribed",
+        null
+      ],
+      [
+        "2026-12-31T11:18:22.335+00:00",
+        "reconnect",
+        "ValueError"
+      ],
+      [
+        "2026-12-31T11:18:24.357+00:00",
+        "subscribed",
+        null
+      ],
+      [
+        "2026-12-31T15:06:43.856+00:00",
+        "subscribed",
+        null
+      ],
+      [
+        "2026-12-31T15:08:41.298+00:00",
+        "subscribed",
+        null
+      ],
+      [
+        "2026-12-31T15:09:35.810+00:00",
+        "subscribed",
+        null
+      ]
+    ],
+    "receipt_disposition": {
+      "observed_keys": 11,
+      "conflicted_keys": 0,
+      "retained_variants": 11,
+      "capacity_reached": false,
+      "disposition": "no_observed_conflict"
+    },
+    "drains": [
+      {
+        "utc": "2026-12-31T15:05:29.719+00:00",
+        "predicate": [
+          "swap_activity"
+        ],
+        "delta": [
+          4096,
+          0
+        ],
+        "available_kib": 6859680,
+        "memory_psi": [
+          0.0,
+          0.0
+        ],
+        "io_psi": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "utc": "2026-12-31T15:08:04.663+00:00",
+        "predicate": [
+          "swap_activity"
+        ],
+        "delta": [
+          135168,
+          0
+        ],
+        "available_kib": 6812408,
+        "memory_psi": [
+          0.0,
+          0.0
+        ],
+        "io_psi": [
+          0.01,
+          0.01
+        ]
+      },
+      {
+        "utc": "2026-12-31T15:08:59.278+00:00",
+        "predicate": [
+          "swap_activity"
+        ],
+        "delta": [
+          0,
+          266240
+        ],
+        "available_kib": 5820088,
+        "memory_psi": [
+          0.0,
+          0.0
+        ],
+        "io_psi": [
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "last_timely": "2026-12-31T15:42:00.000+00:00",
+    "quote_age_ms": 569
+  },
+  "storage": {
+    "n": 36,
+    "retained_days": 1095,
+    "allocated_removed": 7857254400,
+    "measured_net": 7852306432,
+    "free_at_start": 33686728704,
+    "free_at_end": 41539035136,
+    "asof": "2026-12-31T15:43:06.417+00:00",
+    "available": 41482485760,
+    "required": 32914573422,
+    "headroom": 8567912338,
+    "precleanup_fs_rate": 579320676.8586923,
+    "precleanup_fs_runway_days": 14.789584905649557,
+    "gross_fs_rate_adjusted_for_known_reclaim": 670438164.123157,
+    "adjusted_fs_runway_days": 12.779571325874143,
+    "production_journal_health_rate": 81188644.21865427,
+    "production_only_runway_days": 105.53092024698938
+  }
+}
