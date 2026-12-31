@@ -1,0 +1,34 @@
+{
+  "asof": "2026-12-31T11:49:16.918+00:00",
+  "capacity_free": 33764782080,
+  "required": 32914573422,
+  "headroom": 850208658,
+  "enrolled_since_switch": {
+    "bytes": 4344483,
+    "hours": 1.30316,
+    "bytes_per_day": 80011350.87019245,
+    "days_above_requirement": 10.6261005314027
+  },
+  "enrolled_short_allocated": {
+    "bytes": 1572864,
+    "hours": 0.46019813759,
+    "bytes_per_day": 82027137.69700459,
+    "days_above_requirement": 10.36496800778954
+  },
+  "filesystem_recent": {
+    "bytes": 633384960,
+    "hours": 24.000072222222222,
+    "bytes_per_day": 633383053.9861801,
+    "days_above_requirement": 1.3423293418559805
+  },
+  "first_fs_sample": "2026-12-30T11:49:15.014+00:00",
+  "last_fs_sample": "2026-12-31T11:49:15.274+00:00",
+  "hourly_samples": 25,
+  "window_low_bytes": 33764843520,
+  "window_high_bytes": 34438025216,
+  "from_switch_main_file_change": 3280896,
+  "from_switch_health_appends": 1063587,
+  "qualification_allocated_bytes": 109367296,
+  "wal_allocated": 4141056,
+  "shm_allocated": 32768
+}
