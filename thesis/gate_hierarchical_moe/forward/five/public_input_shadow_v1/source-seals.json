@@ -1,14 +1,22 @@
 {
   "plan_sha256": "65906145126b80d96fddf7d9561a6db029f9a9b28bb793ebd9bdbccc813d598f",
   "review_files": {
+    "REPORT.md": "41f3432318ff7c469bf148a1062e7eff0d626fcde1854eb8c20f2977379ca743",
     "progress.py": "c0a6c95fe16775df4cfe19d91e9c92e8490106d8aac0679ea691cf7965c319f9",
-    "review_trial.py": "5c71154c194b81b0e3397186162a9ac2a6a610dcc032b161f09134ea85faeebb",
+    "review_trial.py": "5bf2bbbe9aa08e566474060c9e4fd71d41aadb4021af22e70339a98d0c0a01ca",
+    "guarded_review.py": "dc81a5b959223785727b06aafc5382796bef56eb0f944665629f26770a4ebd11",
+    "observations.py": "335b894f7f9fe65eb6ccc71dfbd527d0f1bf82f479ef29888c0a97032357abb6",
+    "host_finish.py": "874a08432a650aa6f2866be3fff7b9eb52731f11a315782d1323b32105c0e273",
     "STORAGE.md": "bc9730d83b36fad55360e1393a9eba99a65761d66139db34c3d5bd779d493a2e",
-    "ELIGIBILITY_PROPOSAL.md": "91d08fbfe8e39086dd4a34fc30df4631027105ac33a474db08e9aa0fd49991ac"
+    "ELIGIBILITY_PROPOSAL.md": "91d08fbfe8e39086dd4a34fc30df4631027105ac33a474db08e9aa0fd49991ac",
+    "metrics.json": "5b78ec62060dc89f533e2bc3c1d647072a418fcd572894b26f7a51a6bd155f82",
+    "observations.json": "a8b4553c3ba74ba67b4af8b08ac24ea700658a07229c609e46559ecef9826a37",
+    "host-aggregates.json": "186408e2e36bf458ce289391e98012adf2bbcf09be3c4a24478f722b75b3589e"
   },
   "excluded": [
-    "market data",
+    "market observations",
     "individual decisions and accounts",
-    "host path inventories and ledgers"
+    "host path inventories and ledgers",
+    "per-origin schedule and identifiers"
   ]
 }

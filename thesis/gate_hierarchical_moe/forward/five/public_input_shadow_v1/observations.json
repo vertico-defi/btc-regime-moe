@@ -1,0 +1,40 @@
+{
+  "slots": {
+    "scheduled_comparable_slots": 72000,
+    "shadow_missing_capture": 0,
+    "production_missing_capture": 0,
+    "shadow_recorded_invalid": 11,
+    "production_recorded_invalid": 0,
+    "both_valid": 71989,
+    "shadow_only_valid": 0,
+    "production_only_valid": 11,
+    "neither_valid": 0,
+    "same_exchange_l1": 71256
+  },
+  "invalid_or_absent_runs": {
+    "production": {
+      "runs": 0,
+      "slots": 0,
+      "longest_slots": 0
+    },
+    "shadow": {
+      "runs": 1,
+      "slots": 11,
+      "longest_slots": 11
+    }
+  },
+  "production_feed": {
+    "events": {},
+    "reconnect_reasons": {}
+  },
+  "shadow_feed": {
+    "events": {
+      "subscribed": 1
+    },
+    "reconnect_reasons": {}
+  },
+  "source_result": {
+    "accepted": 71415,
+    "reconnects": 0
+  }
+}

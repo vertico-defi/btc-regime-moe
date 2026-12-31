@@ -39,6 +39,33 @@ def ledger_book(row):
         return None
     return dict(exchange_ms=ex,receive_ms=rx,id=int(uid),bid=b,bid_size=bs,ask=a,ask_size=az,mid=str((Decimal(b)+Decimal(a))/2))
 
+def verify_fill_ledger(db,roster,checkpoint,account_id):
+    """Recalculate all realized wealth, open quantities, and turnover from durable fills alone."""
+    cash={k:10000.0 for k in roster}
+    holding={k:None for k in roster}
+    trades=Counter()
+    for t,payload in db.execute('select t,payload from events order by t,account,ordinal'):
+        e=unpack(payload);k=e['policy']
+        assert e['account']==account_id('five',k) and e['t']==t and k in cash
+        if e['event']=='entry':
+            qty=e['side']*cash[k]/e['price']
+            assert holding[k] is None and e['qty']==qty and e['equity']==cash[k]
+            holding[k]=(e['side'],qty,e['price'],t)
+        if e['event']=='exit':
+            side,qty,entry,opened=holding[k]
+            pnl=qty*(e['price']-entry)
+            assert e['side']==side and e['entry']==entry and e['entry_ms']==opened
+            assert e['pnl']==pnl and e['gross_return']==pnl/cash[k]
+            cash[k]+=pnl
+            assert e['equity']==cash[k]
+            holding[k]=None;trades[k]+=1
+    for k in roster:
+        final=checkpoint['accounts'][account_id('five',k)]
+        side,qty,entry,opened=holding[k] or (0,0.0,None,None)
+        assert final['cash']==cash[k] and final['trades']==trades[k] and final['turnover']==2*trades[k]+abs(side)
+        assert (final['position'],final['qty'],final['entry'],final['entry_ms'])==(side,qty,entry,opened)
+    return len(roster)
+
 def review(work,output):
     import numpy as np
     sys.path.insert(0,str(work))
@@ -60,6 +87,33 @@ def review(work,output):
     pending_commit=[];queue_min_ns=queue_max_ns=0;first_capture=last_consumer=None;prev_exec=0;last_book=None; invalidated=False
     pending=deque(); causes=Counter(); events=Counter(); gaps=[]; records={};decisions={};streak=0
     lower=[];upper=[];low_max=0;high_max=0;last_ack=-1;durable={};economic_proof=True
+    per_account=Counter({k:0 for k in q.arm.ROSTER})
+    inputs_verified=0
+    def source_at(offer):
+        nonlocal seq_seen,invalidated,last_book,last_ack,inputs_verified
+        seq,cap,ok,has_quote,seen,ack,ack_seen=offer
+        t=start+seq*100
+        assert t*ms<=cap<(t+100)*ms and seen>=seq_seen and last_ack<=ack<=seq and ack_seen>=cap
+        last_ack=ack
+        while seq_seen<seen:
+            item=next(inputs,None)
+            if item is None:return False,None
+            j,kind,rx,observed,b=item
+            assert j==seq_seen and observed<=cap
+            seq_seen+=1
+            if kind=='invalidate':
+                pending.clear();last_book=None;invalidated=True
+            else:
+                assert kind=='book' and b['receive_ms']==rx and b['exchange_ms']<=rx
+                durations['wire_to_receipt'].append(rx-b['exchange_ms'])
+                pending.append(b)
+        while pending and pending[0]['receive_ms']<=t:
+            last_book=pending.popleft();invalidated=False
+        expected=last_book if last_book and t-last_book['exchange_ms']<=2000 else None
+        assert has_quote==(expected is not None)
+        inputs_verified+=1
+        if not expected:causes['expired_exchange_quote' if last_book else ('after_invalidation' if invalidated else 'no_eligible_initial_book')]+=1
+        return True,expected
     with (work/'private/driver.lock').open('rb') as lock,closing(ro(folder/'fixture/tmp/synthetic/shadow/paper.sqlite3')) as db:
         fcntl.flock(lock,fcntl.LOCK_SH|fcntl.LOCK_NB)
         assert db.execute('pragma integrity_check').fetchall()==[('ok',)]
@@ -83,34 +137,20 @@ def review(work,output):
             has_evidence=False
             if r is not None:
                 j,stamp,ok,has_quote,seen,ack,ack_seen=r
-                assert (j,stamp,ok,has_quote)==(seq,cap,True,book is not None) and seen>=seq_seen
+                assert (j,stamp,ok,has_quote)==(seq,cap,True,book is not None)
                 offered+=1;accepted+=1
-                while seq_seen<seen:
-                    item=next(inputs,None)
-                    if item is None:break
-                    j,kind,rx,observed,b=item
-                    assert j==seq_seen and observed<=cap
-                    seq_seen+=1
-                    if kind=='invalidate':
-                        pending.clear();last_book=None;invalidated=True
-                    else:
-                        assert kind=='book' and b['receive_ms']==rx and b['exchange_ms']<=rx
-                        durations['wire_to_receipt'].append(rx-b['exchange_ms'])
-                        pending.append(b)
-                if seq_seen==seen:
-                    while pending and pending[0]['receive_ms']<=t:last_book=pending.popleft();invalidated=False
-                    expected=last_book if last_book and t-last_book['exchange_ms']<=2000 else None
+                has_evidence,expected=source_at(r)
+                if has_evidence:
                     assert expected==book
-                    matching_source+=1;has_evidence=True
-                    if not expected:causes['expired_exchange_quote' if last_book else ('after_invalidation' if invalidated else 'no_eligible_initial_book')]+=1
-                assert last_ack<=ack<=seq and ack_seen>=cap
-                last_ack=ack
+                    matching_source+=1
             if not book and not has_evidence:causes['insufficient_source_tail']+=1
             durations['capture'].append((cap-t*ms)/ms)
             trace=next(timings,None)
             action=saved.pop(t,None);features=clock.tick(t,book)
             assert (action is None)==(features is None)
             if action is not None:
+                events['risk_permitted_forecasts']+=int(action['risk_allowed'])
+                events['entry_vetoed_forecasts']+=int(not action['risk_allowed'])
                 output_model=models.infer(features)
                 assert same(features,action['features']) and all(same(output_model[k],action[k]) for k in ('predictions','heads','economic_heads','state','state_reset'))
                 forecast_checks+=1;decisions[t]=action
@@ -133,6 +173,7 @@ def review(work,output):
                     durations['commit'].append(com/ms);durations['slot_to_durable'].append((commit_utc-t*ms)/ms);durable[seq]=commit_utc
                     durations['batched_slot_to_durable'].extend((commit_utc-slot*ms)/ms for slot in pending_commit);pending_commit.clear()
                 if max(ex_times)>=(t+100)*ms:events['stale_execution_slots']+=1
+                for name,elapsed in zip(q.arm.ROSTER,ex_times):per_account[name]+=int(elapsed>=(t+100)*ms)
                 if began>=(t+100)*ms:events['dequeued_after_slot']+=1
                 # Capture is a lower timestamp bound for enqueue; consumer entry is an upper bound for dequeue.
                 while upper and upper[0]<=cap:heapq.heappop(upper)
@@ -170,13 +211,24 @@ def review(work,output):
         raw=db.execute("select v from meta where k='checkpoint'").fetchone()
         cp=unpack(raw[0]) if raw else {}
         match=bool(cp and economic_proof and all(accounts[k].to_dict()==cp['accounts'][account_id('five',k)] for k in accounts))
+        ledger_count=verify_fill_ledger(db,q.arm.ROSTER,cp,account_id) if cp else 0
         if cp:
             assert cp['timestamp_ms']==max(records) and cp['decisions']==forecast_checks and not cp['faulted']
             assert cp['cohort_index']=={'five':{'roster':list(q.arm.ROSTER),'t0':start}}
             if economic_proof:assert match
+        final_ack_path=folder/'final-ack.json'
+        final_upper=[]
+        if final_ack_path.is_file():
+            ack=json.loads(final_ack_path.read_bytes())
+            assert cp and sessions[0][-1]==1 and sessions[0][3]==cp['timestamp_ms'] and ack['seq']==last
+            assert ack['seen_ns']>=max(prev_exec,durable.get(last,0),(start+last*100)*ms)
+            final_upper=[(ack['seen_ns']-slot*ms)/ms for slot in pending_commit]
         tail_offers=list(offers);tail_timings=list(timings)
+        prev_tail=last
         for t in tail_offers:
-            assert t[0]>last
+            assert prev_tail<t[0]<count
+            prev_tail=t[0]
+            source_at(t)
             overflow+=int(not t[2]);accepted+=int(t[2])
         offered+=len(tail_offers)
     last_t=max(records,default=start-100)
@@ -196,15 +248,20 @@ def review(work,output):
                 if a['state_reset']:return models.hmm.pi
                 return np.asarray(rows[t-60000]['state'])@models.hmm.transition
             ep=np.array_equal(prior(shadow,decisions),prior(original,acts))
+            pairs['same_prior']+=int(ep)
             pairs['same_inputs']+=int(eq)
+            pairs['identical_state']+=int(same(shadow['state'],original['state']))
             pairs['same_inputs_and_prior']+=int(eq and ep)
             stateless=all(same(shadow['predictions'][k],original['predictions'][k]) for k in ('VOL','NET','FIX','GATE'))
-            full=same(shadow['predictions'],original['predictions']) and same(shadow['state'],original['state'])
+            full=all(same(shadow[field],original[field]) for field in ('predictions','heads','economic_heads','state'))
+            pairs['stateless_all_equal']+=int(stateless)
+            pairs['full_equal']+=int(full)
+            pairs['both_finished_in_100ms']+=int(all(0<=a['finished_ms']-t<100 for a in (shadow,original)))
             if eq:assert stateless
             if eq and ep:assert full
             pairs['identical_calls']+=int(all(shadow['predictions'][k]['call']==original['predictions'][k]['call'] for k in q.arm.ROSTER))
             diffs.append(abs(shadow['predictions']['REG']['direction']-original['predictions']['REG']['direction']))
-        types=Counter();post=Counter();seen_status=Counter()
+        types=Counter();post=Counter();seen_status=Counter();paired_schedule=Counter()
         with (output/'minutes.csv').open('w') as f:
             w=csv.writer(f);w.writerow(['scheduled_utc','elapsed_minute','post_initial_warmup','shadow_status','production_status_within_observed_shadow_prefix'])
             for m in range(120):
@@ -220,11 +277,13 @@ def review(work,output):
                 p=acts.get(t)
                 prod_state='outside_comparison' if t>last_t else ('absent' if not p else ('timely' if len(p['predictions'])==5 and 0<=p['finished_ms']-t<100 else 'late_or_partial'))
                 w.writerow([utc(t),m,int(m>=30),k,prod_state])
+                if t<=last_t:
+                    paired_schedule['both_timely' if k=='timely' and prod_state=='timely' else 'shadow_only_timely' if k=='timely' else 'production_only_timely' if prod_state=='timely' else 'neither_timely']+=1
                 types[k]+=1;seen_status[prod_state]+=1
                 if m>=30:post[k]+=1
         assert sum(types.values())==120 and sum(post.values())==90
     span=max(1,(last_consumer or 0)-(first_capture or 0))
-    result=dict(queue_traced_seconds=span/1e9,queue_mean_utilization_pct_bounds=[100*queue_min_ns/(8*span),min(100,100*queue_max_ns/(8*span))],pending_without_commit_timestamp=len(pending_commit),start=utc(start),end_exclusive=utc(start+7200000),last_committed=utc(last_t),committed_slots=consumed,omitted_inside_prefix=gaps,absent_after_cutoff=count-last-1,
+    result=dict(final_close_slot_durability_upper_bounds=percentile(final_upper),fill_ledger_accounts_verified=ledger_count,verified_offer_quotes=inputs_verified,per_account_late_execution_slots=per_account,paired_timely_schedule=paired_schedule,queue_traced_seconds=span/1e9,queue_mean_utilization_pct_bounds=[100*queue_min_ns/(8*span),min(100,100*queue_max_ns/(8*span))],pending_without_commit_timestamp=len(pending_commit),start=utc(start),end_exclusive=utc(start+7200000),last_committed=utc(last_t),committed_slots=consumed,omitted_inside_prefix=gaps,absent_after_cutoff=count-last-1,
         observed_offers=offered,overflow_observed=overflow,offered_but_uncommitted=accepted-consumed if offered>=consumed else None,uncommitted_trace_rows=len(tail_timings),
         invalid_slots=invalid,invalid_class=causes,exact_source_verified=matching_source,accounting_verified_slots=timed,accounting_checkpoint_equal=match,unique_durable_ticks=True,
         frozen_forecasts_and_hmm_verified=forecast_checks,clean_close=bool(sessions[0][-1]),observed_nonnegative_acks_verified=acks,final_producer_ack=(folder/'final-ack.json').exists(),

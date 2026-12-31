@@ -1,0 +1,65 @@
+{
+  "alerts": {},
+  "capacity_free": 33694769152,
+  "disposable_threshold": 33183008878,
+  "free_at_first_watch": 33768583168,
+  "free_at_last_watch": 33695358976,
+  "headroom_above_disposable_threshold": 511760274,
+  "io_psi_max": [
+    0.9,
+    0.72
+  ],
+  "live_watch_first": "2026-12-31T12:02:43.412+00:00",
+  "live_watch_last": "2026-12-31T14:03:08.843+00:00",
+  "live_watch_samples": 3607,
+  "memory_available_min_kib": 4428668,
+  "memory_psi_max": [
+    0.36,
+    0.36
+  ],
+  "minimum_free": 33371443200,
+  "missed_counter_delta": 0,
+  "production_enrollment_preserved": true,
+  "production_headroom": 780195730,
+  "production_last_decision_utc": "2026-12-31T14:03:00.000+00:00",
+  "production_last_exchange": "2026-12-31T14:03:08.334+00:00",
+  "production_last_slot": "2026-12-31T14:03:08.500+00:00",
+  "production_operating_requirement": 32914573422,
+  "production_persistent": {
+    "bytes_per_day": 81557077.9847273,
+    "days_until_operating_minimum": 9.566254079702349,
+    "elapsed_hours": 3.5344100000000003,
+    "observed_change_bytes": 12010673
+  },
+  "production_quote_age_ms": 623,
+  "production_same_receiver": true,
+  "production_same_writer": true,
+  "production_sample": "2026-12-31T14:03:08.500+00:00",
+  "sampled": "2026-12-31T14:03:28.253+00:00",
+  "shadow_directory_allocated": 47489024,
+  "shadow_files_allocated": {
+    "feed.jsonl": 4096,
+    "final-ack.json": 4096,
+    "input.jsonl": 15335424,
+    "offers.jsonl": 5443584,
+    "run.json": 4096,
+    "source-result.json": 4096,
+    "timings.jsonl": 13606912,
+    "verification.json": 4096
+  },
+  "swap_delta": [
+    0,
+    0
+  ],
+  "whole_fs": {
+    "bytes_per_day": 610009147.5758842,
+    "days_until_operating_minimum": 1.278990213672074,
+    "elapsed_hours": 24.000481111111114,
+    "observed_change_bytes": 610021376
+  },
+  "whole_fs_first": "2026-12-30T14:03:26.165+00:00",
+  "whole_fs_last": "2026-12-31T14:03:27.897+00:00",
+  "workspace_allocated": 158380032,
+  "workspace_budget": 268435456,
+  "workspace_remaining": 110055424
+}

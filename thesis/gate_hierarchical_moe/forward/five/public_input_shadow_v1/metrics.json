@@ -1,0 +1,138 @@
+{
+  "absent_after_cutoff": 0,
+  "accounting_checkpoint_equal": true,
+  "accounting_verified_slots": 72000,
+  "all_minutes": {
+    "broken_lookback": 1,
+    "initial_warmup": 30,
+    "timely": 89
+  },
+  "clean_close": true,
+  "committed_slots": 72000,
+  "end_exclusive": "2026-12-31T14:03:00.000+00:00",
+  "events": {
+    "entry_vetoed_forecasts": 0,
+    "risk_permitted_forecasts": 89
+  },
+  "exact_source_verified": 72000,
+  "fill_ledger_accounts_verified": 5,
+  "final_close_slot_durability_upper_bounds": {
+    "max_ms": 608.970207,
+    "n": 4,
+    "p50_ms": 408.970207,
+    "p99_ms": 608.970207
+  },
+  "final_producer_ack": true,
+  "frozen_forecasts_and_hmm_verified": 89,
+  "invalid_class": {
+    "no_eligible_initial_book": 11
+  },
+  "invalid_slots": 11,
+  "last_committed": "2026-12-31T14:02:59.900+00:00",
+  "latencies": {
+    "batched_slot_to_durable": {
+      "max_ms": 555.199031,
+      "n": 71996,
+      "p50_ms": 202.540709,
+      "p99_ms": 403.646661
+    },
+    "capture": {
+      "max_ms": 5.091999,
+      "n": 72000,
+      "p50_ms": 0.906897,
+      "p99_ms": 2.336594
+    },
+    "commit": {
+      "max_ms": 153.688788,
+      "n": 14400,
+      "p50_ms": 1.101636,
+      "p99_ms": 2.731576
+    },
+    "dequeue": {
+      "max_ms": 55.333081,
+      "n": 72000,
+      "p50_ms": 0.231021,
+      "p99_ms": 0.466523
+    },
+    "exchange_age": {
+      "max_ms": 568,
+      "n": 71989,
+      "p50_ms": 176,
+      "p99_ms": 225
+    },
+    "inference": {
+      "max_ms": 3.246259,
+      "n": 89,
+      "p50_ms": 1.633049,
+      "p99_ms": 3.246259
+    },
+    "origin_to_finish": {
+      "max_ms": 7,
+      "n": 89,
+      "p50_ms": 3,
+      "p99_ms": 7
+    },
+    "slot_to_durable": {
+      "max_ms": 155.199031,
+      "n": 14400,
+      "p50_ms": 2.540672,
+      "p99_ms": 5.047217
+    },
+    "wire_to_receipt": {
+      "max_ms": 512,
+      "n": 71415,
+      "p50_ms": 123,
+      "p99_ms": 142
+    }
+  },
+  "max_common_REG_direction_delta": 2.3508147981132765e-05,
+  "observed_nonnegative_acks_verified": 71999,
+  "observed_offers": 72000,
+  "offered_but_uncommitted": 0,
+  "omitted_inside_prefix": [],
+  "overflow_observed": 0,
+  "paired": {
+    "both_finished_in_100ms": 89,
+    "common_origin": 89,
+    "full_equal": 79,
+    "identical_calls": 89,
+    "identical_state": 79,
+    "same_inputs": 89,
+    "same_inputs_and_prior": 78,
+    "same_prior": 78,
+    "stateless_all_equal": 89
+  },
+  "paired_timely_schedule": {
+    "both_timely": 89,
+    "production_only_timely": 31
+  },
+  "pending_without_commit_timestamp": 4,
+  "per_account_late_execution_slots": {
+    "FIX": 0,
+    "GATE": 0,
+    "NET": 0,
+    "REG": 0,
+    "VOL": 0
+  },
+  "post_warmup_minutes": {
+    "broken_lookback": 1,
+    "timely": 89
+  },
+  "production_on_shadow_prefix": {
+    "timely": 120
+  },
+  "queue_capacity": 8,
+  "queue_high_water_bounds": [
+    1,
+    1
+  ],
+  "queue_mean_utilization_pct_bounds": [
+    0.000130250874384635,
+    0.03036838759933429
+  ],
+  "queue_traced_seconds": 7199.900418562,
+  "start": "2026-12-31T12:03:00.000+00:00",
+  "uncommitted_trace_rows": 0,
+  "unique_durable_ticks": true,
+  "verified_offer_quotes": 72000
+}
