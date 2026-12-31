@@ -1,0 +1,94 @@
+{
+  "excluded": [
+    "production evidence and identity records",
+    "raw source, receiver and timing logs",
+    "account records, ledgers and checkpoints",
+    "credentials, models and private manifests"
+  ],
+  "files": {
+    "QUALIFICATION.md": {
+      "export": "55cbcd12ce8ad40fc3227bc6efef79a06b04797fbdd6ab8d09fc43a52607cba1",
+      "source": "55cbcd12ce8ad40fc3227bc6efef79a06b04797fbdd6ab8d09fc43a52607cba1"
+    },
+    "SHADOW.md": {
+      "export": "e85384479c6abf029497045ca793606dc5f783d40521c480510c02ac607a0c2d",
+      "source": "e85384479c6abf029497045ca793606dc5f783d40521c480510c02ac607a0c2d"
+    },
+    "analyze.py": {
+      "export": "7bdb4ec24d06081cee90d202526d9d72e969ce5b717e87ec88ba1ba366fa5bc5",
+      "source": "7bdb4ec24d06081cee90d202526d9d72e969ce5b717e87ec88ba1ba366fa5bc5"
+    },
+    "audit_fixture.py": {
+      "export": "e43d8adc547bbe90c681ab8ce710e1dbcd49f2f1b150058a0d7b695996581aa1",
+      "source": "e43d8adc547bbe90c681ab8ce710e1dbcd49f2f1b150058a0d7b695996581aa1"
+    },
+    "authenticate.py": {
+      "export": "6ae55b70967880170924a257eb0c191c8ad30edc256098d71d0da374eb96381d",
+      "source": "6ae55b70967880170924a257eb0c191c8ad30edc256098d71d0da374eb96381d"
+    },
+    "deterministic.json": {
+      "export": "8909c3d845e6235a081941d30c1af6e2c7ed3f7b290cabc0d8d54d925691ac7b",
+      "source": "8909c3d845e6235a081941d30c1af6e2c7ed3f7b290cabc0d8d54d925691ac7b"
+    },
+    "guarded.py": {
+      "export": "4a8dd19d18788c8afed8ce2d5d74b9917edf4956e03dabe40f877db85cd71149",
+      "source": "4a8dd19d18788c8afed8ce2d5d74b9917edf4956e03dabe40f877db85cd71149"
+    },
+    "observe_rejoin.py": {
+      "export": "7958c7ef896f806c977720f22652abe5252f68ae24fcfc4451575f75f1aeb061",
+      "source": "7958c7ef896f806c977720f22652abe5252f68ae24fcfc4451575f75f1aeb061"
+    },
+    "overflow_stop.py": {
+      "export": "beb2f834625f4d7990780b6071c9b09ce9a183fdf58732a36c17072b7c2c72e4",
+      "source": "beb2f834625f4d7990780b6071c9b09ce9a183fdf58732a36c17072b7c2c72e4"
+    },
+    "paced.py": {
+      "export": "1bfee5d76549a319e5168c00f9f5adc55ea79dab7fee8df1fbb17012906d46ec",
+      "source": "1bfee5d76549a319e5168c00f9f5adc55ea79dab7fee8df1fbb17012906d46ec"
+    },
+    "production.py": {
+      "export": "c9e3676e5509a47604e427d042ef50f33a07f9ad647a09e1ceab4aff57bb3c51",
+      "source": "c9e3676e5509a47604e427d042ef50f33a07f9ad647a09e1ceab4aff57bb3c51"
+    },
+    "qualification.py": {
+      "export": "90b5f2257b93c49377c5e66212394de026a4c59fc8b904e0021eab22ea9bdba3",
+      "source": "90b5f2257b93c49377c5e66212394de026a4c59fc8b904e0021eab22ea9bdba3"
+    },
+    "recovery.py": {
+      "export": "d62b6e5d42621bfbeccefd0eb7f6a9580fba02d9972c61a3f2329ddfc36c2260",
+      "source": "d62b6e5d42621bfbeccefd0eb7f6a9580fba02d9972c61a3f2329ddfc36c2260"
+    },
+    "shadow-proposal.json": {
+      "export": "65906145126b80d96fddf7d9561a6db029f9a9b28bb793ebd9bdbccc813d598f",
+      "source": "65906145126b80d96fddf7d9561a6db029f9a9b28bb793ebd9bdbccc813d598f"
+    },
+    "shadow_adapter.py": {
+      "export": "012acbc8fa27e356964d007efe663d750afe9db1070c6132cee75ae9e2c030db",
+      "source": "012acbc8fa27e356964d007efe663d750afe9db1070c6132cee75ae9e2c030db"
+    },
+    "shadow_audit.py": {
+      "export": "0fe7e2acea4d49b680f99f954c65c81e35ecbdb598300ac2c31a3690e0267467",
+      "source": "0fe7e2acea4d49b680f99f954c65c81e35ecbdb598300ac2c31a3690e0267467"
+    },
+    "shadow_trial.py": {
+      "export": "ef47c9b73e069e42f17425d4c1ae455833aef21e17f2147b64bf2b5153a9e7cb",
+      "source": "ef47c9b73e069e42f17425d4c1ae455833aef21e17f2147b64bf2b5153a9e7cb"
+    },
+    "storage.py": {
+      "export": "1ac6c8682e5dc6d1046abfa7c10e06103bc944ae2ca1aec0a3bca10fc3d6a8dd",
+      "source": "1ac6c8682e5dc6d1046abfa7c10e06103bc944ae2ca1aec0a3bca10fc3d6a8dd"
+    },
+    "storage_review.py": {
+      "export": "f57dfb36feb94442927257ca38120e9506611d74a05b7825f4641a2448cd652a",
+      "source": "f57dfb36feb94442927257ca38120e9506611d74a05b7825f4641a2448cd652a"
+    },
+    "test-receipt.json": {
+      "export": "973f8f68460e7af8917ed197df7b2497aa13a837ccd1f9822bd6647215140bb2",
+      "source": "973f8f68460e7af8917ed197df7b2497aa13a837ccd1f9822bd6647215140bb2"
+    },
+    "transport_test.py": {
+      "export": "c5c243d06d60cf3714eba7aeffd1ae633c7c5d2b2baf556b46eeb5bc3bd62168",
+      "source": "c5c243d06d60cf3714eba7aeffd1ae633c7c5d2b2baf556b46eeb5bc3bd62168"
+    }
+  }
+}

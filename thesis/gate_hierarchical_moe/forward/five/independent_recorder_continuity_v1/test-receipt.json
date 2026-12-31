@@ -1,0 +1,169 @@
+{
+  "authentication": {
+    "authorized_host_differences": [
+      "cold_start.py",
+      "cutover.py",
+      "successor.py"
+    ],
+    "parameters": 32,
+    "recorder_files": 15,
+    "retained_test_receipt": true,
+    "runtime": {
+      "io": "idle",
+      "nice": 19,
+      "pools": [
+        [
+          "openblas",
+          1
+        ]
+      ],
+      "python": "3.11.13",
+      "sqlite": "3.45.3"
+    },
+    "sources": 53
+  },
+  "overflow_stop": {
+    "attempts": 1,
+    "overwritten": 0,
+    "terminal_overflow": true
+  },
+  "paced": {
+    "A": {
+      "bounded_offer_reconciled": false,
+      "captured": 51,
+      "deliberate_overflow_drops": [],
+      "entries": 0,
+      "integrity": true,
+      "late_execution_slots": 0,
+      "minute_finish_delay_ms": [],
+      "omitted": [
+        3,
+        10,
+        11,
+        12,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "pauses_ms": {
+        "2": 245.066805,
+        "30": 135.073116,
+        "45": 1200.070332,
+        "9": 450.071883
+      },
+      "prefix_virtual_slots": 17990,
+      "receipt_count": 66,
+      "signals": 0,
+      "source_emitted": 66,
+      "wall_slots": 66
+    },
+    "D": {
+      "bounded_offer_reconciled": true,
+      "captured": 62,
+      "deliberate_overflow_drops": [
+        54,
+        55,
+        56,
+        57
+      ],
+      "entries": 0,
+      "integrity": true,
+      "late_execution_slots": 12,
+      "minute_finish_delay_ms": [
+        356
+      ],
+      "omitted": [
+        54,
+        55,
+        56,
+        57
+      ],
+      "pauses_ms": {
+        "2": 245.065696,
+        "30": 135.070442,
+        "45": 1200.066917,
+        "9": 450.067944
+      },
+      "prefix_virtual_slots": 17990,
+      "receipt_count": 66,
+      "signals": 0,
+      "source_emitted": 66,
+      "wall_slots": 66
+    }
+  },
+  "process_faults": {
+    "committed_once": [
+      0,
+      1,
+      4
+    ],
+    "missing_sequences": 2,
+    "observed_acks": 1,
+    "process_exits": [
+      73,
+      74
+    ],
+    "producer_failure_detected": true,
+    "recovered_cursor_seq": 1
+  },
+  "recovery": {
+    "identical_rows": {
+      "captures": 20401,
+      "daily_marks": 0,
+      "decisions": 5,
+      "events": 18,
+      "meta": 2,
+      "ticks": 20401
+    },
+    "lost_ack_duplicate_ignored": true,
+    "matching_filter_at_restart": true,
+    "monotonic_resume": true,
+    "reconciled_post_restart_batches": 3,
+    "stale_redeliveries": 2
+  },
+  "shadow-audit-fixture": {
+    "accounted_events": 110,
+    "accounting_reconciled": true,
+    "capture_omissions": 0,
+    "committed": 72000,
+    "durable_ack_reconciled": true,
+    "eligible_batches": 90,
+    "invalid_books": 0,
+    "overflow": 0,
+    "scheduled_slots": 72000,
+    "stale_execution_slots": 4,
+    "timely_batches": 89
+  },
+  "shadow_entry_point": {
+    "accounted_events": 0,
+    "accounting_reconciled": true,
+    "capture_omissions": 0,
+    "committed": 40,
+    "durable_ack_reconciled": true,
+    "eligible_batches": 0,
+    "invalid_books": 0,
+    "overflow": 0,
+    "scheduled_slots": 40,
+    "stale_execution_slots": 0,
+    "timely_batches": 0
+  },
+  "transport": {
+    "committed": 30,
+    "ingress_bound_test": true,
+    "invalid_slots": 10,
+    "ipc_capacity": 8,
+    "normalized_source_replay": 30,
+    "reconnects": 1,
+    "scheduled": 30,
+    "source_audit_capacity_fail_closed": true,
+    "transport": "injected synthetic websocket interface; zero network connections"
+  }
+}

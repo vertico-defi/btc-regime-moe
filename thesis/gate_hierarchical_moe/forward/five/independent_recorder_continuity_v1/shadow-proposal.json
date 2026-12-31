@@ -1,0 +1,28 @@
+{
+  "additional_budget_bytes": 268435456,
+  "bound_files": {
+    "SHADOW.md": "e85384479c6abf029497045ca793606dc5f783d40521c480510c02ac607a0c2d",
+    "analyze.py": "7bdb4ec24d06081cee90d202526d9d72e969ce5b717e87ec88ba1ba366fa5bc5",
+    "audit_fixture.py": "e43d8adc547bbe90c681ab8ce710e1dbcd49f2f1b150058a0d7b695996581aa1",
+    "authenticate.py": "6ae55b70967880170924a257eb0c191c8ad30edc256098d71d0da374eb96381d",
+    "guarded.py": "4a8dd19d18788c8afed8ce2d5d74b9917edf4956e03dabe40f877db85cd71149",
+    "overflow_stop.py": "beb2f834625f4d7990780b6071c9b09ce9a183fdf58732a36c17072b7c2c72e4",
+    "paced.py": "1bfee5d76549a319e5168c00f9f5adc55ea79dab7fee8df1fbb17012906d46ec",
+    "production.py": "c9e3676e5509a47604e427d042ef50f33a07f9ad647a09e1ceab4aff57bb3c51",
+    "qualification.py": "90b5f2257b93c49377c5e66212394de026a4c59fc8b904e0021eab22ea9bdba3",
+    "recovery.py": "d62b6e5d42621bfbeccefd0eb7f6a9580fba02d9972c61a3f2329ddfc36c2260",
+    "shadow_adapter.py": "012acbc8fa27e356964d007efe663d750afe9db1070c6132cee75ae9e2c030db",
+    "shadow_audit.py": "0fe7e2acea4d49b680f99f954c65c81e35ecbdb598300ac2c31a3690e0267467",
+    "shadow_trial.py": "ef47c9b73e069e42f17425d4c1ae455833aef21e17f2147b64bf2b5153a9e7cb",
+    "transport_test.py": "c5c243d06d60cf3714eba7aeffd1ae633c7c5d2b2baf556b46eeb5bc3bd62168"
+  },
+  "duration_minutes": 120,
+  "input_audit_limit_bytes": 100663296,
+  "market": "Gate public spot BTC_USDT",
+  "operating_requirement_floor_bytes": 32914573422,
+  "production_actions": [],
+  "receipt_directory": "fresh private shadow generation",
+  "retries": 0,
+  "scope": "one isolated public-input paper shadow; review only",
+  "verified_recorder_commit": "f652c0a437b7ddbb145681091f0236ca25c9e634"
+}
