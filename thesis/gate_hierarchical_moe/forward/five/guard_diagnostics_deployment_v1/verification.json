@@ -1,0 +1,57 @@
+{
+  "status": "accepted",
+  "proposal_sha256": "1731503cbe8144c0170a3bb1365b482149b9f12af23bf4eb1610ee8ec877198d",
+  "release_fingerprint": "24ba8a6cce51ff902f9e3143389d738eac3b75f3295124570804d237f282c02c",
+  "verified_at": "2026-12-31T11:04:20.149Z",
+  "last_predecessor_slot": "2026-12-31T10:31:03.200Z",
+  "first_successor_slot": "2026-12-31T10:31:08.900Z",
+  "linked_history": {
+    "cohort_plans": 1,
+    "daily_marks": 10,
+    "decisions": 976,
+    "events": 256,
+    "sessions": 58,
+    "ticks": 1674704
+  },
+  "frozen_parameters": 32,
+  "accounts": 5,
+  "cohort_enrollments": 1,
+  "guard": "strict with diagnostics",
+  "warmup_slots": 18001,
+  "causal_slots_across_three_origins": 19201,
+  "batches": [
+    {
+      "origin": "2026-12-31T11:02:00.000Z",
+      "five_policy_count": 5,
+      "finish_delay_ms": 3,
+      "risk_permitted": true
+    },
+    {
+      "origin": "2026-12-31T11:03:00.000Z",
+      "five_policy_count": 5,
+      "finish_delay_ms": 5,
+      "risk_permitted": true
+    },
+    {
+      "origin": "2026-12-31T11:04:00.000Z",
+      "five_policy_count": 5,
+      "finish_delay_ms": 3,
+      "risk_permitted": true
+    }
+  ],
+  "journal_advance_ms": 2000,
+  "quote_age_ms": [
+    448,
+    532
+  ],
+  "dashboard_quote_age_ms": [
+    257,
+    343
+  ],
+  "last_verified_exchange_timestamp": "2026-12-31T11:04:17.360Z",
+  "free_bytes": 33889341440,
+  "required_bytes": 32914573422,
+  "receiver_capacity_bytes": 4194304,
+  "receiver_bytes_at_check": 0,
+  "recovery_timer": "active and enabled"
+}
