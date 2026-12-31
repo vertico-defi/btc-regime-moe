@@ -68,10 +68,11 @@ def main():
     summary={}
     for mode,count in [('fixture',40),('accelerated',37201),('interrupted',19000)]:
         cmd=[sys.executable,'-IB',str(HERE/'runtime.py'),mode,str(work/mode),str(count),'0']
-        p=subprocess.run(cmd)
+        p=subprocess.run(cmd,env=dict(os.environ,FORECAST24_PARENT=str(os.getpid())))
         if mode=='interrupted':
             require(p.returncode!=0,'injected interruption not observed')
             result=prefix(work/mode)
+            require(result==prefix(work/mode) and result['durable_fill_ledgers_verified']==5,'repeatable read-only recovery')
             require(result['fully_proved_common_slots']>=18001 and result['strict_decisions']>0 and result['E_rows']>=31,'insufficient verified interruption prefix')
         else:
             require(p.returncode==0,'connected '+mode+' failed')

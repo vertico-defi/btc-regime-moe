@@ -2,7 +2,7 @@
 import ctypes as C,errno,json,os,socket,sys,time
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from common import paths,require,encoded
+from common import paths,require,encoded,bind_parent
 from compact import Archive,LIMITS
 from endpoint import Endpoint
 def restrict(input_fd,archive_fd,ready_fd):
@@ -29,7 +29,7 @@ def restrict(input_fd,archive_fd,ready_fd):
     allow('fdatasync',archive_fd);allow('fsync',archive_fd)
     require(lib.seccomp_load(ctx)==0,'install filter');lib.seccomp_release(ctx)
 def run(fd,output,ready):
-    paths()
+    bind_parent(int(os.environ["FORECAST24_PARENT"]));paths()
     from five_models import load
     from compare import minimal_replay,endpoint_row
     # Ensure frozen kernels and their lazy imports are resident before closing path access.

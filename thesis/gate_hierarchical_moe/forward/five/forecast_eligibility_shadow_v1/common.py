@@ -29,3 +29,9 @@ def write_new(path,x):
     with path.open('xb') as f:f.write(encoded(x)+b'\n');f.flush();os.fsync(f.fileno())
 def allocated(d):
     return sum(p.stat().st_blocks*512 for p in (d,*d.rglob('*')) if p.exists())
+def bind_parent(expected):
+    """Stop our disposable process if its known parent dies, including during startup."""
+    import ctypes,signal
+    require(type(expected) is int and expected>1,'missing disposable parent identity')
+    libc=ctypes.CDLL(None,use_errno=True)
+    require(libc.prctl(1,signal.SIGTERM,0,0,0)==0 and os.getppid()==expected,'disposable parent already lost')

@@ -41,11 +41,10 @@ def replay_retained(work):
                 fresh_24h_deadlines_measured=False)
 def guards():
     from guard import CombinedHealth,Health,QUAL_CAP,PUBLIC_CAP
-    class Dummy:
-        base_missed=100
+    instance=object.__new__(CombinedHealth);instance.base_missed=100;instance.public=False
     def simulate(old,now,missed):
         with patch.object(Health,'read',return_value=dict(alerts=[],production_missed=missed)),patch('guard.allocated',side_effect=[old,now]):
-            return CombinedHealth.read(Dummy())['alerts']
+            return instance.read()['alerts']
     require('qualification_workspace_budget' in simulate(QUAL_CAP,4096,100),'old artifacts not charged')
     require('production_missed' in simulate(0,0,101),'production gap did not trip')
     require(not simulate(0,0,100),'healthy guard failed')

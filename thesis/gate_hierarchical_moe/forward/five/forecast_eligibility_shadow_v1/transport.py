@@ -1,7 +1,7 @@
 """Bounded capture fan-out. Only the strict FIFO carries frames to the account writer."""
 import asyncio,json,os,queue,socket,time
 from contextlib import ExitStack
-from common import paths,require,encoded,MIB
+from common import paths,require,encoded,MIB,bind_parent
 from compact import Archive,LIMITS
 paths()
 from shadow_adapter import BoundedTape
@@ -12,7 +12,8 @@ def send(sock,kind,value):
     packet=kind.encode()+b'\0'+raw
     require(len(packet)<=32768,'oversized evidence packet')
     if sock.send(packet,socket.MSG_DONTWAIT)!=len(packet):raise RuntimeError('short evidence enqueue')
-def sink(sock,folder):
+def sink(sock,folder,owner):
+    bind_parent(owner)
     streams={}
     with ExitStack() as stack:
         for name,limit in LIMITS.items():
@@ -44,6 +45,7 @@ class FrameRouter:
         self.session=session
     def offer(self,frame,seen,ack):
         generation,seq,t,cap,q=frame
+        before_put=self.clock() if t%60000==0 else None
         try:self.fifo.put_nowait(frame);ok=True
         except queue.Full:ok=False
         seen_ack=ack.value;at=self.clock()
@@ -54,7 +56,7 @@ class FrameRouter:
             packet=encoded([self.session,t,cap,q,enqueued])
             try:sent=self.score.send(packet,socket.MSG_DONTWAIT)==len(packet)
             except BlockingIOError:sent=False
-            send(self.archive,'routes',[generation,self.session,t,cap,enqueued,sent])
+            send(self.archive,'routes',[generation,self.session,t,cap,before_put,at,enqueued,self.clock(),sent])
             # A full optional queue never blocks the strict writer. Record the missing comparison.
 async def record(connect,meta,fifo,score,archive,ack,stop):
     start,count=meta['start'],meta['count']

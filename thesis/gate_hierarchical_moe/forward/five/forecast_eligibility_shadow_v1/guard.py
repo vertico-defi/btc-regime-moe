@@ -25,6 +25,7 @@ def auth():
     src=BASE/'publication-checkout';prefix=PUB+'public_input_shadow_v1/'
     def published(commit,path):return subprocess.check_output(['git','-C',str(src),'show',commit+':'+path])
     require(published(REFERENCE,prefix+'ELIGIBILITY_PROPOSAL.md')==(PRIOR/'private/public-review/ELIGIBILITY_PROPOSAL.md').read_bytes(),'accepted proposal identity')
+    require(published(REFERENCE,prefix+'review_trial.py')==(PRIOR/'private/public-review/review_trial.py').read_bytes(),'accepted independent fill-ledger reviewer')
     manifest=json.loads((PRIOR/'shadow-proposal.json').read_bytes())
     require(sha(PRIOR/'shadow-proposal.json')=='65906145126b80d96fddf7d9561a6db029f9a9b28bb793ebd9bdbccc813d598f','recorder proposal')
     require(all(sha(PRIOR/n)==h for n,h in manifest['bound_files'].items()),'qualified recorder binding')
@@ -41,6 +42,7 @@ class CombinedHealth(Health):
         old=allocated(PRIOR);now=allocated(HERE)
         live=HERE/'private/public'
         public_bytes=(allocated(live) if live.exists() else 0)+sum(p.stat().st_blocks*512 for p in (HERE/'private').glob('public*-health-*.jsonl'))
+        if public_bytes and not self.public:r['alerts'].append('unexpected_public_workspace')
         if old+now-public_bytes>QUAL_CAP:r['alerts'].append('qualification_workspace_budget')
         if public_bytes>PUBLIC_CAP:r['alerts'].append('separate_public_budget')
         r.update(combined_qualification_bytes=old+now-public_bytes,public_bytes=public_bytes)
@@ -51,16 +53,18 @@ def protected(cmd,label,public=False):
     h=CombinedHealth(minimum,public)
     watch=Watch(h,HERE/'private'/f'{label}-health-{time.time_ns()}.jsonl')
     try:
-        env=dict(os.environ,FORECAST24_GUARDED='1')
+        env=dict(os.environ,FORECAST24_GUARDED='1',FORECAST24_PARENT=str(os.getpid()))
         with subprocess.Popen(cmd,env=env,start_new_session=True) as child:
             try:
                 while child.poll() is None:
                     watch.check()
-                    if public:require(time.time_ns()//1000000<PUBLIC_START+86400000+1800000,'public experiment custody deadline')
+                    if public and label!='prefix':require(time.time_ns()//1000000<PUBLIC_START+86400000+1800000,'public experiment custody deadline')
                     time.sleep(.12)
                 require(child.returncode==0,label+' failed with '+str(child.returncode));watch.check()
             except BaseException:
-                if child.poll() is None:os.killpg(child.pid,signal.SIGTERM)
+                # A dead leader may still have members in the session we created.
+                try:os.killpg(child.pid,signal.SIGTERM)
+                except ProcessLookupError:pass
                 raise
     finally:watch.close()
 def main():

@@ -1,0 +1,143 @@
+{
+  "accepted_public_replay": {
+    "E_eligible": 89,
+    "exact_features_and_five_predictions_and_state": 89,
+    "fresh_24h_deadlines_measured": false,
+    "post_warmup": 90,
+    "raw_origins": 120,
+    "redispatch_to_score_ms": {
+      "maximum": 4.444153,
+      "p50": 2.815787,
+      "p99": 4.444153
+    },
+    "strict_eligible": 89
+  },
+  "cold_connected_fixture": {
+    "accounted_events": 0,
+    "accounting_reconciled": true,
+    "capture_omissions": 0,
+    "committed": 40,
+    "durable_ack_reconciled": true,
+    "eligible_batches": 0,
+    "invalid_books": 0,
+    "overflow": 0,
+    "scheduled_slots": 40,
+    "stale_execution_slots": 0,
+    "timely_batches": 0
+  },
+  "compact": {
+    "feed": {
+      "compact_bytes": 158,
+      "original_bytes": 46,
+      "rows": 1
+    },
+    "input": {
+      "compact_bytes": 2360543,
+      "original_bytes": 15329779,
+      "rows": 71415
+    },
+    "offers": {
+      "compact_bytes": 1549209,
+      "original_bytes": 5438548,
+      "rows": 72000
+    },
+    "timings": {
+      "compact_bytes": 3656685,
+      "original_bytes": 13601838,
+      "rows": 72000
+    }
+  },
+  "connected_synthetic": {
+    "economics": {
+      "accounted_events": 15,
+      "accounting_reconciled": true,
+      "capture_omissions": 0,
+      "committed": 37201,
+      "durable_ack_reconciled": true,
+      "eligible_batches": 3,
+      "invalid_books": 1,
+      "overflow": 0,
+      "scheduled_slots": 37201,
+      "stale_execution_slots": 0,
+      "timely_batches": 3
+    },
+    "endpoint_resets": 1,
+    "paired_eligible": {
+      "E_only": 30,
+      "both": 3,
+      "neither": 30
+    },
+    "parity": {
+      "call_differences": 0,
+      "common": 3,
+      "controlled_prior_exact": 3,
+      "natural_REG_differences": 1,
+      "natural_equal_prior": 2
+    },
+    "post_warmup": 33,
+    "scheduled": 63,
+    "strict_resets": 2,
+    "strict_slots": 37201,
+    "timing_basis": "Accelerated fixture. Paired real-time deadlines unavailable."
+  },
+  "custody": {
+    "failed_group_leader_cleanup": true,
+    "kernel_parent_death": true,
+    "live_service_actions": 0
+  },
+  "dependency_tests": {
+    "duplicate_rejected": true,
+    "future_and_stale_rejected": true,
+    "gap_and_reset": true,
+    "partial_L1": true,
+    "same_session": true
+  },
+  "guards": {
+    "bad_digest_rejected": true,
+    "fresh_derived_audit": true,
+    "idempotent_derived_audit": true,
+    "original_guards": [
+      "disk",
+      "memory",
+      "io",
+      "heartbeat",
+      "production_risk",
+      "swap",
+      "clock"
+    ],
+    "private_grant_required": true,
+    "source_failure_latched": true,
+    "source_tamper_rejected": true,
+    "window_enforced": true
+  },
+  "interruption": {
+    "E_rows": 31,
+    "complete": false,
+    "durable_fill_ledgers_verified": 5,
+    "durable_forecasts_verified": 2,
+    "durable_slots": 18651,
+    "events": 6,
+    "fully_proved_common_slots": 18260,
+    "strict_decisions": 1,
+    "unproved_durable_suffix": 391
+  },
+  "kernel_backpressure": {
+    "drop_accounted": true,
+    "queued_packets": 342,
+    "strict_delivery_ms": 0.044371
+  },
+  "storage": {
+    "additional_projection": {
+      "derived_ledger": 8847360,
+      "host_log": 16027200,
+      "routes": 44640,
+      "strict_compute": 119520,
+      "typical_wal_and_index": 4173824
+    },
+    "comparison_allowance_bytes": 671088640,
+    "core_projection_bytes": 249490116,
+    "overall_projection_bytes": 278702660,
+    "shared_budget_bytes": 268435456,
+    "shared_used_bytes": 214474752
+  }
+}

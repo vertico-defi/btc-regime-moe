@@ -3,7 +3,7 @@ import hashlib,io,os,struct,time,zlib
 from common import require,MIB
 HEADER=struct.Struct('!4sIII32s')
 MAX=32768
-LIMITS={'input':64*MIB,'offers':32*MIB,'timings':72*MIB,'feed':MIB,'routes':2*MIB,'forecasts':16*MIB}
+LIMITS={'input':64*MIB,'offers':32*MIB,'timings':72*MIB,'feed':MIB,'routes':2*MIB,'strict-time':MIB,'forecasts':16*MIB}
 class Archive:
     def __init__(self,file,limit):
         self.file=file;self.limit=limit;self.buf=bytearray();self.part=0;self.size=0;self.last=time.monotonic();self.total=hashlib.sha256()

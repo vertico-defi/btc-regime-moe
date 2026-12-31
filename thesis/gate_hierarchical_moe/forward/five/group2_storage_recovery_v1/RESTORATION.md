@@ -19,3 +19,5 @@ nice -n19 ionice -c3 experiments/macrohft_benchmark/.venv311/bin/python -IB "$g/
 ```
 
 The removal receipts record each per-day payload hash and the historical whole-file digest. After an interrupted restoration, preserve the partial preview separately and choose a new empty destination for another attempt. The original unrestricted preparation program is unnecessary.
+
+After all removals, the documented restoration command recreated the smallest monthly cache, 71,969,040 bytes, in a fresh temporary preview. A separate readback matched the original SHA-256 with the former cache path still absent. The preview was released after verification.
