@@ -1,0 +1,13 @@
+{
+  "prior_commit": "f652c0a437b7ddbb145681091f0236ca25c9e634",
+  "guard_commit": "7e2b62c7db0aadf80b0a6e8e8c23a5dbadc375f5",
+  "guard_files": 16,
+  "trial_files": 15,
+  "trial_prefix_seals": 2,
+  "differing_exports": [
+    "PROTOCOL.md",
+    "verify.py"
+  ],
+  "frozen_parameters": 32,
+  "rollback_report_sha256": "8986f186abfef26fecbf542595e8c938e4d40c0644c67dff6733f2f5e547d920"
+}

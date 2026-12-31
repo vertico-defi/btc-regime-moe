@@ -1,0 +1,214 @@
+{
+  "unconfirmed": {
+    "worker_first": null,
+    "parent_reason": null,
+    "parent_first": null,
+    "first_policy_predicate": null,
+    "failed": false,
+    "disconnected": false,
+    "drain": false,
+    "ticks": 3,
+    "events_equal": true,
+    "cancelled": 5
+  },
+  "split": {
+    "worker_first": {
+      "reason": "additional_swap_event",
+      "mono_ms": 120200,
+      "seq": 0,
+      "phase": "pending",
+      "page_delta": [
+        1,
+        0
+      ],
+      "ack_age_ms": null,
+      "event_or_renewal_age_ms": 100
+    },
+    "parent_reason": null,
+    "parent_first": null,
+    "first_policy_predicate": null,
+    "failed": true,
+    "disconnected": false,
+    "drain": true,
+    "ticks": 3,
+    "events_equal": true,
+    "cancelled": 5
+  },
+  "no_quote": {
+    "worker_first": {
+      "reason": "quote_unavailable_or_stale",
+      "mono_ms": 120100,
+      "seq": 0,
+      "phase": "pending",
+      "page_delta": [
+        2,
+        0
+      ],
+      "ack_age_ms": null,
+      "event_or_renewal_age_ms": 0
+    },
+    "parent_reason": null,
+    "parent_first": null,
+    "first_policy_predicate": null,
+    "failed": true,
+    "disconnected": false,
+    "drain": true,
+    "ticks": 3,
+    "events_equal": true,
+    "cancelled": 5
+  },
+  "invalid": {
+    "worker_first": {
+      "reason": "malformed_message",
+      "mono_ms": 120100,
+      "seq": 0,
+      "phase": "pending",
+      "page_delta": [
+        2,
+        0
+      ],
+      "ack_age_ms": null,
+      "event_or_renewal_age_ms": 0
+    },
+    "parent_reason": null,
+    "parent_first": null,
+    "first_policy_predicate": null,
+    "failed": true,
+    "disconnected": false,
+    "drain": true,
+    "ticks": 3,
+    "events_equal": true,
+    "cancelled": 5
+  },
+  "pending": {
+    "worker_first": null,
+    "parent_reason": null,
+    "parent_first": null,
+    "first_policy_predicate": null,
+    "failed": false,
+    "disconnected": false,
+    "drain": false,
+    "ticks": 3,
+    "events_equal": true,
+    "cancelled": 5
+  },
+  "release": {
+    "worker_first": null,
+    "parent_reason": null,
+    "parent_first": null,
+    "first_policy_predicate": null,
+    "failed": false,
+    "disconnected": false,
+    "drain": false,
+    "ticks": 7,
+    "events_equal": true,
+    "cancelled": 5
+  },
+  "repeat": {
+    "worker_first": null,
+    "parent_reason": "resource_policy",
+    "parent_first": {
+      "seq": 1,
+      "mono_ms": 120200,
+      "phase": "probation",
+      "ack_age_ms": null,
+      "page_delta": [
+        1,
+        0
+      ],
+      "drain": true
+    },
+    "first_policy_predicate": "repeat_within_10s",
+    "failed": false,
+    "disconnected": false,
+    "drain": true,
+    "ticks": 2,
+    "events_equal": true,
+    "cancelled": 5
+  },
+  "stale_ack": {
+    "worker_first": null,
+    "parent_reason": "stale_acknowledgement",
+    "parent_first": {
+      "seq": 1,
+      "mono_ms": 120551,
+      "phase": "probation",
+      "ack_age_ms": 451,
+      "page_delta": [
+        2,
+        0
+      ],
+      "drain": true
+    },
+    "first_policy_predicate": null,
+    "failed": false,
+    "disconnected": false,
+    "drain": true,
+    "ticks": 2,
+    "events_equal": true,
+    "cancelled": 5
+  },
+  "eof": {
+    "worker_first": {
+      "reason": "channel_eof",
+      "mono_ms": 120100,
+      "seq": 0,
+      "phase": "pending",
+      "page_delta": [
+        2,
+        0
+      ],
+      "ack_age_ms": null,
+      "event_or_renewal_age_ms": 0
+    },
+    "parent_reason": null,
+    "parent_first": null,
+    "first_policy_predicate": null,
+    "failed": true,
+    "disconnected": true,
+    "drain": true,
+    "ticks": 3,
+    "events_equal": true,
+    "cancelled": 5
+  },
+  "swap_out": {
+    "worker_first": null,
+    "parent_reason": "resource_policy",
+    "parent_first": {
+      "seq": 0,
+      "mono_ms": 120100,
+      "phase": "established",
+      "ack_age_ms": null,
+      "page_delta": [
+        0,
+        1
+      ],
+      "drain": true
+    },
+    "first_policy_predicate": "swap_out",
+    "failed": false,
+    "disconnected": false,
+    "drain": true,
+    "ticks": 1,
+    "events_equal": true,
+    "cancelled": 0
+  },
+  "inflight": {
+    "worker_first": null,
+    "parent_reason": null,
+    "parent_first": null,
+    "first_policy_predicate": null,
+    "failed": false,
+    "disconnected": false,
+    "drain": false,
+    "ticks": 1,
+    "events_equal": true,
+    "cancelled": 0
+  },
+  "supplemental": {
+    "pending_fill_race": "canceled",
+    "exposed_exit": "five normal exits",
+    "commit_overlap": "committed and drained",
+    "verified_both_versions": true
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "cases": {
+    "resource": "eligible",
+    "heartbeat": "eligible",
+    "resource_plus_identity": "incident evidence unmatched",
+    "warning_serialized_as_empty_alerts": "incident evidence unmatched",
+    "missing_clean_checkpoint": "incident evidence unmatched"
+  },
+  "window_start_utc": "2026-12-30 06:15",
+  "window_end_utc": "2026-12-31 06:15",
+  "recorded_starts": 32,
+  "start_limit_notices": 7,
+  "guard_exits": {
+    "swap_activity": 15,
+    "missing_or_stale_panel_stat + paper_process_unconfirmed + successor_heartbeat_unconfirmed": 1,
+    "memory_pressure": 9,
+    "handover_authorization_unverified + missing_or_stale_panel_stat + paper_process_unconfirmed": 1,
+    "io_pressure": 2,
+    "handover_authorization_unverified + io_pressure + missing_or_stale_panel_stat + paper_process_unconfirmed + successor_heartbeat_unconfirmed": 2
+  }
+}

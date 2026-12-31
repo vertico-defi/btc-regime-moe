@@ -1,0 +1,83 @@
+{
+  "paths": {
+    "D": {
+      "valid_slots": 42000,
+      "slot_omissions": 0,
+      "eligible": 40,
+      "hmm_resets": 1,
+      "signals": 12,
+      "entries": 12,
+      "exits": 9,
+      "gap_exits": 0,
+      "pending_entries_at_cutoff": 0,
+      "open_positions_at_cutoff": 3,
+      "checkpoint_reconciled": true
+    },
+    "A": {
+      "valid_slots": 41999,
+      "slot_omissions": 1,
+      "eligible": 10,
+      "hmm_resets": 2,
+      "signals": 6,
+      "entries": 6,
+      "exits": 3,
+      "gap_exits": 3,
+      "pending_entries_at_cutoff": 0,
+      "open_positions_at_cutoff": 3,
+      "checkpoint_reconciled": true
+    }
+  },
+  "common": 10,
+  "control_skipped": 30,
+  "same_prior_exact": 10,
+  "all_inputs_identical": true,
+  "stateless_policy_matches": 40,
+  "initial_calls_equal": true,
+  "recovery": [
+    {
+      "minute": 65,
+      "reset_A": true,
+      "reset_D": false,
+      "prior_linf": 0.652491197971979,
+      "posterior_linf": 2.6696278816462637e-06,
+      "direction_delta_D_minus_A": -7.516185451805768e-10,
+      "reg_call_equal": true
+    },
+    {
+      "minute": 66,
+      "reset_A": false,
+      "reset_D": false,
+      "prior_linf": 2.625878409379112e-06,
+      "posterior_linf": 5.3047566339614605e-11,
+      "direction_delta_D_minus_A": 6.139533326177116e-14,
+      "reg_call_equal": true
+    },
+    {
+      "minute": 67,
+      "reset_A": false,
+      "reset_D": false,
+      "prior_linf": 5.226927839001574e-11,
+      "posterior_linf": 1.3322676295501878e-15,
+      "direction_delta_D_minus_A": 0.0,
+      "reg_call_equal": true
+    },
+    {
+      "minute": 68,
+      "reset_A": false,
+      "reset_D": false,
+      "prior_linf": 1.2503647638875428e-15,
+      "posterior_linf": 2.9595466682416625e-20,
+      "direction_delta_D_minus_A": 0.0,
+      "reg_call_equal": true
+    },
+    {
+      "minute": 69,
+      "reset_A": false,
+      "reset_D": false,
+      "prior_linf": 2.9196166900671665e-20,
+      "posterior_linf": 4.487545699876457e-25,
+      "direction_delta_D_minus_A": 0.0,
+      "reg_call_equal": true
+    }
+  ]
+}
