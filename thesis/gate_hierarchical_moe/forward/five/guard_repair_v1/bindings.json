@@ -1,0 +1,17 @@
+{
+  "base": "4c7fa51a17a855903b32087cce6d459af35eaac0",
+  "files": {
+    "build.py": {
+      "before": "cfefc27c8e6a0fa06f979588f304ce4a99bce4896565313cd05e1e3a16d4344f",
+      "after": "0fd72f3f3e9471df0b34570adad55e25048e1df9f2e75c1ca1b59916287d1fe2"
+    },
+    "telemetry.py": {
+      "before": "46695f70bd0bf33b6abb3c2233727390f6d5b49d3f58d073e25193717032b616",
+      "after": "53448e5a524629b177e493bf452bd0865eabade6f757f7dce3569d85a167340a"
+    },
+    "receiver.py": {
+      "before": "d42538ef3acb7c6df5436125118546be8101bb589e96e40393dd410b50b4c37c",
+      "after": "d44046369a36bc3cbc26819cb8667a338e0f06d512d149dfcca661cf0c79fbe3"
+    }
+  }
+}

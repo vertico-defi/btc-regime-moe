@@ -1,0 +1,43 @@
+{
+  "base_commit": "4c7fa51a17a855903b32087cce6d459af35eaac0",
+  "bound_implementations": {
+    "build.py": "0fd72f3f3e9471df0b34570adad55e25048e1df9f2e75c1ca1b59916287d1fe2",
+    "plan_review.py": "b9ecbb036e8b7e66f91555c5321690b2019277d45a761bb7be8fc775c04cb2f7",
+    "receiver.py": "d44046369a36bc3cbc26819cb8667a338e0f06d512d149dfcca661cf0c79fbe3",
+    "reference.py": "0df2afc71a12c17c7abac318c0c334ce5662ab089ca310a7779cabc577f87393",
+    "release_review.py": "94d04750583a5c38f502ad869648bb76ca64d4afb4e52ae59584040df8a1088d",
+    "telemetry.py": "53448e5a524629b177e493bf452bd0865eabade6f757f7dce3569d85a167340a"
+  },
+  "instructions_sha256": "d37acbb096a839236345e54541c1d0bfedc71fa114ea8cf5b53bb2ecfcb5b56d",
+  "purpose": "review-only",
+  "release": {
+    "disposable_exchange_and_restore": true,
+    "files": {
+      "cold_start.py": "0545c549ec4a4f521ceb81d96beb49842cb477c2bf487fc66fd4232db78286d1",
+      "cutover.py": "6ed474de5a3da8c751eac5a9e2b2308563adeae1079da38aacce2ec7ff0da549",
+      "observed_loop.py": "33f02d100d2f69d44ca32bf3e8c57ead306597a59cd3abf636dddf0643196a44",
+      "receiver.py": "d44046369a36bc3cbc26819cb8667a338e0f06d512d149dfcca661cf0c79fbe3",
+      "successor.py": "9984ade86dd83fa11a77aa5106491f008f87eaa7230f4e18f18cacb1eba4b8c9",
+      "telemetry.py": "53448e5a524629b177e493bf452bd0865eabade6f757f7dce3569d85a167340a"
+    },
+    "predecessor_tree": "f467a83d6a2b40c16f1a4b6829373483082eb1a8a87febeb5d1b0ac761eff12a",
+    "rejected_binding_cases": 6,
+    "review_tree": "24ba8a6cce51ff902f9e3143389d738eac3b75f3295124570804d237f282c02c",
+    "unchanged_recovery": "de03227c76565a20ca7434932209d8b68cf70a88ee8ea4f224fb60f5533cf11f"
+  },
+  "results_sha256": "2fafe3d7201f9417f76e172ea9588619342649aa51a6ed71270f70a20cf78eed",
+  "review_requires_explicit_approval": true,
+  "scope": "instrumentation-only",
+  "services": [
+    "gate-five-local.service",
+    "gate-five-diagnostics.service"
+  ],
+  "unchanged": {
+    "clock_slots": 18001,
+    "cooldown_policy": "existing",
+    "guard_policy": "restored strict",
+    "operating_allowance": "full existing",
+    "protected_reserve_gib": 20,
+    "slot_ms": 100
+  }
+}

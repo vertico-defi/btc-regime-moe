@@ -1,0 +1,297 @@
+{
+  "patch": {
+    "regressions": 16,
+    "result": "pass",
+    "archive_digest": "492e3a608654c186211a118c104c7f01ae119f7150e0705929f73f594aba60ea",
+    "files": {
+      "build.py": {
+        "before": "cfefc27c8e6a0fa06f979588f304ce4a99bce4896565313cd05e1e3a16d4344f",
+        "after": "0fd72f3f3e9471df0b34570adad55e25048e1df9f2e75c1ca1b59916287d1fe2"
+      },
+      "telemetry.py": {
+        "before": "46695f70bd0bf33b6abb3c2233727390f6d5b49d3f58d073e25193717032b616",
+        "after": "53448e5a524629b177e493bf452bd0865eabade6f757f7dce3569d85a167340a"
+      },
+      "receiver.py": {
+        "before": "d42538ef3acb7c6df5436125118546be8101bb589e96e40393dd410b50b4c37c",
+        "after": "d44046369a36bc3cbc26819cb8667a338e0f06d512d149dfcca661cf0c79fbe3"
+      }
+    }
+  },
+  "ownership": {
+    "flat-false": {
+      "check_count": 1,
+      "processed": 0,
+      "pending": 0,
+      "exposed": 0,
+      "durable": 59900,
+      "exception": "Hold",
+      "trace": [
+        "writer_lease_lost",
+        "worker_exception"
+      ],
+      "unclean": true,
+      "abort_us": 27.701
+    },
+    "flat-raised": {
+      "check_count": 1,
+      "processed": 0,
+      "pending": 0,
+      "exposed": 0,
+      "durable": 59900,
+      "exception": "OSError",
+      "trace": [
+        "writer_lease_check_raised",
+        "worker_exception"
+      ],
+      "unclean": true,
+      "abort_us": 17.12
+    },
+    "pending-false": {
+      "check_count": 2,
+      "processed": 1,
+      "pending": 5,
+      "exposed": 0,
+      "durable": 60000,
+      "exception": "Hold",
+      "trace": [
+        "writer_lease_lost",
+        "worker_exception"
+      ],
+      "unclean": true,
+      "abort_us": 16.53
+    },
+    "pending-raised": {
+      "check_count": 2,
+      "processed": 1,
+      "pending": 5,
+      "exposed": 0,
+      "durable": 60000,
+      "exception": "OSError",
+      "trace": [
+        "writer_lease_check_raised",
+        "worker_exception"
+      ],
+      "unclean": true,
+      "abort_us": 16.43
+    },
+    "exposed-false": {
+      "check_count": 3,
+      "processed": 2,
+      "pending": 0,
+      "exposed": 5,
+      "durable": 60100,
+      "exception": "Hold",
+      "trace": [
+        "writer_lease_lost",
+        "worker_exception"
+      ],
+      "unclean": true,
+      "abort_us": 15.88
+    },
+    "exposed-raised": {
+      "check_count": 3,
+      "processed": 2,
+      "pending": 0,
+      "exposed": 5,
+      "durable": 60100,
+      "exception": "OSError",
+      "trace": [
+        "writer_lease_check_raised",
+        "worker_exception"
+      ],
+      "unclean": true,
+      "abort_us": 14.86
+    }
+  },
+  "receiver": {
+    "arrival_orders": 2,
+    "process_reopen": true,
+    "retained_variants_per_order": 5,
+    "disputed_keys": 1,
+    "uncontested_keys": 2,
+    "conflict_audit": 2,
+    "capacity_audit": 2,
+    "partial_tail_rejected": true
+  },
+  "strict": {
+    "original-healthy": {
+      "receipts": 0,
+      "entries": 5,
+      "exits": 5,
+      "recovery": "eligible",
+      "checkpoint": 60300,
+      "predicates": []
+    },
+    "instrumented-healthy": {
+      "receipts": 3,
+      "entries": 5,
+      "exits": 5,
+      "recovery": "eligible",
+      "checkpoint": 60300,
+      "predicates": [
+        [
+          "parent_stop"
+        ],
+        [
+          "clean_checkpoint"
+        ],
+        [
+          "swap_activity"
+        ]
+      ]
+    },
+    "instrumented-blocked": {
+      "receipts": 3,
+      "entries": 5,
+      "exits": 5,
+      "recovery": "eligible",
+      "checkpoint": 60300,
+      "predicates": [
+        [
+          "parent_stop"
+        ],
+        [
+          "clean_checkpoint"
+        ],
+        [
+          "swap_activity"
+        ]
+      ]
+    },
+    "instrumented-full": {
+      "receipts": 0,
+      "entries": 5,
+      "exits": 5,
+      "recovery": "eligible",
+      "checkpoint": 60300,
+      "predicates": []
+    },
+    "instrumented-unavailable": {
+      "receipts": 0,
+      "entries": 5,
+      "exits": 5,
+      "recovery": "eligible",
+      "checkpoint": 60300,
+      "predicates": []
+    },
+    "instrumented-failed": {
+      "receipts": 0,
+      "entries": 5,
+      "exits": 5,
+      "recovery": "eligible",
+      "checkpoint": 60300,
+      "predicates": []
+    }
+  },
+  "saturated": [
+    {
+      "ownership": "false",
+      "full_socket": false,
+      "delivered": 34,
+      "abort_us": 18.52,
+      "parity": true
+    },
+    {
+      "ownership": "false",
+      "full_socket": true,
+      "delivered": 0,
+      "abort_us": 18.36,
+      "parity": true
+    },
+    {
+      "ownership": "raised",
+      "full_socket": false,
+      "delivered": 34,
+      "abort_us": 19.59,
+      "parity": true
+    },
+    {
+      "ownership": "raised",
+      "full_socket": true,
+      "delivered": 0,
+      "abort_us": 16.89,
+      "parity": true
+    }
+  ],
+  "timing": {
+    "tick_us": {
+      "0": {
+        "n": 2500,
+        "median": 47.629999999999995,
+        "p95": 822.785,
+        "p99": 1035.296,
+        "maximum": 1686.53
+      },
+      "1": {
+        "n": 2500,
+        "median": 46.1755,
+        "p95": 857.075,
+        "p99": 1063.117,
+        "maximum": 3382.801
+      }
+    },
+    "paired_median_differences_us": [
+      7.979,
+      -4.21,
+      -12.94,
+      2.859
+    ],
+    "median_paired_difference_us": -0.6755,
+    "detection_to_abort_us": {
+      "0": {
+        "n": 4,
+        "median": 18.935000000000002,
+        "p95": 20.05,
+        "p99": 20.05,
+        "maximum": 20.05
+      },
+      "1": {
+        "n": 4,
+        "median": 23.975499999999997,
+        "p95": 29.91,
+        "p99": 29.91,
+        "maximum": 29.91
+      }
+    }
+  },
+  "stop_timing": {
+    "original-blocked": {
+      "trigger_to_eof_us": 63.451,
+      "trigger_to_begin_drain_us": 152.301,
+      "receipts": 0
+    },
+    "instrumented-blocked": {
+      "trigger_to_eof_us": 77.001,
+      "trigger_to_begin_drain_us": 183.641,
+      "receipts": 3
+    },
+    "instrumented-full": {
+      "trigger_to_eof_us": 71.321,
+      "trigger_to_begin_drain_us": 161.251,
+      "receipts": 0
+    }
+  },
+  "endpoints": {
+    "broken_observation_window / valid": 223,
+    "initial_session_warmup / valid": 473,
+    "broken_observation_window / invalid": 1,
+    "initial_session_warmup / invalid": 56
+  },
+  "release": {
+    "predecessor_tree": "f467a83d6a2b40c16f1a4b6829373483082eb1a8a87febeb5d1b0ac761eff12a",
+    "review_tree": "24ba8a6cce51ff902f9e3143389d738eac3b75f3295124570804d237f282c02c",
+    "files": {
+      "successor.py": "9984ade86dd83fa11a77aa5106491f008f87eaa7230f4e18f18cacb1eba4b8c9",
+      "cold_start.py": "0545c549ec4a4f521ceb81d96beb49842cb477c2bf487fc66fd4232db78286d1",
+      "cutover.py": "6ed474de5a3da8c751eac5a9e2b2308563adeae1079da38aacce2ec7ff0da549",
+      "observed_loop.py": "33f02d100d2f69d44ca32bf3e8c57ead306597a59cd3abf636dddf0643196a44",
+      "telemetry.py": "53448e5a524629b177e493bf452bd0865eabade6f757f7dce3569d85a167340a",
+      "receiver.py": "d44046369a36bc3cbc26819cb8667a338e0f06d512d149dfcca661cf0c79fbe3"
+    },
+    "unchanged_recovery": "de03227c76565a20ca7434932209d8b68cf70a88ee8ea4f224fb60f5533cf11f",
+    "rejected_binding_cases": 6,
+    "disposable_exchange_and_restore": true
+  },
+  "decision": "qualified_for_separate_instrumentation_only_review"
+}
