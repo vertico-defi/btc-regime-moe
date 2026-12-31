@@ -1,0 +1,90 @@
+{
+  "window_start": 1798611300000,
+  "window_end": 1798697700000,
+  "minutes": {
+    "timely permitted": 271,
+    "broken_observation_window": 224,
+    "between_sessions": 392,
+    "initial_session_warmup": 529,
+    "timely risk veto": 24
+  },
+  "raw": {
+    "swap": 15,
+    "mixed / lifecycle": 4,
+    "memory pressure": 9,
+    "bounded worker / ambiguous": 2,
+    "IO pressure": 2
+  },
+  "linked": {
+    "swap": 15,
+    "mixed / lifecycle": 2,
+    "memory pressure": 9,
+    "bounded worker / ambiguous": 2,
+    "IO pressure": 2
+  },
+  "loss_by_trigger": {
+    "within-session discontinuity": {
+      "lookback": 224
+    },
+    "swap": {
+      "unavailable": 202,
+      "rewarm": 247
+    },
+    "mixed / lifecycle": {
+      "rewarm": 60,
+      "unavailable": 1
+    },
+    "memory pressure": {
+      "unavailable": 125,
+      "rewarm": 133
+    },
+    "bounded worker / ambiguous": {
+      "unavailable": 63,
+      "rewarm": 57
+    },
+    "IO pressure": {
+      "rewarm": 32,
+      "unavailable": 1
+    }
+  },
+  "window_starts": 32,
+  "notices": 7,
+  "notice_invocations": 6,
+  "recovery_stages": {
+    "between_sessions": {
+      "outside_recorded_start_limit": 17,
+      "in_one_hour_cooldown": 300,
+      "after_cooldown_before_start": 18,
+      "unmatched_recovery_evidence": 57
+    },
+    "broken_window": {
+      "omitted_only": 221,
+      "both": 3
+    },
+    "interpretation": "Unmatched classification takes precedence once observed. These counts describe the state at a UTC minute boundary."
+  },
+  "positive_control": {
+    "timely": 11,
+    "risk_vetoed": 3,
+    "minutes": {
+      "unavailable": 65,
+      "rewarm": 30
+    }
+  },
+  "summary": {
+    "start_utc": "2026-12-30T06:15:00+00:00",
+    "end_exclusive_utc": "2026-12-31T06:15:00+00:00",
+    "scheduled": 1440,
+    "categories": {
+      "timely": 295,
+      "broken_observation_window": 224,
+      "between_sessions": 392,
+      "initial_session_warmup": 529
+    },
+    "timely_pct": 20.48611111111111,
+    "timely_but_risk_vetoed": 24,
+    "median_interruption_minutes": 59,
+    "max_interruption_minutes": 467,
+    "interruption_runs": 11
+  }
+}

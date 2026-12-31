@@ -1,0 +1,403 @@
+{
+  "measured_parent_stamp_ns": {
+    "median": 270.0,
+    "max": 3490
+  },
+  "bounded_scenarios": 11,
+  "strict_destinations": 5,
+  "original_checkpoint_events_accounts_decisions_equal": true,
+  "production_services_dispatched": 0,
+  "classification": {
+    "cases": {
+      "swap": [
+        "eligible",
+        "eligible"
+      ],
+      "ownership": [
+        "incident evidence unmatched",
+        "incident evidence unmatched"
+      ],
+      "mixed": [
+        "incident evidence unmatched",
+        "incident evidence unmatched"
+      ],
+      "swap_then_ownership": [
+        "eligible",
+        "incident evidence unmatched"
+      ],
+      "ownership_then_swap": [
+        "eligible",
+        "incident evidence unmatched"
+      ],
+      "cross_invocation": [
+        "eligible",
+        "eligible"
+      ],
+      "duplicate_resource": [
+        "eligible",
+        "eligible"
+      ],
+      "duplicate_denial": [
+        "eligible",
+        "eligible"
+      ],
+      "truncated": [
+        "incident evidence unmatched",
+        "incident evidence unmatched"
+      ],
+      "missing_denial": [
+        "incident evidence unmatched",
+        "incident evidence unmatched"
+      ],
+      "out_of_order": [
+        "eligible",
+        "incident evidence unmatched"
+      ],
+      "additional_transport_error": [
+        "eligible",
+        "incident evidence unmatched"
+      ],
+      "conflicting_checkpoint": [
+        "eligible",
+        "incident evidence unmatched"
+      ]
+    },
+    "observed": [
+      {
+        "notices": 1,
+        "baseline": "eligible",
+        "offline": "eligible"
+      },
+      {
+        "notices": 1,
+        "baseline": "eligible",
+        "offline": "eligible"
+      },
+      {
+        "notices": 2,
+        "baseline": "incident evidence unmatched",
+        "offline": "incident evidence unmatched"
+      },
+      {
+        "notices": 1,
+        "baseline": "eligible",
+        "offline": "eligible"
+      },
+      {
+        "notices": 1,
+        "baseline": "eligible",
+        "offline": "eligible"
+      },
+      {
+        "notices": 1,
+        "baseline": "eligible",
+        "offline": "eligible"
+      }
+    ]
+  },
+  "bounded": {
+    "unconfirmed": {
+      "worker_first": null,
+      "parent_reason": null,
+      "parent_first": null,
+      "first_policy_predicate": null,
+      "failed": false,
+      "disconnected": false,
+      "drain": false,
+      "ticks": 3,
+      "events_equal": true,
+      "cancelled": 5
+    },
+    "split": {
+      "worker_first": {
+        "reason": "additional_swap_event",
+        "mono_ms": 120200,
+        "seq": 0,
+        "phase": "pending",
+        "page_delta": [
+          1,
+          0
+        ],
+        "ack_age_ms": null,
+        "event_or_renewal_age_ms": 100,
+        "subsequent": []
+      },
+      "parent_reason": null,
+      "parent_first": null,
+      "first_policy_predicate": null,
+      "failed": true,
+      "disconnected": false,
+      "drain": true,
+      "ticks": 3,
+      "events_equal": true,
+      "cancelled": 5
+    },
+    "no_quote": {
+      "worker_first": {
+        "reason": "quote_unavailable_or_stale",
+        "mono_ms": 120100,
+        "seq": 0,
+        "phase": "pending",
+        "page_delta": [
+          2,
+          0
+        ],
+        "ack_age_ms": null,
+        "event_or_renewal_age_ms": 0,
+        "subsequent": []
+      },
+      "parent_reason": null,
+      "parent_first": null,
+      "first_policy_predicate": null,
+      "failed": true,
+      "disconnected": false,
+      "drain": true,
+      "ticks": 3,
+      "events_equal": true,
+      "cancelled": 5
+    },
+    "invalid": {
+      "worker_first": {
+        "reason": "malformed_message",
+        "mono_ms": 120100,
+        "seq": 0,
+        "phase": "pending",
+        "page_delta": [
+          2,
+          0
+        ],
+        "ack_age_ms": null,
+        "event_or_renewal_age_ms": 0,
+        "subsequent": []
+      },
+      "parent_reason": null,
+      "parent_first": null,
+      "first_policy_predicate": null,
+      "failed": true,
+      "disconnected": false,
+      "drain": true,
+      "ticks": 3,
+      "events_equal": true,
+      "cancelled": 5
+    },
+    "pending": {
+      "worker_first": null,
+      "parent_reason": null,
+      "parent_first": null,
+      "first_policy_predicate": null,
+      "failed": false,
+      "disconnected": false,
+      "drain": false,
+      "ticks": 3,
+      "events_equal": true,
+      "cancelled": 5
+    },
+    "release": {
+      "worker_first": null,
+      "parent_reason": null,
+      "parent_first": null,
+      "first_policy_predicate": null,
+      "failed": false,
+      "disconnected": false,
+      "drain": false,
+      "ticks": 7,
+      "events_equal": true,
+      "cancelled": 5
+    },
+    "repeat": {
+      "worker_first": null,
+      "parent_reason": "resource_policy",
+      "parent_first": {
+        "seq": 1,
+        "mono_ms": 120200,
+        "phase": "probation",
+        "ack_age_ms": null,
+        "page_delta": [
+          1,
+          0
+        ],
+        "drain": true
+      },
+      "first_policy_predicate": "repeat_within_10s",
+      "failed": false,
+      "disconnected": false,
+      "drain": true,
+      "ticks": 2,
+      "events_equal": true,
+      "cancelled": 5
+    },
+    "stale_ack": {
+      "worker_first": null,
+      "parent_reason": "stale_acknowledgement",
+      "parent_first": {
+        "seq": 1,
+        "mono_ms": 120551,
+        "phase": "probation",
+        "ack_age_ms": 451,
+        "page_delta": [
+          2,
+          0
+        ],
+        "drain": true
+      },
+      "first_policy_predicate": null,
+      "failed": false,
+      "disconnected": false,
+      "drain": true,
+      "ticks": 2,
+      "events_equal": true,
+      "cancelled": 5
+    },
+    "eof": {
+      "worker_first": {
+        "reason": "channel_eof",
+        "mono_ms": 120100,
+        "seq": 0,
+        "phase": "pending",
+        "page_delta": [
+          2,
+          0
+        ],
+        "ack_age_ms": null,
+        "event_or_renewal_age_ms": 0,
+        "subsequent": []
+      },
+      "parent_reason": null,
+      "parent_first": null,
+      "first_policy_predicate": null,
+      "failed": true,
+      "disconnected": true,
+      "drain": true,
+      "ticks": 3,
+      "events_equal": true,
+      "cancelled": 5
+    },
+    "swap_out": {
+      "worker_first": null,
+      "parent_reason": "resource_policy",
+      "parent_first": {
+        "seq": 0,
+        "mono_ms": 120100,
+        "phase": "established",
+        "ack_age_ms": null,
+        "page_delta": [
+          0,
+          1
+        ],
+        "drain": true
+      },
+      "first_policy_predicate": "swap_out",
+      "failed": false,
+      "disconnected": false,
+      "drain": true,
+      "ticks": 1,
+      "events_equal": true,
+      "cancelled": 0
+    },
+    "inflight": {
+      "worker_first": null,
+      "parent_reason": null,
+      "parent_first": null,
+      "first_policy_predicate": null,
+      "failed": false,
+      "disconnected": false,
+      "drain": false,
+      "ticks": 1,
+      "events_equal": true,
+      "cancelled": 0
+    },
+    "supplemental": {
+      "pending_fill_race": "canceled",
+      "exposed_exit": "five normal exits",
+      "commit_overlap": "committed and drained",
+      "verified_both_versions": true
+    }
+  },
+  "strict": {
+    "baseline": {
+      "receipts": 0,
+      "entries": 5,
+      "exits": 5,
+      "recovery": "eligible",
+      "checkpoint": 60300,
+      "predicates": []
+    },
+    "healthy": {
+      "receipts": 3,
+      "entries": 5,
+      "exits": 5,
+      "recovery": "eligible",
+      "checkpoint": 60300,
+      "predicates": [
+        [
+          "parent_stop"
+        ],
+        [
+          "clean_checkpoint"
+        ],
+        [
+          "swap_activity"
+        ]
+      ]
+    },
+    "blocked": {
+      "receipts": 3,
+      "entries": 5,
+      "exits": 5,
+      "recovery": "eligible",
+      "checkpoint": 60300,
+      "predicates": [
+        [
+          "parent_stop"
+        ],
+        [
+          "clean_checkpoint"
+        ],
+        [
+          "swap_activity"
+        ]
+      ]
+    },
+    "full": {
+      "receipts": 0,
+      "entries": 5,
+      "exits": 5,
+      "recovery": "eligible",
+      "checkpoint": 60300,
+      "predicates": []
+    },
+    "unavailable": {
+      "receipts": 0,
+      "entries": 5,
+      "exits": 5,
+      "recovery": "eligible",
+      "checkpoint": 60300,
+      "predicates": []
+    },
+    "failed": {
+      "receipts": 0,
+      "entries": 5,
+      "exits": 5,
+      "recovery": "eligible",
+      "checkpoint": 60300,
+      "predicates": []
+    }
+  },
+  "protocol_sha256": "e561987d54acfaf3eeeba0dd75ef71e86260e32d31d96a2afae96e640ff169e9",
+  "qualification": "withheld",
+  "watch_stop": [
+    "heartbeat",
+    "production_risk"
+  ],
+  "additional_endpoint_probe": "vetoed_before_start",
+  "clean_checkpoint_passthrough": true,
+  "source_identities": {
+    "published_diagnostic_files": 12,
+    "changed_exports": [
+      "provenance.py"
+    ],
+    "recovery_exact": true,
+    "active_release": "f467a83d6a2b40c16f1a4b6829373483082eb1a8a87febeb5d1b0ac761eff12a",
+    "rolled_back_veto": "2a498cf1a597f9e3661e33e522c21c6723838185f18dd0801216c9ef1a596b7c"
+  }
+}

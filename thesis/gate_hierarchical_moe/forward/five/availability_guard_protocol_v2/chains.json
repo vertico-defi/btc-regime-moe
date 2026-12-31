@@ -1,0 +1,28 @@
+{
+  "episodes": {
+    "within-session discontinuity": 2,
+    "swap": 4,
+    "memory pressure": 3,
+    "IO pressure": 2
+  },
+  "stages": {
+    "within-session discontinuity": {
+      "broken_observation_window": 60
+    },
+    "swap": {
+      "between_sessions": 135,
+      "initial_session_warmup": 198,
+      "broken_observation_window": 46
+    },
+    "memory pressure": {
+      "between_sessions": 200,
+      "initial_session_warmup": 299,
+      "broken_observation_window": 118
+    },
+    "IO pressure": {
+      "initial_session_warmup": 32,
+      "between_sessions": 57
+    }
+  },
+  "minutes_in_observed_quiet_check": 8
+}
