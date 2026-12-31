@@ -1,0 +1,12 @@
+{
+  "denial_notices": 7,
+  "distinct_boot_invocations": 6,
+  "outcome_at_hypothetical_cooldown_expiry": {
+    "eligible": 5,
+    "incident evidence unmatched": 1
+  },
+  "guard_lines_per_invocation": {
+    "1": 5,
+    "0": 1
+  }
+}

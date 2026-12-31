@@ -1,0 +1,26 @@
+--- a/recovery/recover.py
++++ b/recovery/recover.py
+@@ -37,7 +37,7 @@
+     remaining_us: int = 0
+ 
+ 
+-def assess_incident(rows, invocation, now_us):
++def _legacy_assess(rows, invocation, now_us):
+     """Match the worker's clean checkpoint, guard exit and manager denial in one invocation."""
+     checkpoint = None
+     clean_at = guard_at = denied_at = None
+@@ -68,6 +68,14 @@
+     return Assessment("incident evidence unmatched")
+ 
+ 
++def assess_incident(rows, invocation, now_us):
++    from guard_receipt import classify
++    from types import SimpleNamespace
++    legacy = SimpleNamespace(Assessment=Assessment, GUARD_PREFIX=GUARD_PREFIX, RESOURCE=RESOURCE,
++                             HEARTBEAT=HEARTBEAT, assess_incident=_legacy_assess)
++    return classify(rows, invocation, now_us, legacy, c.UNIT)
++
++
+ def clean_limited_incident(rows, invocation, now_us):
+     return assess_incident(rows, invocation, now_us).checkpoint
+ 

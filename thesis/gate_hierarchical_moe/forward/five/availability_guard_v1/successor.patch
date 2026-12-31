@@ -1,0 +1,24 @@
+--- a/host/successor.py
++++ b/host/successor.py
+@@ -11,6 +11,8 @@
+ import subprocess
+ import time
+ import uuid
++
++from guard_receipt import StrictParent
+ 
+ from cutover import (AUTH, EVIDENCE, FOLDER, HERE, INTERIM, LEGACY, PILOT, PY, ROOT,
+                      STATE, Grant, canonical, locked, require, sha)
+@@ -73,10 +75,10 @@
+             host.grant.allow('bind_child')
+             log.put('child:'+uuid.uuid4().hex,facts)
+             send(parent,{'ack':facts['digest']})
++            diagnostic = StrictParent(pid, identity['ticks'], panel.parent.name)
+             while proc.poll() is None:
+                 sample,fatal=guard.observe(probe.read())
+-                if fatal or sample['warnings'] or any(a!='successor_bootstrap_pending' for a in sample['alerts']):
+-                    raise RuntimeError('supervisor requested a guarded drain: '+str(sample['alerts']))
++                diagnostic.observe(sample, fatal)
+                 host.frozen()
+                 host.grant.allow('supervise')
+                 try:
