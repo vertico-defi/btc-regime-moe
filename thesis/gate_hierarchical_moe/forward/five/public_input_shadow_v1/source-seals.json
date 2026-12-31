@@ -1,0 +1,14 @@
+{
+  "plan_sha256": "65906145126b80d96fddf7d9561a6db029f9a9b28bb793ebd9bdbccc813d598f",
+  "review_files": {
+    "progress.py": "c0a6c95fe16775df4cfe19d91e9c92e8490106d8aac0679ea691cf7965c319f9",
+    "review_trial.py": "5c71154c194b81b0e3397186162a9ac2a6a610dcc032b161f09134ea85faeebb",
+    "STORAGE.md": "bc9730d83b36fad55360e1393a9eba99a65761d66139db34c3d5bd779d493a2e",
+    "ELIGIBILITY_PROPOSAL.md": "91d08fbfe8e39086dd4a34fc30df4631027105ac33a474db08e9aa0fd49991ac"
+  },
+  "excluded": [
+    "market data",
+    "individual decisions and accounts",
+    "host path inventories and ledgers"
+  ]
+}
