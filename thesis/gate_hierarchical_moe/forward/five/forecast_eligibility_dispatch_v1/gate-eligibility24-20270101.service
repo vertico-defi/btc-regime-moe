@@ -1,0 +1,18 @@
+[Unit]
+Description=Registered one-time Gate forecast eligibility comparison for 2027-01-01
+OnSuccess=gate-eligibility24-review.service
+OnFailure=gate-eligibility24-review.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/TradingUni
+UMask=0077
+Environment=OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+ExecStartPre=/usr/bin/python3 -IB %h/TradingUni/integration/five_handover_5a6108d1/eligibility24_dispatch/dispatch_once.py
+ExecStart=/usr/bin/nice -n19 /usr/bin/ionice -c3 %h/TradingUni/experiments/macrohft_benchmark/.venv311/bin/python -IB %h/TradingUni/integration/five_handover_5a6108d1/eligibility24_20261231/guard.py public --plan-sha256 d24b05c832ecce126622468fdd5e1b42800ce220c0c4ad6dc6f0b328d6db0574 --approval %h/TradingUni/integration/five_handover_5a6108d1/eligibility24_20261231/private/live-approval.json
+ExecStopPost=/usr/bin/python3 -IB %h/TradingUni/integration/five_handover_5a6108d1/eligibility24_dispatch/exit_receipt.py
+TimeoutStartSec=infinity
+Restart=no
+CPUAccounting=yes
+MemoryAccounting=yes
+IOAccounting=yes

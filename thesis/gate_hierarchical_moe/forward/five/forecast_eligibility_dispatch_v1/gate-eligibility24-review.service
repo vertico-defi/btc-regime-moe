@@ -1,0 +1,11 @@
+[Unit]
+Description=Review closed Gate comparison evidence and publish its aggregate results
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/TradingUni
+UMask=0077
+Environment=OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 GIT_TERMINAL_PROMPT=0
+ExecStart=/usr/bin/nice -n19 /usr/bin/ionice -c3 %h/TradingUni/experiments/macrohft_benchmark/.venv311/bin/python -IB %h/TradingUni/integration/five_handover_5a6108d1/eligibility24_dispatch/review.py
+TimeoutStartSec=infinity
+Restart=no

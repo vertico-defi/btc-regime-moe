@@ -1,0 +1,12 @@
+[Unit]
+Description=Dispatch the sealed Gate comparison at 23:58:35 UTC on 2026-12-31
+
+[Timer]
+OnCalendar=2026-12-31 23:58:35 UTC
+AccuracySec=1us
+RandomizedDelaySec=0
+Persistent=true
+Unit=gate-eligibility24-20270101.service
+
+[Install]
+WantedBy=timers.target

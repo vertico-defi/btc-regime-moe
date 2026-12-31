@@ -1,0 +1,10 @@
+[Unit]
+Description=Check closed evidence and outstanding scoped delivery after the forecast comparison
+
+[Timer]
+OnCalendar=2027-01-01..03 *:15:00 UTC
+Persistent=true
+Unit=gate-eligibility24-review.service
+
+[Install]
+WantedBy=timers.target
