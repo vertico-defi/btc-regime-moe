@@ -1,0 +1,16 @@
+{
+  "start_utc": "2026-12-30T07:28:00+00:00",
+  "end_exclusive_utc": "2026-12-31T07:28:00+00:00",
+  "scheduled": 1440,
+  "categories": {
+    "timely": 321,
+    "between_sessions": 398,
+    "initial_session_warmup": 527,
+    "broken_observation_window": 194
+  },
+  "timely_pct": 22.291666666666668,
+  "timely_but_risk_vetoed": 24,
+  "median_interruption_minutes": 97,
+  "max_interruption_minutes": 467,
+  "interruption_runs": 9
+}

@@ -1,0 +1,13 @@
+{
+  "between_sessions": {
+    "outside_recorded_start_limit": 15,
+    "in_one_hour_cooldown": 305,
+    "after_cooldown_before_start": 21,
+    "unmatched_recovery_evidence": 57
+  },
+  "broken_window": {
+    "omitted_only": 191,
+    "both": 3
+  },
+  "interpretation": "Unmatched classification takes precedence once observed. These counts describe the state at a UTC minute boundary."
+}

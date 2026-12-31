@@ -1,0 +1,7 @@
+{
+  "single_resource": "eligible",
+  "later_ownership_failure": "eligible",
+  "later_warning_only": "eligible",
+  "clean_after_only_guard": "incident evidence unmatched",
+  "malformed_guard": "ValueError"
+}
