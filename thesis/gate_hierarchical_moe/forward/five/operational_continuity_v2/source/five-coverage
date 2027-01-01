@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Read the independent recorder and accounting journal without touching their writers."""
+from pathlib import Path
+import sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from status import report, utc
+if sys.argv[1:] == ["--utc-days"]:
+    from daily import display
+    display()
+    raise SystemExit(0)
+if sys.argv[1:] not in ([],["--current-policy"]):
+    raise SystemExit("usage: five-coverage [--current-policy | --utc-days]")
+
+
+def percent(value, total):
+    return f"{100 * value / total:.3f}%" if total else "n/a"
+
+r = report(current_policy=sys.argv[1:]==["--current-policy"])
+c = r["coverage"]
+d = r["decisions"]
+print(f"{r['utc']}  |  current {r['version']}  |  since {r['first_slot_utc']}")
+print(f"Last committed slot {utc(r['slot'])}  |  journal age {r['journal_age_ms']} ms  |  exchange quote age {r['quote_age_ms']} ms")
+print(f"Coverage through last commit ({c['scheduled']:,} slots)")
+for key, label in (("observed", "Observed public L1 samples"), ("carried", "Feature-only carries"), ("missing", "Missing")):
+    print(f"  {label:<28} {c[key]:>9,}  {percent(c[key], c['scheduled']):>9}")
+print(f"  Observed breakdown: {c['received_during_slot']:,} newly received in-slot, {c['sampled_existing_book']:,} sampled from the earlier fresh book")
+print(f"  {c['uncommitted_elapsed_slots']} elapsed slots after last commit  |  causal feature history {c['valid_streak']:,}/18,001 slots  |  certified isolated omissions {c['isolated_omissions']}")
+for label, successes, total in (("Since switch",d['timely'],d['elapsed_deadlines']),
+                                  ("After nominal warm-up",d['timely_post_warmup'],d['elapsed_post_warmup'])):
+    print(f"{label}: {successes}/{total} timely five-policy batches ({percent(successes,total)})")
+print(f"Original strict clock eligible at {d['strict_eligible_decisions']} of {d['completed']} committed decision origins")
+store = r['recorder']
+print(f"Recorder storage {store['store_bytes']/2**20:.1f} MiB of {store['cap_bytes']/2**20:.0f} MiB  |  "
+      f"filesystem free {store['filesystem_free_bytes']/2**30:.2f} GiB  |  recorder floor {store['recorder_floor_bytes']/2**30:.2f} GiB")
+for b in d["last_three"]:
+    print(f"  {b['utc']}  {b['latency_ms']} ms  " + "  ".join(f"{p} {b['calls'][p]:+d}" for p in r["enrollment"]["five"]["roster"]))
