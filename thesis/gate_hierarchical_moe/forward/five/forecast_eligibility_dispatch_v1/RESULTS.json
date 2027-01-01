@@ -1,0 +1,36 @@
+{
+  "audit_status": "no auditable closed journal",
+  "classification": "incomplete",
+  "dispatch_ticket_recorded": true,
+  "end_exclusive_utc": "2027-01-02T00:00:00Z",
+  "forecast_statistics": {
+    "unverified_post_warmup_minutes": 1410,
+    "unverified_scheduled_minutes": 1440
+  },
+  "grant_consumed": false,
+  "guard": {
+    "guard_alert_samples": {
+      "heartbeat": 1,
+      "production_risk": 1
+    },
+    "maximum_io_psi_some": 0.0,
+    "maximum_memory_psi_some": 0.0,
+    "minimum_available_memory_kib": 7026384,
+    "minimum_free_bytes": 41411670016,
+    "peak_public_bytes": 0,
+    "peak_qualification_bytes": 214900736,
+    "samples": 1
+  },
+  "nominal_post_warmup_minutes": 1410,
+  "observed_exit_class": "disposable guard stop",
+  "outside_common_proof_slots": 864000,
+  "proposal_sha256": "d24b05c832ecce126622468fdd5e1b42800ce220c0c4ad6dc6f0b328d6db0574",
+  "recommendation": "Incomplete comparison. The evidence cannot establish a full-day improvement or support advancement on that basis.",
+  "scheduled_minutes": 1440,
+  "service_result": "exit-code",
+  "start_utc": "2027-01-01T00:00:00Z",
+  "unit_accounting": {
+    "CPUUsageNSec": 366946000,
+    "MemoryPeak": 74276864
+  }
+}
