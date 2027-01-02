@@ -40,3 +40,7 @@ Use the existing pinned interpreter, one BLAS thread and the established private
     "$PY" -I -B frozen_veto.py
 
 The vetted repair can remove quote-dependent veto failures and recover identified transient failures. The dominant observed impediment to warm-up is quote expiry. Defer the live switch until the authenticated source can support the unchanged causal warm-up and three timely verification decisions. The present evidence does not establish a path to 99% inference availability under this feed and eligibility rule.
+
+## Production follow-up
+
+At 2027-01-02 12:48:10 UTC, the unchanged recorder and re-opened accounting journal were advancing. Across the two post-recovery accounting sessions, 34 scheduled minute origins had elapsed and zero decisions were committed. The automatic successor's longest usable feature run was 86 slots. At each of the first three minute origins after nominal warm-up, the trailing 18,001-slot windows contained respectively 8,952, 8,925 and 8,898 usable slots. None satisfied causal feature eligibility. The preceding verified production decision still dated to 00:52 UTC. The first operator start and the native successor preserved the cohort. There were zero new accounting events across these sessions. The independent capture and accounting repair remains staged.
