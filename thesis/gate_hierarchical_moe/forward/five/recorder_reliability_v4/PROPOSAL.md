@@ -1,0 +1,27 @@
+# Independent recorder reliability amendment
+
+Decision requested: authorize one prospective v3-to-v4 recorder switch and guarded rollback, conditional on healthy authenticated v3 paper and capture services at dispatch. The paper guard-channel incident must first be resolved under its own authority. This proposal grants no permission to clear that incident.
+
+## What changes
+
+The recorder marks real quotes with the existing paper admission veto through moderate pressure and the following quiet interval. The memory PSI some/full hard thresholds remain 5/1 and the I/O thresholds 20/5 (avg10). The softer 1/0.5 and 5/1 levels now inhibit entries during demonstrably healthy persistence. One swap-in of at most 32 KiB at 4 GiB available or more may use this path. Swap-out, regressing counters, another swap event within 60 seconds, or a larger event stops collection. Three healthy observations spanning six seconds from the first healthy sample are required before lifting a veto. The existing paper supervisor retains its own authority to stop.
+
+The five-second sub-4 GiB write allowance, 3.75 GiB publication floor, 2 GiB critical RAM floor and ten-second maximum memory pause remain. A sink lag of 300 ms or queue depth of 32 pauses submissions at the next guard sample. The queue is capped at 128. Rejoin requires the last submitted slot to be durable within two seconds of the pause and a newly received book before prices resume. An SQLite error or conflicting owner fails closed. Suspended slots stay absent. Quote provenance, two-second freshness, causal features, deadlines, first hits, accounting and all five models retain their v3 semantics.
+
+The installed recovery timer requests a separately scheduled recorder helper via a Wants dependency on the existing timer target. A failed paper check cannot suppress that helper. Native recorder Restart=no prevents systemd independently retrying unknown faults. A recovery requires a host-sealed grant, native exit 75, matching boot/invocation/PID/user/unit and a recognized terminal event, a vacant writer lock, a valid durable prefix, three healthy samples over six seconds and a final identity check. A durable dispatch ledger and singleton lock serialize requests. The first delay is five minutes, doubling to a 60-minute ceiling based on attempts in six hours. At most two requests per rolling hour, including legacy receipts; the five-minute timer adds polling delay. A confirmed duplicate, ambiguous reservation, temporarily exhausted hourly allowance, unhealthy resources and unrecognized incident are distinguishable. An ambiguous reservation may be reconciled only after fresh evidence, backoff and the same failed native invocation. Unknown worker failures under the writer lock leave a persistent fatal latch. Removing that latch requires a separate maintenance decision.
+
+## Exact scope and execution
+
+Only after written approval of the SHA-256 of proposal.json, from the private release directory, use the absolute pinned interpreter (the value printed by the existing release's cutover.PY). All steps run as the existing service user, with OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1, MKL_NUM_THREADS=1 and NUMEXPR_NUM_THREADS=1.
+
+    "$PY" -I -B upgrade.py approve "$APPROVED_PROPOSAL_SHA256"
+    "$PY" -I -B upgrade.py seal
+    "$PY" -I -B transition.py
+
+The approval is valid for four hours from issuance. The sealed forward switch is limited to one hour. Recheck all bound files, native unit and receiver ownership, frozen parameters, disk allowance, source freshness and flat/no-pending state. At a proven boundary gracefully drain the paper worker once because it authenticates the exact recorder unit, argv, code and working directory. Recheck the stopped checkpoint and preserve a checked read-only copy. Use the existing reversible directory exchange, start the recorder on its existing journal and verify its exclusive lock, database descriptor and a fresh public book before restarting the same enrolled paper generation. Paper code differences are confined to credential and recorder custody references. The recovery interval, model parameters and accounting policy remain unchanged.
+
+Acceptance requires three new, consecutive, timely batches from all five portfolios, live ownership checks, dashboard advancement, unchanged enrollments, reconciled accounts and authenticated recovery units. The acceptance wait is capped at 75 minutes with at least one hour retained for a guarded rollback. A failed acceptance invokes the rollback controller. At an authenticated flat boundary, restore the previous units and code and continue the current journals. Never restore an old database over new evidence. If identity, stopped state, accounting or a safe rollback boundary cannot be proved, halt and alert for operator review. No automatic exception to the paper classifier is part of this proposal.
+
+## Qualification limits
+
+Disposable kernel services, synthetic Gate-format messages and imposed SQLite contention exercise the failure paths without modifying trading. Their results demonstrate guard behavior and recovery mechanics. They do not measure future public-feed availability. A quote older than two seconds remains ineligible, a sustained stall remains a stop or alert, and the 2 GiB recorder storage cap still requires an eventual archival decision. The independent paper guard can still interrupt inference even when capture remains healthy.

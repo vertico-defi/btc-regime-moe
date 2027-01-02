@@ -1,0 +1,15 @@
+[Unit]
+Description=Check a rate-limited five-portfolio paper cohort for eligible recovery
+Wants=gate-five-capture-recover.service
+
+[Service]
+Type=oneshot
+ExecStart=@PINNED_PYTHON@ -I -B @PAPER_RECOVERY_HELPER@
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+Nice=19
+IOSchedulingClass=idle
+NoNewPrivileges=true
+UMask=0077
+TimeoutStartSec=5min
+TimeoutStopSec=infinity
+SendSIGKILL=no

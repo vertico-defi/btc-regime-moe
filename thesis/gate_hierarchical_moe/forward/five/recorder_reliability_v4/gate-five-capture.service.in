@@ -1,0 +1,24 @@
+[Unit]
+Description=Bounded public Gate BTC_USDT L1 recorder for the existing paper cohort
+After=network-online.target
+StartLimitIntervalSec=600
+StartLimitBurst=3
+
+[Service]
+Type=exec
+ExecStart=@PINNED_PYTHON@ -I -B @RECORDER_RELEASE@/capture.py
+WorkingDirectory=@RECORDER_RELEASE@
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+Restart=no
+KillSignal=SIGTERM
+SendSIGKILL=no
+TimeoutStopSec=infinity
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+MemoryMax=192M
+NoNewPrivileges=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target
