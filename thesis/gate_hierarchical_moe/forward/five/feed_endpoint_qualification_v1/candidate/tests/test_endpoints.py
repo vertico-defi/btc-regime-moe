@@ -67,5 +67,17 @@ class Endpoints(unittest.TestCase):
         original=ROOT.parent/'operations_20270102_integrated'
         for n in ('capture.py','bounded_tape.py','chain.py'):
             self.assertEqual((ROOT/n).read_bytes(),(original/n).read_bytes())
-        self.assertEqual((ROOT/'forecast_policies.py').read_bytes(),(ROOT.parent/'feed_eligibility_45/policies.py').read_bytes())
+        self.assertEqual((ROOT/'forecast_policies.py').read_text().replace('strict,*,forecast=True','strict').replace('not forecast or (self.name==\'S\' and not strict)','self.name==\'S\' and not strict'),(ROOT.parent/'feed_eligibility_45/policies.py').read_text())
         self.assertEqual({p.name for p in (ROOT/'candidate-host').iterdir()}-{p.name for p in (original/'candidate-host').iterdir()},{'endpoint_clock.py'})
+
+class BatchedVisibility(unittest.TestCase):
+    def test_origin_commit_exposes_the_entire_feature_suffix(self):
+        t=60000;old=q(t-3400)
+        allrows={x:(('B',1),old if x<=t-1500 else None,0,0) for x in range(t-3400,t+1,100)}
+        calls=[]
+        class Reader:
+            def rows(self,a,b):
+                calls.append((a,b));limit=t-2100 if len(calls)==1 else t
+                return {x:v for x,v in allrows.items() if a<=x<=min(b,limit)}
+        rows=auxiliary.endpoint_frames(Reader(),t,now=lambda:t+2,wait=lambda _:None)
+        self.assertEqual(calls,[(t-10000,t)]*2);self.assertEqual(auxiliary.checkpoint_input(rows,t),('B',old))

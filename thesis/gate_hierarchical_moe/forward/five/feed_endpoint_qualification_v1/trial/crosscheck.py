@@ -59,9 +59,15 @@ def corroborate(rec,allrest):
         a,b=by_receive[i:i+2]
         if a[0]!=b[0] or b[1]<=received or sent-a[2]<=2000:continue
         counts['rest_exchange_during_stale_gap']+=1
-        if not a[2]<book['update']<b[2] or not a[3]<book['id']<=b[3]:continue
-        counts['bracketed_changed_exchange_id']+=1
+        if not a[2]<book['update']<b[2] or not a[3]<book['id']:continue
+        counts['rest_time_bracket_newer_than_prior_ws_id']+=1
         xs=tuple(Decimal(x) for x in [*book['bids'][0],*book['asks'][0]])
+        counts['rest_time_bracket_changed_top']+=xs!=a[4]
+        counts['rest_time_bracket_changed_price']+=xs[::2]!=a[4][::2]
+        if book['id']>b[3]:
+            counts['next_ws_id_still_behind_rest']+=1
+            continue
+        counts['bracketed_changed_exchange_id']+=1
         counts['bracketed_changed_top']+=xs!=a[4]
         counts['bracketed_price_changed']+=xs[::2]!=a[4][::2]
         if b[5] is not None and b[5]==a[3]+1 and a[3]<book['id']<=b[3]:counts['within_contiguous_obu_batch']+=1

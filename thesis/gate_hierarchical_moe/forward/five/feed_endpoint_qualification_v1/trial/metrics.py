@@ -18,10 +18,14 @@ def stats(a):
     return dict(n=len(a),median=statistics.median(a),p95=a[math.ceil(.95*len(a))-1],p99=a[math.ceil(.99*len(a))-1],max=a[-1])
 def percent(n,d):return round(n*100/d,4) if d else None
 def signature(q):return tuple(Decimal(q[k]) for k in ('bid','bid_size','ask','ask_size'))
+def production_tape():
+    archived=PRIVATE/'A.window.db'
+    return archived if archived.exists() else H/'operations_20270101/state/capture.sqlite3'
+def parts(key):return ['A'] if key=='A' else ['D','D2','D3'] if key=='D' else [key,key+'3']
 def load_frames(key,start,end):
     frame={}
-    for s in (['D','D2'] if key=='D' else [key]):
-        db=H/'operations_20270101/state/capture.sqlite3' if s=='A' else PRIVATE/(s+'.db')
+    for s in parts(key):
+        db=production_tape() if s=='A' else PRIVATE/(s+'.db')
         if not db.exists():continue
         with closing(ro(db)) as cx:
             cx.execute('begin')
@@ -53,7 +57,7 @@ def grid(frame,start,end):
         unavailable_run_ms=stats([g[2]*100 for g in missing]),age_ms=stats(ages),
         capture_offset_ms=stats([(v[0]-t*10**6)/1e6 for t,v in frame.items()]),generation_count=len(counts))
 def messages(key):
-    for name in (['D','D2'] if key=='D' else [key]):
+    for name in parts(key):
         f=PRIVATE/(name+'.jsonl.gz')
         if not f.exists():continue
         with gzip.open(f,'rt') as raw:
@@ -106,9 +110,15 @@ def intervals(records):
     pairs=[(a,b) for a,b in zip(records,records[1:]) if a[0]==b[0]]
     x=[b[2]-a[2] for a,b in pairs];rx=[b[1]-a[1] for a,b in pairs];ids=[b[3]-a[3] for a,b in pairs]
     seq=[b[5]==a[3]+1 for a,b in pairs if b[5] is not None and not b[6]]
-    return dict(exchange_interval_ms=stats(x),receipt_interval_ms=stats(rx),transport_age_ms=stats([r[1]-r[2] for r in records]),
+    every=list(zip(records,records[1:]))
+    return dict(receipt_interval_including_reconnect_ms=stats([b[1]-a[1] for a,b in every]),
+                exchange_interval_including_reconnect_ms=stats([b[2]-a[2] for a,b in every]),
+                reconnect_receipt_gap_ms=stats([b[1]-a[1] for a,b in every if a[0]!=b[0]]),
+                exchange_interval_ms=stats(x),receipt_interval_ms=stats(rx),transport_age_ms=stats([r[1]-r[2] for r in records]),
                 id_delta=stats(ids),nonunit_id_steps=sum(v!=1 for v in ids),depth_delta_links=len(seq),bad_depth_links=seq.count(False),
                 long_exchange_gaps=sum(v>2000 for v in x),long_receipt_gaps=sum(v>2000 for v in rx),
+                long_receive_gaps_unit_id_step=sum(b[1]-a[1]>2000 and b[3]==a[3]+1 for a,b in pairs),
+                long_receive_gaps_same_top=sum(b[1]-a[1]>2000 and b[4]==a[4] for a,b in pairs),
                 both_over_2s=sum(v>2000 and w>2000 for v,w in zip(x,rx)),long_gap_ms=stats([v for v in x if v>2000]))
 def spectrum(records,start,end):
     import numpy as np
@@ -131,11 +141,11 @@ def spectrum(records,start,end):
     return dict(full=calc(start,end),thirds=[calc(start+i*width,start+(i+1)*width) for i in range(3)])
 def load_predictions():
     out={}
-    for path in (PRIVATE/'forecast.jsonl',PRIVATE/'forecast-continuation.jsonl'):
+    for path in (PRIVATE/'forecast.jsonl',PRIVATE/'forecast-continuation.jsonl',PRIVATE/'forecast-cold.jsonl'):
         if path.exists():
             for r in map(json.loads,path.read_text().splitlines()):
                 key=(r['source'],r['t'])
-                if key in out:raise ValueError('duplicate forecast origin')
+                if key in out and not (path.name=='forecast-cold.jsonl' and out[key]['cap'] is None and all(not v['predictions'] for v in out[key]['outputs'].values())):raise ValueError('duplicate forecast origin')
                 out[key]=r
     return out
 def forecasts(receipts,source,start,end):
@@ -176,7 +186,7 @@ def differences(receipts,src,other):
     return stats_by
 def system_measurement(k,frame):
     samples=[json.loads(line) for line in (PRIVATE/'observe.jsonl').read_text().splitlines()]
-    names=['D','D2'] if k=='D' else [k]
+    names=parts(k)
     groups=defaultdict(list)
     for r in samples:
         for name in names:
@@ -225,7 +235,7 @@ def measure(partial=False):
             rec,ids=tape(frame);wire=dict(basis='distinct committed books; pre-filter counts unobserved',**intervals(rec))
             counter=defaultdict(list)
             for _,gen,_,_,a,r in frame.values():counter[gen].append((a,r))
-            with closing(ro(H/'operations_20270101/state/capture.sqlite3')) as db:
+            with closing(ro(production_tape())) as db:
                 prior=db.execute('select stream,accepted,reconnects from frame where t<? order by t desc limit 1',(start,)).fetchone()
             wire['accepted_counter_delta']=sum(v[-1][0]-(prior[1] if prior and gen==prior[0] else 0) for gen,v in counter.items())
             wire['reconnect_counter_delta']=sum(v[-1][1]-(prior[2] if prior and gen==prior[0] else 0) for gen,v in counter.items())

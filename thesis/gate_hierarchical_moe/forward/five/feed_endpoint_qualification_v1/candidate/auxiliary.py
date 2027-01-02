@@ -44,7 +44,7 @@ def recent(db):
     return rows[::-1]
 def restore(engines,history):
     for entry in history:
-        for name,p in engines.items():p.step(entry['session'],entry['t'],entry['book'],False)
+        for name,p in engines.items():p.step(entry['session'],entry['t'],entry['book'],False,forecast=False)
     # A missing immediately preceding emission makes the frozen filter reset.
     if history:
         import numpy as np
@@ -114,6 +114,14 @@ def capacity():
             require(float(row.split()[1].split('=')[1])<lim,'forecast pressure hold')
     require(shutil.disk_usage(HERE).free>=33854097518+32*1024**2,'operating reserve')
 
+def endpoint_frames(reader,target,now=lambda:time.time_ns()//1000000,wait=time.sleep):
+    # A commit can publish an entire batch, including previously invisible predecessors.
+    # Prove the suffix from one consistent SELECT after the origin becomes visible.
+    while True:
+        rows=reader.rows(target-10000,target)
+        if target in rows or now()>=target+50:return rows
+        wait(.002)
+
 def observe(reader,db,stop,until=None,authorize=lambda:None):
     capacity()
     history=recent(db);last=history[-1]['t'] if history else 0
@@ -133,9 +141,7 @@ def observe(reader,db,stop,until=None,authorize=lambda:None):
             require(at>=target,'regressing wall clock')
             if at-target>=60000:target=at//60000*60000
             require(shutil.disk_usage(HERE).free>=33854097518+32*1024**2,'operating reserve')
-            rows=reader.rows(target-10000,target) if available else {}
-            while available and target not in rows and time.time_ns()//1000000<target+50:
-                time.sleep(.002);rows.update(reader.rows(target,target))
+            rows=endpoint_frames(reader,target) if available else {}
             session,q=checkpoint_input(rows,target)
             session=session or (history[-1]['session'] if history else 'no-source')
             outputs=score(session,target,q)

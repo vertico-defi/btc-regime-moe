@@ -14,7 +14,7 @@ class Policy:
     def __init__(self,name,model):
         self.name=name;self.model=copy(model);self.model.hmm=deepcopy(model.hmm)
         self.window=deque(maxlen=31);self.previous=None;self.session=None
-    def step(self,session,t,book,strict):
+    def step(self,session,t,book,strict,*,forecast=True):
         if t%60000 or self.previous is not None and t<=self.previous:raise ValueError('invalid origin order')
         if self.session!=session:
             self.window.clear();self.model.hmm.q=self.model.hmm.t=None;self.session=session
@@ -34,7 +34,7 @@ class Policy:
         self.window.append((t,price,level))
         output=dict(predictions={},age_ms=age,carried=bool(book and book['receive_ms']<t-99 and price is not None),
                     beyond_execution_freshness=price is not None and age>2000)
-        if self.name=='S' and not strict:return output
+        if not forecast or (self.name=='S' and not strict):return output
         if len(self.window)!=31 or any(p is None for _,p,_ in self.window):return output
         ends={ts:(p,l,session) for ts,p,l in self.window}
         can_reg=all(self.window[i][2] is not None for i in (-1,-2))

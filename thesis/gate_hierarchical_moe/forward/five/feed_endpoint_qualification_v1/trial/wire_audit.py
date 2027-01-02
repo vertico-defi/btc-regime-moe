@@ -8,6 +8,7 @@ import metrics as m
 
 def fit(k,frames,start,end):
     events=[];bad=defaultdict(list);classification=Counter();last={};wire_pairs=[];stale_intervals=Counter();source_gaps=[]
+    packet_ids=set();repeat_packet_ids=0
     for part,ep,r,out,body in m.messages(k):
         key=part,ep
         if not start<=r<end:continue
@@ -17,6 +18,8 @@ def fit(k,frames,start,end):
         events.append((r,out,key))
         if not isinstance(d,dict) or 't' not in d:continue
         stamp=d['t'];uid=d.get('u',d.get('lastUpdateId'));env=pkt.get('time_ms')
+        identity=(key,uid,stamp)
+        repeat_packet_ids+=identity in packet_ids;packet_ids.add(identity)
         before=last.get(key)
         if out.startswith('reject'):
             bad['source_age'].append(r-stamp)
@@ -41,7 +44,7 @@ def fit(k,frames,start,end):
             elif out=='accepted':why='no_new_app_update_before_expiry' if t-r>=1500 else 'accepted_book_expired_or_invalidated'
             else:why=out
         stale_intervals[why]+=1
-    return dict(raw_rejections={k:m.stats(v) for k,v in bad.items()},disconnect_reasons=classification,
+    return dict(repeated_update_ids_and_times_seen_before_filter=repeat_packet_ids,raw_rejections={k:m.stats(v) for k,v in bad.items()},disconnect_reasons=classification,
         continuous_receipt_gaps_over_2s=sum(a>2000 for a,b,c in wire_pairs),
         also_server_envelope_gap_over_2s=sum(a>2000 and b>2000 for a,b,c in wire_pairs),
         also_book_timestamp_gap_over_2s=sum(a>2000 and c>2000 for a,b,c in wire_pairs),

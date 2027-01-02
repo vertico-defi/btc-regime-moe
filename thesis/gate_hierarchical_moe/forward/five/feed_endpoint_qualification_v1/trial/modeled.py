@@ -57,5 +57,12 @@ def run():
             out[k][name]=dict(counts=dict(counts),fills_by_policy=dict(by),total_cash_change=sum(a.cash-10000 for a in accounts.values()),
                 final_open_positions=sum(bool(a.position) for a in accounts.values()),pending_entries=sum(bool(a.pending_side) for a in accounts.values()),
                 assumptions='flat 10000 per policy; only independently visible quotes; market-side admission ceiling; historical production risk handshakes unobserved')
+    visible_stats={}
+    for k in 'ABCD':
+        values=[(t,(seen-t*10**6)/1e6) for (key,t),seen in timings.items() if key==k]
+        origin_values=[lag for t,lag in values if t%60000==0]
+        visible_stats[k]=dict(first_witnessed_slot=min((t for t,lag in values),default=None),slot_to_visible_ms=m.stats([lag for t,lag in values]),
+             origin_to_visible_ms=m.stats(origin_values),origins_with_visible_frame_under_100ms=sum(v<100 for v in origin_values))
+    (m.PRIVATE/'capture-visibility.json').write_text(json.dumps(visible_stats,indent=2))
     return out
 if __name__=='__main__':(m.PRIVATE/'modeled.json').write_text(json.dumps(run(),indent=2))
