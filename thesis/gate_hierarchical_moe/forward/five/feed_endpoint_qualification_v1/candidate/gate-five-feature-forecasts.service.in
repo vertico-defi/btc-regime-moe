@@ -1,0 +1,21 @@
+[Unit]
+Description=Read-only five-policy endpoint forecasts
+After=gate-five-capture.service
+StartLimitIntervalSec=3600
+StartLimitBurst=3
+
+[Service]
+Type=exec
+ExecStart=@PINNED_PYTHON@ -I -B @RELEASE@/auxiliary.py
+Environment=OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+Restart=on-failure
+RestartSec=90
+MemoryMax=768M
+Nice=15
+IOSchedulingClass=idle
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+UMask=0077
+KillMode=mixed
+SendSIGKILL=no
+TimeoutStopSec=infinity
